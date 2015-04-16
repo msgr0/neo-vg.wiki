@@ -48,7 +48,7 @@ samtools sort -@ 16 -n aln.cram -o x | samtools view -CT ~/graphs/hs37d5.fa - >a
 samtools bam2fq aln.rnsrt.cram | vg map -f - -d /mnt/tmpfs/wg.k27e7 -t 16 -FX 1.9 >aln.gam
 ```
 
-You can obviously use as many threads as you want here. Better performance/core comes at lower levels of parallelism, but you get overall higher throughput at higher counts. I've tested up to 32 threads, which is sufficient to align a deep 150x2 X10 data set in about 50 hours.
+You can obviously use as many threads as you want here. Better performance/core comes at lower levels of parallelism, but you get overall higher throughput at higher counts. I've tested up to 32 threads, which is sufficient to align a deep 150x2 X10 data set in about 50 hours _provided I have put the index in a RAM-backed filesystem_ (see below, under "performance").
 
 ## Surjection
 
@@ -72,5 +72,9 @@ vg view 1.vg >1.gfa
 You can chain commands together, for instance grabbing only a little bit of the reference using `vg find` and then converting it into something that can be visualized with graphviz.
 
 ```bash
-vg find -p 7:10000000-10001000 wg.k27e7 | vg view -d - >viz.dot
+vg find -p 7:10000000-10001000 -d wg.k27e7 | vg view -d - >viz.dot
 ```
+
+## Performance
+
+To get the best performance out of the index, it should be on low-latency storage, such as an SSD. If you don't have an SSD, it will still work. In tests, working from networked storage results in 10x worse alignment performance. A simple solution if your system has sufficient memory is to make a [tmpfs](https://en.wikipedia.org/wiki/Tmpfs) big enough to hold the graph index (so about 200G should be fine for this tutorial) and then copy your index (`cp -r wg.k27e7 /mnt/tmpfs`) into it. Now, you'll just need to refer to the directory in the tmpfs after `-d` for commands that use the index, and you should see a huge improvement in performance.
