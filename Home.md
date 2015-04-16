@@ -1,1 +1,1 @@
-Welcome to the `vg` wiki!
+Welcome to the `vg` wiki! Here you'll find an overview of `vg`'s data models and API.
