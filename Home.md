@@ -6,4 +6,4 @@ Tutorials:
 * [[construction]]
 * [[alignment]]
 * [[formats]]
-* [[working with a human whole-genome variation graph]]
+* [[working with a whole genome variation graph]]
