@@ -1,5 +1,3 @@
-# constructing and aligning against a human whole-genome variation graph
-
 These are the steps you'd require to generate and map to a variation graph based on GRCh37 and the 1000G phase 3 release.
 
 Two files are required, the reference `hs37d.fa` and the sites list from the 1000G, `ALL.wgs.phase3_shapeit2_mvncall_integrated_v5.20130502.sites.vcf.gz`. You'll need a system with at least 64G of RAM (more won't hurt).
