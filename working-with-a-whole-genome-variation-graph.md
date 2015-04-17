@@ -4,7 +4,7 @@ Two files are required, the reference `hs37d.fa` and the sites list from the 100
 
 ## Construction
 
-Construction is done by chromosome using the `-R`/`--region` flag to `vg construct`, which limits the constructed graph to a particular reference range. We need to construct by chromosome or we might use all available RAM on smaller systems.compaction In practice we don't ever need to load the entire reference graph into memory as a `VG` object, which keeps in-memory indexes of the nodes and edges that are rather large, so it's fine to break things up like this. It also lets us run construction in parallel on a cluster.
+Construction is done by chromosome using the `-R`/`--region` flag to `vg construct`, which limits the constructed graph to a particular reference range. We need to construct by chromosome or we might use all available RAM on smaller systems. In practice we don't ever need to load the entire reference graph into memory as a `VG` object, which keeps in-memory indexes of the nodes and edges that are rather large, so it's fine to break things up like this. It also lets us run construction in parallel on a cluster.
 
 So the basic idea is a loop over the chromosomes. We'll make a file `$i.vg` for each chromosome `$i`.
 
@@ -21,7 +21,7 @@ This step should take about 5 hours when using 32 cores as we are here. If you c
 
 ## Node ID coordination
 
-Next, we'll need to generate a joint id space across each graph they were generated without coordination. The node id space that results from `vg construct` will be partially ordered based on the fact that a reference + VCF will generate a [DAG](https://en.wikipedia.org/wiki/Directed_acyclic_graph). There are other ways to work around this (such as giving each graph a big node id space up front) but this seems to be the simplest solution. It will take another hour or so:
+Next, we'll need to generate a joint id space across each graph, since they were generated without coordination. The node id space that results from `vg construct` will be partially ordered based on the fact that a reference + VCF will generate a [DAG](https://en.wikipedia.org/wiki/Directed_acyclic_graph). There are other ways to work around this (such as giving each graph a big node id space up front) but this seems to be the simplest solution. It will take another hour or so:
 
 ```bash
 vg ids -j $(for i in $(seq 22; echo X; echo Y); do echo $i.vg; done)
