@@ -34,7 +34,7 @@ Note that I'm passing multiple `.vg` files to `vg ids`. These are treated as if 
 Now that the `.vg` files contain a single graph with a coherent node id system, we can convert them into a single database that contains both the graph itself and kmers of the graph. You will need about 90G of disk for this index, so make sure you have sufficient disk space. If not, you can always test with a single chromosome.
 
 ```bash
-vg index -s -k 27 -e 7 -d wg.index.k27e11 -t 30 -p $(for i in $(seq 1 22; echo X; echo Y); do echo $i.vg; done)
+vg index -s -k 27 -e 7 -d wg.index.k27e7 -t 30 -p $(for i in $(seq 1 22; echo X; echo Y); do echo $i.vg; done)
 ```
 
 This should take about 36 hours, but is obviously hugely dependent on your system setup. Performance is currently bound by a sorting step at the end of the process--- we're putting things into a big sorted string table, with keys that related to identities in the graph, such as nodes, edges, paths, and kmers.
