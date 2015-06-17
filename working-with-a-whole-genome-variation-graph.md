@@ -41,11 +41,11 @@ This should take about 36 hours, but is obviously hugely dependent on your syste
 
 ## Alignment
 
-With the index created, I can map reads against it index. In this case I'm using paired-end mapping based off of an interleaved fastq file. An easy way to generate one is to use `samtools sort -n` on an existing SAM/BAM/CRAM file, and then stream it into an interleaved fastq format with `samtools bam2fq`.
+With the index created, I can map reads against it index. In this case I'm using paired-end mapping based off of an interleaved fastq file. An easy way to generate one is to use `samtools sort -n` on an existing SAM/BAM/CRAM file, and then stream it into an interleaved fastq format with `samtools bam2fq`. Using 
 
 ```bash
 samtools sort -@ 16 -n aln.cram -o x | samtools view -CT ~/graphs/hs37d5.fa - >aln.rnsrt.cram
-samtools bam2fq aln.rnsrt.cram | vg map -f - -d /mnt/tmpfs/wg.k27e7 -t 16 -FX 1.9 >aln.gam
+samtools bam2fq aln.rnsrt.cram | vg map -if - -d /mnt/tmpfs/wg.k27e7 -t 16 -GFX 1.8 >aln.gam
 ```
 
 You can obviously use as many threads as you want here. Better performance/core comes at lower levels of parallelism, but you get overall higher throughput at higher counts. I've tested up to 32 threads, which is sufficient to align a deep 150x2 X10 data set in about 50 hours _provided I have cached the index in RAM_ (see below, under "performance").
