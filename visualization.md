@@ -1,10 +1,10 @@
 ## Intro
 
-`vg` doesn't provide an rendering tools, instead opting to generate a graphviz-formatted output stream. Here, I'll show you some techniques that are available for the visualization of various elements in the `vg` universe.
+`vg` doesn't provide any rendering tools, instead opting to generate a graphviz-formatted output stream. Here, I'll show you some techniques that are available for the visualization of various elements in the `vg` universe.
 
 ## Let's viz!
 
-Basic visualization in `vg` can be accomplished by processing the graphviz output from `vg view`. For example, starting in the `test/` directory, we can use the following to visualize the graph in chromium.
+Basic visualization in `vg` can be accomplished by processing the graphviz output from `vg view`. For example, starting in the `test/` directory, we can use the following to visualize the graph in chromium:
 
 ```shell
 vg construct -v tiny/tiny.vcf.gz -r tiny/tiny.fa \
@@ -27,7 +27,7 @@ they implicitly include their reverse complement, and also edges can "reverse" a
 
 <!-- ![image](https://cloud.githubusercontent.com/assets/145425/10789301/7bcf2ed0-7d74-11e5-9e40-54bbf1f669f8.png) -->
 
-This lets us represent inversions withouUnderstandingt duplicating the inverted sequence, which achieves one of the goals of using variation graphs: that annotations and information about variation can be represented with minimal duplication. Similarly, it means we can avoid the multiple mapping problem that might result if there were two disparate positions in the graph that encode a particular sequence. Finally, this is a standard way of modeling graphs and exactly matches the model encoded in [GFA](https://github.com/pmelsted/GFA-spec), so this ensures we can use graphs from any source that produces GFA.
+This lets us represent inversions without duplicating the inverted sequence, which achieves one of the goals of using variation graphs: that annotations and information about variation can be represented with minimal duplication. Similarly, it means we can avoid the multiple mapping problem that might result if there were two disparate positions in the graph that encode a particular sequence. Finally, this is a standard way of modeling graphs and exactly matches the model encoded in [GFA](https://github.com/pmelsted/GFA-spec), so this ensures we can use graphs from any source that produces GFA.
 
 If we refer to the two sides of our nodes as "start" and "end", if we go from the start to the end in the forward direction and from the end to the start in the reverse, and if we allow edges to connect either of the two ways then we get four types of edges.
 
