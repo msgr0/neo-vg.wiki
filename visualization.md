@@ -23,7 +23,7 @@ Variation graphs in `vg` are "train track graphs"---
 
 <img src="https://cloud.githubusercontent.com/assets/145425/10789288/5eb6071a-7d74-11e5-8783-0015f69a4391.png" width=50%>
 
-they implicitly include their reverse complement, and also edges can "reverse" and go from the forward to reverse strand, akin to the way that two rails on a train track work.
+They implicitly include their reverse complement, and also edges can "reverse" and go from the forward to reverse strand, akin to the way that two rails on a train track work.
 
 <!-- ![image](https://cloud.githubusercontent.com/assets/145425/10789301/7bcf2ed0-7d74-11e5-9e40-54bbf1f669f8.png) -->
 
