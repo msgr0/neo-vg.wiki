@@ -1,4 +1,4 @@
-h1. Mini-introduction to RDF
+# Mini-introduction to RDF
 
 [RDF](http://www.w3.org/RDF/) is a collection of standards that are used to represent information in graph forms. There are a multitude of byte wise serializations e.g. [RDF/XML](http://www.w3.org/TR/2014/REC-rdf-syntax-grammar-20140225/), [JSON-LD](http://json-ld.org/), [Turtle](http://www.w3.org/TR/turtle/), [HDT](http://www.rdfhdt.org/), as well as a standardized graph query language called [SPARQL](http://www.w3.org/TR/sparql11-query/).
 
@@ -30,9 +30,9 @@ _:1 is what we in the semanticweb world call a blank node. Think of them as temp
 They are horribly annoying, but sometimes super useful. For now forget that they exist :) 
 
 
-h1. VG as RDF.
+# VG as RDF.
 
-h2. Nodes
+## Nodes
 
 The same concepts can also be used for VG nodes.
 ```
@@ -41,7 +41,7 @@ node:1 vg:sequence "actg" .
 ```
 here all we are saying is that we have a node number 1, that has a sequence "actg" associated with it.
 
-h2. Paths
+## Paths
 
-h1. Integration other datasources/annotating nodes.
+# Integration other datasources/annotating nodes.
 
