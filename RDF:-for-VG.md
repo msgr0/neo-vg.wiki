@@ -32,6 +32,8 @@ They are horribly annoying, but sometimes super useful. For now forget that they
 
 # VG as RDF.
 
+VG seems to have two major parts, nodes and paths. Nodes make the total Variant Graph, while paths connecting Nodes are required to regenerate linear genomes that we know and love from the 90's.
+
 ## Nodes
 
 The same concepts can also be used for VG nodes.
