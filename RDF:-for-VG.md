@@ -41,7 +41,9 @@ So in a classical graph drawing it looks like this
 
 # VG as RDF.
 
-VG seems to have two major parts, nodes and paths. Nodes make the total Variant Graph, while paths connecting Nodes are required to regenerate linear genomes that we know and love from the 90's.
+VG seems to have two major parts, nodes and paths. Nodes make the total Variant Graph, while paths connecting Nodes are required to regenerate linear genomes that we know and love from the 90's ;)
+
+The examples below depend on http://github.com/ekg/vg/issues/109 for resolution.
 
 ## Nodes
 
@@ -73,6 +75,10 @@ As an image this looks like ![](https://chart.googleapis.com/chart?chl=digraph+e
 
 ## Querying variation graphs.
 
+One of the many questions that will be asked is reconstructing a linear sequence.
+The following sparql example query will rebuild a "sequence string" for each path by grouping the 
+steps with a sequence fragment into an ordered concatenation giving one long "sequence string" as output.
+
 ```sparql
 PREFIX vg:<http://ekg.github.io/whatever/TO BE DETERMINED> 
 PREFIX rdf:<ttp://www.w3.org/1999/02/22-rdf-syntax-ns#> 
@@ -90,3 +96,15 @@ ORDER BY ?order"
 # Integration other datasources/annotating nodes.
 
 
+# Storage in existing RDF/SPARQL/GRAPH databases.
+
+Advantages of RDF is that it has a number of interesting serialisations but one information domain.
+Databases that should be very interesting for VG graphs are for example.
+* [Virtuoso](github.com/openlink/virtuoso-opensource) a columnar relational+rdf database (GPL+Commercial)
+* [Oracle 12C Semnet](https://docs.oracle.com/database/121/RDFRM/toc.htm) all of Oracle including data guard, inmemory and labeled security, suitable for clinical settings.
+* [BlazeGraph](https://www.blazegraph.com/product/gpu-accelerated/) GPU accelerated, clustered graph database (GPL+Commercial)
+* [urika](http://www.yarcdata.com/] super computer based tech for extreme in memory graph sizes.
+
+There are also concepts like [linked data fragments](http://linkeddatafragments.org/) a pure REST solution. Allowing client side access to complicated data (especially interesting to merge on demand some of the small data).
+
+There is also the [R2RML standard](http://www.w3.org/TR/r2rml/) that has multiple implementations and allows one pretend a relational database is a SPARQL database.
