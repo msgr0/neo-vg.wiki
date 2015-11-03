@@ -70,7 +70,7 @@ do
     vg mod -pl 16 -t 16 -e 3 $chr.vg \
         | vg mod -S -l 100 - >{}.k16e3l100.vg
     vg kmers -gB -k 16 -F -H 1000000000 -T 1000000001 -t 16 \
-        {}.k16e3l100.vg {}.k16e3l100.graph
+        {}.k16e3l100.vg > {}.k16e3l100.graph
 done
 ```
 
