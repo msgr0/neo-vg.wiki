@@ -29,6 +29,12 @@ linkedin:jervenbolleman dictionary:love _:1 ???
 _:1 is what we in the semanticweb world call a blank node. Think of them as temporary identifiers, that can be resolved into permanent ones the moment that you have more information (my wife is internet shy ;) )
 They are horribly annoying, but sometimes super useful. For now forget that they exist :) 
 
+The triples end up describing a DAG (Directed Acyclic Graph).
+```
+linkedin:jervenbolleman dictionary:love _:1 .
+_:1 dictionary:love <http://en.christinesrecipes.com/2011/06/pandan-chiffon-cake.html> .
+```
+This is a graph that has 3 nodes, my wife, me and a type of cake. And one predicate/relation linking those nodes. In RDF predicate/relations are nodes just like a start (subject) or end (object) of a vertex, that can have their own further information added.
 
 # VG as RDF.
 
@@ -44,6 +50,21 @@ node:1 vg:sequence "actg" .
 here all we are saying is that we have a node number 1, that has a sequence "actg" associated with it.
 
 ## Paths
+
+a path consists out of number of steps linking nodes together in a fixed observed order.
+
+```turtle
+path:GHCR38 vg:rank step:1 , step:2, step:3,step:3 # etc...
+
+step:1 a vg:Step ;
+       vg:node node:1 ;
+       vg:step 1 .
+
+step:2 a vg:Step ;
+       vg:node node:2 ;
+       vg:step 2 .
+```
+etc...
 
 # Integration other datasources/annotating nodes.
 
