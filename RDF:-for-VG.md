@@ -27,7 +27,7 @@ linkedin:jervenbolleman dictionary:love _:1 ???
 ```
 
 _:1 is what we in the semanticweb world call a blank node. Think of them as temporary identifiers, that can be resolved into permanent ones the moment that you have more information (my wife is internet shy ;) )
-They are horribly annoying, but sometimes super useful. For now forget that they exist :) 
+They are horribly annoying, but sometimes super useful. They show up a lot in examples and complaints about semtech being difficult, but are relatively rare in large databases (but it keeps the philosophical computer science academics busy enough...)
 
 The triples end up describing a DAG (Directed Acyclic Graph).
 ```turtle
@@ -92,6 +92,13 @@ GROUP BY ?path
 ORDER BY ?order"
 ```
 
+# Prefixes and identifiers of nodes
+
+The examples above use ```step:1``` and ```vg:step``` etc... like in the earlier turtle examples these are prefixes. However, they are undefined, which is not allowed (per standard, for convenience many sparql databases allow you to set default well known prefixes). This is because the real resolution of these depends on https://github.com/ekg/vg/issues/112.
+
+As you might have noticed all node identifiers consist out of well formed URLs. In the pure sense that means for each node in a VG there should be a web page. This is not a hard requirement, but is very useful.
+
+These URLs ensure that one can get more context about a node and also avoids most common identifier clashes. Enabling people to merge and link graphs on demand into one data store or file.
 
 # Integration other datasources/annotating nodes.
 
@@ -108,3 +115,19 @@ Databases that should be very interesting for VG graphs are for example.
 There are also concepts like [linked data fragments](http://linkeddatafragments.org/) a pure REST solution. Allowing client side access to complicated data (especially interesting to merge on demand some of the small data).
 
 There is also the [R2RML standard](http://www.w3.org/TR/r2rml/) that has multiple implementations and allows one pretend a relational database is a SPARQL database.
+
+# Named graphs
+
+While we talk a lot about triples, the RDF world also has quads. These are triples with a fourth URL/Resource associated, which group triples into sets. This is useful for provenance, data management, security, query selectively etc...
+
+# Custom DNA/Bioinformatics functions
+SPARQL comes with a small set of functions, mostly from XPATH and XML world. But all production stores allow one to add custom domain specific functions for agregates and in filters.
+
+e.g.
+```sparql
+SELECT ?reversecomplement
+WHERE
+   ?node rdf:value ?dnasequence .
+   BIND(bio:reverseComplement(?dnasequence) AS ?reversecomplement)
+```
+This means that all these existing databases can be extended for most common bioinformatics query needs.
