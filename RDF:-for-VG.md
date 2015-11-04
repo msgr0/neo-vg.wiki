@@ -38,7 +38,7 @@ This is a graph that has 3 nodes, my wife, me and a type of cake. And one predic
 So in a classical graph drawing it looks like this
 ![Linear digraph showing love relationships ;)](https://chart.googleapis.com/chart?chl=digraph+example+%7B%0D%0A+++++jerven%3A%5Btype%3Dp%5D%0D%0A+++++wife%3A%5Btype%3Dp%5D%0D%0A+++++jerven-%3Ewife%5Blabel%3Dlove%5D%0D%0A++++wife-%3Epandan%5Blabel%3Dlove%5D%0D%0A++++pandan%3A%5Btype%3Dc%5D%0D%0A+%7D%0D%0A++++++++&cht=gv)
 
-# VG as RDF.
+# VG as RDF
 
 VG seems to have two major parts, nodes and paths. Nodes make the total Variant Graph, while paths connecting Nodes are required to regenerate linear genomes that we know and love from the 90's ;)
 
@@ -78,7 +78,7 @@ etc...
 
 ![As an image this looks like ](https://chart.googleapis.com/chart?chl=digraph+example%7B%0D%0A%0D%0A++++path%5Btype%3Dpath%2Cshape%3Dbox%2Clabel%3D%22path%3AGHCR38.p2%2FChr11%22%5D%0D%0A++++node1%5Btype%3D%22node%22%5D%0D%0A++++node2%5Btype%3D%22node%22%5D%0D%0A++++step1%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067802%22%5D%0D%0A++++step2%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067803%22%5D%0D%0A++++seq1%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0A++++seq2%5Bshape%3Dplaintext%2Clabel%3D%22%27a%27%22%5D%0D%0A++++order1%5Bshape%3Dplaintext%2Clabel%3D%221%22%2Cconstraint%3Dfalse%5D%0D%0A++++order2%5Bshape%3Dplaintext%2Clabel%3D%222%22%2Cconstraint%3Dfalse%5D%0D%0A++++path-%3Estep1%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0A++++path-%3Estep2%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0A++++step1-%3Enode1%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++step2-%3Enode2%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++step1-%3Eorder1%5Blabel%3D%22vg%3Astep%22%5D%0D%0A++++step2-%3Eorder2%5Blabel%3D%22vg%3Astep%22%5D%0D%0A++++node1-%3Eseq1%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node2-%3Eseq2%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node1-%3Enode2%5Blabel%3D%22vg%3Abefore%22%5D%0D%0A%7B+rank%3Dsame%3B++step1+step2+order1+order2+%7D%0D%0A%7B+rank%3Dsame%3B++node1+node2+%7D%0D%0A+%7D&cht=gv)
 
-## Querying variation graphs.
+## Querying variation graphs
 
 One of the many questions that will be asked is reconstructing a linear sequence.
 The following sparql example query will rebuild a "sequence string" for each path by grouping the 
@@ -133,7 +133,7 @@ As you might have noticed all node identifiers consist out of well formed URLs. 
 
 These URLs ensure that one can get more context about a node and also avoids most common identifier clashes. Enabling people to merge and link graphs on demand into one data store or file.
 
-# Integration other datasources/annotating nodes.
+# Integration other datasources/annotating nodes
 
 This shows a small variant graph showing an extract from http://www.ncbi.nlm.nih.gov/SNP/snp_ref.cgi?type=rs&rs=33952257 and http://www.uniprot.org/uniprot/Q96QU6#VAR_048227.
  ![VG showing a variant from dbsnp which affects a gene product as annotated in UniProt](https://chart.googleapis.com/chart?chl=digraph+example%7B%0D%0Asubgraph+vg+%7B%0D%0Apath%5Btype%3Dpath%2Cshape%3Dbox%2Clabel%3D%22path%3AGHCR38.p2%2FChr11%22%5D%0D%0Anode1%5Btype%3D%22node%22%2Clabel%3D%22GHCR38.p2%2FChr11%3A44067802%22%5D%0D%0Anode2%5Btype%3D%22node%22%2Clabel%3D%22GHCR38.p2%2FChr11%3A44067803%22%5D+%0D%0Anode3%5Btype%3D%22node%22%2Clabel%3D%22dbsnp%3Ars33952257%22%5D%0D%0Astep1%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067802%22%5D%0D%0Astep2%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067803%22%5D%0D%0Aseq1%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0Aseq2%5Bshape%3Dplaintext%2Clabel%3D%22%27a%27%22%5D%0D%0Aseq3%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0Aorder1%5Bshape%3Dplaintext%2Clabel%3D%221%22%2Cconstraint%3Dfalse%5D%0D%0Aorder2%5Bshape%3Dplaintext%2Clabel%3D%222%22%2Cconstraint%3Dfalse%5D%0D%0Apath-%3Estep1%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0Apath-%3Estep2%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0Astep1-%3Enode1%5Blabel%3D%22vg%3Anode%22%5D%0D%0Astep2-%3Enode2%5Blabel%3D%22vg%3Anode%22%5D%0D%0Astep1-%3Eorder1%5Blabel%3D%22vg%3Astep%22%5D%0D%0Astep2-%3Eorder2%5Blabel%3D%22vg%3Astep%22%5D%0D%0Anode1-%3Eseq1%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0Anode2-%3Eseq2%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0Anode3-%3Eseq3%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0Anode1-%3Enode2%5Blabel%3D%22vg%3Abefore%22%5D%0D%0Anode3-%3Enode2%5Blabel%3D%22vg%3Abefore%22%5D%0D%0Anode3-%3Enode1%5Blabel%3D%22variant+of%22%2Cstyle%3D%22dotted%22%2Ccolor%3D%22blue%22%5D%0D%0A%7D%0D%0Asubgraph+uniprot+%7B%0D%0Aannotation%5Blabel%3D%22annotation%3AVAR_048227%22%5D%0D%0Aannotation-%3ENatural_Variant_Annotation%5Blabel%3D%22rdf%3Atype%22%5D%0D%0ANatural_Variant_Annotation%5Blabel%3D%22Natural_Variant_Annotation%22%5D%0D%0Aannotation-%3Enode3%5Blabel%3D%22rdfs%3AseeAlso%22%5D%0D%0Aannotation-%3EN%5Blabel%3D%22up%3Asubstitution%22%5D%0D%0AN%5Bshape%3D%22plaintext%22%5D%0D%0A%7D%0D%0A%7D&cht=gv)
@@ -141,7 +141,7 @@ This shows a small variant graph showing an extract from http://www.ncbi.nlm.nih
 
 Showing that in an RDF representation one can combine data from very disparate sources, in this case genomic and proteomic information that has been mapped via dbSNP identifiers.
 
-# Storage in existing RDF/SPARQL/GRAPH databases.
+# Storage in existing RDF/SPARQL/GRAPH databases
 
 Advantages of RDF is that it has a number of interesting serialisations but one information domain.
 Databases that should be very interesting for VG graphs are for example.
