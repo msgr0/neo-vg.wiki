@@ -103,6 +103,28 @@ Using the example data from above this will generate the following output (as it
 path                   pathSeq
 path:GHCR38.p2/Chr11   "ga"
 ```
+
+Finding a nodes near a specific position in a path is also possible.
+For ease of reading the query (and probably performance we add an integer denoting the start of the step along the linear sequence)
+The following example asks for any node that is near the positions 44067802 to 44067820 of the path:GHCR38.p2/Chr11. This uses only standard SPARQL functionality.
+```sparql
+PREFIX vg:<http://ekg.github.io/whatever/TO BE DETERMINED> 
+PREFIX rdf:<ttp://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+SELECT 
+  ?nearNode ?sequence
+WHERE {
+      ?step vg:path path:GHCR38.p2/Chr11; 
+             vg:node ?node ;
+             vg:position ?position ; #The offset from the start of the path.
+             vg:step ?order.
+       ?node rdf:value ?sequence .
+       FILTER(?position > 44067802 && ?position < 44067820)
+       ?node vg:before|^vg:before ?nearNode . #ask for before or the inverse of before aka after
+ }
+```
+There are different ways of asking this query and some of the sparql extensions for graph algorithms can really help here. 
+
+
 # Prefixes and identifiers of nodes
 
 The examples above use ```step:1``` and ```vg:step``` etc... like in the earlier turtle examples these are prefixes. However, they are undefined, which is not allowed (per standard, for convenience many sparql databases allow you to set default well known prefixes). This is because the real resolution of these depends on https://github.com/ekg/vg/issues/112.
