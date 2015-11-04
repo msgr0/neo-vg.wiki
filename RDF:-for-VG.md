@@ -10,23 +10,22 @@ For example take the following sentence.
 ```
 Jerven loves his wife.
 ```
-This can be translated into RDF 
+This can be translated into RDF in the turtle syntax.
 
 ```turtle
-<https://www.linkedin.com/in/jervenbolleman> <http://dictionary.reference.com/browse/love> _:1
-# or using abreviations called prefix
+<https://www.linkedin.com/in/jervenbolleman> <http://dictionary.reference.com/browse/love> _:1 .
+```
+Like good English one finishes a triple with a dot.
+or using abbreviations called prefix. Which like in a good paper you define before first use.
+```turtle
 prefix linkedin:<https://www.linkedin.com/in/>
-prefix dictionary:<http://dictionary.reference.com/browse/love>
+prefix dictionary:<http://dictionary.reference.com/browse/love> 
 
-linkedin:jervenbolleman dictionary:love _:1
+linkedin:jervenbolleman dictionary:love _:1 .
 ```
 
-Whats that _:1 thingy
-```turtle
-linkedin:jervenbolleman dictionary:love _:1 ???
-```
-
-_:1 is what we in the semanticweb world call a blank node. Think of them as temporary identifiers, that can be resolved into permanent ones the moment that you have more information (my wife is internet shy ;) )
+Whats that ```_:1``` thingy:
+```_:1``` is what we in the semanticweb world call a blank node. Think of them as temporary identifiers, that can be resolved into permanent ones the moment that you have more information (my wife is internet shy ;) )
 They are horribly annoying, but sometimes super useful. They show up a lot in examples and complaints about semtech being difficult, but are relatively rare in large databases (but it keeps the philosophical computer science academics busy enough...)
 
 The triples end up describing a DAG (Directed Acyclic Graph).
