@@ -50,28 +50,34 @@ The examples below depend on http://github.com/ekg/vg/issues/109 for resolution.
 The same concepts can also be used for VG nodes.
 ```
 node:1 a vg:Node . # a is short for rdf:type which is short for <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
-node:1 rdf:value "actg" .
+node:1 rdf:value "g" .
+
+node:2 a vg:Node ; # a semi-colon means repeat a subject on the next line.
+        rdf:value "a" .
 ```
-here all we are saying is that we have a node number 1, that has a sequence "actg" associated with it.
+here all we are saying is that we have a node number 1, that has a nucleotide "a" associated with it.
 
 ## Paths
 
 a path consists out of number of steps linking nodes together in a fixed observed order.
 
 ```turtle
-path:GHCR38 vg:rank step:1 , step:2, step:3,step:3 # etc...
+path:GHCR38.p2/Chr11 a vg:Path ;
+      rdfs:comment "This path represents the linear reference sequence GRCh38.p2 of Human chromosome 11" .    
 
-step:1 a vg:Step ;
+step:44067802 a vg:Step ;
        vg:node node:1 ;
+       vg:path path:GHCR38.p2/Chr11 ;
        vg:step 1 .
 
-step:2 a vg:Step ;
+step:44067803 a vg:Step ;
        vg:node node:2 ;
+       vg:path path:GHCR38.p2/Chr11 ;
        vg:step 2 .
 ```
 etc...
 
-As an image this looks like ![](https://chart.googleapis.com/chart?chl=digraph+example%7B%0D%0A%0D%0A++++path%5Btype%3Dpath%2Cshape%3Dbox%2Clabel%3D%22a+path%22%5D%0D%0A++++node1%5Btype%3D%22node%22%5D%0D%0A++++node2%5Btype%3D%22node%22%5D%0D%0A++++step1%5Bshape%3Doctagon%5D%0D%0A++++step2%5Bshape%3Doctagon%5D%0D%0A++++seq1%5Bshape%3Dplaintext%2Clabel%3D%22%27actg%27%22%5D%0D%0A++++seq2%5Bshape%3Dplaintext%2Clabel%3D%22%27gtca%27%22%5D%0D%0A++++order1%5Bshape%3Dplaintext%2Clabel%3D%221%22%2Cconstraint%3Dfalse%5D%0D%0A++++order2%5Bshape%3Dplaintext%2Clabel%3D%222%22%2Cconstraint%3Dfalse%5D%0D%0A++++path-%3Estep1%5Blabel%3D%22vg%3Arank%22%5D%0D%0A++++path-%3Estep2%5Blabel%3D%22vg%3Arank%22%5D%0D%0A++++step1-%3Enode1%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++step2-%3Enode2%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++step1-%3Eorder1%5Blabel%3D%22vg%3Astep%22%5D%0D%0A++++step2-%3Eorder2%5Blabel%3D%22vg%3Astep%22%5D%0D%0A++++node1-%3Eseq1%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node2-%3Eseq2%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node1-%3Enode2%5Blabel%3D%22vg%3Abefore%22%5D%0D%0A%7B+rank%3Dsame%3B++step1+step2+order1+order2+%7D%0D%0A%7B+rank%3Dsame%3B++node1+node2+%7D%0D%0A+%7D%0D%0A%0D%0A++++++++&cht=gv)
+![As an image this looks like ](https://chart.googleapis.com/chart?chl=digraph+example%7B%0D%0A%0D%0A++++path%5Btype%3Dpath%2Cshape%3Dbox%2Clabel%3D%22path%3AGHCR38.p2%2FChr11%22%5D%0D%0A++++node1%5Btype%3D%22node%22%5D%0D%0A++++node2%5Btype%3D%22node%22%5D%0D%0A++++step1%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067802%22%5D%0D%0A++++step2%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067803%22%5D%0D%0A++++seq1%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0A++++seq2%5Bshape%3Dplaintext%2Clabel%3D%22%27a%27%22%5D%0D%0A++++order1%5Bshape%3Dplaintext%2Clabel%3D%221%22%2Cconstraint%3Dfalse%5D%0D%0A++++order2%5Bshape%3Dplaintext%2Clabel%3D%222%22%2Cconstraint%3Dfalse%5D%0D%0A++++path-%3Estep1%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0A++++path-%3Estep2%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0A++++step1-%3Enode1%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++step2-%3Enode2%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++step1-%3Eorder1%5Blabel%3D%22vg%3Astep%22%5D%0D%0A++++step2-%3Eorder2%5Blabel%3D%22vg%3Astep%22%5D%0D%0A++++node1-%3Eseq1%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node2-%3Eseq2%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node1-%3Enode2%5Blabel%3D%22vg%3Abefore%22%5D%0D%0A%7B+rank%3Dsame%3B++step1+step2+order1+order2+%7D%0D%0A%7B+rank%3Dsame%3B++node1+node2+%7D%0D%0A+%7D&cht=gv)
 
 ## Querying variation graphs.
 
