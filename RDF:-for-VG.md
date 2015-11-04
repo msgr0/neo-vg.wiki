@@ -97,6 +97,12 @@ GROUP BY ?path
 ORDER BY ?order"
 ```
 
+Using the example data from above this will generate the following output (as it is a select query you get back tab delimited data or in XML or JSON format as you want)
+
+```
+path                   pathSeq
+path:GHCR38.p2/Chr11   "ga"
+```
 # Prefixes and identifiers of nodes
 
 The examples above use ```step:1``` and ```vg:step``` etc... like in the earlier turtle examples these are prefixes. However, they are undefined, which is not allowed (per standard, for convenience many sparql databases allow you to set default well known prefixes). This is because the real resolution of these depends on https://github.com/ekg/vg/issues/112.
