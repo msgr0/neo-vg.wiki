@@ -126,6 +126,9 @@ There is also the [R2RML standard](http://www.w3.org/TR/r2rml/) that has multipl
 
 While we talk a lot about triples, the RDF world also has quads. These are triples with a fourth URL/Resource associated, which group triples into sets. This is useful for provenance, data management, security, query selectively etc...
 
+For example on can put all nodes in the reference assembly in a named graph that reflects that fact, then put the nodes introduced by 1000Genomes UK into another named graph etc... This makes it easy to query your combined VG in different subsets from source.
+
+
 # Custom DNA/Bioinformatics functions
 SPARQL comes with a small set of functions, mostly from XPATH and XML world. But all production stores allow one to add custom domain specific functions for agregates and in filters.
 
