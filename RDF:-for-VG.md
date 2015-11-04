@@ -150,3 +150,13 @@ WHERE
    BIND(bio:reverseComplement(?dnasequence) AS ?reversecomplement)
 ```
 This means that all these existing databases can be extended for most common bioinformatics query needs.
+
+
+# What about file size??
+
+There are extremely verbose RDF formats. For example the n-quads format is just fat. With genomics we are already having issues with file storage so n-quads is not a good format there.
+However there are serialisations such as [RDF/Thrift](http://afs.github.io/rdf-thrift/) and HDT that are more condensed. 
+There is also the possibilty of running SPARQL queries against existing datasources. For example the proof of concept code at [https://github.com/JervenBolleman/sparql-vcf] shows that one can query VCF files with SPARQL using translation on demand.
+Such approaches could also be build into VG view.
+Which means that the RDF solution does not need to take more space than a custom solution. While I admit an off the shelf RDF solution probably will be more verbose than a tightly packed binary data-structure.
+
