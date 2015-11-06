@@ -98,11 +98,16 @@ This should take about 36 hours, but is obviously hugely dependent on your syste
 
 With the index created, we can map reads against it index. In this case we'll use paired-end mapping based off of an interleaved fastq file. An easy way to generate one is to use `samtools sort -n` on an existing SAM/BAM/CRAM file, and then stream it into an interleaved fastq format with `samtools bam2fq`.
 
-Assuming we use the xg/GCSA index, we'll use this command line to run mapping:
+Assuming we use the xg/GCSA index on a 32-core machine, we can use this command line to run mapping:
 
 ```bash
-samtools sort -@ 16 -n aln.cram -o x | samtools view -CT ~/graphs/hs37d5.fa - >aln.rnsrt.cram
-samtools bam2fq aln.rnsrt.cram | vg map -if - -g wg.gcsa -x wg.xg -t 16 -GFX 1.8 >aln.gam
+# sort the CRAM file by read name so we can use the pairs in mapping
+samtools sort -@ 16 -n aln.cram -o x \
+    | samtools view -CT ~/graphs/hs37d5.fa - >aln.rnsrt.cram
+# convert the alignments to interleaved fastq and map
+samtools bam2fq aln.rnsrt.cram \
+    | vg map -if - -g wg.gcsa -x wg.xg \
+        -t 32 -k 27 -GFX 1.5 -T 50 -l 12 -S 5 >aln.gam
 ```
 
 For the old-style rocksdb index the map command would be `vg map -if - -d wg.k27e7 -t 16 -GFX 1.8`. You'll probably want to cache this in RAM if possible via `cat wg.k27e7/* >/dev/null`, although if you have enough RAM to cache the rocksdb index you should probably build the xg/GCSA index pair.
