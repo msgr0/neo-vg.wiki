@@ -104,7 +104,7 @@ If you have your alignments in GAM (graph alignment / map) format, you can visua
 
 ```
 vg construct -v tiny/tiny.vcf.gz -r tiny/tiny.fa >t.vg
-vg index -x t.xg -gd t.gcsa -k 11 t.vg         
+vg index -x t.xg -g t.gcsa -k 11 t.vg         
 vg sim -l 20 -n 10 -e 0.05 -i 0.02 t.vg  >t.reads
 vg map -r t.reads -x t.xg -g t.gcsa -k 22 >t.gam
 vg view -d cyclic/reverse_self.vg | dot -Tsvg -o aln.svg
