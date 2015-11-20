@@ -182,3 +182,7 @@ There is also the possibilty of running SPARQL queries against existing datasour
 Such approaches could also be build into VG view.
 Which means that the RDF solution does not need to take more space than a custom solution. While I admit an off the shelf RDF solution probably will be more verbose than a tightly packed binary data-structure.
 
+In the first experiments the gzipped RDF/Turtle files are 20% larger than the VG files. This can be improved upon by reducing unneeded white-space as well as grouping related concepts closer to each other.
+
+
+
