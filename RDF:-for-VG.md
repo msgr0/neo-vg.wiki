@@ -184,5 +184,198 @@ Which means that the RDF solution does not need to take more space than a custom
 
 In the first experiments the gzipped RDF/Turtle files are 20% larger than the VG files. This can be improved upon by reducing unneeded white-space as well as grouping related concepts closer to each other.
 
+# Experiment loading VG into Virtuoso 7.2.1
+
+Virtuoso is a columnar relational database that also supports RDF and SPARQL. It happens to be the one used for sparql.uniprot.org. 
+
+We use the data as described in [the wiki page working-with-a-whole-genome-variation-graph](/ekg/vg/wiki/working-with-a-whole-genome-variation-graph)
+
+The first challenge is to generate a json file per Chromsome. For the VG parts you need a 200GB+ ram machine. Once the data is in RDF a smaller machine will work.
+
+```bash
+for i in $(seq 22;echo X;echo Y)
+do
+  vg view -Vj $i.vg > $i.json
+done
+```
+Then we convert it into RDF/JSON using the script vgtordf.sh. You need a [jq](https://stedolan.github.io/jq/) and an [apache-jena] (https://jena.apache.org/) download.
+
+```bash
+for c in $(seq 22;echo X;echo Y);
+do 
+   #This takes very long as JQ loads all data in memory before writing it out again
+   vgtordf.sh $c.json > $c.json.rdf ; 
+
+   # The current conversion script does not generate fantastic RDF so we fix it up a bit
+   echo "@base <http://example.org/$i/> ." > $c.ttl; 
+   echo "@prefix :<http://example.org/o/> ." >> $c.ttl;
+   ./apache-jena-3.0.0/bin/riot --stream "turtle" --syntax "RDF/JSON" $c.json.rdf | \
+       grep -v "^$" | \
+       sed -e 's/<before>/:before/g' | \
+       sed -e 's/<step>/:step/g' | \
+       sed -e 's/<path>/:path/g' | \
+       sed -e 's/<node>/:node/g' >> $c.ttl &
+done
+wait
+pigz *.ttl
+```
+
+Then you take a [virtuoso build](https://github.com/openlink/virtuoso-opensource) and configure it for loading the data. The config file below is adapted from the uniprot sparql endpoint one, change paths as needed.
+
+```bash
+nohup ./virtuoso-t -f +wait +configfile ./virtuoso-config-for-test.ini >> vg_rdf_exp_load.log
+```
+
+```bash
+for f in $(ls -1 *.ttl.gz)
+do
+    echo $f
+    #tell virtuoso we want to load a turtle file for a chromosome
+    $isql $port $user $password exec="ld_dir ('$path', '$f', 'http://example.org/vg');"
+done
+```
+
+```bash
+#turn off text indexing as that is use less for this data
+$isql $port $user $password exec="DB.DBA.RDF_OBJ_FT_RULE_DEL (null, null, 'All');"
+```
+
+Then we want to load all the data, this is faster if auto checkpoints are turned of so we do.
+We auto detect the number of cpu's and we launch a job for half of them. If you have less files than cpus that will be the limiting factor in loading your data.
+```bash
+$isql $port $user $password exec="checkpoint_interval (0)";
+for i in $(seq 1 2 $(cat /proc/cpuinfo | grep processor | tail -n 1 | grep -oP "\d+"));
+do
+        #echo $i;
+        $isql $port $user $password  exec="rdf_loader_run();" &
+done
+wait;
+date
+$isql $port $user $password exec="checkpoint;"
+$isql $port $user $password exec="checkpoint_interval (60)";
+```
+
+For our machine, a 256 GB ram 3TB consumer SSD 64 core AMD cpu's from 2013 loads the data in 67 minutes.
+```
+11:25:19 PL LOG: Loader started
+...
+...
+12:17:39 PL LOG: No more files to load. Loader has finished,
+12:31:12 Checkpoint started
+12:32:16 Checkpoint finished, log reused
+```
+The data on disk is just 51GB
+```bash
+du -hs  triples/*
+51G     triples/virtuoso.db
+4.0K    triples/virtuoso.lck
+16K     triples/virtuoso.log
+0       triples/virtuoso.pxa
+2.0M    triples/virtuoso-temp.db
+2.0G    triples/virtuoso.trx
+```
+
+```ini
+;
+;  virtuoso.ini
+;
+
+;  Database setup
+;
+[Database]
+DatabaseFile                = /scratch/uuw_sparql/jerven_rdf_vg_experiment_delete_in_2016/triples/virtuoso.db
+ErrorLogFile                = /scratch/uuw_sparql/jerven_rdf_vg_experiment_delete_in_2016/triples/virtuoso.log
+LockFile                    = /scratch/uuw_sparql/jerven_rdf_vg_experiment_delete_in_2016/triples/virtuoso.lck
+TransactionFile             = /scratch/uuw_sparql/jerven_rdf_vg_experiment_delete_in_2016/triples/virtuoso.trx
+xa_persistent_file          = /scratch/uuw_sparql/jerven_rdf_vg_experiment_delete_in_2016/triples/virtuoso.pxa
+ErrorLogLevel               = 7
+FileExtend                  = 20000
+MaxCheckpointRemap          = 20000
+Striping                    = 0
+TempStorage                 = TempDatabase
+
+
+
+[TempDatabase]
+DatabaseFile                = /scratch/uuw_sparql/jerven_rdf_vg_experiment_delete_in_2016/triples/virtuoso-temp.db
+TransactionFile             = /scratch/uuw_sparql/jerven_rdf_vg_experiment_delete_in_2016/triples/virtuoso-temp.trx
+MaxCheckpointRemap          = 2000
+Striping                    = 0
+
+
+;
+;  Server parameters
+;
+[Parameters]
+ServerPort                  = 1113
+LiteMode                    = 1
+DisableUnixSocket           = 0
+DisableTcpSocket            = 0
+ServerThreads               = 64
+AsyncQueueMaxThreads        = 10
+MaxClientConnections        = 64
+CheckpointInterval          = 600
+O_DIRECT                    = 0
+UseAIO                      = 1
+CaseMode                    = 2
+MaxStaticCursorRows         = 5000
+CheckpointAuditTrail        = 0
+AllowOSCalls                = 0
+SchedulerInterval           = 10
+DirsAllowed                 = /scratch/uuw_sparql/jerven_rdf_vg_experiment_delete_in_2016/
+ThreadCleanupInterval       = 0
+ThreadThreshold             = 10
+ResourcesCleanupInterval    = 0
+FreeTextBatchSize           = 100000
+SingleCPU                   = 0
+VADInstallDir               = /dev/null
+PrefixResultNames           = 0
+dfFreeTextRulesSize        = 100
+IndexTreeMaps               = 256
+MaxMemPoolSize              = 134217728
+TransactionAfterImageLimit  = 1000000000
+ColumnStore                 = 1
+QueryLog                    = /tmp/virtuoso-vg-query.log
+NumberOfBuffers             = 14695720
+MaxDirtyBuffers             = 11021790
+ThreadsPerQuery             = 64
+MaxQueryMem                 = 10G ; see UPS-131
+VectorSize                  = 10000
+MaxVectorSize               = 1000000
+AdjustVectorSize            = 0 ; see UPS-131
+CheckpointSyncMode          = 2
+
+[AutoRepair]
+BadParentLinks              = 0
+
+[HTTPServer]
+ClientIdString = Mozilla/4.0 (compatible; Virtuoso, running-at: sparql.uniprot.org)
+
+[Client]
+SQL_PREFETCH_ROWS           = 100
+SQL_PREFETCH_BYTES          = 16000
+SQL_QUERY_TIMEOUT           = 0
+SQL_TXN_TIMEOUT             = 0
+
+[VDB]
+ArrayOptimization           = 0
+NumArrayParameters          = 10
+VDBDisconnectTimeout        = 1000
+KeepConnectionOnFixedThread = 0
+
+[SPARQL]
+;ExternalQuerySource        = 1
+;ExternalXsltSource         = 1
+DefaultGraph                = http://example.org/vg/
+ResultSetMaxRows            = 20000000000 ; 20 billion for now.
+MaxQueryCostEstimationTime  = 86400  ; in seconds
+MaxQueryExecutionTime       = 86400  ; in seconds
+DefaultQuery                = select distinct ?Concept where {[] a ?Concept} LIMIT 100
+DeferInferenceRulesInit     = 0  ; controls inference rules loading
+```
+
+
+
+
 
 
