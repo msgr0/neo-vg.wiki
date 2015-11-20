@@ -85,8 +85,8 @@ The following sparql example query will rebuild a "sequence string" for each pat
 steps with a sequence fragment into an ordered concatenation giving one long "sequence string" as output.
 
 ```sparql
-PREFIX vg:<http://ekg.github.io/whatever/TO BE DETERMINED> 
-PREFIX rdf:<ttp://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+PREFIX vg:<http://example.org/o/> 
+PREFIX rdf:<http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
 SELECT 
   ?path (group_concat(?sequence; separator='') as ?pathSeq)
 WHERE {?step vg:path ?path; 
