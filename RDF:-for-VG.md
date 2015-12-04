@@ -67,12 +67,12 @@ path:GHCR38.p2/Chr11 a vg:Path ;
 step:44067802 a vg:Step ;
        vg:node node:1 ;
        vg:path path:GHCR38.p2/Chr11 ;
-       vg:step 1 .
+       vg:rank 1 .
 
 step:44067803 a vg:Step ;
        vg:node node:2 ;
        vg:path path:GHCR38.p2/Chr11 ;
-       vg:step 2 .
+       vg:rank 2 .
 ```
 etc...
 
@@ -91,7 +91,7 @@ SELECT
   ?path (group_concat(?sequence; separator='') as ?pathSeq)
 WHERE {?step vg:path ?path; 
              vg:node ?node ;
-             vg:step ?order.
+             vg:rank ?order.
        ?node rdf:value ?sequence} 
 GROUP BY ?path 
 ORDER BY ?order"
@@ -115,8 +115,8 @@ SELECT
 WHERE {
       ?step vg:path path:GHCR38.p2/Chr11; 
              vg:node ?node ;
-             vg:position ?position ; #The offset from the start of the path.
-             vg:step ?order.
+             vg:position ?position ; #The offset from the start of the path. Not serialized yet in vg view 
+             vg:rank ?order.
        ?node rdf:value ?sequence .
        FILTER(?position > 44067802 && ?position < 44067820)
        ?node vg:before|^vg:before ?nearNode . #ask for before or the inverse of before aka after
@@ -178,7 +178,7 @@ This means that all these existing databases can be extended for most common bio
 
 There are extremely verbose RDF formats. For example the n-quads format is just fat. With genomics we are already having issues with file storage so n-quads is not a good format there.
 However there are serialisations such as [RDF/Thrift](http://afs.github.io/rdf-thrift/) and HDT that are more condensed. 
-There is also the possibilty of running SPARQL queries against existing datasources. For example the proof of concept code at [https://github.com/JervenBolleman/sparql-vcf] shows that one can query VCF files with SPARQL using translation on demand.
+There is also the possibility of running SPARQL queries against existing datasources. For example the proof of concept code at [https://github.com/JervenBolleman/sparql-vcf] shows that one can query VCF files with SPARQL using translation on demand.
 Such approaches could also be build into VG view.
 Which means that the RDF solution does not need to take more space than a custom solution. While I admit an off the shelf RDF solution probably will be more verbose than a tightly packed binary data-structure.
 
@@ -190,35 +190,15 @@ Virtuoso is a columnar relational database that also supports RDF and SPARQL. It
 
 We use the data as described in [the wiki page working-with-a-whole-genome-variation-graph](/ekg/vg/wiki/working-with-a-whole-genome-variation-graph)
 
-The first challenge is to generate a json file per Chromsome. For the VG parts you need a 200GB+ ram machine. Once the data is in RDF a smaller machine will work.
+The first challenge is to generate a turtle file per Chromsome. For the VG parts you need a 200GB+ ram machine if you run it all in memory but this should be less with the -C (Chunked option). 
 
 ```bash
 for i in $(seq 22;echo X;echo Y)
 do
-  vg view -Vj $i.vg > $i.json
+  vg view -r "http://example.org/vg/chr/$i" -VCt $i.vg | pigz > $i.ttl.gz
 done
 ```
-Then we convert it into RDF/JSON using the script vgtordf.sh. You need a [jq](https://stedolan.github.io/jq/) and an [apache-jena] (https://jena.apache.org/) download.
-
-```bash
-for c in $(seq 22;echo X;echo Y);
-do 
-   #This takes very long as JQ loads all data in memory before writing it out again
-   vgtordf.sh $c.json > $c.json.rdf ; 
-
-   # The current conversion script does not generate fantastic RDF so we fix it up a bit
-   echo "@base <http://example.org/$i/> ." > $c.ttl; 
-   echo "@prefix :<http://example.org/o/> ." >> $c.ttl;
-   ./apache-jena-3.0.0/bin/riot --stream "turtle" --syntax "RDF/JSON" $c.json.rdf | \
-       grep -v "^$" | \
-       sed -e 's/<before>/:before/g' | \
-       sed -e 's/<step>/:step/g' | \
-       sed -e 's/<path>/:path/g' | \
-       sed -e 's/<node>/:node/g' >> $c.ttl &
-done
-wait
-pigz *.ttl
-```
+The -r sets the rdf base uri. This namespaces all identifiers so that they do not clash once loaded into a triplestore. This is set to example.org in the examples but should be set to something like http://purl.sanger.ac.uk/durbin/variant_graphs/2015/12/experiment1 or equivalent in practice.
 
 Then you take a [virtuoso build](https://github.com/openlink/virtuoso-opensource) and configure it for loading the data. The config file below is adapted from the uniprot sparql endpoint one, change paths as needed.
 
