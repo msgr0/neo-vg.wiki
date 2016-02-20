@@ -16,7 +16,7 @@ This can be translated into RDF in the turtle syntax.
 <https://www.linkedin.com/in/jervenbolleman> <http://dictionary.reference.com/browse/love> _:1 .
 ```
 Like good English one finishes a triple with a dot.
-or using abbreviations called prefix. Which like in a good paper you define before first use.
+Resources can be referenced using their full paths or using an abbreviation called a prefix. Which like in a good paper you define before first use.
 ```turtle
 prefix linkedin:<https://www.linkedin.com/in/>
 prefix dictionary:<http://dictionary.reference.com/browse/love> 
