@@ -75,6 +75,9 @@ step:44067803 rdf:type vg:Step ;
        vg:path path:GHCR38.p2/Chr11 ;
        vg:rank 2 .
 ```
+
+Each step has a direction e.g. forward to reverse, forward to forward, reverse to forward, reverse to reverse.
+
 etc...
 
 ![As an image this looks like ](https://chart.googleapis.com/chart?chl=digraph+example%7B%0D%0A%0D%0A++++path%5Btype%3Dpath%2Cshape%3Dbox%2Clabel%3D%22path%3AGHCR38.p2%2FChr11%22%5D%0D%0A++++node1%5Btype%3D%22node%22%5D%0D%0A++++node2%5Btype%3D%22node%22%5D%0D%0A++++rank1%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067802%22%5D%0D%0A++++rank2%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067803%22%5D%0D%0A++++seq1%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0A++++seq2%5Bshape%3Dplaintext%2Clabel%3D%22%27a%27%22%5D%0D%0A++++order1%5Bshape%3Dplaintext%2Clabel%3D%221%22%2Cconstraint%3Dfalse%5D%0D%0A++++order2%5Bshape%3Dplaintext%2Clabel%3D%222%22%2Cconstraint%3Dfalse%5D%0D%0A++++path-%3Erank1%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0A++++path-%3Erank2%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0A++++rank1-%3Enode1%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++rank2-%3Enode2%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++rank1-%3Eorder1%5Blabel%3D%22vg%3Arank%22%5D%0D%0A++++rank2-%3Eorder2%5Blabel%3D%22vg%3Arank%22%5D%0D%0A++++node1-%3Eseq1%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node2-%3Eseq2%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node1-%3Enode2%5Blabel%3D%22vg%3Abefore%22%5D%0D%0A%7B+rank%3Dsame%3B++rank1+rank2+order1+order2+%7D%0D%0A%7B+rank%3Dsame%3B++node1+node2+%7D%0D%0A+%7D&cht=gv)
