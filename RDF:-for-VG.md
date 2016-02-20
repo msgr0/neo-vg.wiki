@@ -65,25 +65,25 @@ a path consists out of number of steps linking nodes together in a fixed observe
 path:GHCR38.p2/Chr11 rdf:type vg:Path ;
       rdfs:comment "This path represents the linear reference sequence GRCh38.p2 of Human chromosome 11" .    
 
-step:44067802 rdf:type vg:Step ;
+rank:44067802 rdf:type vg:Step ;
        vg:node node:1 ;
        vg:path path:GHCR38.p2/Chr11 ;
        vg:rank 1 .
 
-step:44067803 rdf:type vg:Step ;
+rank:44067803 rdf:type vg:Step ;
        vg:node node:2 ;
        vg:path path:GHCR38.p2/Chr11 ;
        vg:rank 2 .
 ```
 etc...
 
-![As an image this looks like ](https://chart.googleapis.com/chart?chl=digraph+example%7B%0D%0A%0D%0A++++path%5Btype%3Dpath%2Cshape%3Dbox%2Clabel%3D%22path%3AGHCR38.p2%2FChr11%22%5D%0D%0A++++node1%5Btype%3D%22node%22%5D%0D%0A++++node2%5Btype%3D%22node%22%5D%0D%0A++++step1%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067802%22%5D%0D%0A++++step2%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067803%22%5D%0D%0A++++seq1%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0A++++seq2%5Bshape%3Dplaintext%2Clabel%3D%22%27a%27%22%5D%0D%0A++++order1%5Bshape%3Dplaintext%2Clabel%3D%221%22%2Cconstraint%3Dfalse%5D%0D%0A++++order2%5Bshape%3Dplaintext%2Clabel%3D%222%22%2Cconstraint%3Dfalse%5D%0D%0A++++path-%3Estep1%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0A++++path-%3Estep2%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0A++++step1-%3Enode1%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++step2-%3Enode2%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++step1-%3Eorder1%5Blabel%3D%22vg%3Astep%22%5D%0D%0A++++step2-%3Eorder2%5Blabel%3D%22vg%3Astep%22%5D%0D%0A++++node1-%3Eseq1%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node2-%3Eseq2%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node1-%3Enode2%5Blabel%3D%22vg%3Abefore%22%5D%0D%0A%7B+rank%3Dsame%3B++step1+step2+order1+order2+%7D%0D%0A%7B+rank%3Dsame%3B++node1+node2+%7D%0D%0A+%7D&cht=gv)
+![As an image this looks like ](https://chart.googleapis.com/chart?chl=digraph+example%7B%0D%0A%0D%0A++++path%5Btype%3Dpath%2Cshape%3Dbox%2Clabel%3D%22path%3AGHCR38.p2%2FChr11%22%5D%0D%0A++++node1%5Btype%3D%22node%22%5D%0D%0A++++node2%5Btype%3D%22node%22%5D%0D%0A++++rank1%5Bshape%3Doctagon%2Clabel%3D%22rank%3A44067802%22%5D%0D%0A++++rank2%5Bshape%3Doctagon%2Clabel%3D%22rank%3A44067803%22%5D%0D%0A++++seq1%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0A++++seq2%5Bshape%3Dplaintext%2Clabel%3D%22%27a%27%22%5D%0D%0A++++order1%5Bshape%3Dplaintext%2Clabel%3D%221%22%2Cconstraint%3Dfalse%5D%0D%0A++++order2%5Bshape%3Dplaintext%2Clabel%3D%222%22%2Cconstraint%3Dfalse%5D%0D%0A++++path-%3Erank1%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0A++++path-%3Erank2%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0A++++rank1-%3Enode1%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++rank2-%3Enode2%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++rank1-%3Eorder1%5Blabel%3D%22vg%3Arank%22%5D%0D%0A++++rank2-%3Eorder2%5Blabel%3D%22vg%3Arank%22%5D%0D%0A++++node1-%3Eseq1%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node2-%3Eseq2%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node1-%3Enode2%5Blabel%3D%22vg%3Abefore%22%5D%0D%0A%7B+rank%3Dsame%3B++rank1+rank2+order1+order2+%7D%0D%0A%7B+rank%3Dsame%3B++node1+node2+%7D%0D%0A+%7D&cht=gv)
 
 ## Querying variation graphs
 
 One of the many questions that will be asked is reconstructing a linear sequence.
 The following sparql example query will rebuild a "sequence string" for each path by grouping the 
-steps with a sequence fragment into an ordered concatenation giving one long "sequence string" as output.
+steps(rank) with a sequence fragment into an ordered concatenation giving one long "sequence string" as output.
 
 ```sparql
 PREFIX vg:<http://example.org/o/> 
@@ -92,10 +92,10 @@ SELECT
   ?path (group_concat(?sequence; separator='') as ?pathSeq)
 WHERE {?step vg:path ?path; 
              vg:node ?node ;
-             vg:rank ?order.
+             vg:rank ?rank.
        ?node rdf:value ?sequence} 
 GROUP BY ?path 
-ORDER BY ?order"
+ORDER BY ?rank"
 ```
 
 Using the example data from above this will generate the following output (as it is a select query you get back tab delimited data or in XML or JSON format as you want)
@@ -118,7 +118,7 @@ WHERE {
       ?step vg:path path:GHCR38.p2/Chr11; 
              vg:node ?node ;
              vg:position ?position ; #The offset from the start of the path. Not serialized yet in vg view 
-             vg:rank ?order.
+             vg:rank ?rank.
        ?node rdf:value ?sequence .
        FILTER(?position > 44067802 && ?position < 44067820)
        ?node vg:before|^vg:before ?nearNode . #ask for before or the inverse of before aka after
@@ -129,7 +129,7 @@ There are different ways of asking this query and some of the sparql extensions 
 
 # Prefixes and identifiers of nodes
 
-The examples above use ```step:1``` and ```vg:step``` etc... like in the earlier turtle examples these are prefixes. However, they are undefined, which is not allowed (per standard, for convenience many sparql databases allow you to set default well known prefixes). This is because the real resolution of these depends on https://github.com/ekg/vg/issues/112.
+The examples above use ```rank:1``` and ```vg:rank``` etc... like in the earlier turtle examples these are prefixes. However, they are undefined, which is not allowed (per standard, for convenience many sparql databases allow you to set default well known prefixes). This is because the real resolution of these depends on https://github.com/ekg/vg/issues/112.
 
 As you might have noticed all node identifiers consist out of well formed URLs. In the pure sense that means for each node in a VG there should be a web page. This is not a hard requirement, but is very useful.
 
@@ -138,7 +138,7 @@ These URLs ensure that one can get more context about nodes and also avoids most
 # Integrating other datasources/annotating nodes
 
 This shows a small variant graph showing an extract from http://www.ncbi.nlm.nih.gov/SNP/snp_ref.cgi?type=rs&rs=33952257 and http://www.uniprot.org/uniprot/Q96QU6#VAR_048227.
- ![VG showing a variant from dbsnp which affects a gene product as annotated in UniProt](https://chart.googleapis.com/chart?chl=digraph+example%7B%0D%0Asubgraph+vg+%7B%0D%0Apath%5Btype%3Dpath%2Cshape%3Dbox%2Clabel%3D%22path%3AGHCR38.p2%2FChr11%22%5D%0D%0Anode1%5Btype%3D%22node%22%2Clabel%3D%22GHCR38.p2%2FChr11%3A44067802%22%5D%0D%0Anode2%5Btype%3D%22node%22%2Clabel%3D%22GHCR38.p2%2FChr11%3A44067803%22%5D+%0D%0Anode3%5Btype%3D%22node%22%2Clabel%3D%22dbsnp%3Ars33952257%22%5D%0D%0Astep1%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067802%22%5D%0D%0Astep2%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067803%22%5D%0D%0Aseq1%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0Aseq2%5Bshape%3Dplaintext%2Clabel%3D%22%27a%27%22%5D%0D%0Aseq3%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0Aorder1%5Bshape%3Dplaintext%2Clabel%3D%221%22%2Cconstraint%3Dfalse%5D%0D%0Aorder2%5Bshape%3Dplaintext%2Clabel%3D%222%22%2Cconstraint%3Dfalse%5D%0D%0Apath-%3Estep1%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0Apath-%3Estep2%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0Astep1-%3Enode1%5Blabel%3D%22vg%3Anode%22%5D%0D%0Astep2-%3Enode2%5Blabel%3D%22vg%3Anode%22%5D%0D%0Astep1-%3Eorder1%5Blabel%3D%22vg%3Astep%22%5D%0D%0Astep2-%3Eorder2%5Blabel%3D%22vg%3Astep%22%5D%0D%0Anode1-%3Eseq1%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0Anode2-%3Eseq2%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0Anode3-%3Eseq3%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0Anode1-%3Enode2%5Blabel%3D%22vg%3Abefore%22%5D%0D%0Anode3-%3Enode2%5Blabel%3D%22vg%3Abefore%22%5D%0D%0Anode3-%3Enode1%5Blabel%3D%22variant+of%22%2Cstyle%3D%22dotted%22%2Ccolor%3D%22blue%22%5D%0D%0A%7D%0D%0Asubgraph+uniprot+%7B%0D%0Aannotation%5Blabel%3D%22annotation%3AVAR_048227%22%5D%0D%0Aannotation-%3ENatural_Variant_Annotation%5Blabel%3D%22rdf%3Atype%22%5D%0D%0ANatural_Variant_Annotation%5Blabel%3D%22Natural_Variant_Annotation%22%5D%0D%0Aannotation-%3Enode3%5Blabel%3D%22rdfs%3AseeAlso%22%5D%0D%0Aannotation-%3EN%5Blabel%3D%22up%3Asubstitution%22%5D%0D%0AN%5Bshape%3D%22plaintext%22%5D%0D%0A%7D%0D%0A%7D&cht=gv)
+ ![VG showing a variant from dbsnp which affects a gene product as annotated in UniProt](https://chart.googleapis.com/chart?chl=digraph+example%7B%0D%0Asubgraph+vg+%7B%0D%0Apath%5Btype%3Dpath%2Cshape%3Dbox%2Clabel%3D%22path%3AGHCR38.p2%2FChr11%22%5D%0D%0Anode1%5Btype%3D%22node%22%2Clabel%3D%22GHCR38.p2%2FChr11%3A44067802%22%5D%0D%0Anode2%5Btype%3D%22node%22%2Clabel%3D%22GHCR38.p2%2FChr11%3A44067803%22%5D+%0D%0Anode3%5Btype%3D%22node%22%2Clabel%3D%22dbsnp%3Ars33952257%22%5D%0D%0Arank1%5Bshape%3Doctagon%2Clabel%3D%22rank%3A44067802%22%5D%0D%0Arank2%5Bshape%3Doctagon%2Clabel%3D%22rank%3A44067803%22%5D%0D%0Aseq1%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0Aseq2%5Bshape%3Dplaintext%2Clabel%3D%22%27a%27%22%5D%0D%0Aseq3%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0Aorder1%5Bshape%3Dplaintext%2Clabel%3D%221%22%2Cconstraint%3Dfalse%5D%0D%0Aorder2%5Bshape%3Dplaintext%2Clabel%3D%222%22%2Cconstraint%3Dfalse%5D%0D%0Apath-%3Erank1%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0Apath-%3Erank2%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0Arank1-%3Enode1%5Blabel%3D%22vg%3Anode%22%5D%0D%0Arank2-%3Enode2%5Blabel%3D%22vg%3Anode%22%5D%0D%0Arank1-%3Eorder1%5Blabel%3D%22vg%3Arank%22%5D%0D%0Arank2-%3Eorder2%5Blabel%3D%22vg%3Arank%22%5D%0D%0Anode1-%3Eseq1%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0Anode2-%3Eseq2%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0Anode3-%3Eseq3%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0Anode1-%3Enode2%5Blabel%3D%22vg%3Abefore%22%5D%0D%0Anode3-%3Enode2%5Blabel%3D%22vg%3Abefore%22%5D%0D%0Anode3-%3Enode1%5Blabel%3D%22variant+of%22%2Cstyle%3D%22dotted%22%2Ccolor%3D%22blue%22%5D%0D%0A%7D%0D%0Asubgraph+uniprot+%7B%0D%0Aannotation%5Blabel%3D%22annotation%3AVAR_048227%22%5D%0D%0Aannotation-%3ENatural_Variant_Annotation%5Blabel%3D%22rdf%3Atype%22%5D%0D%0ANatural_Variant_Annotation%5Blabel%3D%22Natural_Variant_Annotation%22%5D%0D%0Aannotation-%3Enode3%5Blabel%3D%22rdfs%3AseeAlso%22%5D%0D%0Aannotation-%3EN%5Blabel%3D%22up%3Asubstitution%22%5D%0D%0AN%5Bshape%3D%22plaintext%22%5D%0D%0A%7D%0D%0A%7D&cht=gv)
 
 
 Showing that in an RDF representation one can combine data from very disparate sources, in this case genomic and proteomic information that has been mapped via dbSNP identifiers.
