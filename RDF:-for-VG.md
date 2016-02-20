@@ -98,7 +98,7 @@ WHERE {?step vg:path ?path;
              vg:rank ?rank.
        ?node rdf:value ?sequence} 
 GROUP BY ?path 
-ORDER BY ?rank"
+ORDER BY ?rank
 ```
 
 Using the example data from above this will generate the following output (as it is a select query you get back tab delimited data or in XML or JSON format as you want)
@@ -173,7 +173,7 @@ WHERE
     vg:rank ?rank.
 } 
 GROUP BY ?path 
-ORDER BY ?rank"
+ORDER BY ?rank
 ```
 # Prefixes and identifiers of nodes
 
