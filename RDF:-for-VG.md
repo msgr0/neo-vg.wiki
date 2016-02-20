@@ -160,8 +160,14 @@ WHERE
       } UNION {
           ?step vg:reverseOfNode ?node ;
           ?node rdf:value ?forwardSequence .
-          #BIND(replace(replace(replace(?forwardSequence, "A", Y"),"T","A"), "Y", "T") as ?atcomplemented)
-          #BIND(replace(replace(replace(?atcomplemented, "G", Y"),"C","G"), "Y", "C") as ?sequence)
+          #We need to reverse complement, we can do this inline in standard sparql 
+          # or with an extension function
+          #BIND(replace(
+          #       replace(
+          #         replace(?forwardSequence, "A", Y"),"T","A"), "Y", "T") as ?atcomplemented)
+          #BIND(replace(
+          #       replace(
+          #          replace(?atcomplemented, "G", Y"),"C","G"), "Y", "C") as ?sequence)
           BIND(bio:reverseComplement(?forwardSequence) as ?sequence)
        }
     vg:rank ?rank.
