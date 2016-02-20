@@ -55,7 +55,7 @@ node:1 rdf:value "g" .
 node:2 rdf:type vg:Node ; # a semi-colon means repeat a subject on the next line.
         rdf:value "a" .
 ```
-here all we are saying is that we have a node number 1, that has a nucleotide "a" associated with it and a second node number 2 with a nucleotide "g".
+here all we are saying is that we have a node number 1, that has a nucleotide "g" associated with it and a second node number 2 with a nucleotide "a".
 
 ## Paths
 
