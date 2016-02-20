@@ -145,7 +145,30 @@ step:2 a vg:Step ;
        vg:rank 2 ;
        vg:reverseOfNode node:2 .
 ```
-
+Which makes the rebuild fasta query into this
+```
+PREFIX vg:<http://example.org/o/> 
+PREFIX rdf:<http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+SELECT 
+  ?path (group_concat(?sequence; separator='') as ?pathSeq)
+WHERE 
+{
+   ?step vg:path ?path . 
+      {
+          ?step vg:node ?node ;
+          ?node rdf:value ?sequence
+      } UNION {
+          ?step vg:reverseOfNode ?node ;
+          ?node rdf:value ?forwardSequence .
+          #BIND(replace(replace(replace(?forwardSequence, "A", Y"),"T","A"), "Y", "T") as ?atcomplemented)
+          #BIND(replace(replace(replace(?atcomplemented, "G", Y"),"C","G"), "Y", "C") as ?sequence)
+          BIND(bio:reverseComplement(?forwardSequence) as ?sequence)
+       }
+    vg:rank ?rank.
+} 
+GROUP BY ?path 
+ORDER BY ?rank"
+```
 # Prefixes and identifiers of nodes
 
 The examples above use ```rank:1``` and ```vg:rank``` etc... like in the earlier turtle examples these are prefixes. However, they are undefined, which is not allowed (per standard, for convenience many sparql databases allow you to set default well known prefixes). This is because the real resolution of these depends on https://github.com/ekg/vg/issues/112.
