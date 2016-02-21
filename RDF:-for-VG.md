@@ -65,12 +65,12 @@ a path consists out of number of steps linking nodes together in a fixed observe
 path:GHCR38.p2/Chr11 rdf:type vg:Path ;
       rdfs:comment "This path represents the linear reference sequence GRCh38.p2 of Human chromosome 11" .    
 
-step:44067802 rdf:type vg:StepOnForward ;
+step:44067802 rdf:type vg:Step ;
        vg:node node:1 ;
        vg:path path:GHCR38.p2/Chr11 ;
        vg:rank 1 .
 
-step:44067803 rdf:type vg:StepOnForward ;
+step:44067803 rdf:type vg:Step ;
        vg:node node:2 ;
        vg:path path:GHCR38.p2/Chr11 ;
        vg:rank 2 .
