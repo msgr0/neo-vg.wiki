@@ -1,4 +1,4 @@
-The nodes are named by the edits required to the original paths. We realise as the biology is unstable, stable identifiers are not truly possible but we should have as stable as possible identifiers as possible and each identifier should have its 
+The nodes are named by the edits required to the original paths. We realise as the biology is unstable, stable identifiers are not truly possible but we should have as stable as possible identifiers as possible and each identifier should have its provenance associated with it. The following proposal is a solution to this problem:
 
 We are have a reference assembly ACTGA named r1. As a variant graph we end up with one node.
 We can name this node after the reference, where it starts and how long it is.
