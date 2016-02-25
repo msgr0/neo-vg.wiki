@@ -26,7 +26,7 @@ The integers to long names can be a simple int to string map that is written to 
 In the RDF world we would have names like
 
 ```
-http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/38/chromosome/11/0:248956422
+http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/38/chromosome/11/0:6000
 ```
 and
 ```
@@ -36,6 +36,10 @@ as well as
 ```
 http://www.example_hospital/sample/XXXXXX/11/6002:248956422
 ```
+The first would be for a node that goes from the zeroth base to base 6000, on the grc38 chromosome 11 sequence. 
+The second would follow the first and go from the 6000th base to base 248950422 again on chromosome 11 of cr38.
+The third would represent a node that is unique on a patient. 
+
 
 So we would prefix the authority of the sequencer in the node names.
 We can then say
@@ -45,3 +49,4 @@ http://www.example_hospital/sample/XXXXXX/11/6002:248956422
 owl:sameAs 
 http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/FUTURE/chromosome/11/6007:248956422
 ```
+Allowing us to link nodes in vg versions.
