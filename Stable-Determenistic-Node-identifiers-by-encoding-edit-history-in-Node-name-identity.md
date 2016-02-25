@@ -25,7 +25,7 @@ The integers to long names can be a simple int to string map that is written to 
 
 In the RDF world we would have names like
 
-```http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/38/chromosome/11/0:248956422``
+```http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/38/chromosome/11/0:248956422```
 and
 ```http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/38/chromosome/11/6000:248950422```
 as well as 
