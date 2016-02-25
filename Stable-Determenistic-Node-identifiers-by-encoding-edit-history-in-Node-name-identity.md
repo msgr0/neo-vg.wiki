@@ -25,15 +25,23 @@ The integers to long names can be a simple int to string map that is written to 
 
 In the RDF world we would have names like
 
-```http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/38/chromosome/11/0:248956422```
+```
+http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/38/chromosome/11/0:248956422
+```
 and
-```http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/38/chromosome/11/6000:248950422```
+```
+http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/38/chromosome/11/6000:248950422
+```
 as well as 
-```http://www.example_hospital/sample/XXXXXX/11/6002:248956422```
+```
+http://www.example_hospital/sample/XXXXXX/11/6002:248956422
+```
 
 So we would prefix the authority of the sequencer in the node names.
 We can then say
 
-```http://www.example_hospital/sample/XXXXXX/11/6002:248956422
+```
+http://www.example_hospital/sample/XXXXXX/11/6002:248956422
 owl:sameAs 
-http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/FUTURE/chromosome/11/6007:248956422```
+http://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/FUTURE/chromosome/11/6007:248956422
+```
