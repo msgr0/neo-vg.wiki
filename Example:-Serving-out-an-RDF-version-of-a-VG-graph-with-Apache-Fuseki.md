@@ -1,4 +1,4 @@
-## Maciek's VG/Fuseki/SPARQL recipe.
+### Maciek's VG/Fuseki/SPARQL recipe.
 
 ## 1. Generate a VG graph, export it to a turtle file
 
@@ -30,9 +30,13 @@ s-put -v http://localhost:3030/b3106/data default b3106.ttl
 
 ## 3. Make SPARQLy queries against it, using the web interface:
 
-`http://localhost:3030/control-panel.tpl` 
+```
+http://localhost:3030/control-panel.tpl
+``` 
 then select the b3106 dataset, to get to this page:
-`http://localhost:3030/sparql.tpl`
+```
+http://localhost:3030/sparql.tpl
+```
 
 ### First query: Return all the bases for a given path
 ```
