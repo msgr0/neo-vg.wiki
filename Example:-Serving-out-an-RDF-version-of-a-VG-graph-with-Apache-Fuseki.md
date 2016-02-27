@@ -28,7 +28,7 @@ Feed the turtle to Fuseki:
 s-put -v http://localhost:3030/b3106/data default b3106.ttl
 ```
 
-## 3. Make SPARQLy queries against it, using the web interface:
+## 3. Make SPARQLy queries against it, using the local Fuseki web interface:
 
 ```
 http://localhost:3030/control-panel.tpl
