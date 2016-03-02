@@ -1,10 +1,18 @@
 Welcome to the `vg` wiki!
 
-Variation graphs are powerful objects capable of describing populations of genomes. `vg` provides the tools necessary to use them as a basic for genome informatics. Please feel free to edit and extend this wiki! For any questions or concerns please use the issues page in this repository, or drop by [the vg chat on gitter](https://gitter.im/ekg/vg) or irc (#vg in freenode).
+Variation graphs are powerful objects capable of describing populations of genomes. `vg` provides the tools necessary to use them as a basic for genome informatics. Please feel free to edit and extend this wiki! For any questions or concerns please use the issues page in this repository, or drop by [the vg chat on gitter](https://gitter.im/vgteam/vg) or irc (#vg in freenode).
 
+## VG Tools
 * [[visualization]]
 * [[working with a whole genome variation graph]]
 * [[basic operations]]
 * [[construction]]
 * [[alignment]]
 * [[formats]]
+
+## VG RDF
+
+* [[RDF:-for-VG]]
+* [[Example:-Serving-out-an-RDF-version-of-a-VG-graph-with-Apache-Fuseki]]
+* [[Example: Serving out an RDF version of a VG graph with Blazegraph]]
+* [[Annotating-a-VG-graph-the-RDF-way]]
