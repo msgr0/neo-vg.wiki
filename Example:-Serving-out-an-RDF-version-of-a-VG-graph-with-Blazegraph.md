@@ -1,4 +1,4 @@
-## 1. See [Apache Fusiki example](Example:-Serving-out-an-RDF-version-of-a-VG-graph-with-Apache-Fuseki)
+## 1. See [Apache Fuseki example](Example:-Serving-out-an-RDF-version-of-a-VG-graph-with-Apache-Fuseki)
 
 ## 2. Install & provision the Blazegraph server
 
@@ -11,9 +11,9 @@ Start the server
 java -Xmx2G -jar blazegraph.jar 
 ``` 
 
-Feed the data using the upload file option at [http://localhost:9999/blazegraph/#update]. Set format to trutle and select rdf.
+Feed the data using the upload file option at [http://localhost:9999/blazegraph/#update]. Set format to turtle and select rdf.
 
-## 3. & 4. See [Apache Fusiki example](Example:-Serving-out-an-RDF-version-of-a-VG-graph-with-Apache-Fuseki)
+## 3. & 4. See [Apache Fuseki example](Example:-Serving-out-an-RDF-version-of-a-VG-graph-with-Apache-Fuseki)
 
 ## 5. Finding nodes within 15 hops of start node
 
