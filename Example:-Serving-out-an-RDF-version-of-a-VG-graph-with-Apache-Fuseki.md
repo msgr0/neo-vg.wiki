@@ -4,14 +4,17 @@
 
 in VG root directory, make a graph from a multi-sequence FASTA:
 ```
-vg msga -f test/GRCh38_alts/FASTA/HLAB-3106.fa -D > b3106.vg
+vg msga -f test/GRCh38_alts/FASTA/HLA/B-3106.fa -D > b3106.vg
 ```
 then convert it to a Turtle file:
 ```
 vg view -p -r http://github.com/vgteam/vg -t b3106.vg > b3106.ttl
 ```
-(I vaguely recall I needed to replace all instances of "#" in identifiers
-in the turtle file with its URL-encoded equivalent: %7C)
+
+There are pipe symbols in the gi names. This is a problem at the moment see vg#245.
+```
+sed -ie 's/\|/\%7C/' b3106.ttl 
+```
 
 ## 2. Install & provision the Fuseki server.
 
@@ -44,7 +47,8 @@ PREFIX vg:<http://example.org/vg/>
 PREFIX rdf:<http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?path (group_concat(?sequence; separator="") as ?pathSeq)
 WHERE {
-    ?step vg:path <http://github.com/ekg/vgpath/gi%7C568815592:31353871-31357211>;
+    BIND(<http://example.org/vg/path/gi%7C568815592:31353871-31357211> as ?path)
+    ?step vg:path ?path;
     vg:node ?node;
     vg:rank ?rank.
     ?node rdf:value ?sequence
@@ -58,7 +62,7 @@ PREFIX vg:<http://example.org/vg/>
 PREFIX rdf:<http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?path ?rank
 WHERE {
-  ?step vg:node <http://github.com/ekg/vgnode/485>;
+  ?step vg:node <http://example.org/vg/node/485>;
        vg:rank ?rank;
        vg:path ?path.
 }
@@ -67,7 +71,7 @@ WHERE {
 ```
 PREFIX vg:<http://example.org/vg/>
 PREFIX rdf:<http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX vgnode:<http://github.com/ekg/vgnode/>
+PREFIX vgnode:<http://example.org/vg/node/>
 SELECT ?nearbynode ?hopcount
 WHERE {
      SELECT ?nearbynode (count(?hop) as ?hopcount)
@@ -89,7 +93,7 @@ I'm returning pairs of nodes connected by an edge in the graph, to get at the fu
 ```
 PREFIX vg:<http://example.org/vg/>
 PREFIX rdf:<http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX vgnode:<http://github.com/ekg/vgnode/>
+PREFIX vgnode:<http://example.org/vg/node/>
 SELECT ?subgraphnode_l ?subgraphnode_r
 WHERE {
        vgnode:261 vg:linksForwardToForward* ?subgraphnode_l .
