@@ -53,3 +53,9 @@ I can also tell that much of the graph is in strongly connected (cyclic) compone
 vg stats -c MHC.vg | wc -l
 # 8917  (many fewer components than nodes)
 ```
+
+It often makes sense to run a round of normalization on the graph. This removes some redundant sequences--- for instance nodes with identical graph contexts and sequences can be safely merged. Normalization will also merge nodes across edges that are singular between the nodes. We then chop the nodes to be small again, which makes it compatible with the design currently used in vg and GCSA2, where nodes are not extremely long (GCSA2 implements a hard maximum of 1024, and vg's mapper may not perform well with very long nodes).
+
+```bash
+vg mod -n MHC.vg | vg mod -X 32 - | vg ids -c - >MHC.norm.vg
+```
