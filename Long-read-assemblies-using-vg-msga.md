@@ -29,33 +29,27 @@ Unfortunately, MSGA is sensitive to parameters, and they are not easy to dynamic
 vg msga -f MHC.fa \ # use MHC.fa as our input
     -b ref \        # the >ref sequence is our basis
     -B 128 \        # align 128-mer bands of the sequences
-    -K 16 \         # use 16-mers as the basis for our indexing
-    -X 2 \          # double twice in GCSA2, generating 128-mers
-    -E 4 \          # remove edges from the graph that would allow us to cross 4 bifurcations in 16bp
+    -K 11 \         # use 16-mers as the basis for our indexing
+    -X 2 \          # double twice in GCSA2, generating a 44-mer deBruijn graph
+    -E 3 \          # remove edges from the graph that would allow us to cross 3 bifurcations in 11bp
     -G -S 0.95 \    # greedily accept alignments when they match at 95% of our maximum alignment score
     -H 5 \          # ignore MEMs which have more than 5 hits
     -D \            # basic debugging output, describing progression through the process
     >MHC.vg         # write the output to MHC.vg
 ```
 
-This takes about 1.5 hours on my system, and makes a graph that's 24M and includes about 10.6M of sequence:
+This takes about 1 hour on my 32-core system, and makes a graph that's 18M on disk and includes about 10.8M of sequence:
 
 ```bash
 vg stats -lz MHC.vg
-#nodes   723122  
-#edges   908825  
-#length  10619171
+#nodes   668465   
+#edges   740774   
+#length  10802468
 ```
 
 I can also tell that much of the graph is in strongly connected (cyclic) components:
 
 ```bash
 vg stats -c MHC.vg | wc -l
-# many fewer components than nodes
-```
-
-I'm exploring other assemblies in the project now. I find that decreasing the kmer size used by the GCSA indexing can really speed things up. For instance:
-
-```bash
-vg msga -f MHC.fa -b ref -B 128 -K 11 -X 2 -E 3 -D -G -S 0.95 -H 5 -D >MHC.vg
+# 8917  (many fewer components than nodes)
 ```
