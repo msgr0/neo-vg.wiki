@@ -1,8 +1,8 @@
 ## long read assembly
 
-`vg` can be use to combine long sequences into a single graph. A typical use case would be where we want to make a graph from homologous chromosomes or sequences assembled into finished sequences. We can then use functions provided by `vg` to construct a graph from these sequences. The process is the fundamental one in `vg`; we align, edit, and index the developing graph repeatedly to build out an assembly. We can execute these operations using `vg msga`.
+`vg` can be use to combine long sequences into a single graph. A typical use case would be where we want to make a graph from homologous chromosomes or sequences assembled into finished sequences. We can then use functions provided by `vg` to construct a graph from these sequences. The process is the fundamental one in `vg`; we align, edit, and index the developing graph repeatedly to build out an assembly. We can execute these operations in a programmatic fashion on graphs and sequences in FASTA files using `vg msga`.
 
-We start with a graph, either read as input or generated from the first sequence we want to use in the assembly.
+We start with a graph. This is either given as input (`vg msga -g x.vg`) or generated from the first sequence we want to use in the assembly.
 
 1. From there, we progressively build out the assembly by adding a single long read at a time using the banded alignment functionality provided by the `vg::Mapper`.
 2. After each alignment is made, we edit the graph to include it using `vg::VG::edit()`,
