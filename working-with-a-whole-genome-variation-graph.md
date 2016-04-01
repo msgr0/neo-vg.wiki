@@ -44,13 +44,9 @@ vg ids -j $(for i in $(seq 22; echo X; echo Y); do echo $i.vg; done)
 
 Note that I'm passing multiple `.vg` files to `vg ids`. These are treated as if they define one big graph. You can pass multiple sub-graphs to `vg kmers`, `vg ids`, and `vg index`. Each graph will be loaded and processed serially, limiting maximum memory to the size of the largest graph in memory.
 
-## Indexing
+## Indexing with xg and GCSA2
 
 Now that the `.vg` files contain a single graph with a coherent node id system, we can convert them into a single database that contains both the graph itself and kmers of the graph.
-
-There are two approaches to do so using vg. The first is based around rocksdb, and the second uses [GCSA2](https://github.com/jltsiren/gcsa2) to index the kmer space of the graph and [xg](https://github.com/ekg/xg) to store the graph and its labeled paths.
-
-### xg/GCSA index (high-memory build; low-memory runtime; fast)
 
 You will need 60G of disk to store this index pair, but several terabytes to build it (1.5T) plus a lot of I/O bandwidth. Both indexing processes will require a large amount of memory (up to ~200G for xg), and you may wish to distribute parts of the GCSA indexing over a cluster to complete in a reasonable amount of wallclock time.
 
@@ -60,7 +56,7 @@ We build the xg index in one step:
 vg index -x wg.xg $(for i in $(seq 22; echo X; echo Y); do echo $i.vg; done)
 ```
 
-The resulting index is 30G, and takes up about the same amount of space on disk and in memory. It also provides near constant-time queries for entities of interest in the graph.
+It should take about an hour and a half. The resulting index is 30G, and takes up about the same amount of space on disk and in memory. It also provides near constant-time queries for entities of interest in the graph.
 
 The GCSA index requires several steps. First, we mask out high-complexity regions from the graph using `vg mod -p`, and then strip short subgraphs that might result with `vg mod -S`. We use this reduced complexity graph to generate kmers from the graph in a format suitable for the gcsa2 `build_gcsa` command.
 
