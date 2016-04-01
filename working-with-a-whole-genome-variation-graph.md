@@ -28,7 +28,7 @@ for i in $(seq 1 22; echo X; echo Y);
 do
     vg construct -R $i -r hs37d5.fa -v \
        ALL.wgs.phase3_shapeit2_mvncall_integrated_v5b.20130502.sites.vcf.gz \
-       -t 32 -m 50 >$i.vg 2>$i.err
+       -t 32 -m 32 >$i.vg 2>$i.err
 done
 ```
 
@@ -48,11 +48,11 @@ Note that I'm passing multiple `.vg` files to `vg ids`. These are treated as if 
 
 Now that the `.vg` files contain a single graph with a coherent node id system, we can convert them into a single database that contains both the graph itself and kmers of the graph.
 
-There are two approaches to do so using vg. The first is based around rocksdb, and the second uses [GCSA2](https://github.com/jltsiren/gcsa2) to index the kmer space of the graph and [xg](https://github.com/ekg/xg) to store the graph and its labeled paths. If you only have a small amount of RAM on your server (64G or less) then you'll need to build the index using rocksdb. This will be disk backed and slow, but it will enable operations on the full graph. However, if you have a server with 256G of RAM or more, you'll get much better performance out of the xg/GCSA combination, and the indexes you generate can be used on any system with 20G of RAM or more. The latter is the preferred approach, and will be supported into the future, whereas the rocksdb index was constructed as a prototype and will be maintained as long as practical to provide a second implementation of this functionality for testing.
+There are two approaches to do so using vg. The first is based around rocksdb, and the second uses [GCSA2](https://github.com/jltsiren/gcsa2) to index the kmer space of the graph and [xg](https://github.com/ekg/xg) to store the graph and its labeled paths.
 
 ### xg/GCSA index (high-memory build; low-memory runtime; fast)
 
-You will need 20G of disk to build this index pair. Both indexing processes will require a large amount of memory (100-220G), and you may wish to distribute parts of the GCSA indexing over a cluster to complete in a reasonable amount of wallclock time.
+You will need 60G of disk to store this index pair, but several terabytes to build it (1.5T) plus a lot of I/O bandwidth. Both indexing processes will require a large amount of memory (up to ~200G for xg), and you may wish to distribute parts of the GCSA indexing over a cluster to complete in a reasonable amount of wallclock time.
 
 We build the xg index in one step:
 
@@ -60,7 +60,7 @@ We build the xg index in one step:
 vg index -x wg.xg $(for i in $(seq 22; echo X; echo Y); do echo $i.vg; done)
 ```
 
-The resulting index is 12G, and takes up about the same amount of space on disk and in memory. It also provides near constant-time guarantees on queries.
+The resulting index is 30G, and takes up about the same amount of space on disk and in memory. It also provides near constant-time queries for entities of interest in the graph.
 
 The GCSA index requires several steps. First, we mask out high-complexity regions from the graph using `vg mod -p`, and then strip short subgraphs that might result with `vg mod -S`. We use this reduced complexity graph to generate kmers from the graph in a format suitable for the gcsa2 `build_gcsa` command.
 
@@ -68,31 +68,21 @@ The GCSA index requires several steps. First, we mask out high-complexity region
 for $chr in $(seq 1 22; echo X; echo Y)
 do
     vg mod -pl 16 -t 16 -e 3 $chr.vg \
-        | vg mod -S -l 100 - >$chr.k16e3l100.vg
-    vg kmers -gB -k 16 -F -H 1000000000 -T 1000000001 -t 16 \
-        $chr.k16e3l100.vg > $chr.k16e3l100.graph
+        | vg mod -S -l 32 - \
+        | vg kmers -gB -k 16 -F -H 1000000000 -T 1000000001 -t 16 \
+            > $chr.graph
 done
 ```
 
 Although it masks regions of the graph, the complexity reduction does not destroy the id space. As such we can use the new graph to build an index for the whole genome graph.
 
-We build the index using the `build_gcsa` utility from GCSA2. (You can obtain this by running `make` in the gcsa2 submodule in vg.)
+We use `vg index` on the resulting deBruijn graph files to generate the GCSA2 index.
 
 ```bash
-build_gcsa -d 1 -o wg $(for i in $(seq 22; echo X; echo Y); do echo $i.k16e3l100; done)
+vg index -g wg.gcsa -Z 1500 -X 2 $(for i in $(seq 22; echo X; echo Y); do echo -n " -i $i".graph; done)
 ```
 
-The resulting gcsa index will be named `wg.gcsa`. If you generate several indexes using different parameters to vg mod, you might want to provide them with different names so as to not mix them up when using them in mapping.
-
-### RocksDB (disk-backed; low-memory; slow; legacy)
-
-You will need about 90G of disk for this index, so make sure you have sufficient disk space. If not, you can always test with a single chromosome.
-
-```bash
-vg index -s -k 27 -e 7 -d wg.index.k27e7 -t 30 -p $(for i in $(seq 1 22; echo X; echo Y); do echo $i.vg; done)
-```
-
-This should take about 36 hours, but is obviously hugely dependent on your system setup. Performance is currently bound by a sorting step at the end of the process--- we're putting things into a big sorted string table, with keys that related to identities in the graph, such as nodes, edges, paths, and kmers.
+This takes about 32 hours on my 32 core system. The resulting GCSA2 index will be named `wg.gcsa` and the LCP array stored as `wg.gcsa.lcp`. In this case we've done 2 rounds of prefix doubling (16 to 32, and 32 to 64), so the index will allow queries of up to length 64. We need many terabytes of I/O to build the index, but only around 100G of RAM at peak. The GCSA is 26G and the LCP array 8.3G.
 
 ## Alignment
 
@@ -106,22 +96,8 @@ samtools sort -@ 16 -n aln.cram -o x \
     | samtools view -CT ~/graphs/hs37d5.fa - >aln.rnsrt.cram
 # convert the alignments to interleaved fastq and map
 samtools bam2fq aln.rnsrt.cram \
-    | vg map -if - -g wg.gcsa -x wg.xg \
-        -t 32 -k 27 -GFX 1.5 -T 50 -l 12 -S 5 >aln.gam
+    | vg map -if - -x wg.xg -g wg.gcsa -GX 0.9 -m 10 -c 5 -t 32 >aln.gam
 ```
-
-For the old-style rocksdb index the map command would be `vg map -if - -d wg.k27e7 -t 16 -GFX 1.8`. You'll probably want to cache this in RAM if possible via `cat wg.k27e7/* >/dev/null`, although if you have enough RAM to cache the rocksdb index you should probably build the xg/GCSA index pair.
-
-## Surjection
-
-As nothing is yet set up to call variants directly on `vg` graphs, the output can be [surjected](https://en.wikipedia.org/wiki/Surjective_function) back into the reference space for downstream processing. This process is basically a local remapping of the reads to only the reference path.
-
-```bash
-(seq 22; echo X; echo Y) >GRCh37.path_names
-vg surject -g wg.gcsa -x wg.xg -i GRCh37.path_names -t 8 -b aln.gam >aln.surj.bam
-```
-
-[Pairing information is lost in the last step](https://github.com/ekg/vg/issues/25). Also, [there is no concept of mapping quality at this point](https://github.com/ekg/vg/issues/26), so I am just setting something reasonable so that variant callers downstream don't choke on the results. You can then use the output BAM file as if it's been produced by a regular mapper.
 
 ## Errata
 
@@ -134,5 +110,5 @@ vg view 1.vg >1.gfa
 You can chain commands together, for instance grabbing only a little bit of the reference using `vg find` and then converting it into something that can be visualized with graphviz.
 
 ```bash
-vg find -p 7:10000000-10001000 -d wg.k27e7 | vg view -d - >viz.dot
+vg find -p 7:10000000-10001000 -x wg.xg | vg view -d - >viz.dot
 ```
