@@ -63,9 +63,9 @@ The GCSA index requires several steps. First, we mask out high-complexity region
 ```bash
 for $chr in $(seq 1 22; echo X; echo Y)
 do
-    vg mod -pl 16 -t 16 -e 3 $chr.vg \
+    vg mod -pl 16 -t 16 -e 4 $chr.vg \
         | vg mod -S -l 32 - \
-        | vg kmers -gB -k 16 -F -H 1000000000 -T 1000000001 -t 16 - \
+        | vg kmers -gB -k 16 -H 1000000000 -T 1000000001 -t 16 - \
             > $chr.graph
 done
 ```
