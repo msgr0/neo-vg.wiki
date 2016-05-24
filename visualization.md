@@ -107,7 +107,7 @@ vg construct -v tiny/tiny.vcf.gz -r tiny/tiny.fa >t.vg
 vg index -x t.xg -g t.gcsa -k 11 t.vg         
 vg sim -l 20 -n 10 -e 0.05 -i 0.02 t.vg  >t.reads
 vg map -r t.reads -x t.xg -g t.gcsa -k 22 >t.gam
-vg view -d t.vg -a t.gam | dot -Tsvg -o aln.svg
+vg view -d t.vg -A t.gam | dot -Tsvg -o aln.svg
 ```
 
 The result shows blue segments for exact matches, yellow for mismatches, and green and purple ends to the alignments to indicate their relative orientation.
