@@ -9,11 +9,11 @@ vg has a variety of formats, some unique to the world of graphs and others direc
 ### Special graphs terminology
 1. The 'reference graph'
 
-1.5. The 'flat graph'
+2. The 'flat graph'
 
-2. The 'augmented graph'
+3. The 'augmented graph'
 
-3. The 'sample graph'
+4. The 'sample graph'
 
 ## .xg (XG lightweight graph / path index)
 
