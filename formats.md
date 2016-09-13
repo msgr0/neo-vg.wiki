@@ -21,4 +21,8 @@ vg has a variety of formats, some unique to the world of graphs and others direc
 
 ## .gam (Graph Alignment / Map, `vg`'s BAM)
 
-## `vectorize` output (vectors and vowpal-wabbit formats for input to machine-learning algorithms)
+## .gam.index (An on-disk index for GAM)
+
+## .dot (DOT format for graphtools viz)
+
+## `vectorize` output (vectors and vowpal_wabbit formats for input to machine learning algorithms)
