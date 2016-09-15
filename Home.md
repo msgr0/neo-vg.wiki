@@ -1,11 +1,12 @@
 Welcome to the `vg` wiki!
 
-[[In a hurry? Check our quick start tutorial.]]
+**In a hurry? Check our [[Quickstart]] guide.**
 
 Variation graphs are powerful objects capable of describing populations of genomes. `vg` provides the tools necessary to use them as a basic for genome informatics. Please feel free to edit and extend this wiki! For any questions or concerns please use the issues page in this repository, or drop by [the vg chat on gitter](https://gitter.im/vgteam/vg) or irc (#vg in freenode).
 
 ## First things first
-* [[building vg (or not building vg)]]
+* [[building vg (or not building vg)]]  
+
 ## VG Tools
 * [[visualization]]
 * [[working with a whole genome variation graph]]
