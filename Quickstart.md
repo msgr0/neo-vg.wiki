@@ -1,4 +1,4 @@
-**N.B.**: This guide won't work for whole genome human, but peruse it before heading to [[working-with-a-whole-genome-variation-graph]].            
+**N.B.**: This guide won't work for a large whole genomes (like human), but peruse it before heading to [[working-with-a-whole-genome-variation-graph]].
 
 
             ## Check out all the cool things vg can do!
