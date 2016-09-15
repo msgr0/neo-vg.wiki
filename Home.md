@@ -5,10 +5,10 @@ Variation graphs are powerful objects capable of describing populations of genom
 ## VG Tools
 * [[visualization]]
 * [[working with a whole genome variation graph]]
-* [[basic operations]]
+* [[Basic Operations]]
 * [[construction]]
 * [[alignment]]
-* [[formats]]
+* [[File Formats]]
 
 ## VG RDF
 
