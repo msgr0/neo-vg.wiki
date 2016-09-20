@@ -7,10 +7,20 @@ If you want to try vg before committing to the build process, checkout our [dock
 Alright, we need a few things before we even think about building vg:
 
 1. A modern version (4.9+) of GCC.
-2. zlib
-3. Raptor
-4. RDFutils
-5. A lot of patience.
+2. automake / autotools
+3. libtool (usually GNU-provided)
+4. jq (for tests)
+5. redland-utils (for RDF)
+6. libRDF
+7. CMAKE
+8. raptor2 (for RDF)
+9. rasqal (for RDF)
+10. bison (for RDF)
+11. flex (for RDF)
+12. jansson
+13. bzip2 library
+14. ncurses
+15. 
 
 ### Git the vg source code
 Move to your desired build directory - let's just say `~` - and grab the source code from github.
