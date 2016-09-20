@@ -1,7 +1,7 @@
 ### Before we begin
 vg isn't exactly easy to build. We use a lot of external libraries, many of which are quite large and might themselves have external dependencies.
 
-If you want to try vg before committing to the build process, checkout our [docker image](https://github.com/vgteam/vg/wiki/RDF%3A-for-VG) (and please lets know if it doesn't work for you!).
+If you want to try vg before committing to the build process, checkout our [docker image](https://hub.docker.com/r/erictdawson/vg_d/) (and please lets know if it doesn't work for you!).
 
 ### Basics
 Alright, we need a few things before we even think about building vg:
