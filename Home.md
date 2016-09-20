@@ -13,9 +13,12 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[visualization]]
 * [[working with a whole genome variation graph]]
 * [[Basic Operations]]
+* [[File Formats]]
 * [[construction]]
 * [[alignment]]
-* [[File Formats]]
+* [[SNP/INDEL calling with genotype]]
+* [[SV calling with vg]]
+
 
 ## VG RDF
 
