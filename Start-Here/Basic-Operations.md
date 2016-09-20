@@ -26,7 +26,7 @@ While all of the operations `vg` will operate on this graph, it wouldn't be part
           # bgzip variants.vcf && tabix variants.vcf.gz
           vg construct -r reference.fa -v variants.vcf.gz > graph.vg
 
-We'll save the details of `msga` for another wiki page, but in short we can imagine it doing the following steps:
+We'll save the [details of `msga` for another wiki page](https://github.com/vgteam/vg/wiki/Long-read-assemblies-using-vg-msga), but in short we can imagine it doing the following steps:
 
 1. Make a 'flat' graph of the first read.
 2. Align the second read to this graph.
