@@ -28,7 +28,8 @@
             ./bin/vg map -x graph.xg -g graph.gcsa -f pe_reads_1.fq -f pe_reads_2.fq > pe_reads.gam
 
             ## Want to call some variants in those reads? Try vg genotype.
-            ## First we need to index our new GAM file. This will make what looks like a directory,
+            ## First we need to index our new GAM file.
+            ## This will make what looks like a directory,
             ## named <my_gam>.index/
             ./bin/vg index -N pe_reads.gam
 
