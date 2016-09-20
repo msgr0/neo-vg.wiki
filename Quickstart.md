@@ -4,7 +4,8 @@
             ## Check out all the cool things vg can do!
             ./bin/vg
 
-            ## see detailed usage instructions for the any command by typing its name w/ no arguments
+            ## see detailed usage instructions for
+            ## any command by typing its name w/ no arguments
             ./bin/vg construct
             
             ## Construct - take a reference genome and a VCF and build a graph
