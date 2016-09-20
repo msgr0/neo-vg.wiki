@@ -9,7 +9,7 @@
             ./bin/vg construct
             
             ## Construct - take a reference genome and a VCF and build a graph
-            ## VCF must be bgzip'ed and taxi-indexed
+            ## VCF must be bgzip'ed and tabix-indexed
             ./bin/vg construct -r reference.fa -v variants.vcf.gz > graph.vg
 
             ## Maybe you want to see what it looks like?
