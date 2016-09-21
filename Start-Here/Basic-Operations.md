@@ -5,7 +5,7 @@ It is useful to think of `vg` as a toolbox for manipulating the internal variati
             vg construct -r reference.fa -v variants.vcf.gz > graph.vg # Construct
             vg index -x graph.xg -g graph.gcsa -k 11 graph.vg          # Index
             vg map -f reads.fq -g graph.gcsa -x reads.xg > mapped.gam  # Map
-            vg index -N mapped.gam                                     # Index (but a different kind)
+            vg index -d mapped.gam.index -N mapped.gam                                     # Index (but a different kind)
             vg genotype graph.vg mapped.gam.index > calls.vg           # Genotype (a type of call operation)
 
 Let's walk through a basic `vg` pipeline like the one above step-by-step to help illustrate what all it can do.
@@ -52,7 +52,7 @@ GCSA2 stands for "Generalized Compressed Suffix Array", but you can think of it 
 ### The GAM index
 The GAM index allows us to find which alignments in our GAM map to specific nodes/edges and vice versa. We need this index for genotyping, as we perform this query in that command's source code. Here's how we make one:
 
-               vg index -N reads.gam
+               vg index -d mapped.gam.index -N reads.gam
 This will produce an index call `reads.gam.index`, which shows up on your file system as a directory.
 
 ### The old `vg` disk-backed index
