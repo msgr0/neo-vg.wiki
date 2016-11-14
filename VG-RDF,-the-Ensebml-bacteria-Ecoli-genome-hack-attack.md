@@ -25,3 +25,9 @@ Then its time to index the E.coli VG which we started with as root path in the v
 vg index -x ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.xg -g ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gcsa -k 11 ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg
 ```
 
+
+Then its time to align other ecoli genomes to the first one
+
+```
+vg msga -g ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg -f ecoli/Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa > ecoli/k12_and_o157.vg
+```
