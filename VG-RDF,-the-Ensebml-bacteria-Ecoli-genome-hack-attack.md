@@ -1,0 +1,27 @@
+Some of us would like to have an VG of the Ensembl E.coli bacterial genomes that so that we can see what mapped annotations from Ensembl&UniProt would look like on a VG datamodel.
+
+# Getting started: making a VG from a bunch of E.coli genomes.
+
+```bash
+mkdir ecoli
+cd ecoli
+#k12
+wget "ftp://ftp.ensemblgenomes.org/pub/bacteria/release-33/fasta/bacteria_9_collection/escherichia_coli_str_k_12_substr_dh10b/dna/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa.gz"
+#o157
+wget "ftp://ftp.ensemblgenomes.org/pub/bacteria/release-33/fasta/bacteria_9_collection/escherichia_coli_o157_h7_str_sakai/dna/Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa.gz"
+
+#some downstream tools do not like gzipped files
+gunzip Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa.gz
+gunzip Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa.gz
+```
+
+```bash
+vg construct --reference ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa -m 1000 > ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg
+```
+We are making a reference graph from the first E.coli genome and limit the node size to 1000.
+
+Then its time to index the E.coli VG which we started with as root path in the vg graph.
+```
+vg index -x ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.xg -g ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gcsa -k 11 ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg
+```
+
