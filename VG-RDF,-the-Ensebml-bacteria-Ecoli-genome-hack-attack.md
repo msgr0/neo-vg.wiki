@@ -15,6 +15,13 @@ gunzip Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosom
 gunzip Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa.gz
 ```
 
+As the Ensebml fasta is a bit odd we first need to change the header to have the assembly id be the first part of the header.
+e.g.
+```
+>ASM1942v1 C1:Chromosome dna:chromosome chromosome:ASM1942v1:Chromosome:1:4686137:1 REF
+```
+
+
 ```bash
 vg construct --reference ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa -m 1000 > ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg
 ```
@@ -31,3 +38,5 @@ Then its time to align other ecoli genomes to the first one
 ```
 vg msga -g ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg -f ecoli/Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa > ecoli/k12_and_o157.vg
 ```
+
+This gives you a vg file with two paths.
