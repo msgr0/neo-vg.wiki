@@ -39,4 +39,4 @@ Then its time to align other ecoli genomes to the first one
 vg msga -g ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg -f ecoli/Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa > ecoli/k12_and_o157.vg
 ```
 
-This gives you a vg file with two paths.
+This gives you a vg file with two paths. Now the trick is to use the linear chromosomal paths and use them to find which nodes belong to which Ensembl genes. We can either do this using SPARQL update or have a look at the align methods.
