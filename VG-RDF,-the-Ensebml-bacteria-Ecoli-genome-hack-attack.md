@@ -71,3 +71,11 @@ isql $port $user $pass exec="ld_dir('${HOME}/ecoli','escherichia_coli_str_k_12_s
 isql $port $user $pass exec="rdf_loader_run(log_enable=>2);"
 ```
 
+Sanity check the loaded VG data
+``
+isql $port $user $pass exec="SELECT (COUNT(?forward) as ?forward_nodes) (COUNT(?reverse) as ?reverse_nodes) WHERE {{?forward a <http://example.org/vg/Forward>} UNION {?reverse a <http://example.org/vg/Reverse>}}"
+
+isql $port $user $pass exec="SELECT DISTINCT ?path  WHERE {?node <http://example.org/vg/path> ?path }"
+```
+
+
