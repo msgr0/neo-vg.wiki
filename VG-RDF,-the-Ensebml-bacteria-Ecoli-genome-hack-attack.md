@@ -78,4 +78,8 @@ isql $port $user $pass exec="SELECT (COUNT(?forward) as ?forward_nodes) (COUNT(?
 isql $port $user $pass exec="SELECT DISTINCT ?path  WHERE {?node <http://example.org/vg/path> ?path }"
 ```
 
-
+linking up the `faldo:reference` set in Ensembl RDF and the `vg:path`
+```
+isql $port $user $pass  exec="sparql PREFIX vg:<http://example.org/vg/> PREFIX faldo:<http://biohackathon.org/resource/faldo#> SELECT DISTINCT ?path  WHERE {?node <http://example.org/vg/path>|faldo:reference ?path }"
+```
+Gives the chromosomes, plasmids and paths as in the db.
