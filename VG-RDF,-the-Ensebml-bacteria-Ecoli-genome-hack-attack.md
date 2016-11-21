@@ -45,3 +45,29 @@ for i in $(./vg view -t ../ecoli/k12_and_o157.vg | grep r:value | cut -f 2 -d '"
 ```
 
 Now the trick is to use the linear chromosomal paths and use them to find which nodes belong to which Ensembl genes. We can either do this using SPARQL update or have a look at the align methods.
+
+We get the Ensembl RDF from
+```
+wget ftp://ftp.ensemblgenomes.org/pub/release-33/bacteria/rdf/bacteria_9_collection/escherichia_coli_str_k_12_substr_dh10b/escherichia_coli_str_k_12_substr_dh10b.ttl.gz
+wget ftp://ftp.ensemblgenomes.org/pub/release-33/bacteria/rdf/bacteria_9_collection/escherichia_coli_o157_h7_str_sakai/escherichia_coli_o157_h7_str_sakai.ttl.gz
+```
+
+We turn the merged vg into rdf with `vg view`
+
+```
+./vg view -t ./ecoli/k12_and_o157.vg > ./ecoli/k12_and_o157.ttl
+```
+Compress it if you want even if its tiny
+```
+xz -T 4 ./ecoli/k12_and_o157.ttl
+```
+
+Assuming recent virtuoso set up loading assume data is in ${HOME}/ecoli it needs to be an absolute path.
+
+```
+isql $port $user $pass exec="ld_dir('${HOME}/ecoli','k12_and_o157.ttl.xz')"
+isql $port $user $pass exec="ld_dir('${HOME}/ecoli','escherichia_coli_o157_h7_str_sakai.ttl.gz')"
+isql $port $user $pass exec="ld_dir('${HOME}/ecoli','escherichia_coli_str_k_12_substr_dh10b.ttl.gz')"
+isql $port $user $pass exec="rdf_loader_run(log_enable=>2);"
+```
+
