@@ -28,28 +28,35 @@ vg construct --reference ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.
 We are making a reference graph from the first E.coli genome and limit the node size to 1000.
 
 Then its time to index the E.coli VG which we started with as root path in the vg graph.
-```
-vg index -x ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.xg -g ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gcsa -k 11 ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg
+```bash 
+vg index -x ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.xg \
+  -g ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gcsa \
+  -k 11 \
+  ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg
 ```
 
 
 Then its time to align other ecoli genomes to the first one
 
-```
+```bash
 vg msga -g ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg -f ecoli/Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa > ecoli/k12_and_o157.vg
 ```
 
 This gives you a vg file with two paths. Quick sanity check is to validate that we have nodes of varying length. e.g.
-```
-for i in $(./vg view -t ../ecoli/k12_and_o157.vg | grep r:value | cut -f 2 -d '"');do echo ${#i};done|sort -nu
+```bash
+for i in $(./vg view -t ../ecoli/k12_and_o157.vg | grep r:value | cut -f 2 -d '"');
+do 
+  echo ${#i};
+done|sort -nu
 ```
 
 Now the trick is to use the linear chromosomal paths and use them to find which nodes belong to which Ensembl genes. We can either do this using SPARQL update or have a look at the align methods.
 
 We get the Ensembl RDF from
-```
-wget ftp://ftp.ensemblgenomes.org/pub/release-33/bacteria/rdf/bacteria_9_collection/escherichia_coli_str_k_12_substr_dh10b/escherichia_coli_str_k_12_substr_dh10b.ttl.gz
-wget ftp://ftp.ensemblgenomes.org/pub/release-33/bacteria/rdf/bacteria_9_collection/escherichia_coli_o157_h7_str_sakai/escherichia_coli_o157_h7_str_sakai.ttl.gz
+```bash
+ensembl33="ftp://ftp.ensemblgenomes.org/pub/release-33/bacteria/rdf"
+wget "$ensembl33/bacteria_9_collection/escherichia_coli_str_k_12_substr_dh10b/escherichia_coli_str_k_12_substr_dh10b.ttl.gz"
+wget "$ensembl33/bacteria_9_collection/escherichia_coli_o157_h7_str_sakai/escherichia_coli_o157_h7_str_sakai.ttl.gz"
 ```
 
 We turn the merged vg into rdf with `vg view`
@@ -65,17 +72,25 @@ xz -T 4 ./ecoli/k12_and_o157.ttl
 Assuming recent virtuoso set up loading assume data is in ${HOME}/ecoli it needs to be an absolute path.
 
 ```
-isql $port $user $pass exec="ld_dir('${HOME}/ecoli','k12_and_o157.ttl.xz')"
-isql $port $user $pass exec="ld_dir('${HOME}/ecoli','escherichia_coli_o157_h7_str_sakai.ttl.gz')"
-isql $port $user $pass exec="ld_dir('${HOME}/ecoli','escherichia_coli_str_k_12_substr_dh10b.ttl.gz')"
+isql $port $user $pass exec="ld_dir('${HOME}/ecoli','k12_and_o157.ttl.xz', 'http://example.org/vg_ecoli')"
+isql $port $user $pass exec="ld_dir('${HOME}/ecoli','escherichia_coli_o157_h7_str_sakai.ttl.gz','http://example.org/ensembl_ecoli')"
+isql $port $user $pass exec="ld_dir('${HOME}/ecoli','escherichia_coli_str_k_12_substr_dh10b.ttl.gz','//example.org/ensembl_ecoli')"
 isql $port $user $pass exec="rdf_loader_run(log_enable=>2);"
 ```
 
 Sanity check the loaded VG data
+```sparql
+SELECT
+  (COUNT(?forward) as ?forward_nodes)
+  (COUNT(?reverse) as ?reverse_nodes) 
+WHERE {
+  {?forward a <http://example.org/vg/Forward>} 
+    UNION
+  {?reverse a <http://example.org/vg/Reverse>}
+}
 ```
-isql $port $user $pass exec="SELECT (COUNT(?forward) as ?forward_nodes) (COUNT(?reverse) as ?reverse_nodes) WHERE {{?forward a <http://example.org/vg/Forward>} UNION {?reverse a <http://example.org/vg/Reverse>}}"
-
-isql $port $user $pass exec="SELECT DISTINCT ?path  WHERE {?node <http://example.org/vg/path> ?path }"
+```sparql
+SELECT DISTINCT ?path  WHERE {?node <http://example.org/vg/path> ?path }"
 ```
 
 linking up the `faldo:reference` set in Ensembl RDF and the `vg:path`
@@ -87,12 +102,14 @@ Gives the chromosomes, plasmids and paths as in the db.
 We are now going to insert new triples to state that the path in the vg graph are the same logical thing as the related linear references as known in the Ensembl RDF.
 
 ```sparql
+PREFIX path:<http://example.org/vg//path/>
+PREFIX ensembl33:<http://rdf.ebi.ac.uk/resource/ensembl/33/>
 INSERT {
   GRAPH<http://example.org/vg_ecoli_edits> {?path <http://www.w3.org/2002/07/owl#sameAs> ?chromosome }} 
 WHERE { 
   VALUES (?path ?chromosome) {  
-    (<http://example.org/vg//path/ASM1942v1> <http://rdf.ebi.ac.uk/resource/ensembl/33/escherichia_coli_str_k_12_substr_dh10b/ASM1942v1/Chromosome>)
-    (<http://example.org/vg//path/ASM886v1> <http://rdf.ebi.ac.uk/resource/ensembl/33/escherichia_coli_o157_h7_str_sakai/ASM886v1/Chromosome>)
+    (path:ASM1942v1 ensembl33:escherichia_coli_str_k_12_substr_dh10b/ASM1942v1/Chromosome)
+    (path:ASM886v1 ensembl33:escherichia_coli_o157_h7_str_sakai/ASM886v1/Chromosome)
   }
 }
 ```
