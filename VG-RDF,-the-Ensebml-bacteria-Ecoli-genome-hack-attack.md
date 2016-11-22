@@ -195,3 +195,39 @@ WHERE {
   BIND(IRI(CONCAT(STR(?step),'#end')) as ?eiri)
 }
 ```
+
+The faster hack attack is to pipe the following in to a file
+
+```sparql
+PREFIX vg:<http://example.org/vg/>
+PREFIX faldo:<http://biohackathon.org/resource/faldo#>
+PREFIX rdf:<http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT
+  ?step ?rank ?len
+WHERE {
+  ?step vg:node/rdf:value ?value ; 
+        vg:path <http://example.org/vg//path/ASM886v1> ; 
+        vg:rank ?rank . 
+  BIND(STRLEN(?value) as ?len)
+} GROUP BY ?step ?rank ?len 
+  ORDER BY ?rank
+```
+
+Then do the same for http://example.org/vg//path/ASM1942v1.
+e.g. I piped them to /scratch/ecoli/ASM1942v1.steps and /scratch/ecoli/ASM886v1.steps
+
+Then with some bash magic
+```bash
+echo "PREFIX faldo:<http://biohackathon.org/resource/faldo#> \n" > ASM886v1.steps.ttl; 
+begin=0;
+IFS=' ';
+while read -ra i;
+do 
+  length=${i[2]};
+  step=${i[0]};
+  end=$((begin+length));
+  echo "<$step> faldo:begin <${step}_begin> , a faldo:Region . <${step}_begin> faldo:position $begin , a faldo:ExactPosition . <$step> faldo:end <${step}_end> . <${step}_end> faldo:position $end , a faldo:ExactPosition .";
+  begin=$end;
+done < /scratch/ecoli/ASM886v1.steps >> /scratch/ecoli/ASM886v1.steps.ttl
+```
+
