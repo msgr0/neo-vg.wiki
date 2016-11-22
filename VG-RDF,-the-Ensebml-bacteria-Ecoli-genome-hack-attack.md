@@ -59,6 +59,8 @@ done|sort -nu
 
 Now the trick is to use the linear chromosomal paths and use them to find which nodes belong to which Ensembl genes. We can either do this using SPARQL update or have a look at the align methods.
 
+#Preparing Ensembl and VG RDF
+
 We get the Ensembl RDF from
 ```bash
 ensembl33bac9="ftp://ftp.ensemblgenomes.org/pub/release-33/bacteria/rdf/bacteria_9_collection"
@@ -88,6 +90,7 @@ isql $port $user $pass \
 isql $port $user $pass \
     exec="rdf_loader_run(log_enable=>2);"
 ```
+#Checking the VG and Ensembl data 
 
 Sanity check the loaded VG data
 ```sparql
@@ -150,5 +153,45 @@ WHERE {
  ?e faldo:position ?ep ; faldo:reference ?chromo . 
  ?b faldo:position ?bp ; faldo:reference ?chromo . 
  <http://example.org/vg//path/ASM886v1> owl:sameAs ?chromo 
+}
+```
+
+#Matching a gene to a set of nodes.
+
+The first gene on the ecoli sakai genome is BAB33424, starting at 190 and ending at 273.
+We will be using it in our work.
+
+Lets first turn every step along a path into a region on the path. Mostly, so that we get linear integer begin and end values for each step.
+
+This is a super pain full query for the engine as is. Probably, faster to just script something, but I have other work to do so I will just have a look at it tomorrow.
+
+```sparql
+PREFIX vg:<http://example.org/vg/>
+PREFIX faldo:<http://biohackathon.org/resource/faldo#> 
+PREFIX rdf:<http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+CONSTRUCT { ?step a faldo:region . 
+           ?step faldo:begin ?biri . 
+           ?step faldo:end ?eiri .
+           ?eiri a faldo:ExactPosition .
+           ?biri a faldo:ExactPosition .
+           ?beri faldo:position ?begin .
+           ?eeri faldo:position ?end .
+}
+WHERE {
+ {
+    SELECT ?step (SUM(?bl) as ?begin) ((SUM(?bl)+?v) as ?end) {
+    ?stepBefore   vg:node/rdf:value ?valueBefore ;
+             vg:path  <http://example.org/vg//path/ASM886v1> ;
+             vg:rank ?rankBefore .
+    ?step   vg:node/rdf:value ?value ;
+           vg:path  <http://example.org/vg//path/ASM886v1> ;
+           vg:rank ?rank 
+    FILTER (?rankBefore < ?rank)
+    BIND(STRLEN(?valueBefore) as ?bl)
+    BIND(STRLEN(?value) as ?v)
+   }GROUP BY ?step ?v ORDER BY ?step
+ }
+  BIND(IRI(CONCAT(STR(?step),'#begin')) as ?biri)
+  BIND(IRI(CONCAT(STR(?step),'#end')) as ?eiri)
 }
 ```
