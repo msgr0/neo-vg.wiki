@@ -218,16 +218,19 @@ e.g. I piped them to /scratch/ecoli/ASM1942v1.steps and /scratch/ecoli/ASM886v1.
 
 Then with some bash magic
 ```bash
-echo "PREFIX faldo:<http://biohackathon.org/resource/faldo#> \n" > ASM886v1.steps.ttl; 
-begin=0;
-IFS=' ';
-while read -ra i;
-do 
-  length=${i[2]};
-  step=${i[0]};
-  end=$((begin+length));
-  echo "<$step> faldo:begin <${step}_begin> , a faldo:Region . <${step}_begin> faldo:position $begin , a faldo:ExactPosition . <$step> faldo:end <${step}_end> . <${step}_end> faldo:position $end , a faldo:ExactPosition .";
-  begin=$end;
-done < /scratch/ecoli/ASM886v1.steps >> /scratch/ecoli/ASM886v1.steps.ttl
+for path in ASM886v1 ASM1942v1 
+do
+  echo "PREFIX faldo:<http://biohackathon.org/resource/faldo#>" > $path.steps.ttl; 
+  begin=0;
+  IFS=' ';
+  while read -ra i;
+  do 
+    length=${i[2]};
+    step=${i[0]};
+    end=$((begin+length));
+    echo "<$step> faldo:begin <${step}_begin> , a faldo:Region . <${step}_begin> faldo:position $begin , a faldo:ExactPosition . <$step> faldo:end <${step}_end> . <${step}_end> faldo:position $end , a faldo:ExactPosition .";
+    begin=$end;
+  done < /scratch/ecoli/$path.steps >> /scratch/ecoli/$path.steps.ttl
+done
 ```
 
