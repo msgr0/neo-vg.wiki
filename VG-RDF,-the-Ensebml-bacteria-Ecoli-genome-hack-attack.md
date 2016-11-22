@@ -135,3 +135,20 @@ WHERE {
   }
 }
 ```
+
+Get the start and end positions of all protein coding genes on the Ecoli sakai chromosome that is a path in our VG graph.
+
+```sparql
+PREFIX owl:<http://www.w3.org/2002/07/owl#> 
+PREFIX faldo:<http://biohackathon.org/resource/faldo#> 
+SELECT 
+  ?s ?bp ?ep
+WHERE {
+ ?s a <http://purl.obolibrary.org/obo/SO_0001217>; 
+   faldo:location ?l . 
+ ?l faldo:end ?e ; faldo:begin ?b .
+ ?e faldo:position ?ep ; faldo:reference ?chromo . 
+ ?b faldo:position ?bp ; faldo:reference ?chromo . 
+ <http://example.org/vg//path/ASM886v1> owl:sameAs ?chromo 
+}
+```
