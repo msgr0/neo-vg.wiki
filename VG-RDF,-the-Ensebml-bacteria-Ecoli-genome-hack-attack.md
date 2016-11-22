@@ -6,9 +6,10 @@ Some of us would like to have an VG of the Ensembl E.coli bacterial genomes that
 mkdir ecoli
 cd ecoli
 #k12
-wget "ftp://ftp.ensemblgenomes.org/pub/bacteria/release-33/fasta/bacteria_9_collection/escherichia_coli_str_k_12_substr_dh10b/dna/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa.gz"
+ensemblbac33fasta="ftp://ftp.ensemblgenomes.org/pub/bacteria/release-33/fasta/bacteria_9_collection"
+wget "$ensemblbac33fasta/escherichia_coli_str_k_12_substr_dh10b/dna/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa.gz"
 #o157
-wget "ftp://ftp.ensemblgenomes.org/pub/bacteria/release-33/fasta/bacteria_9_collection/escherichia_coli_o157_h7_str_sakai/dna/Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa.gz"
+wget "$ensemblbac33fasta/escherichia_coli_o157_h7_str_sakai/dna/Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa.gz"
 
 #some downstream tools do not like gzipped files
 gunzip Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa.gz
@@ -23,7 +24,10 @@ e.g.
 
 
 ```bash
-vg construct --reference ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa -m 1000 > ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg
+vg construct \
+  --reference ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa \
+  -m 1000 \
+> ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg
 ```
 We are making a reference graph from the first E.coli genome and limit the node size to 1000.
 
@@ -39,7 +43,10 @@ vg index -x ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.xg \
 Then its time to align other ecoli genomes to the first one
 
 ```bash
-vg msga -g ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg -f ecoli/Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa > ecoli/k12_and_o157.vg
+vg msga \
+  -g ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg \
+  -f ecoli/Escherichia_coli_o157_h7_str_sakai.ASM886v1.dna.chromosome.Chromosome.fa \
+> ecoli/k12_and_o157.vg
 ```
 
 This gives you a vg file with two paths. Quick sanity check is to validate that we have nodes of varying length. e.g.
@@ -54,9 +61,9 @@ Now the trick is to use the linear chromosomal paths and use them to find which 
 
 We get the Ensembl RDF from
 ```bash
-ensembl33="ftp://ftp.ensemblgenomes.org/pub/release-33/bacteria/rdf"
-wget "$ensembl33/bacteria_9_collection/escherichia_coli_str_k_12_substr_dh10b/escherichia_coli_str_k_12_substr_dh10b.ttl.gz"
-wget "$ensembl33/bacteria_9_collection/escherichia_coli_o157_h7_str_sakai/escherichia_coli_o157_h7_str_sakai.ttl.gz"
+ensembl33bac9="ftp://ftp.ensemblgenomes.org/pub/release-33/bacteria/rdf/bacteria_9_collection"
+wget "$ensembl33bac9/escherichia_coli_str_k_12_substr_dh10b/escherichia_coli_str_k_12_substr_dh10b.ttl.gz"
+wget "$ensembl33bac9/escherichia_coli_o157_h7_str_sakai/escherichia_coli_o157_h7_str_sakai.ttl.gz"
 ```
 
 We turn the merged vg into rdf with `vg view`
@@ -72,10 +79,14 @@ xz -T 4 ./ecoli/k12_and_o157.ttl
 Assuming recent virtuoso set up loading assume data is in ${HOME}/ecoli it needs to be an absolute path.
 
 ```
-isql $port $user $pass exec="ld_dir('${HOME}/ecoli','k12_and_o157.ttl.xz', 'http://example.org/vg_ecoli')"
-isql $port $user $pass exec="ld_dir('${HOME}/ecoli','escherichia_coli_o157_h7_str_sakai.ttl.gz','http://example.org/ensembl_ecoli')"
-isql $port $user $pass exec="ld_dir('${HOME}/ecoli','escherichia_coli_str_k_12_substr_dh10b.ttl.gz','//example.org/ensembl_ecoli')"
-isql $port $user $pass exec="rdf_loader_run(log_enable=>2);"
+isql $port $user $pass \ 
+    exec="ld_dir('${HOME}/ecoli','k12_and_o157.ttl.xz', 'http://example.org/vg_ecoli')"
+isql $port $user $pass \
+    exec="ld_dir('${HOME}/ecoli','escherichia_coli_o157_h7_str_sakai.ttl.gz','http://example.org/ensembl_ecoli')"
+isql $port $user $pass \
+    exec="ld_dir('${HOME}/ecoli','escherichia_coli_str_k_12_substr_dh10b.ttl.gz','//example.org/ensembl_ecoli')"
+isql $port $user $pass \
+    exec="rdf_loader_run(log_enable=>2);"
 ```
 
 Sanity check the loaded VG data
@@ -89,13 +100,24 @@ WHERE {
   {?reverse a <http://example.org/vg/Reverse>}
 }
 ```
+
 ```sparql
-SELECT DISTINCT ?path  WHERE {?node <http://example.org/vg/path> ?path }"
+SELECT
+  DISTINCT ?path
+WHERE {
+  ?node <http://example.org/vg/path> ?path
+}
 ```
 
 linking up the `faldo:reference` set in Ensembl RDF and the `vg:path`
-```
-isql $port $user $pass  exec="sparql PREFIX vg:<http://example.org/vg/> PREFIX faldo:<http://biohackathon.org/resource/faldo#> SELECT DISTINCT ?path  WHERE {?node <http://example.org/vg/path>|faldo:reference ?path }"
+```sparql
+PREFIX vg:<http://example.org/vg/>
+PREFIX faldo:<http://biohackathon.org/resource/faldo#>
+SELECT 
+  DISTINCT ?path  
+WHERE {
+  ?node vg:path|faldo:reference ?path 
+}
 ```
 Gives the chromosomes, plasmids and paths as in the db.
 
