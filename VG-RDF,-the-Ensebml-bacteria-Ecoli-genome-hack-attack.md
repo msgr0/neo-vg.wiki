@@ -83,3 +83,9 @@ linking up the `faldo:reference` set in Ensembl RDF and the `vg:path`
 isql $port $user $pass  exec="sparql PREFIX vg:<http://example.org/vg/> PREFIX faldo:<http://biohackathon.org/resource/faldo#> SELECT DISTINCT ?path  WHERE {?node <http://example.org/vg/path>|faldo:reference ?path }"
 ```
 Gives the chromosomes, plasmids and paths as in the db.
+
+We are now going to insert new triples to state that the path in the vg graph are the same logical thing as the related linear references as known in the Ensembl RDF.
+
+```sparql
+INSERT {GRAPH<http://example.org/vg_ecoli_edits> {?path <http://www.w3.org/2002/07/owl#sameAs> ?chromosome }} WHERE { VALUES (?path ?chromosome) {  (<http://example.org/vg//path/ASM1942v1> <http://rdf.ebi.ac.uk/resource/ensembl/33/escherichia_coli_str_k_12_substr_dh10b/ASM1942v1/Chromosome>)  (<http://example.org/vg//path/ASM886v1> <http://rdf.ebi.ac.uk/resource/ensembl/33/escherichia_coli_o157_h7_str_sakai/ASM886v1/Chromosome>)}}
+```
