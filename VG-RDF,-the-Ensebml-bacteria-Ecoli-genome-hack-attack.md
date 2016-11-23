@@ -245,3 +245,26 @@ isql $port $user $pass \
     exec="rdf_loader_run(log_enable=>2);"
 ```
 
+Then we can start to find nodes that overlap with protein coding genes.
+
+```sparql
+PREFIX faldo:<http://biohackathon.org/resource/faldo#>
+PREFIX vg:<http://example.org/vg/>
+PREFIX ensembl:<http://rdf.ebi.ac.uk/resource/ensembl/>
+SELECT 
+  ?geneBegin ?geneEnd ?stepBegin ?stepEnd 
+WHERE {
+  ensembl:BAB33424 faldo:location ?genelocation . 
+  ?genelocation faldo:reference ?chromo ; 
+    faldo:begin/faldo:position ?geneBegin ; 
+    faldo:end/faldo:position ?geneEnd . 
+  ?path owl:sameAs ?chromo . 
+  ?step vg:path ?path . 
+  ?step faldo:begin/faldo:position ?stepBegin ; 
+    faldo:end/faldo:position ?stepEnd. 
+  FILTER(
+    (?geneBegin <= ?stepBegin && ?geneEnd >= ?stepEnd) || 
+    (?geneBegin >= ?stepBegin && ?geneBegin <= ?stepEnd) || 
+    (?geneEnd >= ?stepBegin && ?geneEnd <= ?stepEnd))
+}
+```
