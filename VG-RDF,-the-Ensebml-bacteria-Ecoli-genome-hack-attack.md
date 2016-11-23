@@ -80,13 +80,13 @@ xz -T 4 ./ecoli/k12_and_o157.ttl
 
 Assuming recent virtuoso set up loading assume data is in ${HOME}/ecoli it needs to be an absolute path.
 
-```
+```bash
 isql $port $user $pass \ 
     exec="ld_dir('${HOME}/ecoli','k12_and_o157.ttl.xz', 'http://example.org/vg_ecoli')"
 isql $port $user $pass \
     exec="ld_dir('${HOME}/ecoli','escherichia_coli_o157_h7_str_sakai.ttl.gz','http://example.org/ensembl_ecoli')"
 isql $port $user $pass \
-    exec="ld_dir('${HOME}/ecoli','escherichia_coli_str_k_12_substr_dh10b.ttl.gz','//example.org/ensembl_ecoli')"
+    exec="ld_dir('${HOME}/ecoli','escherichia_coli_str_k_12_substr_dh10b.ttl.gz','http://example.org/ensembl_ecoli')"
 isql $port $user $pass \
     exec="rdf_loader_run(log_enable=>2);"
 ```
@@ -214,13 +214,13 @@ WHERE {
 ```
 
 Then do the same for http://example.org/vg//path/ASM1942v1.
-e.g. I piped them to /scratch/ecoli/ASM1942v1.steps and /scratch/ecoli/ASM886v1.steps
+e.g. I piped them to ${HOME}/ecoli/ASM1942v1.steps and ${HOME}/ecoli/ASM886v1.steps
 
 Then with some bash magic
 ```bash
 for path in ASM886v1 ASM1942v1 
 do
-  echo "PREFIX faldo:<http://biohackathon.org/resource/faldo#>" > $path.steps.ttl; 
+  echo "PREFIX faldo:<http://biohackathon.org/resource/faldo#> ." > $path.steps.ttl; 
   begin=0;
   IFS=' ';
   while read -ra i;
@@ -228,9 +228,20 @@ do
     length=${i[2]};
     step=${i[0]};
     end=$((begin+length));
-    echo "<$step> faldo:begin <${step}_begin> , a faldo:Region . <${step}_begin> faldo:position $begin , a faldo:ExactPosition . <$step> faldo:end <${step}_end> . <${step}_end> faldo:position $end , a faldo:ExactPosition .";
+    echo "<$step> faldo:begin <${step}_begin> ; a faldo:Region . <${step}_begin> faldo:position $begin ; a faldo:ExactPosition . <$step> faldo:end <${step}_end> . <${step}_end> faldo:position $end ; a faldo:ExactPosition .";
     begin=$end;
-  done < /scratch/ecoli/$path.steps >> /scratch/ecoli/$path.steps.ttl
+  done < ${HOME}/ecoli/$path.steps >> ${HOME}/ecoli/$path.steps.ttl
 done
+```
+
+Load these into your virtuoso as well
+
+```bash
+isql $port $user $pass \
+    exec="ld_dir('${HOME}/ecoli','ASM886v1.ttl','//example.org/ensembl_ecoli')"
+isql $port $user $pass \
+    exec="ld_dir('${HOME}/ecoli','ASM1942v1.ttl','//example.org/ensembl_ecoli')"
+isql $port $user $pass \
+    exec="rdf_loader_run(log_enable=>2);"
 ```
 
