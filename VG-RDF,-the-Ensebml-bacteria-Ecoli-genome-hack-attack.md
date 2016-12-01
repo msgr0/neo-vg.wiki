@@ -128,15 +128,13 @@ We are now going to insert new triples to state that the path in the vg graph ar
 
 ```sparql
 PREFIX path:<http://example.org/vg//path/>
-PREFIX ensembl33:<http://rdf.ebi.ac.uk/resource/ensembl/33/>
 INSERT {
-  GRAPH<http://example.org/vg_ecoli_edits> {?path <http://www.w3.org/2002/07/owl#sameAs> ?chromosome }} 
-WHERE { 
-  VALUES (?path ?chromosome) {  
-    (path:ASM1942v1 ensembl33:escherichia_coli_str_k_12_substr_dh10b/ASM1942v1/Chromosome)
-    (path:ASM886v1 ensembl33:escherichia_coli_o157_h7_str_sakai/ASM886v1/Chromosome)
+  GRAPH<http://example.org/vg_ecoli_edits> 
+  {
+    path:ASM1942v1 <http://www.w3.org/2002/07/owl#sameAs>  <http://rdf.ebi.ac.uk/resource/ensembl/33/escherichia_coli_str_k_12_substr_dh10b/ASM1942v1/Chromosome> .
+    path:ASM886v1 <http://www.w3.org/2002/07/owl#sameAs>  <http://rdf.ebi.ac.uk/resource/ensembl/33/escherichia_coli_o157_h7_str_sakai/ASM886v1/Chromosome>
   }
-}
+} 
 ```
 
 Get the start and end positions of all protein coding genes on the Ecoli sakai chromosome that is a path in our VG graph.
@@ -248,23 +246,53 @@ isql $port $user $pass \
 Then we can start to find nodes that overlap with protein coding genes.
 
 ```sparql
-PREFIX faldo:<http://biohackathon.org/resource/faldo#>
-PREFIX vg:<http://example.org/vg/>
-PREFIX ensembl:<http://rdf.ebi.ac.uk/resource/ensembl/>
-SELECT 
-  ?geneBegin ?geneEnd ?stepBegin ?stepEnd 
-WHERE {
-  ensembl:BAB33424 faldo:location ?genelocation . 
-  ?genelocation faldo:reference ?chromo ; 
-    faldo:begin/faldo:position ?geneBegin ; 
-    faldo:end/faldo:position ?geneEnd . 
-  ?path owl:sameAs ?chromo . 
-  ?step vg:path ?path . 
-  ?step faldo:begin/faldo:position ?stepBegin ; 
-    faldo:end/faldo:position ?stepEnd. 
-  FILTER(
-    (?geneBegin <= ?stepBegin && ?geneEnd >= ?stepEnd) || 
-    (?geneBegin >= ?stepBegin && ?geneBegin <= ?stepEnd) || 
-    (?geneEnd >= ?stepBegin && ?geneEnd <= ?stepEnd))
-}
+PREFIX  vg:   <http://example.org/vg/>
+PREFIX  ensembl: <http://rdf.ebi.ac.uk/resource/ensembl/>
+PREFIX  owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX  faldo: <http://biohackathon.org/resource/faldo#>
+
+SELECT  (substr(str(?gene), 39) AS ?geneId) ?geneBegin ?geneEnd ?stepBegin ?stepEnd
+WHERE
+  { ?gene     a                     <http://purl.obolibrary.org/obo/SO_0001217> ;
+              faldo:location        ?genelocation .
+    ?genelocation
+              faldo:reference       ?chromo .
+    ?genelocation faldo:begin/faldo:position ?geneBegin .
+    ?genelocation faldo:end/faldo:position ?geneEnd .
+    ?path  owl:sameAs  ?chromo .
+    ?step  vg:path     ?path .
+    ?step faldo:begin/faldo:position ?stepBegin .
+    ?step faldo:end/faldo:position ?stepEnd
+    FILTER ( ( ( ( ?geneBegin <= ?stepBegin ) && ( ?geneEnd >= ?stepEnd ) ) || 
+                ( ( ?geneBegin >= ?stepBegin ) && ( ?geneBegin <= ?stepEnd ) ) ) || 
+              ( ( ?geneEnd >= ?stepBegin ) && ( ?geneEnd <= ?stepEnd ) ) )
+  }
+ORDER BY ?gene ?stepBegin
+```
+
+Then we can start to find genes which are in O157, but have not a single node that is in O157
+
+
+```sparql
+PREFIX  vg:   <http://example.org/vg/>
+PREFIX  ensembl: <http://rdf.ebi.ac.uk/resource/ensembl/>
+PREFIX  owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX  faldo: <http://biohackathon.org/resource/faldo#>
+
+SELECT  (substr(str(?gene), 39) AS ?geneId)
+WHERE
+  { 
+    BIND (<http://rdf.ebi.ac.uk/resource/ensembl/33/escherichia_coli_o157_h7_str_sakai/ASM886v1/Chromosome> AS ?chromo)
+    ?gene     a                     <http://purl.obolibrary.org/obo/SO_0001217> ;
+              faldo:location        ?genelocation .
+    ?genelocation
+              faldo:reference       ?chromo .
+    ?genelocation faldo:begin/faldo:position ?geneBegin .
+    ?genelocation faldo:end/faldo:position ?geneEnd .
+    ?path  owl:sameAs  ?chromo .
+    ?step  vg:path     ?path .
+    ?step  vg:node ?node .
+    FILTER (NOT EXISTS{?step2 vg:node ?node . ?step2 vg:path/owl:sameAs <http://rdf.ebi.ac.uk/resource/ensembl/33/escherichia_coli_str_k_12_substr_dh10b/ASM1942v1/Chromosome> } 
+  }
+ORDER BY ?gene
 ```
