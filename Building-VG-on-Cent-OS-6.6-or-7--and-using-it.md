@@ -1,3 +1,21 @@
+#  Cent-OS 7 
+
+Main task is to get an uptodate gcc on your platform.
+You can ask a sys admin to do so but building gcc is not to bad
+
+Once you have the new gcc just have it in your path before the existing one.
+e.g. I have gcc 5.3.0 build and installed into /scratch/gcc
+so my path 
+is 
+```export PATH="/scratch/gcc/bin:$PATH"```
+
+Then you need to make sure VG uses the right glibc/libstc++.so
+
+```export LD_PRELOAD="/scratch/gcc/lib64/libstdc++.so"```
+
+
+# Cent-OS 6.6
+
 Warning: this is a major hackatack, using this in production ends badly and quickly...
 
 Cent-OS 6.6 is an old piece of code, but it is what is installed on many a cluster. The first problem is the VG does not compile with the ancient GCC version installed on it.
