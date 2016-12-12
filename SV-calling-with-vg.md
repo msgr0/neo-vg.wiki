@@ -15,6 +15,7 @@ SVAHA is a method for constructing SV graphs (including SNPs) in the GFA format.
 **NB:** If you want to use a svaha graph in vg, you'll need to include the `-m 128` flag in your construction to limit node size to 128 (or at least <1024) base pairs. 
 
 ## Map against the graph + tips and tricks
+  1. There are tradeoffs when choosing a correct node size (in bp). Larger nodes require less memory but tend to impair mapping performance, and there is a hard limit below 1024 bp. Smaller nodes take significantly more memory. We suggest a node size of 64 or 128 basepairs to balance these concerns.
 
 ## Call / Type variants
 You can try running vg genotype or vg call on either of these graphs, though for now we expect only the graph constructed with vg will return variants.
