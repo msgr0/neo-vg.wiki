@@ -91,7 +91,7 @@ samtools sort -@ 16 -n aln.cram -o x \
     | samtools view -CT ~/graphs/hs37d5.fa - >aln.rnsrt.cram
 # convert the alignments to interleaved fastq and map
 samtools bam2fq aln.rnsrt.cram \
-    | vg map -if - -x wg.xg -g wg.gcsa -GX 0.9 -m 10 -c 5 -t 32 >aln.gam
+    | vg map -if - -x wg.xg -g wg.gcsa -t 32 >aln.gam
 ```
 
 ## Errata
