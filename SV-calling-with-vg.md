@@ -1,3 +1,26 @@
-Yikes! I'm supposed to be finishing this up for my PhD, but it turns out it's quite difficult! Keep checking back often for updates - more coming very soon.
+## Background
+Structural variants are large-scale changes (commonly defined as >50bp) changes in the genomic sequence. 
 
-However, you could make some SV graphs from a VCF and FASTA using [lasso](https://github.com/edawson/lasso.git) while you're waiting.
+## Construct an SV graph
+VG and [svaha](https://github.com/edawson/lasso.git) can both create variation graphs containing structural variants, but are currently restricted to the SVTYPES {INS, INV, DEL}. Graphs can be construct with vg construct:  
+
+          vg construct -f -S -a -r ref.fasta -v vars.vcf.gz > graph.vg
+
+This method requires a fasta and a bgziped + tabixed VCF file.
+
+SVAHA is a method for constructing SV graphs (including SNPs) in the GFA format. It takes as its arguments a plain-text VCF and a fasta file:  
+
+          svaha -r ref.fa -v vars.vcf > graph.vg
+
+**NB:** If you want to use a svaha graph in vg, you'll need to include the `-m 128` flag in your construction to limit node size to 128 (or at least <1024) base pairs. 
+
+## Map against the graph + tips and tricks
+
+## Call / Type variants
+You can try running vg genotype or vg call on either of these graphs, though for now we expect only the graph constructed with vg will return variants.
+
+If you used `vg construct`, you can also try a (very experimental) variant typing feature that returns a list of reads supporting a given variant stored in an alt path:  
+
+          vg srpe -A alns.gam alns.gam.index/ graph.vg
+
+This will return the names of reads supporting each variant in the graph. In the future, it will return VCF output.
