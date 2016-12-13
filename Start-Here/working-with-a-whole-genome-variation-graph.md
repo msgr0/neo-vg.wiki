@@ -65,7 +65,7 @@ do
     vg mod -t 32 -pl 16 -S -t 16 -e 4 $chr.vg >$chr.prune.vg
     vg mod -t 32 -N $chr.vg >$chr.ref.vg
     cat $chr.ref.vg $chr.prune.vg | vg view -v - 2>$chr.merge.err >$chr.smooth.vg
-    vg kmers -gBk 16 $chr.smooth.vg >$chr.graph
+    vg kmers -gBk 16 -H 1000000000 -T 1000000001 $chr.smooth.vg >$chr.graph
 done
 ```
 
