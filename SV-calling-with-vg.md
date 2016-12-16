@@ -6,7 +6,7 @@ VG and [svaha](https://github.com/edawson/lasso.git) can both create variation g
 
           vg construct -f -S -a -r ref.fasta -v vars.vcf.gz > graph.vg
 
-This method requires a fasta and a bgziped + tabixed VCF file.
+This method requires a fasta and a bgziped + tabixed VCF file. ** We recommend you use vg construct currently for structural variation calling.** 
 
 SVAHA is a method for constructing SV graphs (including SNPs) in the GFA format. It takes as its arguments a plain-text VCF and a fasta file:  
 
@@ -15,13 +15,15 @@ SVAHA is a method for constructing SV graphs (including SNPs) in the GFA format.
 **NB:** If you want to use a svaha graph in vg, you'll need to include the `-m 128` flag in your construction to limit node size to 128 (or at least <1024) base pairs. 
 
 ## Map against the graph + tips and tricks
-  1. There are tradeoffs when choosing a correct node size (in bp). Larger nodes require less memory but tend to impair mapping performance, and there is a hard limit below 1024 bp. Smaller nodes take significantly more memory. We suggest a node size of 64 or 128 basepairs to balance these concerns.
+  1. There are tradeoffs when choosing a correct node size (in bp). Larger nodes require less memory but tend to impair mapping performance, and there is a hard limit below 1024 bp. Smaller nodes take significantly more memory. We suggest a node size of 32 to 128 basepairs to balance these concerns.
 
 ## Call / Type variants
-You can try running vg genotype or vg call on either of these graphs, though for now we expect only the graph constructed with vg will return variants.
+You can try running vg genotype or vg call on either of these graphs, though for now we expect only the graph constructed with vg will return variants. VG genotype will produce SV calls if variants are labeled as alt_paths in the graph with the `-a` flag passed to construct.
+
+          vg genotype -C -v graph.vg alns.gam.index > calls.vcf
 
 If you used `vg construct`, you can also try a (very experimental) variant typing feature that returns a list of reads supporting a given variant stored in an alt path:  
 
-          vg srpe -A alns.gam alns.gam.index/ graph.vg
+          vg srpe -R alns.gam alns.gam.index/ graph.vg
 
-This will return the names of reads supporting each variant in the graph. In the future, it will return VCF output.
+This will return the number of reads supporting each variant in the graph (very quickly). In the future, it will return VCF output.
