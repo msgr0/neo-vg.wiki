@@ -6,7 +6,7 @@ VG and [svaha](https://github.com/edawson/lasso.git) can both create variation g
 
           vg construct -f -S -a -r ref.fasta -v vars.vcf.gz > graph.vg
 
-This method requires a fasta and a bgziped + tabixed VCF file. ** We recommend you use vg construct currently for structural variation calling.** 
+This method requires a fasta and a bgziped + tabixed VCF file. **We recommend you use vg construct currently for structural variation calling.** 
 
 SVAHA is a method for constructing SV graphs (including SNPs) in the GFA format. It takes as its arguments a plain-text VCF and a fasta file:  
 
