@@ -74,10 +74,10 @@ Although it masks regions of the graph, the complexity reduction does not destro
 We use `vg index` on the resulting deBruijn graph files to generate the GCSA2 index.
 
 ```bash
-vg index -g wg.gcsa -Z 1500 -X 2 $(for i in $(seq 22; echo X; echo Y); do echo -n " -i $i".graph; done)
+vg index -g wg.gcsa -Z 3000 -X 3 $(for i in $(seq 22; echo X; echo Y); do echo -n " -i $i".graph; done)
 ```
 
-This takes about 32 hours on a 32 core system. The resulting GCSA2 index will be named `wg.gcsa` and the LCP array stored as `wg.gcsa.lcp`. In this case we've done 2 rounds of prefix doubling (16 to 32, and 32 to 64), so the index will allow queries of up to length 64. We need many terabytes of I/O to build the index, but only around 100G of RAM at peak. The GCSA is 26G and the LCP array 8.3G.
+This takes about 32 hours on a 32 core system. The resulting GCSA2 index will be named `wg.gcsa` and the LCP array stored as `wg.gcsa.lcp`. In this case we've done 3 rounds of prefix doubling (16 to 32, 32 to 64, and 64 to 128), so the index will allow queries of up to length 128. We need many terabytes of I/O to build the index, but only around 100G of RAM at peak.
 
 ## Alignment
 
