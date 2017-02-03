@@ -37,7 +37,7 @@ This will create an index (which looks like a directory) called mapped.gam.index
 
 You can quickly type variants in the graph using your input VCF. This process won't call any novel variants, but it should be fast and fool-proof, whereas genotype is still a bit unstable given specific inputs.
         
-       vg srpe -S vars.vcf -R ref.fa -I insertion_seqs.fa mapped.gam mapped.gam.index/ graph.vg
+       vg srpe -S vars.vcf -r ref.fa -I insertion_seqs.fa mapped.gam mapped.gam.index/ graph.vg
 
 You can try running vg genotype or vg call on either of these graphs, though for now we expect only the graph constructed with vg will return variants. VG genotype will produce SV calls if variants are labeled as alt_paths in the graph with the `-a` flag passed to construct.
 
