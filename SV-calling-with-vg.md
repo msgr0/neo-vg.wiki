@@ -1,5 +1,5 @@
 ## Background
-Structural variants are large-scale changes (commonly defined as >50bp) changes in the genomic sequence. 
+Structural variants are large-scale changes (commonly defined as >50bp) changes in the genomic sequence.
 
 ## Construct an SV graph
 VG and [svaha](https://github.com/edawson/lasso.git) can both create variation graphs containing structural variants, but are currently restricted to the SVTYPES {INS, INV, DEL}. Graphs can be construct with vg construct:  
@@ -18,6 +18,10 @@ SVAHA is a method for constructing SV graphs (including SNPs) in the GFA format.
   1. There are tradeoffs when choosing a correct node size (in bp). Larger nodes require less memory but tend to impair mapping performance, and there is a hard limit below 1024 bp. Smaller nodes take significantly more memory. We suggest a node size of 32 to 128 basepairs to balance these concerns.
 
 ## Call / Type variants
+
+You can quickly type variants in the graph using you're input VCF. This process won't call any novel variants, but it should be fast and fool-proof, whereas genotype is still a bit unstable given specific inputs.
+
+
 You can try running vg genotype or vg call on either of these graphs, though for now we expect only the graph constructed with vg will return variants. VG genotype will produce SV calls if variants are labeled as alt_paths in the graph with the `-a` flag passed to construct.
 
           vg genotype -C -v graph.vg alns.gam.index > calls.vcf
