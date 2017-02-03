@@ -17,10 +17,18 @@ SVAHA is a method for constructing SV graphs (including SNPs) in the GFA format.
 ## Map against the graph + tips and tricks
   1. There are tradeoffs when choosing a correct node size (in bp). Larger nodes require less memory but tend to impair mapping performance, and there is a hard limit below 1024 bp. Smaller nodes take significantly more memory. We suggest a node size of 32 to 128 basepairs to balance these concerns.
 
+## Generate read indices
+You'll need a RocksDB GAM index to determine to which nodes in the graph a read maps. The command you'll need to run to generate this is:
+
+       vg index -d mapped.gam.index -N mapped.gam
+
+This will create an index (which looks like a directory) called mapped.gam.index.
+
 ## Call / Type variants
 
-You can quickly type variants in the graph using you're input VCF. This process won't call any novel variants, but it should be fast and fool-proof, whereas genotype is still a bit unstable given specific inputs.
-
+You can quickly type variants in the graph using your input VCF. This process won't call any novel variants, but it should be fast and fool-proof, whereas genotype is still a bit unstable given specific inputs.
+        
+       vg srpe -S vars.vcf -R ref.fa -I insertion_seqs.fa mapped.gam mapped.gam.index/ graph.vg
 
 You can try running vg genotype or vg call on either of these graphs, though for now we expect only the graph constructed with vg will return variants. VG genotype will produce SV calls if variants are labeled as alt_paths in the graph with the `-a` flag passed to construct.
 
