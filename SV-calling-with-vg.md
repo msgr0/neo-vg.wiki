@@ -15,7 +15,16 @@ SVAHA is a method for constructing SV graphs (including SNPs) in the GFA format.
 **NB:** If you want to use a svaha graph in vg, you'll need to include the `-m 128` flag in your construction to limit node size to 128 (or at least <1024) base pairs. 
 
 ## Map against the graph + tips and tricks
-  1. There are tradeoffs when choosing a correct node size (in bp). Larger nodes require less memory but tend to impair mapping performance, and there is a hard limit below 1024 bp. Smaller nodes take significantly more memory. We suggest a node size of 32 to 128 basepairs to balance these concerns.
+ NB: There are tradeoffs when choosing a correct node size (in bp). Larger nodes require less memory but tend to impair mapping performance, and there is a hard limit below 1024 bp. Smaller nodes take significantly more memory. We suggest a node size of 32 to 128 basepairs to balance these concerns.
+
+Anyway, we'll need an xg index and a gcsa index to map reads to our graph:  
+
+        vg index -x graph.xg -g graph.gcsa -k 11 graph.vg
+
+NB: This will only work on small genomes. I'll move the workflow for large genomes here, but for now it's available in the Whole Genome wiki page.
+Once that's done, we'll need to map our reads.  
+
+       vg map -x graph.xg -g graph.gcsa -f reads.fq > mapped.gam
 
 ## Generate read indices
 You'll need a RocksDB GAM index to determine to which nodes in the graph a read maps. The command you'll need to run to generate this is:
