@@ -4,9 +4,11 @@ Structural variants are large-scale changes (commonly defined as >50bp) changes 
 ## Construct an SV graph
 VG and [svaha](https://github.com/edawson/lasso.git) can both create variation graphs containing structural variants, but are currently restricted to the SVTYPES {INS, INV, DEL}. Graphs can be construct with vg construct:  
 
-          vg construct -f -S -a -r ref.fasta -v vars.vcf.gz > graph.vg
+          vg construct -f -S -I insertions.fa -a -r ref.fasta -v vars.vcf.gz > graph.vg
 
-This method requires a fasta and a bgziped + tabixed VCF file. **We recommend you use vg construct currently for structural variation calling.** 
+This method requires a fasta and a bgziped + tabixed VCF file. `insertions.fa` is a FASTA file containing the sequences of insertions from the VCF (i.e. the allele fields in the VCF match the FASTA identifiers of the relevant sequence).
+
+ **We recommend you use vg construct currently for structural variation calling.** 
 
 SVAHA is a method for constructing SV graphs (including SNPs) in the GFA format. It takes as its arguments a plain-text VCF and a fasta file:  
 
@@ -38,6 +40,7 @@ This will create an index (which looks like a directory) called mapped.gam.index
 You can quickly type variants in the graph using your input VCF. This process won't call any novel variants, but it should be fast and fool-proof, whereas genotype is still a bit unstable given specific inputs.
         
        vg srpe -S vars.vcf -r ref.fa -I insertion_seqs.fa mapped.gam mapped.gam.index/ graph.vg
+
 
 You can try running vg genotype or vg call on either of these graphs, though for now we expect only the graph constructed with vg will return variants. VG genotype will produce SV calls if variants are labeled as alt_paths in the graph with the `-a` flag passed to construct.
 
