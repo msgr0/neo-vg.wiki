@@ -8,6 +8,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 
 ## First things first
 * [[building vg (or not building vg)]]  
+* [[Building-VG on Cent OS 6.6 or 7  and using it]]
 
 ## VG Tools
 * [[visualization]]
