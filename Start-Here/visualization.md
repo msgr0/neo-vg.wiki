@@ -103,10 +103,10 @@ Given the importance of alignments in sequence analysis, it should be easy to vi
 If you have your alignments in GAM (graph alignment / map) format, you can visualize them against a graph using another extension to `vg view -d`:
 
 ```
-vg construct -v tiny/tiny.vcf.gz -r tiny/tiny.fa >t.vg
+vg construct -v tiny.vcf.gz -r tiny.fa >t.vg
 vg index -x t.xg -g t.gcsa -k 11 t.vg         
-vg sim -l 20 -n 10 -e 0.05 -i 0.02 t.vg  >t.reads
-vg map -r t.reads -x t.xg -g t.gcsa -k 22 >t.gam
+vg sim -l 20 -n 10 -e 0.05 -i 0.02 -x t.xg t.vg  >t.reads
+vg map -T t.reads -x t.xg -g t.gcsa >t.gam
 vg view -d t.vg -A t.gam | dot -Tsvg -o aln.svg
 ```
 
