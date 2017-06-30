@@ -6,7 +6,7 @@ It is useful to think of `vg` as a toolbox for manipulating the internal variati
             vg index -x graph.xg -g graph.gcsa -k 11 graph.vg          # Index
             vg map -f reads.fq -g graph.gcsa -x reads.xg > mapped.gam  # Map
             vg index -d mapped.gam.index -N mapped.gam                                     # Index (but a different kind)
-            vg genotype graph.vg mapped.gam.index > calls.vg           # Genotype (a type of call operation)
+            vg genotype graph.vg mapped.gam.index > calls.vcf           # Genotype (a type of call operation)
 
 Let's walk through a basic `vg` pipeline like the one above step-by-step to help illustrate what all it can do.
 
