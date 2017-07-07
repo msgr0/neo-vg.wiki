@@ -31,7 +31,7 @@
             ## First we need to index our new GAM file.
             ## This will make what looks like a directory,
             ## named <my_gam>.index/
-            ./bin/vg index -N pe_reads.gam
+            ./bin/vg index -d pe_reads.gam.index -N pe_reads.gam
 
             ## Now we can genotype our reads. Use -v to get VCF output
             ./bin/vg genotype -v graph.vg pe_reads.gam.index/ > calls.vcf
