@@ -64,10 +64,12 @@ for $chr in $(seq 1 22; echo X; echo Y);
 do
     vg mod -t 32 -pl 16 -S -t 16 -e 4 $chr.vg >$chr.prune.vg
     vg mod -t 32 -N $chr.vg >$chr.ref.vg
-    cat $chr.ref.vg $chr.prune.vg | vg view -v - 2>$chr.merge.err >$chr.smooth.vg
+    cat $chr.ref.vg $chr.prune.vg | vg view -v -D - 2>$chr.merge.err >$chr.smooth.vg
     vg kmers -gBk 16 -H 1000000000 -T 1000000001 $chr.smooth.vg >$chr.graph
 done
 ```
+
+(Note that for vg 1.5.0 or earlier, you will need to omit the `-D` option from the `vg view` command.)
 
 Although it masks regions of the graph, the complexity reduction does not destroy the id space. As such we can use the new graph to build an index for the whole genome graph.
 
