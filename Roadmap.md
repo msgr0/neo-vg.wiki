@@ -7,7 +7,7 @@ This release will include an improved `vg genotype` and `vg mpmap`, as well as f
 
 - Alignment
     - [ ] Integration of GBWT haplotype information into aligment scoring
-    - Improved `vg mpmap`.
+    - [ ] Improved `vg mpmap`.
 - Variant Calling
     - [ ] Improved `vg call`.
     - [ ] Genotyper 2.0
