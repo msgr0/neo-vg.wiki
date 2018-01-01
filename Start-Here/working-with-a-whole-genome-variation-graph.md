@@ -60,7 +60,7 @@ It should take about an hour and a half. The resulting index is 30G, and takes u
 The GCSA index requires several steps. First, we mask out high-complexity regions from the graph using `vg mod -p`, and then strip short subgraphs that might result with `vg mod -S`. We then overlay this lowered complexity graph with the graph for the reference sequence only, and use this reduced complexity graph to generate kmers from the graph in a format suitable for the gcsa2 `build_gcsa` command.
 
 ```bash
-for $chr in $(seq 1 22; echo X; echo Y);
+for chr in $(seq 1 22; echo X; echo Y);
 do
     vg mod -t 32 -pl 16 -S -t 16 -e 4 $chr.vg >$chr.prune.vg
     vg mod -t 32 -N $chr.vg >$chr.ref.vg
