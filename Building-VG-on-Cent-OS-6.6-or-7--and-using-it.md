@@ -32,7 +32,7 @@ We need librdf version 2 but that is not available on cent-os 6.6. So build one 
 
 ## Things from yum
 
-yum install ncurses-devel zlib-devel 
+yum install ncurses-devel zlib-devel libbsd libbsd-devel samtools jq
 
 # Compiling VG
 
@@ -50,4 +50,17 @@ XG now depends on DYNAMIC make sure you get it. Also do not build it static. You
 ```
 
 Cry for all the failing tests...
+
+## Getting rs
+
+rs is a command that is apt-get able on ubuntu/debian but seems to miss a package on fedora/cent-os.
+
+You can get the source at
+https://www.mirbsd.org/MirOS/dist/mir/rs/
+and compile it with
+```bash
+cd rs
+gcc -lbsd -Wall -Wextra -Wformat -DUSE_LIBBSD rs.c 
+```
+Then your tests should passs
 
