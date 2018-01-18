@@ -55,13 +55,6 @@ The GAM index allows us to find which alignments in our GAM map to specific node
                vg index -d mapped.gam.index -N reads.gam
 This will produce an index call `reads.gam.index`, which shows up on your file system as a directory.
 
-### The old `vg` disk-backed index
-Originally, vg used a RocksDB index to do what the xg and GCSA2 indices do. You could make one like this:
-
-              vg index graph.vg
-
-We don't use this anymore because it's slow and we have the high-performance xg/GCSA2 combo, but it still exists, and it still pops up in some places.
-
 ## Mapping reads
 Okay, we've now created a graph and generated our indices for mapping reads, so let's map some. There are a few ways to map reads, so we'll briefly review those before jumping in to recommended usage.
 
