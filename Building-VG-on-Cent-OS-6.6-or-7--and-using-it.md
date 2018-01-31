@@ -32,7 +32,7 @@ We need librdf version 2 but that is not available on cent-os 6.6. So build one 
 
 ## Things from yum
 
-yum install ncurses-devel zlib-devel libbsd libbsd-devel samtools jq
+yum install ncurses-devel zlib-devel libbsd libbsd-devel samtools jq bzip2-devel
 
 # Compiling VG
 
