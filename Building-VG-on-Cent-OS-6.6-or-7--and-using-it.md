@@ -55,7 +55,8 @@ Now, obtain the repo and its submodules:
 ```git clone --recursive https://github.com/vgteam/vg.git```
 Then build with ```. ./source_me.sh && make static```, and run with ```./bin/vg```.
 
-````
+
+
 # Cent-OS 6.6
 
 Warning: this is a major hackatack, using this in production ends badly and quickly...
