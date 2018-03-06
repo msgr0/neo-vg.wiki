@@ -15,6 +15,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[working with a whole genome variation graph]]
 * [[Basic Operations]]
 * [[File Formats]]
+* [[Index Construction]]
 * [[construction]]
 * [[alignment]]
 * [[SNP/INDEL calling with genotype]]
