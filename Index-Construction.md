@@ -5,7 +5,7 @@ This page will ultimately discuss the various indexes and their construction.
 ## Index types
 
 * XG is a space-efficient representation of the graph. It is used in operations that do not make changes to the graph.
-* GBWT is a haplotype index. It can store a large number of similar threads (paths over node identifiers; not paths over node sequences) space-efficiently.
+* GBWT is a haplotype index. It can store a large number of similar threads (paths over node identifiers; not paths over sequences) space-efficiently.
 * GCSA2 (or simply GCSA) is a kmer index used for e.g. read mapping.
 
 ## Files and filenames
