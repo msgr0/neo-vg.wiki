@@ -45,3 +45,36 @@ Temporary files use the following naming schemes:
 * `gcsa_<hostname>_<pid>_<counter>`: Temporary graph files used in GCSA construction.
 
 When VG exits or fails in a controlled way, the temporary files are deleted. If VG crashes or is interrupted, some of the temporary files may remain.
+
+# Indexing a small graph
+
+If the graph is small, it should be stored in a single `.vg` file.
+
+## Simple graph
+
+No need to prune.
+
+## Complex graph
+
+### Without a reference
+
+### With a reference
+
+### With haplotypes
+
+# Indexing a large graph
+
+Large graphs should be stored in multiple `.vg` files, e.g. in one file per chromosome. This saves memory, and many operations can also be parallelized to save time.
+
+## Simple graph
+
+No need to prune.
+
+## Complex graph
+
+### Without a reference
+
+### With a reference
+
+### With haplotypes
+
