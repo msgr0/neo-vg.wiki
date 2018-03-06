@@ -26,6 +26,7 @@ These files are used internally in various workflows. They can be safely deleted
 
 * Node mappings: Created by `vg ids`, updated by `vg prune -u`, used in GCSA construction. When `vg prune -u` simplifies the graph, it creates duplicates of original nodes. The node mapping is used to create a GCSA index that maps kmers to the original nodes.
 * Thread databases: Created by GBWT construction, used in XG construction. The database contains information on the haplotypes in the GBWT index. It is stored in the XG index.
+* Kmer files: Created by `vg kmers` or as temporary files in GCSA construction (see below). In the former case, the typical extension is `.graph`.
 
 ### Temporary files
 
