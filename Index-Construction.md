@@ -8,6 +8,12 @@ This page will ultimately discuss the various indexes and their construction.
 * GBWT is a haplotype index. It can store a large number of similar threads (paths over node identifiers; not paths over sequences) space-efficiently.
 * GCSA2 (or simply GCSA) is a kmer index used for e.g. read mapping.
 
+## Multithreading
+
+* XG construction is sequential.
+* GBWT construction uses two threads.
+* GCSA construction is multithreaded using OpenMP. The number of threads defaults to the number of CPU cores. It can be changed with option `-t` in `vg index` or by setting environment variable `OMP_NUM_THREADS`.
+
 ## Files and filenames
 
 ### Primary files
