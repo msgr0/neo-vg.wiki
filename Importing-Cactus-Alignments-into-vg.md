@@ -18,4 +18,29 @@ cd hal2vg
 # EDIT INCLUDE.MK SO THAT VGDIR POINTS TO THE PATH OF VG ON YOUR COMPUTER
 make
 ```
+## Aligning Yeast assemblies and converting to vg
 
+These are the steps that were used in the manuscript.  They refer to configuration files found here (that must be edited to fix input paths): https://github.com/ComparativeGenomicsToolkit/hal2vg/tree/master/example_data
+### genome alignment
+```
+progressiveCactus/bin/runProgressiveCactus.sh ./cerevisiae.txt  ./work2 ./work2/yeast.hal --configFile ./similar_yeast_config.xml --maxCpus 20
+
+hal2vg work2/yeast.hal --noAncestors --rootGenome Anc01 --refGenome S288c --inMemory > work2/yeast_h2v.vg
+vg mod -X 32 work2/yeast_h2v.vg | vg ids -s - > work2/cactus_yeast.vg
+```
+
+### chromosome at a time alignment
+```
+for i in I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI
+do
+cat cerevisiae_chrom.txt | sed -e "s/CHROM/chr${i}/g" > cerevisiae_chr${i}.txt
+~/genomes/progressiveCactus/bin/runProgressiveCactus.sh ./cerevisiae_chr${i}.txt  ./work3_chrom${i} ./work3_chrom${i}/yeast_chrom${i}.hal --configFile ./similar_yeast_config.xml --maxCpus 20
+done
+
+for i in I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI
+do
+hal2vg work3_chrom${i}/yeast_chrom${i}.hal  --noAncestors --rootGenome Anc01 --refGenome S288c --inMemory > work3_chrom${i}/yeast_chrom${i}_c2v.vg
+vg mod -X 32 work3_chrom${i}/yeast_chrom${i}_c2v.vg | vg ids -s - > work3_chrom${i}/cactus_yeast_chrom${i}.vg
+done
+vg ids -j $(for i in I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI; do echo work3_chrom${i}/cactus_yeast_chrom${i}.vg; done)
+```
