@@ -43,7 +43,7 @@ Temporary files use the following naming schemes:
 * `vg-kmers-tmp-<random>`: Kmer files used as input to GCSA construction.
 * `gcsa_<hostname>_<pid>_<counter>`: Temporary graphs created in GCSA construction.
 
-When VG exits or fails in a controlled way, the temporary files are deleted. If VG crashes or is interrupted, some of the temporary files may remain.
+### Temporary directory
 
 The directory for the temporary files is chosen according to the following rules:
 
@@ -54,6 +54,16 @@ The directory for the temporary files is chosen according to the following rules
 5. Environment variable `TEMPDIR`.
 6. Environment variable `USERPROFILE`.
 7. Directory `/tmp`.
+
+### Deleting temporary files
+
+When VG exits or fails in a controlled way, the temporary files are deleted. If VG crashes or is interrupted, some of the temporary files may remain. It is usually a good idea to remove the temporary files after GCSA construction:
+
+```
+rm -f $TMPDIR/vg-kmers-temp-* $TMPDIR/gcsa_*
+```
+
+The above assumes that the temporary directory has been set using environment variable `TMPDIR`.
 
 # Indexing a small graph
 
@@ -86,6 +96,8 @@ vg index -x graph.xg -G graph.gbwt -v variants.vcf.gz -g graph.gcsa graph.vg
 ```
 
 ## Complex graph
+
+If the graph is complex, we must prune (simplify) it with `vg prune` before building a GCSA index. Pruning uses heuristics to identify complex regions and removes then completely. If we have a reference or a set of haplotypes, we can replace the pruned regions with simplified versions of them.
 
 ### Without a reference
 
