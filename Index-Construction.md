@@ -1,16 +1,20 @@
 # General
 
-This page will ultimately discuss the various indexes and their construction.
+This page gives an overview of index construction with `vg index`. **Note: Some of this is based on a fork that has not been merged into the master yet.**
 
 ## Index types
 
-* XG is a space-efficient representation of the graph. It is used in operations that do not make changes to the graph.
+* XG is a space-efficient representation of the graph. It is used in operations that do not change the graph.
 * GBWT is a haplotype index. It can store a large number of similar threads (paths over node identifiers; not paths over sequences) space-efficiently.
-* GCSA2 (or simply GCSA) is a kmer index used for e.g. read mapping.
+* GCSA is a kmer index used for e.g. read mapping.
 
-## Files and filenames
+## Multithreading
 
-### Primary files
+* XG construction is sequential.
+* GBWT construction uses two parallel threads.
+* Parts of GCSA construction are multithreaded using OpenMP. The number of threads defaults to the number of cores, but it can be changed with command line option `-t` or with environment variable `OMP_NUM_THREADS`.
+
+## Graph/index files
 
 These files are used by various VG subcommands. They remain valid in the long term.
 
@@ -20,7 +24,7 @@ These files are used by various VG subcommands. They remain valid in the long te
 * `graph.gcsa`: GCSA index.
 * `graph.gcsa.lcp`: LCP array used to augment the GCSA index in some tasks.
 
-### Secondary files
+## Helper files
 
 These files are used internally in various workflows. They can be safely deleted once the workflow has finished. Old files are probably no longer valid.
 
@@ -28,9 +32,20 @@ These files are used internally in various workflows. They can be safely deleted
 * Thread databases: Created by GBWT construction, used in XG construction. The database contains information on the haplotypes in the GBWT index. It is stored in the XG index.
 * Kmer files: Created by `vg kmers` or as temporary files in GCSA construction (see below). In the former case, the typical extension is `.graph`.
 
-### Temporary files
+## Temporary files
 
-Some index construction options create large temporary files. The directory for the temporary files is chosen according to the following rules:
+GCSA construction creates large temporary files. These files typically take hundreds of megabytes for each 1 Mbp of sequence in the graph.
+
+If the graph is more complex than expected, the construction may use orders of magnitude more space before ultimately failing. By default, `vg index` is allowed to use 2048 gigabytes of temporary disk space. The limit can be changed with option `-Z`.
+
+Temporary files use the following naming schemes:
+
+* `vg-kmers-tmp-<random>`: Kmer files used as input to GCSA construction.
+* `gcsa_<hostname>_<pid>_<counter>`: Temporary graphs created in GCSA construction.
+
+When VG exits or fails in a controlled way, the temporary files are deleted. If VG crashes or is interrupted, some of the temporary files may remain.
+
+The directory for the temporary files is chosen according to the following rules:
 
 1. User-defined directory, e.g. using option `-b` in `vg index`.
 2. Environment variable `TMPDIR`.
@@ -40,20 +55,35 @@ Some index construction options create large temporary files. The directory for 
 6. Environment variable `USERPROFILE`.
 7. Directory `/tmp`.
 
-Temporary files use the following naming schemes:
-
-* `vg-kmers-tmp-<random>`: Temporary kmer files used in GCSA construction.
-* `gcsa_<hostname>_<pid>_<counter>`: Temporary graph files used in GCSA construction.
-
-When VG exits or fails in a controlled way, the temporary files are deleted. If VG crashes or is interrupted, some of the temporary files may remain.
-
 # Indexing a small graph
 
-If the graph is small, it should be stored in a single `.vg` file.
+Small graphs (e.g. individual chromosomes or genomes smaller than 100 Mbp) are usually stored in a single `.vg` file. Indexing them is straightforward.
 
 ## Simple graph
 
-No need to prune.
+If the graph does not contain complex regions (e.g. regions with many variants close to each other), we can usually index it directly.
+
+### Without haplotypes
+
+The following command builds both XG and GCSA indexes:
+
+```
+vg index -x graph.xg -g graph.gcsa graph.vg
+```
+
+### With haplotypes
+
+At the moment, we can only build the GBWT index from a VCF file with phased genotypes. The construction requires that the VG graph contains paths corresponding to the variants. Such graphs can be built with the `-a` option:
+
+```
+vg construct -r reference.fa -v variants.vcf.gz -a > graph.vg
+```
+
+Once we have the graph, we can build all three indexes with a single command:
+
+```
+vg index -x graph.xg -G graph.gbwt -v variants.vcf.gz -g graph.gcsa graph.vg
+```
 
 ## Complex graph
 
