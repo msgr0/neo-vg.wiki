@@ -101,13 +101,33 @@ If the graph is complex, we must prune (simplify) it with `vg prune` before buil
 
 ### Without a reference
 
+If there is no reference, we cannot avoid losing the complex regions completely. We build the XG index for the original graph and the GCSA index for the pruned graph.
+
+```
+vg index -x graph.xg graph.vg
+vg prune graph.vg > graph.pruned.vg
+vg index -g graph.gcsa graph.pruned.vg
+rm -f graph.pruned.vg
+```
+
+As the pruned graph is no longer needed, we can safely remove it.
+
 ### With a reference
+
+If we have a reference embedded as a path in the VG graph (e.g. from option `-r` in `vg construct`), we can restore it to the graph after pruning. We still lose all variation in the complex regions, but at least we have something in them.
+
+```
+vg index -x graph.xg graph.vg
+vg prune -r graph.vg > graph.pruned.vg
+vg index -g graph.gcsa graph.pruned.vg
+rm -f graph.pruned.vg
+```
 
 ### With haplotypes
 
 # Indexing a large graph
 
-Large graphs should be stored in multiple `.vg` files, e.g. in one file per chromosome. This saves memory, and many operations can also be parallelized to save time.
+Large graphs should be stored in multiple `.vg` files, e.g. in one file per chromosome. This saves memory, and many operations can also be parallelized to save time. On the other hand, working with the graph becomes more complex.
 
 ## Simple graph
 
