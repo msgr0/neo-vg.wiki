@@ -13,6 +13,7 @@ This page gives an overview of index construction with `vg index`. **Note: Some 
 * XG construction is sequential.
 * GBWT construction uses two parallel threads.
 * Parts of GCSA construction are multithreaded using OpenMP. The number of threads defaults to the number of cores, but it can be changed with command line option `-t` or with environment variable `OMP_NUM_THREADS`.
+* Parts of `vg prune` are also multithreaded using OpenMP.
 
 ## Graph/index files
 
@@ -223,11 +224,10 @@ GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in th
 
 Each job takes time proportional to the size of the chromosome. We start the job for chrX first, as we want to index the large chromosomes first.
 
-We can merge the GBWT indexes for individual chromosomes into a single file `all.gbwt`:
+Finally we merge the GBWT indexes for individual chromosomes into a single file `all.gbwt`:
 
 ```
 vg gbwt -m -f -o all.gbwt $(for i in $(seq 1 22; echo X; echo Y); do echo ${i}.gbwt; done)
-rm -f chr*.gbwt
 ```
 
 ## XG construction
@@ -248,5 +248,47 @@ We also store the thread databases in the XG index. Note that the order of the g
 vg index -x all.xg \
     $(for i in $(seq 1 22; echo X; echo Y); do echo "-F chr${i}.threads"; done) \
     $(for i in $(seq 1 22; echo X; echo Y); do echo ${i}.vg; done)
-rm chr*.threads
 ```
+
+The `chr*.threads` are no longer necessary and can be safely deleted.
+
+## Graph pruning
+
+We must prune the complex regions of the graph before building a GCSA index.
+
+### Simple graph
+
+No pruning is necessary.
+
+### Complex graph without a reference or haplotypes
+
+```
+for i in $(seq 1 22; echo X; echo Y); do
+  vg prune chr${i}.vg > chr${i}.pruned.vg
+done
+```
+
+Because pruning loads the VG graph in memory, memory usage is high: typically 100-200 MB for each 1 Mbp of sequence in the graph. Some parts are also multithreaded. Even though the pruning jobs are independent, parallelization options are limited on a single system.
+
+### Complex graph with a reference but without haplotypes
+
+```
+for i in $(seq 1 22; echo X; echo Y); do
+  vg prune -r chr${i}.vg > chr${i}.pruned.vg
+done
+```
+
+### Complex graph with haplotypes
+
+We start with an empty node mapping and update it with `-a -m`:
+
+```
+cp mapping.backup mapping
+for i in $(seq 1 22; echo X; echo Y); do
+  vg prune -u -g chr${i}.gbwt -a -m mapping chr${i}.vg > chr${i}.pruned.vg
+done
+```
+
+Note that because all indexing jobs update the same node mapping, they must be run sequentially.
+
+The GBWT indexes for individual chromosomes (e.g. `chr12.gbwt`) are no longer necessary. They can be safely deleted.
