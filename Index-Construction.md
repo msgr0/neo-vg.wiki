@@ -187,9 +187,11 @@ After construction, each `.vg` file has its own node id space, and node ids over
 vg ids -j $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 ```
 
+Running `vg ids -j` multiple times is not recommended, as subsequent runs create gaps in the node id space.
+
 ### With haplotypes
 
-We need to produce an empty node mapping to tell `vg prune` where the ids of duplicated nodes should start from.
+We need to produce an empty node mapping to tell `vg prune` where the ids of duplicated nodes should start from:
 
 ```
 vg ids -j -m mapping $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
@@ -222,7 +224,7 @@ GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in th
 (echo X; seq 1 22; echo Y) | parallel -j 12 "vg index -G chr{}.gbwt -v chr{}.vcf.gz chr{}.vg"
 ```
 
-Each job takes time proportional to the size of the chromosome. We start the job for chrX first, as we want to index the large chromosomes first.
+Each job takes time proportional to the size of the chromosome. We start the job for chrX first, as we want to start long jobs early.
 
 Finally we merge the GBWT indexes for individual chromosomes into a single file `all.gbwt`:
 
@@ -250,7 +252,7 @@ vg index -x all.xg \
     $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 ```
 
-The thread databases (`chr*.threads`) are no longer necessary and can be safely deleted.
+The thread databases (`chr*.threads`) are no longer necessary and can be safely deleted. We may also want to keep them around if we need to rebuild the XG index.
 
 ## 5. Graph pruning
 
