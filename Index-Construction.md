@@ -99,7 +99,7 @@ vg index -x graph.xg -G graph.gbwt -v variants.vcf.gz -g graph.gcsa graph.vg
 
 If the graph is complex, we must prune (simplify) it with `vg prune` before building a GCSA index. Pruning uses heuristics to identify complex regions and removes then completely. If we have a reference or a set of haplotypes, we can replace the pruned regions with simplified versions of them.
 
-### Without a reference
+### Without a reference or haplotypes
 
 If there is no reference, we cannot avoid losing the complex regions completely from the index. We build the XG index for the original graph and the GCSA index for the pruned graph.
 
@@ -112,7 +112,7 @@ rm -f graph.pruned.vg
 
 As the pruned graph is no longer needed, we can safely remove it.
 
-### With a reference
+### With a reference but without haplotypes
 
 If we have a reference embedded as a path in the VG graph (e.g. from option `-r` in `vg construct`), we can restore it to the graph after pruning. The index will still lose all variation in the complex regions, but at least we have something in them.
 
@@ -146,15 +146,53 @@ rm -f graph.pruned.vg node_mapping
 
 Large graphs should be stored in multiple `.vg` files, e.g. in one file per chromosome. This saves memory, and many operations can also be parallelized to save time. On the other hand, working with the graph is often more complicated.
 
-## Simple graph
+In the following examples, we assume a genome with chromosomes 1 to 22, X, and Y. There is a shared reference file `reference.fa` and a separate VCF file (e.g. `chr12.vcf.gz`) for each chromosome.
 
-No need to prune.
+## Graph construction
 
-## Complex graph
+We build a separate `.vg` file for each chromosome. Option `-R` selects a region of the genome, while option `-C` confirms that the region is a chromosome, disabling heuristics that could make wrong guesses. Earlier instructions limited node size to 32 bases with `-m 32` to improve GCSA performance, but that is no longer necessary.
 
-### Without a reference
+### Without haplotypes
 
-### With a reference
+```
+for i in $(seq 1 22; echo X; echo Y); do
+    vg construct -r reference.fa -v chr${i}.vcf.gz -R $i -C > chr${i}.vg
+done
+```
+
+Because graph construction uses much less memory than index construction, we can run multiple jobs in parallel. With GNU Parallel, we run all 24 jobs at once with:
+
+```
+(seq 1 22; echo X; echo Y) | parallel -j 24 "vg construct -r reference.fa -v chr{}.vcf.gz -R $i -C > chr{}.vg"
+```
 
 ### With haplotypes
 
+Again, we need option `-a`:
+
+```
+(seq 1 22; echo X; echo Y) | parallel -j 24 "vg construct -r reference.fa -v chr{}.vcf.gz -R $i -C -a > chr{}.vg"
+```
+
+Note that this takes much longer than graph construction without haplotypes.
+
+## Node ids
+
+After construction, each `.vg` file has its own node id space, and node ids overlap between the files. Before continuing, we first need to transform the graphs to a shared id space with `vg ids -j`.
+
+### Without haplotypes
+
+```
+vg ids -j $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
+```
+
+### With haplotypes
+
+We need to produce an empty node mapping to tell `vg prune` where the ids of duplicated nodes should start from.
+
+```
+vg ids -j -m mapping $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
+cp mapping mapping.backup
+```
+
+`vg prune` modifies the node mapping, so it is better to have a backup if we have to prune the graphs again with different parameters. It is also possible to recreate the empty mapping with `vg ids -m` (without option `-j`), but it is much slower than using a backup.
