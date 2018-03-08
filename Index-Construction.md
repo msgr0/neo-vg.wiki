@@ -209,9 +209,11 @@ If we have haplotypes, the first index we need to build is the GBWT index:
 
 ```
 for i in $(seq 1 22; echo X; echo Y); do
-    vg index -G chr${i}.gbwt -v chr${i}.vcf.gz chr${i}.vg
+    vg index -G chr${i}.gbwt -v chr${i}.vcf.gz -F chr${i}.threads chr${i}.vg
 done
 ```
+
+In addition to the GBWT index, each job also produces a thread database (e.g. `chr12.threads`).
 
 GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in the graph. Every indexing job uses two threads. If we have sufficient memory and CPU cores, we can run multiple jobs in parallel. For example, a system with 32 cores and 244 GB of memory can build the 1000GP GBWT using 12 jobs:
 
@@ -220,3 +222,31 @@ GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in th
 ```
 
 Each job takes time proportional to the size of the chromosome. We start the job for chrX first, as we want to index the large chromosomes first.
+
+We can merge the GBWT indexes for individual chromosomes into a single file `all.gbwt`:
+
+```
+vg gbwt -m -f -o all.gbwt $(for i in $(seq 1 22; echo X; echo Y); do echo ${i}.gbwt; done)
+rm -f chr*.gbwt
+```
+
+## XG construction
+
+We build a single XG index `all.xg` for the entire genome.
+
+### Without haplotypes
+
+```
+vg index -x all.xg $(for i in $(seq 1 22; echo X; echo Y); do echo ${i}.vg; done)
+```
+
+### With haplotypes
+
+We also store the thread databases in the XG index. Note that the order of the graphs must be the same as in the `vg gbwt` merging command:
+
+```
+vg index -x all.xg \
+    $(for i in $(seq 1 22; echo X; echo Y); do echo "-F chr${i}.threads"; done) \
+    $(for i in $(seq 1 22; echo X; echo Y); do echo ${i}.vg; done)
+rm chr*.threads
+```
