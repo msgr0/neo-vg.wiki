@@ -37,7 +37,7 @@ These files are used internally in various workflows. They can be safely deleted
 
 GCSA construction creates large temporary files. These files typically take hundreds of megabytes for each 1 Mbp of sequence in the graph.
 
-If the graph is more complex than expected, the construction may use orders of magnitude more space before ultimately failing. By default, `vg index` is allowed to use 2048 gigabytes of temporary disk space. The limit can be changed with option `-Z`.
+If the graph is more complex than expected, the construction may use orders of magnitude more space before ultimately failing. By default, `vg index -g` is allowed to use 2048 gigabytes of temporary disk space. The limit can be changed with option `-Z`.
 
 Temporary files use the following naming schemes:
 
@@ -48,7 +48,7 @@ Temporary files use the following naming schemes:
 
 The directory for the temporary files is chosen according to the following rules:
 
-1. User-defined directory, e.g. using option `-b` in `vg index`.
+1. User-defined directory, e.g. from option `-b` in `vg index`.
 2. Environment variable `TMPDIR`.
 3. Environment variable `TMP`.
 4. Environment variable `TEMP`.
@@ -98,7 +98,7 @@ vg index -x graph.xg -G graph.gbwt -v variants.vcf.gz -g graph.gcsa graph.vg
 
 ## Complex graph
 
-If the graph is complex, we must prune (simplify) it with `vg prune` before building a GCSA index. Pruning uses heuristics to identify complex regions and removes then completely. If we have a reference or a set of haplotypes, we can replace the pruned regions with simplified versions of them.
+If the graph is complex, we must prune (simplify) it with `vg prune` before building the GCSA index. Pruning uses heuristics to identify complex regions and removes then completely. If we have a reference or a set of haplotypes, we can replace the pruned regions with simplified versions of them.
 
 ### Without a reference or haplotypes
 
@@ -149,7 +149,7 @@ Large graphs should be stored in multiple `.vg` files, e.g. in one file per chro
 
 In the following examples, we assume a genome with chromosomes 1 to 22, X, and Y. There is a shared reference file `reference.fa` and a separate VCF file (e.g. `chr12.vcf.gz`) for each chromosome.
 
-## Graph construction
+## 1. Graph construction
 
 We build a separate `.vg` file for each chromosome. Option `-R` selects a region of the genome, while option `-C` confirms that the region is a chromosome, disabling heuristics that could make wrong guesses. Earlier instructions limited node size to 32 bases with `-m 32` to improve GCSA performance, but that is no longer necessary.
 
@@ -177,7 +177,7 @@ Again, we need option `-a`:
 
 Note that this takes much longer than graph construction without haplotypes.
 
-## Node ids
+## 2. Node ids
 
 After construction, each `.vg` file has its own node id space, and node ids overlap between the files. Before continuing, we first need to transform the graphs to a shared id space with `vg ids -j`.
 
@@ -198,7 +198,7 @@ cp mapping mapping.backup
 
 `vg prune` modifies the node mapping, so it is better to have a backup if we have to prune the graphs again with different parameters. It is also possible to recreate the empty mapping with `vg ids -m` (without option `-j`), but it is much slower than using a backup.
 
-## GBWT construction
+## 3. GBWT construction
 
 ### Without haplotypes
 
@@ -230,7 +230,7 @@ Finally we merge the GBWT indexes for individual chromosomes into a single file 
 vg gbwt -m -f -o all.gbwt $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.gbwt; done)
 ```
 
-## XG construction
+## 4. XG construction
 
 We build a single XG index `all.xg` for the entire genome.
 
@@ -250,9 +250,9 @@ vg index -x all.xg \
     $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 ```
 
-The `chr*.threads` are no longer necessary and can be safely deleted.
+The thread databases (`chr*.threads`) are no longer necessary and can be safely deleted.
 
-## Graph pruning
+## 5. Graph pruning
 
 We must prune the complex regions of the graph before building a GCSA index.
 
@@ -293,7 +293,7 @@ Note that because all indexing jobs update the same node mapping, they must be r
 
 The GBWT indexes for individual chromosomes (`chr*.gbwt`) are no longer necessary. They can be safely deleted. On the other hand, it may be useful to keep them if we want to prune the graph again with different parameters.
 
-## GCSA construction
+## 6. GCSA construction
 
 We can finally build the GCSA index `all.gcsa` (with `all.gcsa.lcp`).
 
