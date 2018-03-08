@@ -101,7 +101,7 @@ If the graph is complex, we must prune (simplify) it with `vg prune` before buil
 
 ### Without a reference
 
-If there is no reference, we cannot avoid losing the complex regions completely. We build the XG index for the original graph and the GCSA index for the pruned graph.
+If there is no reference, we cannot avoid losing the complex regions completely from the index. We build the XG index for the original graph and the GCSA index for the pruned graph.
 
 ```
 vg index -x graph.xg graph.vg
@@ -114,7 +114,7 @@ As the pruned graph is no longer needed, we can safely remove it.
 
 ### With a reference
 
-If we have a reference embedded as a path in the VG graph (e.g. from option `-r` in `vg construct`), we can restore it to the graph after pruning. We still lose all variation in the complex regions, but at least we have something in them.
+If we have a reference embedded as a path in the VG graph (e.g. from option `-r` in `vg construct`), we can restore it to the graph after pruning. The index will still lose all variation in the complex regions, but at least we have something in them.
 
 ```
 vg index -x graph.xg graph.vg
@@ -125,9 +125,26 @@ rm -f graph.pruned.vg
 
 ### With haplotypes
 
+If we have a set of haplotypes, we can unfold each complex region into a set of paths corresponding to distinct haplotypes in that region. This way, we can include all observed variation in the GCSA index.
+
+Again, we must have built the graph with option `-a`:
+
+```
+vg construct -r reference.fa -v variants.vcf.gz -a > graph.vg
+```
+
+We first build the XG index and the GBWT index. Then we prune and unfold the graph using the GBWT index. This produces a node mapping, which tells how to map the duplicated nodes on the unfolded paths to the corresponding original nodes. With the node mapping and the pruned graph, we can then build a GCSA index of the original graph.
+
+```
+vg index -x graph.xg -G graph.gbwt -v variants.vcf.gz graph.vg
+vg prune -u -g graph.gbwt -m node_mapping graph.vg > graph.pruned.vg
+vg index -g graph.gcsa -f node_mapping graph.pruned.vg
+rm -f graph.pruned.vg node_mapping
+```
+
 # Indexing a large graph
 
-Large graphs should be stored in multiple `.vg` files, e.g. in one file per chromosome. This saves memory, and many operations can also be parallelized to save time. On the other hand, working with the graph becomes more complex.
+Large graphs should be stored in multiple `.vg` files, e.g. in one file per chromosome. This saves memory, and many operations can also be parallelized to save time. On the other hand, working with the graph is often more complicated.
 
 ## Simple graph
 
