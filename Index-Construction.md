@@ -196,3 +196,27 @@ cp mapping mapping.backup
 ```
 
 `vg prune` modifies the node mapping, so it is better to have a backup if we have to prune the graphs again with different parameters. It is also possible to recreate the empty mapping with `vg ids -m` (without option `-j`), but it is much slower than using a backup.
+
+## GBWT construction
+
+### Without haplotypes
+
+We do not need a GBWT index if we do not have haplotypes.
+
+### With haplotypes
+
+If we have haplotypes, the first index we need to build is the GBWT index:
+
+```
+for i in $(seq 1 22; echo X; echo Y); do
+    vg index -G chr${i}.gbwt -v chr${i}.vcf.gz chr${i}.vg
+done
+```
+
+GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in the graph. Every indexing job uses two threads. If we have sufficient memory and CPU cores, we can run multiple jobs in parallel. For example, a system with 32 cores and 244 GB of memory can build the 1000GP GBWT using 12 jobs:
+
+```
+(echo X; seq 1 22; echo Y) | parallel -j 12 "vg index -G chr{}.gbwt -v chr{}.vcf.gz chr{}.vg"
+```
+
+Each job takes time proportional to the size of the chromosome. We start the job for chrX first, as we want to index the large chromosomes first.
