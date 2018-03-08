@@ -227,7 +227,7 @@ Each job takes time proportional to the size of the chromosome. We start the job
 Finally we merge the GBWT indexes for individual chromosomes into a single file `all.gbwt`:
 
 ```
-vg gbwt -m -f -o all.gbwt $(for i in $(seq 1 22; echo X; echo Y); do echo ${i}.gbwt; done)
+vg gbwt -m -f -o all.gbwt $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.gbwt; done)
 ```
 
 ## XG construction
@@ -237,7 +237,7 @@ We build a single XG index `all.xg` for the entire genome.
 ### Without haplotypes
 
 ```
-vg index -x all.xg $(for i in $(seq 1 22; echo X; echo Y); do echo ${i}.vg; done)
+vg index -x all.xg $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 ```
 
 ### With haplotypes
@@ -247,7 +247,7 @@ We also store the thread databases in the XG index. Note that the order of the g
 ```
 vg index -x all.xg \
     $(for i in $(seq 1 22; echo X; echo Y); do echo "-F chr${i}.threads"; done) \
-    $(for i in $(seq 1 22; echo X; echo Y); do echo ${i}.vg; done)
+    $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 ```
 
 The `chr*.threads` are no longer necessary and can be safely deleted.
@@ -291,4 +291,34 @@ done
 
 Note that because all indexing jobs update the same node mapping, they must be run sequentially.
 
-The GBWT indexes for individual chromosomes (e.g. `chr12.gbwt`) are no longer necessary. They can be safely deleted.
+The GBWT indexes for individual chromosomes (`chr*.gbwt`) are no longer necessary. They can be safely deleted. On the other hand, it may be useful to keep them if we want to prune the graph again with different parameters.
+
+## GCSA construction
+
+We can finally build the GCSA index `all.gcsa` (with `all.gcsa.lcp`).
+
+### Simple graph
+
+```
+vg index -g all.gcsa $(for i in $(seq 22; echo X; echo Y); do echo chr${i}.vg; done)
+```
+
+### Complex graph without haplotypes
+
+```
+vg index -g all.gcsa $(for i in $(seq 22; echo X; echo Y); do echo chr${i}.pruned.vg; done)
+```
+
+The pruned graphs (`chr*.pruned.vg`) are no longer necessary and can be safely deleted. On the other hand, we may want to keep them around if we need to rebuild the GCSA index.
+
+
+### Complex graph with haplotypes
+
+We use the node mapping from `vg prune` to map the duplicate nodes to the corresponding originals:
+
+```
+vg index -g all.gcsa -f mapping $(for i in $(seq 22; echo X; echo Y); do echo chr${i}.pruned.vg; done)
+```
+
+The pruned graphs (`chr*.pruned.vg`) and the node mapping `mapping` are no longer necessary and can be safely deleted. On the other hand, we may want to keep them around if we need to rebuild the GCSA index.
+
