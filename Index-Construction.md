@@ -172,7 +172,8 @@ Because graph construction uses much less memory than index construction, we can
 Again, we need option `-a`:
 
 ```
-(seq 1 22; echo X; echo Y) | parallel -j 24 "vg construct -r reference.fa -v chr{}.vcf.gz -R $i -C -a > chr{}.vg"
+(seq 1 22; echo X; echo Y) | parallel -j 24 \
+    "vg construct -r reference.fa -v chr{}.vcf.gz -R {} -C -a > chr{}.vg"
 ```
 
 Note that this takes much longer than graph construction without haplotypes.
