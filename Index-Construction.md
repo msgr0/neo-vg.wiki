@@ -176,7 +176,7 @@ Again, we need option `-a`:
     "vg construct -r reference.fa -v chr{}.vcf.gz -R {} -C -a > chr{}.vg"
 ```
 
-Note that this takes much longer than graph construction without haplotypes.
+Note that this is much slower than graph construction without `-a`: about 6 hours for the 1000GP human graph.
 
 ## 2. Node ids
 
@@ -198,6 +198,8 @@ We need to produce an empty node mapping to tell `vg prune` where the ids of dup
 vg ids -j -m mapping $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 cp mapping mapping.backup
 ```
+
+This takes around 3 hours for the 1000GP human graph.
 
 `vg prune` modifies the node mapping, so it is better to have a backup if we have to prune the graphs again with different parameters. It is also possible to recreate the empty mapping with `vg ids -m` (without option `-j`), but it is much slower than using a backup.
 
