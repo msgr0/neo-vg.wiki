@@ -1,6 +1,6 @@
 # General
 
-This page gives an overview of index construction with `vg index`. **Note: Some of this is based on a fork that has not been merged into the master yet.**
+This page gives an overview of index construction with `vg index`.
 
 ## Index types
 
