@@ -57,29 +57,22 @@ vg index -x wg.xg $(for i in $(seq 22; echo X; echo Y); do echo $i.vg; done)
 
 It should take about an hour and a half. The resulting index is 30G, and takes up about the same amount of space on disk and in memory. It also provides near constant-time queries for entities of interest in the graph.
 
-The GCSA index requires several steps. First, we mask out high-complexity regions from the graph using `vg mod -p`, and then strip short subgraphs that might result with `vg mod -S`. We then overlay this lowered complexity graph with the graph for the reference sequence only, and use this reduced complexity graph to generate kmers from the graph in a format suitable for the gcsa2 `build_gcsa` command.
+The GCSA index requires graph simplification. We mask out high-complexity regions from the graph and replace them with paths corresponding to the reference sequence.
 
 ```bash
 for chr in $(seq 1 22; echo X; echo Y);
 do
-    vg mod -t 32 -pl 16 -S -t 16 -e 4 $chr.vg >$chr.prune.vg
-    vg mod -t 32 -N $chr.vg >$chr.ref.vg
-    cat $chr.ref.vg $chr.prune.vg | vg view -v -D - 2>$chr.merge.err >$chr.smooth.vg
-    vg kmers -gBk 16 -H 1000000000 -T 1000000001 $chr.smooth.vg >$chr.graph
+    vg prune -r $chr.vg > $chr.pruned.vg
 done
 ```
 
-(Note that for vg 1.5.0 or earlier, you will need to omit the `-D` option from the `vg view` command.)
-
 Although it masks regions of the graph, the complexity reduction does not destroy the id space. As such we can use the new graph to build an index for the whole genome graph.
 
-We use `vg index` on the resulting deBruijn graph files to generate the GCSA2 index.
-
 ```bash
-vg index -g wg.gcsa -Z 3000 -X 3 $(for i in $(seq 22; echo X; echo Y); do echo -n " -i $i".graph; done)
+vg index -g wg.gcsa $(for i in $(seq 22; echo X; echo Y); do echo $i.pruned.vg; done)
 ```
 
-This takes about 32 hours on a 32 core system. The resulting GCSA2 index will be named `wg.gcsa` and the LCP array stored as `wg.gcsa.lcp`. In this case we've done 3 rounds of prefix doubling (16 to 32, 32 to 64, and 64 to 128), so the index will allow queries of up to length 128. We need many terabytes of I/O to build the index, but only around 100G of RAM at peak.  **Important**: The location of the temporary files created for this process is specified using the TMPDIR environment variable. Make sure it is set to a volume with several terabytes of free space. 
+This takes about 32 hours on a 32 core system. The resulting GCSA2 index will be named `wg.gcsa` and the LCP array stored as `wg.gcsa.lcp`. In this case we've done 3 rounds of prefix doubling (16 to 32, 32 to 64, and 64 to 128), so the index will allow queries of up to length 128. We need many terabytes of I/O to build the index, but only around 100G of RAM at peak.  **Important**: The location of the temporary files created for this process is specified using the TMPDIR environment variable. Make sure it is set to a volume a couple of terabytes of free space. 
 
 ## Alignment
 
