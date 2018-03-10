@@ -227,13 +227,15 @@ GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in th
 (echo X; seq 1 22; echo Y) | parallel -j 12 "vg index -G chr{}.gbwt -v chr{}.vcf.gz chr{}.vg"
 ```
 
-Each job takes time proportional to the size of the chromosome. We start the job for chrX first, as we want to start long jobs early.
+Each job takes time proportional to the size of the chromosome. We start the job for chrX first, as we want to start long jobs early. The total time is around 30 hours for the 1000GP graphs.
 
 Finally we merge the GBWT indexes for individual chromosomes into a single file `all.gbwt`:
 
 ```
 vg gbwt -m -f -o all.gbwt $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.gbwt; done)
 ```
+
+This takes around 10 minutes with the 1000GP graphs.
 
 ## 4. XG construction
 
