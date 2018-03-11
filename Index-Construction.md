@@ -275,7 +275,7 @@ for i in $(seq 1 22; echo X; echo Y); do
 done
 ```
 
-Because pruning loads the VG graph in memory, memory usage is high: typically 100-200 MB for each 1 Mbp of sequence in the graph. Some parts are also multithreaded. Even though the pruning jobs are independent, parallelization options are limited on a single system.
+Because pruning loads the VG graph in memory, memory usage is high: typically 100-200 MB for each 1 Mbp of sequence in the graph. Some parts are also multithreaded. Even though the pruning jobs are independent, parallelization options are limited on a single system. 
 
 ### Complex graph with a reference but without haplotypes
 
@@ -296,7 +296,7 @@ for i in $(seq 1 22; echo X; echo Y); do
 done
 ```
 
-Note that because all indexing jobs update the same node mapping, they must be run sequentially.
+Note that because all indexing jobs update the same node mapping, they must be run sequentially. Pruning the 1000GP graphs takes 3-4 hours.
 
 The GBWT indexes for individual chromosomes (`chr*.gbwt`) are no longer necessary. They can be safely deleted. On the other hand, it may be useful to keep them if we want to prune the graph again with different parameters.
 
