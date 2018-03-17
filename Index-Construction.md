@@ -327,5 +327,7 @@ We use the node mapping from `vg prune` to map the duplicate nodes to the corres
 vg index -g all.gcsa -f mapping $(for i in $(seq 22; echo X; echo Y); do echo chr${i}.pruned.vg; done)
 ```
 
+GCSA construction takes around 35 hours for the 1000GP graphs.
+
 The pruned graphs (`chr*.pruned.vg`) and the node mapping `mapping` are no longer necessary and can be safely deleted. On the other hand, we may want to keep them around if we need to rebuild the GCSA index.
 
