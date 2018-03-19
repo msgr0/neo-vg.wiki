@@ -302,6 +302,13 @@ ORDER BY ?gene
 
 Get BED file from [Ensembl Genomes (click export button)](http://bacteria.ensembl.org/Escherichia_coli_str_k_12_substr_dh10b/Location/Overview?r=Chromosome:1283257-1283991)
 
+Then the BED file first column needs to correspond with your VG paths.
+
+```
+vg paths -L k12_and_o157.vg 
+```
+
 ```
 vg annotate -p -x k12_and_o157.xg -b Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.bed.fixed
 ```
+
