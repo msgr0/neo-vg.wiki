@@ -298,17 +298,23 @@ ORDER BY ?gene
 ```
 
 
-## 
+## Getting Ensembl gene's into 
 
 Get BED file from [Ensembl Genomes (click export button)](http://bacteria.ensembl.org/Escherichia_coli_str_k_12_substr_dh10b/Location/Overview?r=Chromosome:1283257-1283991)
 
-Then the BED file first column needs to correspond with your VG paths.
+Then the BED file first column needs to correspond with your VG paths, you can check the paths in your vg file with this command
 
-```
+```bash
 vg paths -L k12_and_o157.vg 
 ```
+We then use the VG annotate command to make a new file in VG speak a "GAM file".
+
+```bash
+vg annotate -p -x k12_and_o157.xg -b Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.bed.fixed
+```
+This is merged back into a new vg file using the command `vg mod`
 
 ```
-vg annotate -p -x k12_and_o157.xg -b Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.bed.fixed
+vg mod -i Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gam k12_and_o157.vg > k12_and_o157_v2.vg
 ```
 
