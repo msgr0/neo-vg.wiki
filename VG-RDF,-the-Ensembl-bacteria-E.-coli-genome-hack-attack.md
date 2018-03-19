@@ -59,7 +59,7 @@ done|sort -nu
 
 Now the trick is to use the linear chromosomal paths and use them to find which nodes belong to which Ensembl genes. We can either do this using SPARQL update or have a look at the align methods.
 
-#Preparing Ensembl and VG RDF
+# Preparing Ensembl and VG RDF
 
 We get the Ensembl RDF from
 ```bash
@@ -296,3 +296,10 @@ WHERE
   }
 ORDER BY ?gene
 ```
+
+
+## 
+
+Get BED file from Ensembl Genomes (click export button on [http://bacteria.ensembl.org/Escherichia_coli_str_k_12_substr_dh10b/Location/Overview?r=Chromosome:1283257-1283991]
+
+vg annotate -p -x k12_and_o157.xg -b Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.bed.fixed
