@@ -1,6 +1,6 @@
 # General
 
-This page gives an overview of index construction with `vg index`.
+This page gives an overview of index construction with `vg index`. It assumes a version of VG with [PR #1512](https://github.com/vgteam/vg/pull/1512) (March 8, 2018 or later) merged in.
 
 ## Index types
 
