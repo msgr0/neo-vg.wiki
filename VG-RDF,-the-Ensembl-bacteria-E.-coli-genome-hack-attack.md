@@ -184,19 +184,6 @@ WHERE {
 ```
 Gives the chromosomes, plasmids and paths as in the db.
 
-We are now going to insert new triples to state that the path in the vg graph are the same logical thing as the related linear references as known in the Ensembl RDF.
-
-```sparql
-PREFIX path:<http://example.org/vg//path/>
-INSERT {
-  GRAPH<http://example.org/vg_ecoli_edits> 
-  {
-    path:ASM1942v1 <http://www.w3.org/2002/07/owl#sameAs>  <http://rdf.ebi.ac.uk/resource/ensembl/33/escherichia_coli_str_k_12_substr_dh10b/ASM1942v1/Chromosome> .
-    path:ASM886v1 <http://www.w3.org/2002/07/owl#sameAs>  <http://rdf.ebi.ac.uk/resource/ensembl/33/escherichia_coli_o157_h7_str_sakai/ASM886v1/Chromosome>
-  }
-} 
-```
-
 Get the start and end positions of all protein coding genes on the Ecoli sakai chromosome that is a path in our VG graph.
 
 ```sparql
@@ -216,22 +203,51 @@ WHERE {
 
 # Introducing links between VG and Ensembl RDF.
 
+We just use skos:closeMatch for now.
+
 ```sparql
+prefix vg:<http://example.org/vg/>
 prefix skos: <http://www.w3.org/2004/02/skos/core#>
 prefix dc: <http://purl.org/dc/elements/1.1/>
 prefix dcterm: <http://purl.org/dc/terms/>
-BASE <http://example.org/vg/>
 prefix obo: <http://purl.obolibrary.org/obo/> 
 
 
-INSERT 
-	{ ?path skos:closeMatch ?transcript }
+INSERT
+	{?path skos:closeMatch ?transcript }
 WHERE 
-  	{ BIND(<http://example.org/vg/path/ACB01306-1>  AS ?path) 
-      BIND (SUBSTR(STR(?path),28) AS ?newIri)
-      ?s <path> ?path . 
-      ?transcript dc:identifier ?id ;
-                  a obo:SO_0000234 .
-      FILTER(strstarts(?newIri, ?id) )
+  	{
+      ?s vg:path ?path . 
+      BIND (STRBEFORE(SUBSTR(STR(?path),28),'-') AS ?pathId)
+      BIND (IRI(CONCAT('http://rdf.ebi.ac.uk/resource/ensembl.transcript/', ?pathId)) AS ?transcript)
     }
 ```
+
+# Real work with VG and Ensembl RDF
+
+Find the transcripts/genes in Ensembl that share nodes with an other one.
+```sparql
+prefix vg:<http://example.org/vg/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix dc: <http://purl.org/dc/elements/1.1/>
+prefix dcterm: <http://purl.org/dc/terms/>
+prefix obo: <http://purl.obolibrary.org/obo/> 
+
+
+SELECT
+	DISTINCT ?transcript1 ?transcript2
+WHERE
+	{
+    ?path1 skos:closeMatch ?transcript1 ;
+           ^vg:path ?step1 .
+    ?step1 vg:node ?node  .
+    ?transcript1 a obo:SO_0000234 .    
+    ?path2 skos:closeMatch ?transcript2 ;
+           ^vg:path ?step2 .
+    ?step2 vg:node ?node  .
+    ?transcript2 a obo:SO_0000234 .    
+    FILTER (! sameTerm(?path1, ?path2))  
+}
+```
+
+
