@@ -87,6 +87,18 @@ This is merged back into a new vg file using the command `vg mod`
 vg mod -i Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gam k12_and_o157.vg > k12_and_o157_v2.vg
 ```
 
+We then need to make a new XG index to this v2 VG file.
+
+```
+vg index -x k12_and_o157_v2.xg k12_and_o157_v2.vg 
+```
+
+We then fix the second bed file from ensembl genomes to make the 1st column match the path name in our VG file
+
+```
+sed "s/Chromosome/Escherichia_coli_o157_h7_str_sakai.ASM886v1:Chromosome/" Escherichia_coli_o157_h7_str_sakai.ASM886v1.bed > Escherichia_coli_o157_h7_str_sakai.ASM886v1.bed.fixed   
+```
+
 
 
 
