@@ -130,14 +130,14 @@ wget "$ensembl33bac9/escherichia_coli_str_k_12_substr_dh10b/escherichia_coli_str
 wget "$ensembl33bac9/escherichia_coli_o157_h7_str_sakai/escherichia_coli_o157_h7_str_sakai.ttl.gz"
 ```
 
-We turn the merged vg into rdf with `vg view`
+We turn the merged vg, with ensembl gene paths, into rdf with `vg view`
 
 ```
-./vg view -t ./ecoli/k12_and_o157.vg > ./ecoli/k12_and_o157.ttl
+./vg view -t ./ecoli/k12_and_o157_v3.vg > ./ecoli/k12_and_o157_v3.ttl
 ```
 Compress it if you want even if its tiny
 ```
-xz -T 4 ./ecoli/k12_and_o157.ttl
+xz -T 4 ./ecoli/k12_and_o157_v3.ttl
 ```
 
 Assuming recent virtuoso set up loading assume data is in ${HOME}/ecoli it needs to be an absolute path.
