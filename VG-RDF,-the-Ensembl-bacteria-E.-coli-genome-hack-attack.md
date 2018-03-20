@@ -115,8 +115,6 @@ vg mod -i Escherichia_coli_o157_h7_str_sakai.ASM886v1.gam k12_and_o157_v2.vg k12
 
 We then can get RDF out of the VG file v3 (step3) with vg view -t k12_and_o157_v3.vg.
 
-# Fixing up IRI's in the VG RDF output to match Ensembl genomes RDF IRI's.
-
 
 
 
@@ -216,5 +214,24 @@ WHERE {
 }
 ```
 
-# Fixing up IRIs in the VG output.
+# Introducing links between VG and Ensembl RDF.
 
+```sparql
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix dc: <http://purl.org/dc/elements/1.1/>
+prefix dcterm: <http://purl.org/dc/terms/>
+BASE <http://example.org/vg/>
+prefix obo: <http://purl.obolibrary.org/obo/> 
+
+
+INSERT 
+	{ ?path skos:closeMatch ?transcript }
+WHERE 
+  	{ BIND(<http://example.org/vg/path/ACB01306-1>  AS ?path) 
+      BIND (SUBSTR(STR(?path),28) AS ?newIri)
+      ?s <path> ?path . 
+      ?transcript dc:identifier ?id ;
+                  a obo:SO_0000234 .
+      FILTER(strstarts(?newIri, ?id) )
+    }
+```
