@@ -65,6 +65,17 @@ Then the BED file first column needs to correspond with your VG paths, you can c
 ```bash
 vg paths -L k12_and_o157.vg 
 ```
+
+The bed file, from Ensembl genomes, first column will have the value `Chromosome` this needs to 
+be changed to match the name of the path in the VG graph representing that Chromosome. I use this quick sed/bash one liner. (Note that I had a typo above, 1hromsome, repeated in the data here)
+
+```
+sed 
+  "s/Chromosome/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v:1hromosome/" \
+    Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.bed > 
+    Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.bed.fixed
+```
+
 We then use the VG annotate command to make a new file in VG speak a "GAM file".
 
 ```bash
@@ -75,6 +86,7 @@ This is merged back into a new vg file using the command `vg mod`
 ```
 vg mod -i Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gam k12_and_o157.vg > k12_and_o157_v2.vg
 ```
+
 
 
 
