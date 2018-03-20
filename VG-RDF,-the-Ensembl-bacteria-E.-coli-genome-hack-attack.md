@@ -99,6 +99,25 @@ We then fix the second bed file from ensembl genomes to make the 1st column matc
 sed "s/Chromosome/Escherichia_coli_o157_h7_str_sakai.ASM886v1:Chromosome/" Escherichia_coli_o157_h7_str_sakai.ASM886v1.bed > Escherichia_coli_o157_h7_str_sakai.ASM886v1.bed.fixed   
 ```
 
+We then run annotate again.
+
+```
+vg annotate -p \
+            -x k12_and_o157_v2.xg \
+            -b Escherichia_coli_o157_h7_str_sakai.ASM886v1.bed.fixed >
+               Escherichia_coli_o157_h7_str_sakai.ASM886v1.gam
+```
+And vg mod
+```
+vg mod -i Escherichia_coli_o157_h7_str_sakai.ASM886v1.gam k12_and_o157_v2.vg k12_and_o157_v3.vg
+
+```
+
+We then can get RDF out of the VG file v3 (step3) with vg view -t k12_and_o157_v3.vg.
+
+# Fixing up IRI's in the VG RDF output to match Ensembl genomes RDF IRI's.
+
+
 
 
 
