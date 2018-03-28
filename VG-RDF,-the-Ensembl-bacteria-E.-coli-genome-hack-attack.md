@@ -79,7 +79,10 @@ sed
 We then use the VG annotate command to make a new file in VG speak a "GAM file".
 
 ```bash
-vg annotate -p -x k12_and_o157.xg -b Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.bed.fixed
+vg annotate -p \
+　　　　　　　　　　　　　　　　　　　　　　　　-x k12_and_o157.xg　\
+　　　　　　　　　　　　　　　　　　　　　　 -b Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.bed.fixed >
+　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gam
 ```
 This is merged back into a new vg file using the command `vg mod`
 
