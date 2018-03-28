@@ -109,7 +109,7 @@ vg annotate -p \
 ```
 And vg mod
 ```
-vg mod -i Escherichia_coli_o157_h7_str_sakai.ASM886v1.gam k12_and_o157_v2.vg k12_and_o157_v3.vg
+vg mod -i Escherichia_coli_o157_h7_str_sakai.ASM886v1.gam k12_and_o157_v2.vg　> k12_and_o157_v3.vg
 
 ```
 
