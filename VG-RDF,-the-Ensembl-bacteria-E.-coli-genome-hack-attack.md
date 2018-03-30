@@ -254,3 +254,25 @@ WHERE
 ```
 
 
+```sparql
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix vg:<http://example.org/vg/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix dc: <http://purl.org/dc/elements/1.1/>
+prefix dcterm: <http://purl.org/dc/terms/>
+prefix obo: <http://purl.obolibrary.org/obo/> 
+prefix up: <http://purl.uniprot.org/core/>
+
+
+SELECT
+	?transcript ?uniprot ?comment
+{
+  ?transcript a obo:SO_0000234 .  
+  ?uniprot rdfs:seeAlso ?transcript ;
+           up:annotation ?annotation .
+  ?annotation a up:Function_Annotation ;
+                rdfs:comment ?comment .
+  
+}
+```
+
