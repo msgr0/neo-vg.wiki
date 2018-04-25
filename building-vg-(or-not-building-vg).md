@@ -64,3 +64,7 @@ And that should be it; you can now run vg by sourcing the `source_me.sh` script 
          ./bin/vg
 
 If you run into problems, post an issue on our [github](https://github.com/vgteam/vg/issues). We want to make it easier to use vg so everyone can do more science with it; if you post something publicly we can all work together on a solution that might help others.
+
+### Help! It doesn't work!
+
+Common problems with building and running vg may be answered on the [Troubleshooting](Troubleshooting) page. If that doesn't help, you can [submit an issue](https://github.com/vgteam/vg/issues/new).
