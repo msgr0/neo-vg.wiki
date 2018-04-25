@@ -10,7 +10,16 @@ This can be caused by not having checked out the submodules when you checked out
 git submodule update --init --recursive
 ```
 
-Then try building again
+Then try building again.
+
+If that doesn't help, try going into the Protobuf directory and building it separately from vg:
+
+```
+cd deps/protobuf
+make
+```
+
+If that doesn't work, the problem is likely with Protobuf and not vg itself, although to fix it vg may need to be updated to a newer version of Protobuf.
 
 ### My vg build fails because of something about a regex and/or an LRUCache, with a bunch of template errors.
 
