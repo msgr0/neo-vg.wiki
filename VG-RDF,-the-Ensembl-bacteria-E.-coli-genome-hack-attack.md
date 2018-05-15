@@ -56,7 +56,7 @@ do
   echo ${#i};
 done|sort -nu
 ```
-## Getting Ensembl gene's into 
+## Getting Ensembl Genes into the Graph
 
 Get BED file from [Ensembl Genomes (click export button)](http://bacteria.ensembl.org/Escherichia_coli_str_k_12_substr_dh10b/Location/Overview?r=Chromosome:1283257-1283991)
 
