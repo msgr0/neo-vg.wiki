@@ -4,21 +4,23 @@ Formats
 vg has a variety of formats, some unique to the world of graphs and others directly analogous to familiar legacy formats. We present them here in a pseudo-glossary to make working with them understandable.
 
 ## A note on Protobuf quirks
-Protocol Buffers are used by many of the vg file formats. There are a few things that frustrate first-time viewers that we'll address here. First, protobuf is binary, so you can't just use `less` to view it; use `vg view` and the relevant flags. In addition, when a protobuf field has a value of 0 or is unset, it won't show up in the output. This can make parsing a bit of a pain if you aren't aware.
+Protocol Buffers are used by many of the vg file formats. There are a few things that frustrate first-time viewers that we'll address here. First, protobuf is binary, so you can't just use `less` to view it; use `vg view` and the relevant flags.
+
+**In addition, when a protobuf field has a value of 0 or is unset, it won't show up in the output. This can make parsing a bit of a pain if you aren't aware.**
 
 ## .vg (ProtoBuf graph format)
 The backing structures of vg are [Protobuf](https://developers.google.com/protocol-buffers/) messages. Protobuf is a schema language that allows us to easily develop our data model, create C++ source code for it, and serialize/deserialize it to and from disk. It is binary data (and often compressed), so don't bother trying to look at it with `less` - we suggest using the `vg view` command to check out a graph in GFA or even as a pdf using `graphviz`.
 
 The `.vg` format is the actual graph object, just stored in a file. We use the graph for things like `vg view`, and we can modify it with `vg mod`. We often operate on graph indices though for the sake of efficiency.
 
-### Special graphs terminology
+## Special graphs terminology
 1. The 'reference graph' : We use the phrase reference graph to describe a graph containing a reference genome and variation to that reference (i.e. a FASTA and a VCF).
 
 2. The 'flat graph': A flat graph contains only a reference genome. It's 'flat' in the sense that because there are no bubbles; the graph itself resembles pearls on a string.
 
 3. The 'augmented graph': We use this to describe a graph which has had reads mapped to it, then had all paths implied by those reads inserted into the graph. This means if you mapped the same reads to an augmented graph every read would (in theory) map perfectly - all variation and error included in the reads is now included in the graph. We use the augmented graph as the basis for `vg genotype`.
 
-4. The 'sample graph'
+4. The 'sample graph': A variation graph containing variation from one or several samples. These may be from an assembly of several genomes, for example, or a single flat graph augmented with the reads from a single sample.
 
 ## .xg (XG lightweight graph / path index)
 [XG](https://github.com/vgteam/xg.git) can be thought of as a succinct (i.e. lightweight or low-memory) representation of the graph it indexes. The xg index contains the paths of the graph and the nodes and edges, though not their sequences; the structure of the graph is conserved but the actual sequence is removed.
@@ -33,6 +35,11 @@ The GCSA/GCSA2 index is equivalent to the `.sa` file produced by `bwa index`. Th
 ## .gam (Graph Alignment / Map, `vg`'s BAM)
 GAM is `vg`'s BAM equivalent, providing the relevant information to determine where a sequence (e.g. a read) mapped in the graph. It supports paired end reads by interleaving them in the GAM. It is again usually in binary (and compressed) form, but a quick `vg view` will expose what it looks like.
 
+GAM can also be transformed into JSON records, with the following characteristics:
+- One record (i.e. one read) per line, which is one JSON object.
+- All fields set to false / 0 / NULL do not appear in JSON output.
+
+
 ## .gam.index (An on-disk index for GAM)
 GAM is great, but there is not really an implicit order of sequences in the format. We use the GAM index to query reads without having to loop over the entire GAM for each query. For example, say we'd like a way to get all the reads mapping to a specific position or sort reads by position like BAM does. We can accomplish these with the GAM index.
 
@@ -43,15 +50,11 @@ DOT is a standard format used by graphtools, a package for graph visualization d
 
 
 ## GFA (Graph Fragment / Assembly format)
-[GFA](https://github.com/pmelsted/GFA-spec) is a format that's designed to allow data interchange between programs which operate on sequence graphs. These might include assemblers; pangenomics programs like vg; toolkits for manipulating the format like RGFA, gfatools and gfakluge; or visualization programs like Bandage. By allowing interoperability between these different programs GFA enables some really cool workflows - imagine performing a *de novo* assembly, outputting it as a graph in GFA, then using `vg` to map reads against it before visualizing with Bandage. GFA is a big step toward building an entire community and ecosystem of graph-based tools.
+[GFA](https://github.com/GFA-spec/GFA-spec) is a format that's designed to allow data interchange between programs which operate on sequence graphs. These might include assemblers; pangenomics programs like vg; toolkits for manipulating the format like RGFA, gfatools and gfakluge; or visualization programs like Bandage. By allowing interoperability between these different programs GFA enables some really cool workflows - imagine performing a *de novo* assembly, outputting it as a graph in GFA, then using `vg` to map reads against it before visualizing with Bandage. GFA is a big step toward building an entire community and ecosystem of graph-based tools.
 
 GFA is sort of human readable; check out the docs for a proper schema description.
 
-## DAS (Dagstuhl Assembly Specification language)
-The [Dagstuhl Assembly Specification](https://github.com/thegenemyers/DAS-SPEC) is an extension of GFA v1.0 to provide a richer language to describe graphs in the context of assembly and pangenomics. We can think of it like GFA v2.0 (which it was originally called), but it's a significant reinterpretation of the format. It is text-based and aims to be human readable.
 
-
-We don't yet support DAS in vg but plan to in the near future.
 
 ## `vectorize` output (vectors and vowpal_wabbit formats for input to machine learning algorithms)
 There is a lot of information contained in reads mapped to a graph. We can use mappings to a graph as the basis
