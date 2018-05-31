@@ -10,11 +10,13 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[building vg (or not building vg)]]  
 * [[Building-VG on Cent OS 6.6 or 7  and using it]]
 
+## vg's formats, theory and implementations explained
+* [[File Formats]]
+
 ## VG Tools
 * [[visualization]]
 * [[working with a whole genome variation graph]]
 * [[Basic Operations]]
-* [[File Formats]]
 * [[Index Construction]]
 * [[construction]]
 * [[alignment]]
