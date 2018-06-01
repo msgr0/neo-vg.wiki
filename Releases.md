@@ -3,6 +3,10 @@ The latest stable release of vg can always be found at: [https://github.com/vgte
 ### Release schedule
 vg aims to make a new release available every six weeks.
 
+The next release, **1.8.0**, is scheduled for **June 4, 2018**.
+* [Release Issue](https://github.com/vgteam/vg/issues/1691)
+* [Release Milestone](https://github.com/vgteam/vg/milestone/40) 
+
 ### Versioning
 vg currently does not implement semantic versioning. We do try
 to minimize breaking changes but there are no guarantees in place.
@@ -21,12 +25,31 @@ in the release issue.
 
 ### Release process
 To cut a new release:  
-1. Create a new release [on Github](https://github.com/vgteam/vg/releases/new)  
-2. Tag a commit with the desired release version  
-3. Build a static Linux binary for the release  (Mac OS X can't build static binaries.)  
-4. In the new release describe:
+1. [ ] Create a new release [on Github](https://github.com/vgteam/vg/releases/new)  
+2. [ ] Tag a commit with the desired release version on Github
+3. [ ] Fetch tags to the vg repo you will use to build the static binaries: `git fetch --tags https://github.com/vgteam/vg.git`  
+4. [ ] Build a static Linux binary for the release  (Mac OS X can't build static binaries.)  
+5. [ ] In the new release describe:
     1. Any breaking changes (e.g. a change in vg.proto)
     2. Any updated or new submodules
     3. Any new dependencies.
-5. Create an issue for the next release [on the Gihub issues page](https://github.com/vgteam/vg/issues)
-6. Rebuild the vgteam/vg Docker file, tag the new image, and push it to the repo (this step may happen automatically)
+    It may help to consult the log of commits since the last release.
+6. [ ] Kick off a build of the Docker image. If you already have a clone of https://github.com/vgteam/vg_docker you can do:
+    ```
+    cd vg_docker
+    git checkout master
+    git pull origin
+    git submodule sync
+    cd vg
+    git fetch --tags origin
+    LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
+    git checkout "${LATEST_TAG}"
+    cd ..
+    git add vg
+    git commit -m "Release vg ${LATEST_TAG}"
+    git push origin
+    ```[🔖](https://stackoverflow.com/a/22857288)
+7. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y.Z**, due in 6 weeks.
+8. [ ] Create an issue for the next release [on the Gihub issues page](https://github.com/vgteam/vg/issues) and assign it to the milestone.
+9. [ ] Close the previous release milestone [here](https://github.com/vgteam/vg/milestones), and the corresponding release issue.
+10. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
