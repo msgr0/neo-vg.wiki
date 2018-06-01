@@ -48,7 +48,8 @@ To cut a new release:
     git add vg
     git commit -m "Release vg ${LATEST_TAG}"
     git push origin
-    ```[🔖](https://stackoverflow.com/a/22857288)
+    ```
+    [🔖](https://stackoverflow.com/a/22857288)
 7. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y.Z**, due in 6 weeks.
 8. [ ] Create an issue for the next release [on the Gihub issues page](https://github.com/vgteam/vg/issues) and assign it to the milestone.
 9. [ ] Close the previous release milestone [here](https://github.com/vgteam/vg/milestones), and the corresponding release issue.
