@@ -14,6 +14,10 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[File Formats]]
 * [[Basic Operations]]
 
+## VG Project Management
+* [[Releases]]
+* [[VG Roadmap]]
+
 ## VG tools in detail
 * [[visualization]]
 * [[working with a whole genome variation graph]]
