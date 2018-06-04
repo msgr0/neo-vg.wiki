@@ -1,23 +1,32 @@
 This document sets out the high-level tasks which the `vg` development team hopes to accomplish in the next few versions of `vg` and beyond.
 
 ## Version 1.7
-Tentative releases date: Spring 2018
+Releases date: 2018-06-04
 
 This release will include an improved `vg genotype` and `vg mpmap`, as well as further polishing on `vg map` and `vg call`. 
 
 - Alignment
-    - [ ] Integration of GBWT haplotype information into aligment scoring
-    - [ ] Improved `vg mpmap`.
+    - [X] Integration of GBWT haplotype information into aligment scoring
+    - [X] Improved `vg mpmap`.
 - Variant Calling
     - [ ] Improved `vg call`.
     - [ ] Genotyper 2.0
-        - [ ] Improved handling of nested snarls
-        - [ ] Dynamic-programming-based bottom-to-top ploidy calculation
+        - [X] Improved handling of nested snarls
+        - [X] Dynamic-programming-based bottom-to-top ploidy calculation
 - Infrastructure
     - [ ] Revision of ID assignment logic to allow deterministic node breaking
 
 ## Version 1.8
-Tentative release date: Fall 2018
+Release date: 2018-07-16
+
+- Variant Calling
+    - [ ] Improved `vg call`.
+    - [ ] Genotyper 2.0
+- Infrastructure
+    - [ ] Revision of ID assignment logic to allow deterministic node breaking
+
+## Version 1.9
+Release date: 2018-08-27
 
 This release will include more work on `vg genotype` and `vg mpmap`, as well as work on long read alignment and an improved library for use of vg formats in other programs.
 
@@ -29,9 +38,6 @@ This release will include more work on `vg genotype` and `vg mpmap`, as well as 
 - Infrastructure
     - [ ] Deletion of extraneous/single-use Protobuf fields
     - [ ] Easier-to-use libvg
-
-## Version 1.9+?
-Further 1.X releases will be planned when 1.7 is released.
 
 ## Version 2.X
 Tentative release date: 2019?
