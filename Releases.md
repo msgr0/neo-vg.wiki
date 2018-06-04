@@ -67,7 +67,8 @@ To cut a new release:
 6. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
 7. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Gihub issues page](https://github.com/vgteam/vg/issues/new) and assign it to the milestone.
 8. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
-9. [ ] Close the previous release milestone [here](https://github.com/vgteam/vg/milestones), and the corresponding release issue.
+9. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
+10. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
 
 ### References
 * [Information on tag finding with Git](https://stackoverflow.com/a/22857288)
