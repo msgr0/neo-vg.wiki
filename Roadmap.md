@@ -8,9 +8,9 @@ Release date: 2018-07-16
 - Construction
     - [X] Safe SVs (#1606)
     - [ ] RNA GFF input (#1729)
-    - [ ] Upgraded GBWT construction
+    - [ ] Upgraded GBWT construction (#1731)
 - Alignment
-    - [ ] New distance estimator
+    - [ ] New distance estimator (#1730)
 
 ### Version 1.10
 Release date: 2018-08-27
