@@ -1,6 +1,6 @@
 # General
 
-This page gives an overview of index construction with `vg index`. It assumes a version of VG with [PR #1512](https://github.com/vgteam/vg/pull/1512) (March 8, 2018 or later) merged in.
+This page gives an overview of index construction with `vg index`. It assumes a version of VG with [PR #1512](https://github.com/vgteam/vg/pull/1512) (March 8, 2018 or later) merged in. Certain details of GBWT construction are valid for [PR #1744](https://github.com/vgteam/vg/pull/1744) (June 22, 2018) and later.
 
 ## Index types
 
@@ -39,10 +39,13 @@ GCSA construction creates large temporary files. These files typically take hund
 
 If the graph is more complex than expected, the construction may use orders of magnitude more space before ultimately failing. By default, `vg index -g` is allowed to use 2048 gigabytes of temporary disk space. The limit can be changed with option `-Z`.
 
+Starting with PR #1744, GBWT construction also uses temporary files to store run-length encoded phasing information. Most of the time, these files use similar space to the `.vcf.gz` file. Sometimes the files can be several times larger (e.g. human chromosome X with male and female samples in random order).
+
 Temporary files use the following naming schemes:
 
 * `vg-kmers-tmp-<random>`: Kmer files used as input to GCSA construction.
 * `gcsa_<hostname>_<pid>_<counter>`: Temporary graphs created in GCSA construction.
+* `phasing_<hostname>_<pid>_<counter>`: Phasing information used in GBWT construction.
 
 ### Temporary directory
 
@@ -62,6 +65,12 @@ When VG exits or fails in a controlled way, the temporary files are deleted. If 
 
 ```
 rm -f $TMPDIR/vg-kmers-temp-* $TMPDIR/gcsa_*
+```
+
+The same is true for GBWT construction after PR #1744:
+
+```
+rm -f $TMPDIR/vg-kmers-temp-* $TMPDIR/phasing_*
 ```
 
 The above assumes that the temporary directory has been set using environment variable `TMPDIR`.
@@ -95,6 +104,8 @@ Once we have the graph, we can build all three indexes with a single command:
 ```
 vg index -x graph.xg -G graph.gbwt -v variants.vcf.gz -g graph.gcsa graph.vg
 ```
+
+After PR #1744, it is possible to add option `-P` to randomly phase unphased genotypes in GBWT construction (`vg index -G`). Otherwise each unphased genotype causes a phase break.
 
 ## Complex graph
 
@@ -142,6 +153,8 @@ vg prune -u -g graph.gbwt -m node_mapping graph.vg > graph.pruned.vg
 vg index -g graph.gcsa -f node_mapping graph.pruned.vg
 rm -f graph.pruned.vg node_mapping
 ```
+
+After PR #1744, it is possible to add option `-P` to randomly phase unphased genotypes in GBWT construction (`vg index -G`). Otherwise each unphased genotype causes a phase break.
 
 # Indexing a large graph
 
@@ -219,6 +232,8 @@ for i in $(seq 1 22; echo X; echo Y); do
 done
 ```
 
+After PR #1744, it is possible to add option `-P` to randomly phase unphased genotypes in GBWT construction (`vg index -G`). Otherwise each unphased genotype causes a phase break.
+
 In addition to the GBWT index, each job also produces a thread database (e.g. `chr12.threads`).
 
 GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in the graph. Every indexing job uses two threads. If we have sufficient memory and CPU cores, we can run multiple jobs in parallel. For example, a system with 32 cores and 244 GB of memory can build the 1000GP GBWT using 12 jobs:
@@ -228,6 +243,8 @@ GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in th
 ```
 
 Each job takes time proportional to the size of the chromosome. We start the job for chrX first, as we want to start long jobs early. The total time is around 30 hours for the 1000GP graphs.
+
+PR #1744 speeds up haplotype generation and reduces the memory usage of GBWT construction. We can run 14 jobs in parallel, and the total time is 12.5 hours.
 
 Finally we merge the GBWT indexes for individual chromosomes into a single file `all.gbwt`:
 
