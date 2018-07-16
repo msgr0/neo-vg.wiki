@@ -1,6 +1,6 @@
 # General
 
-This page gives an overview of index construction with `vg index`. It assumes a version of VG with [PR #1512](https://github.com/vgteam/vg/pull/1512) (March 8, 2018 or later) merged in. Certain details of GBWT construction are valid for [PR #1744](https://github.com/vgteam/vg/pull/1744) (June 22, 2018) and later.
+This page gives an overview of index construction with `vg index`. It assumes a version of VG with [PR #1512](https://github.com/vgteam/vg/pull/1512) (March 8, 2018 or later) merged in. Certain details of GBWT construction are valid for [PR #1744](https://github.com/vgteam/vg/pull/1744) (June 22, 2018) or [PR #1791](https://github.com/vgteam/vg/pull/1791) (July 16, 2018) and later.
 
 ## Index types
 
@@ -75,6 +75,15 @@ rm -f $TMPDIR/vg-kmers-temp-* $TMPDIR/phasing_*
 
 The above assumes that the temporary directory has been set using environment variable `TMPDIR`.
 
+## Haplotype paths
+
+GBWT construction (`vg index -G`) transforms a phased VCF file into a collection of haplotype paths in the graph. Every time there is a phase break, the construction starts a new path. There are two major causes of phase breaks:
+
+* If a haplotype has alternate alleles at overlapping sites and the construction cannot resolve the overlap, there will be a phase break between the sites. Starting from PR #1791, there is an **experimental** option `-o` that discards the alternate allele at the second site when the overlap cannot be resolved.
+* Unphased genotypes cause two phase breaks: one before the site and another after the site. Starting from PR #1744, there is an **experimental** option `-P` that replaces unphased genotypes with randomly phased ones.
+
+If options `-o` and `-P` are both used, VG will typically generate chromosome-length haplotypes.
+
 # Indexing a small graph
 
 Small graphs (e.g. individual chromosomes or genomes smaller than 100 Mbp) are usually stored in a single `.vg` file. Indexing them is straightforward.
@@ -104,8 +113,6 @@ Once we have the graph, we can build all three indexes with a single command:
 ```
 vg index -x graph.xg -G graph.gbwt -v variants.vcf.gz -g graph.gcsa graph.vg
 ```
-
-After PR #1744, it is possible to add option `-P` to randomly phase unphased genotypes in GBWT construction (`vg index -G`). Otherwise each unphased genotype causes a phase break.
 
 ## Complex graph
 
@@ -153,8 +160,6 @@ vg prune -u -g graph.gbwt -m node_mapping graph.vg > graph.pruned.vg
 vg index -g graph.gcsa -f node_mapping graph.pruned.vg
 rm -f graph.pruned.vg node_mapping
 ```
-
-After PR #1744, it is possible to add option `-P` to randomly phase unphased genotypes in GBWT construction (`vg index -G`). Otherwise each unphased genotype causes a phase break.
 
 # Indexing a large graph
 
@@ -231,8 +236,6 @@ for i in $(seq 1 22; echo X; echo Y); do
     vg index -G chr${i}.gbwt -v chr${i}.vcf.gz -F chr${i}.threads chr${i}.vg
 done
 ```
-
-After PR #1744, it is possible to add option `-P` to randomly phase unphased genotypes in GBWT construction (`vg index -G`). Otherwise each unphased genotype causes a phase break.
 
 In addition to the GBWT index, each job also produces a thread database (e.g. `chr12.threads`).
 
