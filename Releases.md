@@ -3,9 +3,9 @@ The latest stable release of vg can always be found at: [https://github.com/vgte
 ### Release schedule
 vg aims to make a new release available every six weeks.
 
-The next release, **1.9.0**, is scheduled for **July 16, 2018**.
-* [Release Issue](https://github.com/vgteam/vg/issues/1716)
-* [Release Milestone](https://github.com/vgteam/vg/milestone/41) 
+The next release, **1.10.0**, is scheduled for **August 27, 2018**.
+* [Release Issue](https://github.com/vgteam/vg/issues/1794)
+* [Release Milestone](https://github.com/vgteam/vg/milestone/42) 
 
 ### Versioning
 vg currently does not implement semantic versioning. We do try
@@ -29,9 +29,8 @@ To cut a new release:
     1. [ ] Tag it  **vX.Y.Z**
     2. [ ] Title it **vg X.Y.Z - Codename Here**
     3. [ ] Mark it as a prerelease
-    4. [ ] Publish it (whuch tags the commit)
-2. [ ] Tag a commit with the desired **vX.Y.Z** release version on Github
-3. [ ] Build and upload a static Linux binary for the release  (Mac OS X can't build static binaries.)
+    4. [ ] Publish it (which tags the commit)
+2. [ ] Build and upload a static Linux binary for the release  (Mac OS X can't build static binaries.)
     ```
     cd vg
     git remote add upstream https://github.com/vgteam/vg.git || true
@@ -43,12 +42,12 @@ To cut a new release:
     make static
     strip -d bin/vg
     ```
-4. [ ] In the new release describe:
+3. [ ] In the new release describe:
     1. [ ] Any breaking changes (e.g. a change in vg.proto)
     2. [ ] Any new dependencies.
     3. [ ] Any updated or new submodules
     It may help to consult the log of commits since the last release.
-5. [ ] Kick off a build of the Docker image. If you already have a clone of https://github.com/vgteam/vg_docker you can do:
+4. [ ] Kick off a build of the Docker image. If you already have a clone of https://github.com/vgteam/vg_docker you can do:
     ```
     cd vg_docker
     git checkout master
@@ -64,9 +63,10 @@ To cut a new release:
     git commit -m "Release vg ${LATEST_TAG}"
     git push origin master
     ```
-6. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
-7. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Gihub issues page](https://github.com/vgteam/vg/issues/new) and assign it to the milestone.
-8. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
+5. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
+6. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Gihub issues page](https://github.com/vgteam/vg/issues/new), using the checklist template [from the wiki](https://github.com/vgteam/vg/wiki/Releases), and assign it to the milestone.
+7. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
+8. [ ] When the Docker build finishes, add the tag into the release description.
 9. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
 10. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
 
