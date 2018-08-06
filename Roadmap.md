@@ -56,7 +56,7 @@ Releases date: 2018-06-04
 This release includes improvements to haplotype-aware mapping, the `vg viz` native graph rendering tool, improvements to plotting scripts and the build system, and bugfixes.
 
 ### Version 1.7
-Releases date: 2018-06-04
+Releases date: 2018-04-23
 
 This release included an improved `vg genotype` and `vg mpmap`, as well as further polishing on `vg map` and `vg call`. 
 
