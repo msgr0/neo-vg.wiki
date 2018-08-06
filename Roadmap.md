@@ -2,21 +2,16 @@ This document sets out the high-level tasks which the `vg` development team hope
 
 ## Future Versions
 
-### Version 1.9
-Release date: 2018-07-16
-
-- Construction
-    - [X] Safe SVs (#1606)
-    - [ ] RNA GFF input (#1729)
-    - [ ] Upgraded GBWT construction (#1731)
-- Alignment
-    - [ ] New distance estimator (#1730)
-
 ### Version 1.10
 Release date: 2018-08-27
 
 - Infrastructure
     - [ ] Deletion of extraneous/single-use Protobuf fields
+- Construction
+    - [ ] RNA GFF input (#1729)
+- Alignment
+    - [ ] New distance estimator (#1730)
+
 
 ### Wishlist
 
@@ -48,6 +43,12 @@ Tentative release date: 2019?
     - [ ] Implementation of a lower-memory dynamic graph representation to replace vg::VG
 
 ## Past Versions
+
+
+### Version 1.9
+Release date: 2018-07-16
+
+This release includes a new GFA importer, better GBWT haplotype generation, fixes to Protobuf I/O, and other bugfixes. 
 
 ### Version 1.8
 Releases date: 2018-06-04
