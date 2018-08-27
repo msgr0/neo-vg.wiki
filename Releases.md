@@ -41,6 +41,7 @@ To cut a new release:
     git submodule update --init --recursive
     make -j8 static
     strip -d bin/vg
+    bin/vg test
     ```
 3. [ ] In the new release describe:
     1. [ ] Any breaking changes (e.g. a change in vg.proto)
