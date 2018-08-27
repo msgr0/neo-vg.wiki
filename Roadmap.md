@@ -2,8 +2,8 @@ This document sets out the high-level tasks which the `vg` development team hope
 
 ## Future Versions
 
-### Version 1.10
-Release date: 2018-08-27
+### Version 1.11
+Release date: 2018-10-08
 
 - Infrastructure
     - [ ] Deletion of extraneous/single-use Protobuf fields
@@ -44,6 +44,10 @@ Tentative release date: 2019?
 
 ## Past Versions
 
+### Version 1.10
+Release date: 2018-08-27
+
+This release includes blocked-gzip compression for Protobuf files, a random-access sorted GAM index, construction and indexing speed improvements, and improvements to the aligners and to miscellaneous utilities.
 
 ### Version 1.9
 Release date: 2018-07-16
