@@ -39,7 +39,7 @@ To cut a new release:
     git checkout "${LATEST_TAG}"
     git submodule sync
     git submodule update --init --recursive
-    make static
+    make -j8 static
     strip -d bin/vg
     ```
 3. [ ] In the new release describe:
