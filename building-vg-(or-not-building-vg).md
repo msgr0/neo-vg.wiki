@@ -8,7 +8,7 @@ You will need to install the following dependencies:
 sudo apt-get install build-essential git cmake pkg-config libncurses-dev libbz2-dev  \
                      protobuf-compiler libprotoc-dev libjansson-dev automake libtool \
                      jq bc rs curl unzip redland-utils librdf-dev bison flex gawk \
-                     lzma-dev liblzma-dev liblz4-dev libffi-dev ```
+                     lzma-dev liblzma-dev liblz4-dev libffi-dev
 ```
 ### Prerequisites: Mac OS
 You'll need a modern gcc (4.9 or greater). Clang is not officially supported due to openmp oddities with it.
