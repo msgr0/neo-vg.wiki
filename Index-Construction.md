@@ -1,6 +1,6 @@
 # General
 
-This page gives an overview of index construction with `vg index`. It assumes a version of VG with [PR #1512](https://github.com/vgteam/vg/pull/1512) (March 8, 2018 or later) merged in. Certain details of GBWT construction are valid for [PR #1744](https://github.com/vgteam/vg/pull/1744) (June 22, 2018) or [PR #1791](https://github.com/vgteam/vg/pull/1791) (July 16, 2018) and later.
+This page gives an overview of index construction with `vg index`. It assumes a version of VG with [PR #1512](https://github.com/vgteam/vg/pull/1512) (March 8, 2018 or later) merged in. Certain details of GBWT construction are valid for [PR #1744](https://github.com/vgteam/vg/pull/1744) (June 22, 2018), [PR #1791](https://github.com/vgteam/vg/pull/1791) (July 16, 2018), or [PR #1876](https://github.com/vgteam/vg/pull/1867) (September 10, 2018) and later.
 
 ## Index types
 
@@ -77,12 +77,22 @@ The above assumes that the temporary directory has been set using environment va
 
 ## Haplotype paths
 
+### Path generation
+
 GBWT construction (`vg index -G`) transforms a phased VCF file into a collection of haplotype paths in the graph. Every time there is a phase break, the construction starts a new path. There are two major causes of phase breaks:
 
 * If a haplotype has alternate alleles at overlapping sites and the construction cannot resolve the overlap, there will be a phase break between the sites. Starting from PR #1791, there is an **experimental** option `-o` that discards the alternate allele at the second site when the overlap cannot be resolved.
 * Unphased genotypes cause two phase breaks: one before the site and another after the site. Starting from PR #1744, there is an **experimental** option `-P` that replaces unphased genotypes with randomly phased ones.
 
 If options `-o` and `-P` are both used, VG will typically generate chromosome-length haplotypes.
+
+### Large datasets
+
+The default construction parameters are suitable for 1000GP-scale data (5000 human haplotypes over 85 million variants). PR #1867 added three `vg index` options for building GBWT for larger collections of haplotypes:
+
+* The size of the GBWT construction buffers can be changed to `N` million nodes with option `-u N` (default 100). It may be useful to increase buffer size for large chromosomes with a large number or variants, or when generating chromosome-length haplotypes. The buffers typically use 6`N` to 8`N` megabytes. For best performance, buffer size should be tens of times larger than most paths (e.g. `-N 500` or `-N 1000` if typical path length is 20 million nodes).
+* By default, GBWT stores haplotype identifiers at one out of 1024 positions on each path. This can be changed with option `-n N`. In a 1000GP GBWT with the default distance, the stored identifiers take roughly as much space as the GBWT itself. If the number of haplotypes is substantially larger, the distance should also be proportionally longer. Each stored identifier typically takes 3 to 4 bytes of memory, while the time required for determining the haplotypes that contain a particular path is proportional to the distance between stored identifiers. 
+* Parsing a massive VCF file can take hours or even days. Because the parse does not depend on GBWT construction parameters other than `-P`, parsing the file only once and storing the intermediate data on disk may save time when trying different parameters. By replacing the option `-G FILE` with `-e FILE`, `vg index` will write the intermediate data to files with prefix `FILE` instead of building a GBWT index. File `FILE_contig` will contain the reference path and the paths for each alternate allele for VCF contig `contig`, while files `FILE_contig_X_Y` will contain the phasing information for samples `X` to `X`+`Y`-1. These files can then be used as an input to the standalone GBWT construction tool `deps/gbwt/build_gbwt` with option `-p` (see the [GBWT wiki](https://github.com/jltsiren/gbwt/wiki/Construction-Interface)).
 
 # Indexing a small graph
 
