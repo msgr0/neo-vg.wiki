@@ -126,7 +126,8 @@ One approach to dealing with large graphs is to subset them down to just the par
 # Build an xg index of the graph
 vg index -x graph.xg graph.vg
 
-# Extract a subgraph centered on node 1234 (-n 1234), looking out a context of 3 nodes (-c 3) and visualize it with paths.
+# Extract a subgraph centered on node 1234 (-n 1234), looking out
+# a context of 3 nodes (-c 3) and visualize it with paths.
 vg find -x graph.xg -n 1234 -c 3 | vg view -dp - | dot -Tsvg -o subgraph.svg
 
 # View a subgraph around multiple nodes of interest.
@@ -138,6 +139,15 @@ vg find -x graph.xg -n 1234 -n 5678 -c 3 | vg view -dp - | dot -Tsvg -o subgraph
 # View a subgraph centered on part of a path ("ref", from position 5000 to position 5100)
 vg find -x graph.xg -p ref:5000-5100 -c 3 | vg view -dp - | dot -Tsvg -o subgraph3.svg
 ```
+
+If you have a vg file and you are only wanting to pull out a single subgraph, it can be easier to use `vg mod` to directly subset your graph, without making an xg index:
+
+```
+# Extract a subgraph centered on node 1234 (-g 1234), looking out
+# a context of 3 nodes (-x 3) and visualize it with paths.
+vg mod -g 1234 -x 3 graph.vg | vg view -dp - | dot -Tsvg -o subgraph.svg
+```
+
 
 ### Visualizing large subgraphs
 
