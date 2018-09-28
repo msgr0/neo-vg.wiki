@@ -1,8 +1,8 @@
 ## Intro
 
-`vg` doesn't provide any rendering tools, instead opting to generate a graphviz-formatted output stream. Here, I'll show you some techniques that are available for the visualization of various elements in the `vg` universe.
+`vg` allows you to visualize graphs by generating a graphviz-formatted output stream. Here, I'll show you some techniques that are available for the visualization of various elements in the `vg` universe.
 
-## Let's viz!
+## Let's all visualize!
 
 Basic visualization in `vg` can be accomplished by processing the graphviz output from `vg view`. For example, starting in the `test/` directory, we can use the following to visualize the graph in chromium:
 
@@ -116,4 +116,37 @@ The result shows blue segments for exact matches, yellow for mismatches, and gre
 
 ## Large graphs
 
-It's not feasible to use standard visualization algorithms for large graphs. For larger graphs, instead of `dot` you can use `neato`, and in addition to `neato` you can greatly reduce layout time by running the [mars graph layout algorithm](https://github.com/marckhoury/mars) prior to feeding the graphviz format graph into neato. This remains an active area of research, and is extremely important for improving our ability to work with sequence graphs of all types!
+When working with a larger graph (for example, a whole-genome graph), it can become impractical to try and render the entire graph at once. Even if you were willing to wait around for vg to load the whole graph into memory and convert it to dot format, Graphviz will unceremoniously segfault when asked to lay out graphs beyond a certain size, and there are not many good tools for working with enormous SVG images.
+
+### Visualizing subgraphs
+
+One approach to dealing with large graphs is to subset them down to just the part you are interested in, and to draw that. If you are interested in multiple subregions of the same graph, the best way to do this is to make an xg index of the graph with `vg index` and to pull out and visualize subgraphs around interesting nodes or path regions with `vg find`. You can do that like this:
+
+```
+# Build an xg index of the graph
+vg index -x graph.xg graph.vg
+
+# Extract a subgraph centered on node 1234 (-n 1234), looking out a context of 3 nodes (-c 3) and visualize it with paths.
+vg find -x graph.xg -n 1234 -c 3 | vg view -dp - | dot -Tsvg -o subgraph.svg
+
+# View a subgraph around multiple nodes of interest.
+# Note that if the contexts extracted for the source nodes don't
+# touch you will get a graph with multiple disconnected pieces.
+# Paths may end up jumping from piece to piece in a misleading way.
+vg find -x graph.xg -n 1234 -n 5678 -c 3 | vg view -dp - | dot -Tsvg -o subgraph2.svg
+
+# View a subgraph centered on part of a path ("ref", from position 5000 to position 5100)
+vg find -x graph.xg -p ref:5000-5100 -c 3 | vg view -dp - | dot -Tsvg -o subgraph3.svg
+```
+
+### Visualizing large subgraphs
+
+If you find that you *do* want to draw more graph at a time than `dot` can handle, you can use `neato`, also from graphviz, to draw the graph. In addition to `neato` you can greatly reduce layout time by running the [mars graph layout algorithm](https://github.com/marckhoury/mars) prior to feeding the graphviz format graph into neato.
+
+### Using `vg viz`
+
+If you have a large graph in xg format, and you really *do* want to lay it all out in one image, you can use `vg viz` to draw it. `vg viz` uses a simple linear layout of all the nodes, which it can precalculate before rendering anything, and so it can be much faster. You can run it like this:
+
+```
+vg viz -x graph.xg --out graph.svg
+```
