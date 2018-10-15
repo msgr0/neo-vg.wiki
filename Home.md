@@ -13,6 +13,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 ## VG's formats and some basic usage
 * [[File Formats]]
 * [[Basic Operations]]
+* [[Considerations for Batch Processing]]
 
 ## VG Project Management
 * [[Releases]]
