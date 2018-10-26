@@ -102,11 +102,11 @@ To map reads using a maximal exact match (MEM) algorithm, we call `vg map`. The 
 
 ```
 ## Single end reads in a single FASTQ
-vg map -x index.xg -g index.gcsa -f reads.fq > reads.gam
+vg map -x index.xg -g index.gcsa -f reads.fq > mapped.gam
 ## Paired end reads interleaved in a single FASTQ
-vg map -x index.xg -g index.gcsa -f reads.fq -i > reads.gam
+vg map -x index.xg -g index.gcsa -f reads.fq -i > mapped.gam
 ## Paired end reads in paired FASTQs
-vg map -x index.xg -g index.gcsa -f reads1.fq -f reads2.fq > reads.gam
+vg map -x index.xg -g index.gcsa -f reads1.fq -f reads2.fq > mapped.gam
 ```
 
 The mappings are output in GAM format, an analogue of BAM for graphs.
@@ -129,10 +129,10 @@ vg call -z samp.trans -s samp.support -b graph.vg samp.aug.vg > calls.vcf
 The GAM index allows us to find which alignments in our GAM map to specific nodes/edges and vice versa. We need this index for genotyping, as we perform this query in that command's source code. Here's how we make one:
 
 ```
-vg index -d mapped.gam.index -N reads.gam
+vg index -d mapped.gam.index -N mapped.gam
 ```
 
-This will produce an index call `reads.gam.index`, which shows up on your file system as a directory.
+This will produce an index call `mapped.gam.index`, which shows up on your file system as a directory.
 
 ### Actually genotyping
 
