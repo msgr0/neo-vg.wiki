@@ -28,7 +28,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[SNP/INDEL calling with genotype]]
 * [[Long read assemblies using vg msga]]
 * [[SV calling with vg]]
-
+* [[Simulating reads with vg sim]]
 
 ## VG RDF
 
