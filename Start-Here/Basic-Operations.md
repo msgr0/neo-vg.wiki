@@ -57,32 +57,44 @@ We've now seen how to create graphs, both flat ones and those containing referen
 ## Index your graph
 Indexing a graph is directly analogous to indexing a linear reference with `bwa index`; we need to create ways to efficiently look up entities in the graph if we want to map reads.
 
-There are two main kinds of index used by `vg map`, one used by `vg genotype`, and an old (semi-deprecated) type that we'll discuss.
 ### The xg index
-`xg` is a library that can represent the same information in a variation graph - nodes, edges, and paths - but in much less space. This allows us to fit most or even all of the graph structure in memory, speeding up the process of mapping reads. It also allows us to efficiently query paths in the graph, for example in the gPBWT where we may want to retrieve haplotypes (which are stored as paths). We need the xg index for mapping, and we construct it with the following command: 
+`xg` format that can store a variation graph - nodes, edges, and paths - in a compressed self-index that takes up much less memory. This allows us to fit the graph structure in memory, speeding up the process of mapping reads. It also allows us to efficiently query paths in the graph. We need the xg index for mapping, and we construct it with the following command: 
 
 ```
-vg index -x <name>.xg graph.vg
+vg index -x graph.xg graph.vg
 ```
 
 ### The GCSA2 index
 GCSA2 stands for "Generalized Compressed Suffix Array", but you can think of it as a graph BWT index like that used by `bwa`. It allows fast lookup of the locations in the graph where specific subsequences are present - for example, if I wanted to know where the sequence "GATTACA" was in my graph, I could query the GCSA2 index, and it would provide me the location of the "GATTACA" sequence. The GCSA2 index requires a kmer size parameter as it's based on a pruned de Bruijn graph. We can construct a GCSA2 index like so:
 
 ```
-vg index -g index.gcsa -k 11 graph.vg
+vg index -g graph.gcsa graph.vg
 ```
+
+Note that this will create a `graph.gcsa` **and** a `graph.gcsa.lcp` file; Although you only have to pass vg the name of the `.gcsa` file, both files must exist next to each other with the correct extensions when you use the index.
+
+#### GCSA-indexing large and complex graphs
+
+For graphs with dense variation, such as whole-genome graphs derived from the 1000 Genomes data, you may not be able to build the GCSA for all kmers in the graph, because of combinatorial interactions between adjacent variants. In this case, you will need to prune the graph before indexing it, so that only a non-combinatorially-exploding subgraph of each complex region is indexed.
+
+```
+vg prune -r graph.vg > graph.pruned.vg
+vg index -g graph.gcsa graph.pruned.vg
+```
+
+For more hints on working with large graphs, including examples of how to parallelize over chromosomes, see [[Working with a whole genome variation graph]], or use [toil-vg](https://github.com/vgteam/toil-vg) to orchestrate your workflow.
 
 ## Mapping reads
-Okay, we've now created a graph and generated our indices for mapping reads, so let's map some. There are a few ways to map reads, so we'll briefly review those before jumping in to recommended usage.
+Okay, we've now created a graph and generated our indices for mapping reads, so let's map some.
 
-The old way of mapping used a kmer-based mapping scheme. This is pretty old-school and isn't as accurate as modern approaches based on maximal exact matches (a.k.a. MEMs). As such, this mapper has been more or less deprecated in favor of using MEMs, and we'll give examples using only MEMs.
-
-To map reads with MEMs, we call `vg map` without passing a kmer size. Single end reads are passed with a single `-f`; paired ends require a `-f` for each file containing reads, like so:
+To map reads using a maximal exact match (MEM) algorithm, we call `vg map`. The exact syntax to use depends on whether your input reads are paired, and, if they are paired, how they are stored.
 
 ```
-## Single end reads
-vg map -x index.xg -g index.gcsa -f singles.fq > reads.gam
-## Paired end reads
+## Single end reads in a single FASTQ
+vg map -x index.xg -g index.gcsa -f reads.fq > reads.gam
+## Paired end reads interleaved in a single FASTQ
+vg map -x index.xg -g index.gcsa -f reads.fq -i > reads.gam
+## Paired end reads in paired FASTQs
 vg map -x index.xg -g index.gcsa -f reads1.fq -f reads2.fq > reads.gam
 ```
 
@@ -98,7 +110,7 @@ vg augment -a pileup -Z samp.trans -S samp.support graph.vg mapped.gam > samp.au
 vg call -z samp.trans -s samp.support -b graph.vg samp.aug.vg > calls.vcf
 ```
 
-## Calling variants with `genotype` instead
+## Calling variants with `vg genotype` instead of `vg call`
 
 `vg genotype` relies on the graph itself and an index of the GAM that allows for efficient access to reads by graph position. It works by inserting all paths implied by reads into the graph and then looking for bubbles, then doing some logic to determine which side(s) of the bubble the reads support.
 
@@ -121,5 +133,5 @@ vg genotype -v graph.vg mapped.gam.index/ > calls.vcf
 
 This will barf a bunch of info to the terminal that relates to support for individual calls. It will also produce a VCF, but the coordinates won't be sorted, so you might want to sort them with `vcflib`.
 
-At this point, you've gone from a reference genome, some population variation and a set of reads to genotyped calls.
+At this point, you've gone from a reference genome, some population variation and a set of reads to final variant calls. Next, you can read [[Index Construction]] for more detailed information on how indexes are created, or [[Working with a whole genome variation graph]] for a walkthrough of how to construct, index, and align to a genome-scale graph.
 
