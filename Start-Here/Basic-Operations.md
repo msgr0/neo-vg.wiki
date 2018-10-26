@@ -12,6 +12,8 @@ vg call -z samp.trans -s samp.support -b graph.vg samp.aug.vg > calls.vcf # Call
             
 Let's walk through a basic `vg` pipeline like the one above step-by-step to help illustrate what all it can do.
 
+![The vg pipeline, as a flowchart diagram](https://github.com/vgteam/vg/raw/master/doc/figures/pipeline_flowchart.png)
+
 ## First things first: build your graph
 There are two main ways to build a graph in vg. If you have a reference genome, you should generally start with `vg construct`. If you don't have a reference genome but do have some polished long reads, you could try a progressive assembly using `vg msga`. Two short command line examples follow.
 
