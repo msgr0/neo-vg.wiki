@@ -95,6 +95,27 @@ vg index -g graph.gcsa graph.pruned.vg
 
 For more hints on working with large graphs, including examples of how to parallelize over chromosomes, see [[Working with a whole genome variation graph]], or use [toil-vg](https://github.com/vgteam/toil-vg) to orchestrate your workflow.
 
+### Detour: The GBWT Index
+
+If your input VCF file contains phased haplotype information, you can store that information in a GBWT index and use it to inform read mapping. The [GBWT, or Graph Burrows-Wheeler Transform](https://github.com/jltsiren/gbwt#gbwt), is a compact format for storing large numbers of haplotypes, expressed as paths through a graph, in space that grows sublinearly in the number of stored haplotypes.
+
+You can build a GBWT index by using this instead of your XG indexing command:
+
+```
+vg index -x graph.xg -G graph.gbwt -v variants.vcf.gz graph.vg
+```
+
+Because the GBWT indexing process relies on information extracted from the graph during the XG indexing process, currently the two indexes must be generated together.
+
+#### Sub-detour: Pruning with Haplotypes
+
+Once you have a GBWT, you can use it to inform graph pruning when building the GCSA index. Haplotypes from the GBWT are used to contain combinatorial explosions of kmers caused by adjacent variants.
+
+```
+vg prune -u -g graph.gbwt graph.vg > graph.pruned.vg
+vg index -g graph.gcsa graph.pruned.vg
+```
+
 ## Mapping reads
 Okay, we've now created a graph and generated our indices for mapping reads, so let's map some.
 
@@ -111,6 +132,8 @@ vg map -x index.xg -g index.gcsa -f reads1.fq -f reads2.fq > mapped.gam
 
 The mappings are output in GAM format, an analogue of BAM for graphs.
 
+If you generated a GBWT index of haplotypes, you can use it to inform your read mapping by adding `--gbwt-name graph.gbwt` to the `vg map` command line, giving the filename of the GBWT haplotype index.
+
 ## Calling variants with `vg call`
 There are two variant callers in `vg`. The `vg call` variant caller relies on a `samtools pileup` style structure, but is more well-tuned and highly tested, and is currently the recommended variant caller. There is also `vg genotype`, which uses a more FreeBayes-like approach to variant calling, but it is harder to get good results with.
 
@@ -123,7 +146,7 @@ vg call -z samp.trans -s samp.support samp.aug.vg > calls.vcf
 
 If you add `-b graph.vg` to the `vg call` command, specifying the original graph, it will generate a (non-standard) `XREF` tag in the output VCF, to distinguish variants that it calls that were substantially present in the graph reference, and are not newly discovered in the sample.
 
-## Calling variants with `vg genotype` instead of `vg call`
+## Detour: Calling variants with `vg genotype` instead of `vg call`
 
 `vg genotype` relies on the graph itself and an index of the GAM that allows for efficient access to reads by graph position. It works by inserting all paths implied by reads into the graph and then looking for bubbles, then doing some logic to determine which side(s) of the bubble the reads support.
 
