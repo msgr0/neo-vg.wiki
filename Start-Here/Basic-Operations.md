@@ -70,7 +70,16 @@ To map reads with MEMs, we call `vg map` without passing a kmer size. Single end
 The mappings are output in GAM format, an analogue of BAM for graphs.
 
 ## Calling variants with `call` and `genotype`
-There are two variant callers in `vg`, one relying on a `samtools pileup` style structure and a more advanced one that behaves more like FreeBayes, termed `genotype`. `call` deserves its own wiki page, so we'll leave that for later. We'll talk about the genotyper here. The genotyper relies on the GAM index and the graph itself. It works by inserting all paths implied by reads into the graph and then looking for bubbles, then doing some logic to determine which side(s) of the bubble the reads support. You can run it like this:
+There are two variant callers in `vg`, one relying on a `samtools pileup` style structure, termed `call`, and a more advanced one that behaves more like FreeBayes, termed `genotype`. 
+
+#### Call
+`call` deserves its own wiki page, so we'll just show some quick commands here. Briefly the graph is first augmented with variants suggested by the read pileup using `vg augment`. `vg call` then uses this new graph and the statistics about the read pileup to generate variant calls.
+
+             vg augment -a pileup -Z samp.trans -S samp.support graph.vg mapped.gam > samp.aug.vg
+             vg call -z samp.trans -s samp.support -b graph.vg samp.aug.vg > calls.vcf
+
+#### Genotype
+The genotyper relies on the GAM index and the graph itself. It works by inserting all paths implied by reads into the graph and then looking for bubbles, then doing some logic to determine which side(s) of the bubble the reads support. You can run it like this:
 
              vg genotype -v graph.vg mapped.gam.index/ > calls.vcf
 
