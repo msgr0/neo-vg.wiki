@@ -5,9 +5,9 @@ It is useful to think of `vg` as a toolbox for manipulating the internal variati
             vg construct -r reference.fa -v variants.vcf.gz > graph.vg # Construct
             vg index -x graph.xg -g graph.gcsa -k 11 graph.vg          # Index
             vg map -f reads.fq -g graph.gcsa -x reads.xg > mapped.gam  # Map
-            vg index -d mapped.gam.index -N mapped.gam                                     # Index (but a different kind)
-            vg genotype graph.vg mapped.gam.index > calls.vcf           # Genotype (a type of call operation)
-
+            vg augment -a pileup -Z samp.trans -S samp.support graph.vg mapped.gam > samp.aug.vg # Pileup/Augment
+            vg call -z samp.trans -s samp.support -b graph.vg samp.aug.vg > calls.vcf # Call
+            
 Let's walk through a basic `vg` pipeline like the one above step-by-step to help illustrate what all it can do.
 
 ## First things first: build your graph
@@ -49,12 +49,6 @@ GCSA2 stands for "Generalized Compressed Suffix Array", but you can think of it 
 
                 vg index -g index.gcsa -k 11 graph.vg
 
-### The GAM index
-The GAM index allows us to find which alignments in our GAM map to specific nodes/edges and vice versa. We need this index for genotyping, as we perform this query in that command's source code. Here's how we make one:
-
-               vg index -d mapped.gam.index -N reads.gam
-This will produce an index call `reads.gam.index`, which shows up on your file system as a directory.
-
 ## Mapping reads
 Okay, we've now created a graph and generated our indices for mapping reads, so let's map some. There are a few ways to map reads, so we'll briefly review those before jumping in to recommended usage.
 
@@ -69,17 +63,27 @@ To map reads with MEMs, we call `vg map` without passing a kmer size. Single end
 
 The mappings are output in GAM format, an analogue of BAM for graphs.
 
-## Calling variants with `call` and `genotype`
-There are two variant callers in `vg`, one relying on a `samtools pileup` style structure, termed `call`, and a more advanced one that behaves more like FreeBayes, termed `genotype`. 
+## Calling variants with `call`
+There are two variant callers in `vg`. The `vg call` variant caller relies on a `samtools pileup` style structure, but is more well-tuned and highly tested, and is currently the recommended variant caller. There is also `vg genotype`, which uses a more FreeBayes-like approach to variant calling, but it is harder to get good results with.
 
-#### Call
-`call` deserves its own wiki page, so we'll just show some quick commands here. Briefly the graph is first augmented with variants suggested by the read pileup using `vg augment`. `vg call` then uses this new graph and the statistics about the read pileup to generate variant calls.
+`vg call` deserves its own wiki page, so we'll just show some quick commands here. Briefly the graph is first augmented with variants suggested by the read pileup using `vg augment`. `vg call` then uses this new graph and the statistics about the read pileup to generate variant calls.
 
              vg augment -a pileup -Z samp.trans -S samp.support graph.vg mapped.gam > samp.aug.vg
              vg call -z samp.trans -s samp.support -b graph.vg samp.aug.vg > calls.vcf
 
-#### Genotype
-The genotyper relies on the GAM index and the graph itself. It works by inserting all paths implied by reads into the graph and then looking for bubbles, then doing some logic to determine which side(s) of the bubble the reads support. You can run it like this:
+## Calling variants with `genotype` instead
+
+`vg genotype` relies on the graph itself and an index of the GAM that allows for efficient access to reads by graph position. It works by inserting all paths implied by reads into the graph and then looking for bubbles, then doing some logic to determine which side(s) of the bubble the reads support.
+
+### The GAM index
+The GAM index allows us to find which alignments in our GAM map to specific nodes/edges and vice versa. We need this index for genotyping, as we perform this query in that command's source code. Here's how we make one:
+
+               vg index -d mapped.gam.index -N reads.gam
+This will produce an index call `reads.gam.index`, which shows up on your file system as a directory.
+
+### Actually genotyping
+
+You can run `vg genotype` like this:
 
              vg genotype -v graph.vg mapped.gam.index/ > calls.vcf
 
