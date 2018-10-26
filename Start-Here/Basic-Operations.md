@@ -4,7 +4,7 @@ It is useful to think of `vg` as a toolbox for manipulating the internal variati
 
 ```
 vg construct -r reference.fa -v variants.vcf.gz > graph.vg # Construct
-vg index -x graph.xg -g graph.gcsa -k 11 graph.vg          # Index
+vg index -x graph.xg -g graph.gcsa graph.vg # Index
 vg map -f reads.fq -g graph.gcsa -x reads.xg > mapped.gam  # Map
 vg augment -a pileup -Z samp.trans -S samp.support graph.vg mapped.gam > samp.aug.vg # Pileup/Augment
 vg call -z samp.trans -s samp.support -b graph.vg samp.aug.vg > calls.vcf # Call
