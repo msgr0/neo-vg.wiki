@@ -20,11 +20,11 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Roadmap]]
 
 ## VG tools in detail
-* [[visualization]]
-* [[working with a whole genome variation graph]]
+* [[Visualization]]
+* [[Working with a whole genome variation graph]]
 * [[Index Construction]]
-* [[construction]]
-* [[alignment]]
+* [[Construction]]
+* [[Alignment]]
 * [[SNP/INDEL calling with genotype]]
 * [[Long read assemblies using vg msga]]
 * [[SV calling with vg]]
