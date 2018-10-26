@@ -15,12 +15,7 @@ Let's walk through a basic `vg` pipeline like the one above step-by-step to help
 ![The vg pipeline, as a flowchart diagram](https://github.com/vgteam/vg/raw/master/doc/figures/pipeline_flowchart.svg)
 
 ## First things first: build your graph
-There are two main ways to build a graph in vg. If you have a reference genome, you should generally start with `vg construct`. If you don't have a reference genome but do have some polished long reads, you could try a progressive assembly using `vg msga`. Two short command line examples follow.
-
-```
-vg construct -r reference.fa -v variants.vcf.gz > graph.vg
-vg msga -f polished_contigs.fa > graph.vg
-```
+There are two main ways to build a graph in vg. If you have a reference genome, you should generally start with `vg construct`. 
 
 At its most basic, `construct` takes only a reference genome with the `-r` flag. This generates a linear graph, completely analogous to the linear reference used for input.
 
@@ -28,12 +23,26 @@ At its most basic, `construct` takes only a reference genome with the `-r` flag.
 vg construct -r reference.fa > ref.vg # a 'flat' graph, in vg parlance. One that contains no bubbles.
 ```
 
-While all of the operations `vg` will operate on this graph, it wouldn't be particularly interesting (`bwa` could do the same things). What we would like to do is use the prior information from a population (e.g. as variant calls in a VCF) as a prior for mapping our reads. We hope that by doing so we'll get better mappings and better rediscovery of known variants. We can create such a graph like so if we have a VCF containing calls to the same reference we use as input:
+While all of the operations `vg` will operate on this graph, it wouldn't be particularly interesting (`bwa` could do the same things). What we would like to do is use the prior information from a population (e.g. as variant calls in a VCF) as a prior for mapping our reads. We hope that by doing so we'll get better mappings and better rediscovery of known variants. We can create such a graph like so if we have a VCF containing calls to the same reference we use as input.
+
+We need to gzip compress and tabix-index our VCF, if not done already, like so:
 
 ```
-# We need to gzip compress and tabix-index our VCF, like so:
-# bgzip variants.vcf && tabix variants.vcf.gz
+bgzip variants.vcf && tabix variants.vcf.gz
+```
+
+Than we can run `vg construct` on the reference and the variants:
+
+```
 vg construct -r reference.fa -v variants.vcf.gz > graph.vg
+```
+
+### Detour: Using `vg msga` instead of `vg construct`
+
+If you don't have a reference genome but do have some polished long reads, you could try a progressive assembly using `vg msga`.
+
+```
+vg msga -f polished_contigs.fa > graph.vg
 ```
 
 We'll save the [details of `msga` for another wiki page](https://github.com/vgteam/vg/wiki/Long-read-assemblies-using-vg-msga), but in short we can imagine it doing the following steps:
