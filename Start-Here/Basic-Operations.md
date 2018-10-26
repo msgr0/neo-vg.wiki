@@ -3,11 +3,20 @@ Basic operations
 It is useful to think of `vg` as a toolbox for manipulating the internal variation graph representation. Almost any goal can be expressed in terms of operations on the graph; while developing this way of thinking initially requires some mental gymnastics, in the end it makes the user's life simpler by abstracting their problem out of the biological context and into a more general one. For example, variant calling can be expressed as the series of `construct`, `index`, `map`, and `call` operations, with inputs and outputs along the way.
 
 ```
-vg construct -r reference.fa -v variants.vcf.gz > graph.vg # Construct
-vg index -x graph.xg -g graph.gcsa graph.vg # Index
-vg map -f reads.fq -g graph.gcsa -x reads.xg > mapped.gam  # Map
-vg augment -a pileup -Z samp.trans -S samp.support graph.vg mapped.gam > samp.aug.vg # Pileup/Augment
-vg call -z samp.trans -s samp.support -b graph.vg samp.aug.vg > calls.vcf # Call
+# Construct
+vg construct -r reference.fa -v variants.vcf.gz > graph.vg 
+
+# Index
+vg index -x graph.xg -g graph.gcsa graph.vg 
+
+# Map
+vg map -f reads.fq -g graph.gcsa -x reads.xg > mapped.gam
+
+# Pileup/Augment
+vg augment -a pileup -Z samp.trans -S samp.support graph.vg mapped.gam > samp.aug.vg 
+
+# Call
+vg call -z samp.trans -s samp.support -b graph.vg samp.aug.vg > calls.vcf 
 ```
             
 Let's walk through a basic `vg` pipeline like the one above step-by-step to help illustrate what all it can do.
@@ -100,7 +109,7 @@ vg map -x index.xg -g index.gcsa -f reads1.fq -f reads2.fq > reads.gam
 
 The mappings are output in GAM format, an analogue of BAM for graphs.
 
-## Calling variants with `call`
+## Calling variants with `vg call`
 There are two variant callers in `vg`. The `vg call` variant caller relies on a `samtools pileup` style structure, but is more well-tuned and highly tested, and is currently the recommended variant caller. There is also `vg genotype`, which uses a more FreeBayes-like approach to variant calling, but it is harder to get good results with.
 
 `vg call` deserves its own wiki page, so we'll just show some quick commands here. Briefly the graph is first augmented with variants suggested by the read pileup using `vg augment`. `vg call` then uses this new graph and the statistics about the read pileup to generate variant calls.
