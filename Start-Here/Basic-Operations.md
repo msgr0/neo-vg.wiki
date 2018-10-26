@@ -46,6 +46,8 @@ Than we can run `vg construct` on the reference and the variants:
 vg construct -r reference.fa -v variants.vcf.gz > graph.vg
 ```
 
+The `reference.fa` file also needs an index, `reference.fa.fai`, but that file will be created by `vg construct` if it is not already present.
+
 ### Detour: Using `vg msga` instead of `vg construct`
 
 If you don't have a reference genome but do have some polished long reads, you could try a progressive assembly using `vg msga`.
