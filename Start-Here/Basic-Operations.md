@@ -16,7 +16,7 @@ vg map -f reads.fq -g graph.gcsa -x reads.xg > mapped.gam
 vg augment -a pileup -Z samp.trans -S samp.support graph.vg mapped.gam > samp.aug.vg 
 
 # Call
-vg call -z samp.trans -s samp.support -b graph.vg samp.aug.vg > calls.vcf 
+vg call -z samp.trans -s samp.support samp.aug.vg > calls.vcf 
 ```
             
 Let's walk through a basic `vg` pipeline like the one above step-by-step to help illustrate what all it can do.
@@ -118,8 +118,10 @@ There are two variant callers in `vg`. The `vg call` variant caller relies on a 
 
 ```
 vg augment -a pileup -Z samp.trans -S samp.support graph.vg mapped.gam > samp.aug.vg
-vg call -z samp.trans -s samp.support -b graph.vg samp.aug.vg > calls.vcf
+vg call -z samp.trans -s samp.support samp.aug.vg > calls.vcf
 ```
+
+If you add `-b graph.vg` to the `vg call` command, specifying the original graph, it will generate a (non-standard) `XREF` tag in the output VCF, to distinguish variants that it calls that were substantially present in the graph reference, and are not newly discovered in the sample.
 
 ## Calling variants with `vg genotype` instead of `vg call`
 
