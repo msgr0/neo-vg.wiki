@@ -1,8 +1,7 @@
 # General
 
 This page gives an overview of index construction with `vg index`. It assumes VG version 1.10.0 or later. Some details require newer versions:
-* Version 1.11.0 or later: GBWT construction for datasets larger than 1000GP.
-* Version 1.11.0 or later: Complex graph with many paths.
+* Version 1.11.0 or later: GBWT construction buffer size; indexing complex graphs with many paths.
 
 There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
 
@@ -171,7 +170,7 @@ rm -f graph.pruned.vg node_mapping
 
 ### With many paths
 
-PR #1883 added the support for unfolding paths in a graph without a GBWT index. This is primarily useful for graphs based on multiple alignment of sequences. Each of the sequences is embedded as a path in the graph, and pruning with `-r` would most likely just undo the pruning.
+**Version 1.11.0 or later:** We can unfold paths in a graph without a GBWT index This is primarily useful for graphs based on multiple alignment of sequences. Each of the sequences is embedded as a path in the graph, and pruning with `-r` would most likely just undo the pruning.
 
 First we build an XG index for the original graph, storing the paths in the index. Then we prune the graph and unfold the paths, storing a node mapping as in the previous case. Finally we build a GCSA index using the node mapping.
 
@@ -343,7 +342,7 @@ The GBWT indexes for individual chromosomes (`chr*.gbwt`) are no longer necessar
 
 ### Complex graph with many paths
 
-This requires PR #1883. As with haplotypes, we start with an empty node mapping and update it with `-a -m`:
+**Version 1.11.0 or later:** As with haplotypes, we start with an empty node mapping and update it with `-a -m`:
 
 ```
 cp mapping.backup mapping
