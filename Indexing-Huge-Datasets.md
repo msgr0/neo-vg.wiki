@@ -80,7 +80,7 @@ In order to unfold haplotypes in the simplified graph, we need a temporary GBWT 
 
 ```
 vg index -v variants.vcf.gz -e simplified -W graph.simplified.vg
-# Build graph.simplified.gbwt
+# Build graph.simplified.gbwt from the parse in simplified_contig*
 ```
 
 Now we can unfold the haplotypes using the temporary GBWT index.
