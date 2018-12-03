@@ -4,6 +4,8 @@ This page gives an overview of index construction with `vg index`. It assumes VG
 * [PR #1876](https://github.com/vgteam/vg/pull/1867) (September 10, 2018): GBWT construction for datasets larger than 1000GP.
 * [PR #1883](https://github.com/vgteam/vg/pull/1883) (September 20, 2018): Complex graph with many paths.
 
+There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
+
 ## Index types
 
 * XG is a space-efficient representation of the graph. It is used in operations that do not change the graph.
