@@ -33,6 +33,8 @@ build_gbwt -p -r -o graph parse_chr1 parse_chr2
 
 * Version 1.13.0 or later ([PR #2002](https://github.com/vgteam/vg/pull/2002); November 28, 2018)
 
+GBWT construction for tens of thousands of samples can be 2x to 3x faster, if we first build indexes for batches of e.g. 2500 samples in parallel, and then merge the partial indexes.
+
 The default GBWT merging algorithm (`vg gbwt -m`) is mostly suited for merging small indexes, as it is slower than direct construction. The fast algorithm (`vg index -f`) only works with GBWT indexes over different contigs. In order to merge GBWT indexes over the same contig quickly, we need the parallel algorithm from the standalone tool `deps/gbwt/merge_gbwt`.
 
 In the following, we first parse the VCF file and write the phasing information in batches to `parse_chr1_*`. Then we assume that the names of the phasing files have been split into 12 larger batches in files `chr1_1.txt` to `chr1_12.txt`. We build GBWT indexes for the large batches using 4 parallel jobs. Finally we merge the partial indexes using the parallel algorithm.
@@ -52,7 +54,7 @@ build_gbwt -r -b 500 -s 16384 -p -o chr1_$1 $(for i in $(cat chr1_$1.txt); do ec
 
 The thread identifiers are determined by the order of the partial indexes in the arguments of `merge_gbwt`. Thread databases cannot be merged at the moment.
 
-
+Merging takes the first GBWT index as the base. Then, for each subsequent index in the argument list, it builds the rank array for that index relative to the base index, and interleaves the indexes according to the rank array. The merging is heavily parallelized and uses plenty of temporary disk space (2-3 bytes times the total length of the threads in the batch). By default, the temporary files are written to the current directory, but the directory can be changed with `-t DIR`.
 
 # GCSA construction for a dense graph
 
