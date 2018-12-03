@@ -74,7 +74,7 @@ rm -f $TMPDIR/vg-kmers-temp-* $TMPDIR/gcsa_*
 The same is true for GBWT construction:
 
 ```
-rm -f $TMPDIR/vg-kmers-temp-* $TMPDIR/phasing_*
+rm -f $TMPDIR/phasing_*
 ```
 
 The above assumes that the temporary directory has been set using environment variable `TMPDIR`.
