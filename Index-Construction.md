@@ -1,8 +1,8 @@
 # General
 
 This page gives an overview of index construction with `vg index`. It assumes VG version 1.10.0 or later. Some details require pull requests that were merged after the release:
-* [PR #1876](https://github.com/vgteam/vg/pull/1867) (September 10, 2018): GBWT construction for datasets larger than 1000GP.
-* [PR #1883](https://github.com/vgteam/vg/pull/1883) (September 20, 2018): Complex graph with many paths.
+* Version 1.11.0 or later: GBWT construction for datasets larger than 1000GP.
+* Version 1.11.0 or later: Complex graph with many paths.
 
 There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
 
