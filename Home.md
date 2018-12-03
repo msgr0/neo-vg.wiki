@@ -22,7 +22,8 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 ## VG tools in detail
 * [[Visualization]]
 * [[Working with a whole genome variation graph]]
-* [[Index Construction]]
+* [[Index construction|Index Construction]]
+  * [[Dealing with huge datasets|Indexing Huge Datasets]]
 * [[Construction]]
 * [[Alignment]]
 * [[SNP/INDEL calling with genotype]]
