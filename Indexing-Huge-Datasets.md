@@ -59,3 +59,34 @@ Merging takes the first GBWT index as the base. Then, for each subsequent index 
 # GCSA construction for a dense graph
 
 * Version 1.12.0 or later
+
+In the 1000GP graph, the average distance between variants is around 35 bp. As the distance decreases, we will eventually cross a threshold, after which most of the graph consists of complex regions. If we prune the graph, the complex regions will be removed. If we have many samples, unfolding the haplotypes in pruned regions will result in too much node duplication, making GCSA constrution infeasible.
+
+As long as the node id spaces of two graphs are compatible, VG can use the GCSA index of one graph with the other. We take advantage of this by indexing pruned graphs when the original graph is too complex to index. When we unfold the haplotypes after pruning, we ensure node id compatibility with the node mapping, while simultaneously guaranteeing that the index contains all kmers from the haplotypes. In a dense graph, we can achieve something almost as good: an index with all kmers from the haplotypes, except those containing an alternate allele of a rare variant.
+
+## Simplifying the graph
+
+We can remove the alternate alleles of rare variants from the graph without changing node ids by using `vg simplify`. In the following, we remove variants with alt frequency less than 0.001 from `graph.vg` and write the result to `graph.simplified.vg`.
+
+```
+vg simplify -v variants.vcf.gz -f 0.001 graph.vg > graph.simplified.vg
+```
+
+We can use occurrence counts instead of frequencies by replacing option `-f` with `-c`.
+
+## Pruning the simplified graph
+
+In order to unfold haplotypes in the simplified graph, we need a temporary GBWT index over the simplified graph. Because the simplified graph does not contain the paths corresponding to rare variants, we should add option `-W` to the `vg index -e` or `vg index -W` command to suppress the warnings.
+
+```
+vg index -v variants.vcf.gz -e simplified -W graph.simplified.vg
+# Build graph.simplified.gbwt
+```
+
+Now we can unfold the haplotypes using the temporary GBWT index.
+
+```
+vg prune -u -g graph.simplified.gbwt -m node_mapping graph.simplified.vg > graph.simplified.pruned.vg
+```
+
+Now we have the files `graph.simplified.pruned.vg` and `node_mapping` we need for GCSA construction. The simplified GBWT index `graph.simplified.gbwt` is no longer useful.
