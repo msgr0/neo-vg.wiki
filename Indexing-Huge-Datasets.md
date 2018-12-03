@@ -37,7 +37,7 @@ GBWT construction for tens of thousands of samples can be 2x to 3x faster, if we
 
 The default GBWT merging algorithm (`vg gbwt -m`) is mostly suited for merging small indexes, as it is slower than direct construction. The fast algorithm (`vg index -f`) only works with GBWT indexes over different contigs. In order to merge GBWT indexes over the same contig quickly, we need the parallel algorithm from the standalone tool `deps/gbwt/merge_gbwt`.
 
-In the following, we first parse the VCF file and write the phasing information in batches to `parse_chr1_*`. Then we assume that the names of the phasing files have been split into 12 larger batches in files `chr1_1.txt` to `chr1_12.txt`. We build GBWT indexes for the large batches using 4 parallel jobs. Finally we merge the partial indexes using the parallel algorithm.
+In the following, we first parse the VCF file and write the phasing information in batches to `parse_chr1_*`. Then we assume that the names of the phasing files have been split into 12 larger batches in files `chr1_1.txt` to `chr1_12.txt`. We build GBWT indexes for the large batches using 4 parallel jobs. Finally we merge the partial indexes using the parallel algorithm and write the result to `chr1.gbwt`.
 
 ```
 vg index -v chr1.vcf.gz -e parse chr1.vg
