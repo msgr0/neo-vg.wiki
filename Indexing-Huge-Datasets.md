@@ -26,7 +26,7 @@ In the following example, we index `graph.vg`, which contains VCF contigs `chr1`
 
 ```
 vg index -v variants.vcf.gz -e parse graph.vg
-build_gbwt -p -o graph parse_chr1 parse_chr2
+build_gbwt -p -r -o graph parse_chr1 parse_chr2
 ```
 
 ## Merging GBWT indexes over the same contig
@@ -35,15 +35,24 @@ build_gbwt -p -o graph parse_chr1 parse_chr2
 
 The default GBWT merging algorithm (`vg gbwt -m`) is mostly suited for merging small indexes, as it is slower than direct construction. The fast algorithm (`vg index -f`) only works with GBWT indexes over different contigs. In order to merge GBWT indexes over the same contig quickly, we need the parallel algorithm from the standalone tool `deps/gbwt/merge_gbwt`.
 
-In the following, we first parse `graph.vg`, which contains VCF contig `chr1`, and write the phasing information in batches of 200 samples. Then we build GBWT indexes for each batch using 8 parallel jobs. Finally we merge the partial indexes `parse_chr1_*.gbwt` into a single index `graph.gbwt`.
+In the following, we first parse the VCF file and write the phasing information in batches to `parse_chr1_*`. Then we assume that the names of the phasing files have been split into 12 larger batches in files `chr1_1.txt` to `chr1_12.txt`. We build GBWT indexes for the large batches using 4 parallel jobs. Finally we merge the partial indexes using the parallel algorithm.
 
 ```
-vg index -v variants.vcf.gz -e parse graph.vg
-ls parse_chr1_*  | parallel -j 8 "build_gbwt -p -P {} -o {} parse_chr1"
-merge_gbwt -p -o graph parse_chr1_*.gbwt
+vg index -v chr1.vcf.gz -e parse chr1.vg
+seq 1 12 | parallel -j 4 "./build_gbwt.sh {}"
+merge_gbwt -p -o chr1 $(for i in $(seq 1 12); do echo chr1_${i}; done)
+```
+
+Script `build_gbwt.sh` builds the GBWT index for the files in `chr1_$1.txt` in both orientations (`-r`) using 500-million node buffers (`-b 500`) and sample interval 16384 (`-s 16384`). By adding `-S`, we could instruct it to skip overlapping variants, effectively generating chromosome-length haplotypes.
+
+```
+#!/bin/bash
+build_gbwt -r -b 500 -s 16384 -p -o chr1_$1 $(for i in $(cat chr1_$1.txt); do echo "-P $i"; done) > /dev/null 2> /dev/null
 ```
 
 The thread identifiers are determined by the order of the partial indexes in the arguments of `merge_gbwt`. Thread databases cannot be merged at the moment.
+
+
 
 # GCSA construction for a dense graph
 
