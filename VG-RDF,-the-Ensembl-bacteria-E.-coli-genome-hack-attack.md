@@ -51,7 +51,7 @@ vg msga \
 
 This gives you a vg file with two paths. Quick sanity check is to validate that we have nodes of varying length. e.g.
 ```bash
-for i in $(./vg view -t ../ecoli/k12_and_o157.vg | grep r:value | cut -f 2 -d '"');
+for i in $(vg view -t ecoli/k12_and_o157.vg | grep rdf:value | cut -f 2 -d '"');
 do 
   echo ${#i};
 done|sort -nu
