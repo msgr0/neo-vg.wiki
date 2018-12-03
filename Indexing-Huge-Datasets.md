@@ -4,11 +4,15 @@ The [[index construction guidelines|Index Construction]] work best with datasets
 
 # GBWT construction for many samples
 
+The following examples use standalone GBWT tools in addition to `vg`. See the [GBWT wiki](https://github.com/jltsiren/gbwt/wiki) for further documentation.
+
 ## Haplotype identifiers
 
 * Version 1.11.0 or later
 
 By default, GBWT stores haplotype identifiers at one out of 1024 positions on each path. The distance can be changed by using option `-n N` of `vg index -G`. This is a time/space trade-off. Each stored identifier typically takes 3 to 4 bytes of memory, while the time required for determining the haplotypes containing a particular subpath is proportional to the distance between stored identifiers. In a 1000GP GBWT with the default distance, the stored identifiers take roughly as much space as the GBWT itself. If the number of samples is larger, the distance should also be proportionally larger.
+
+In the standalone tool `deps/gbwt/build_gbwt`, the corresponding option is `-s N`.
 
 ## VCF parsing
 
@@ -24,8 +28,6 @@ In the following example, we index `graph.vg`, which contains VCF contigs `chr1`
 vg index -v variants.vcf.gz -e parse graph.vg
 build_gbwt -p -o graph parse_chr1 parse_chr2
 ```
-
-See the [GBWT wiki](https://github.com/jltsiren/gbwt/wiki/Construction-Interface) for further details on `build_gbwt` options.
 
 ## Fast merging
 
