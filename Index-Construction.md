@@ -1,6 +1,6 @@
 # General
 
-This page gives an overview of index construction with `vg index`. It assumes VG version 1.10.0 or later. Some details require pull requests that were merged after the release:
+This page gives an overview of index construction with `vg index`. It assumes VG version 1.10.0 or later. Some details require newer versions:
 * Version 1.11.0 or later: GBWT construction for datasets larger than 1000GP.
 * Version 1.11.0 or later: Complex graph with many paths.
 
