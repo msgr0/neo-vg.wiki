@@ -14,7 +14,18 @@ By default, GBWT stores haplotype identifiers at one out of 1024 positions on ea
 
 * Version 1.11.0 or later
 
-* Parsing a massive VCF file can take hours or even days. Because the parse does not depend on GBWT construction parameters other than `-P`, parsing the file only once and storing the intermediate data on disk may save time when trying different parameters. By replacing the option `-G FILE` with `-e FILE`, `vg index` will write the intermediate data to files with prefix `FILE` instead of building a GBWT index. File `FILE_contig` will contain the reference path and the paths for each alternate allele for VCF contig `contig`, while files `FILE_contig_X_Y` will contain the phasing information for samples `X` to `X`+`Y`-1. These files can then be used as an input to the standalone GBWT construction tool `deps/gbwt/build_gbwt` with option `-p` (see the [GBWT wiki](https://github.com/jltsiren/gbwt/wiki/Construction-Interface)).
+Parsing a massive VCF file can take hours or even days. Because the parse does not depend on GBWT construction parameters other than `-P`, parsing the file only once and storing the intermediate data on disk may save time when trying different GBWT construction parameters. By replacing the option `-G FILE` with `-e FILE`, `vg index` will write the intermediate data to files with prefix `FILE` instead of building a GBWT index.
+
+File `FILE_contig` will contain the reference path and the paths for each alternate allele for VCF contig `contig`, while files `FILE_contig_X_Y` will contain the phasing information for samples `X` to `X`+`Y`-1. These files can then be used as an input to the standalone GBWT construction tool `deps/gbwt/build_gbwt`.
+
+In the following example, we index `graph.vg`, which contains VCF contigs `chr1` and `chr2`. The output is written to `graph.gbwt`.
+
+```
+vg index -v variants.vcf.gz -e parse graph.vg
+build_gbwt -p -o graph parse_chr1 parse_chr2
+```
+
+See the [GBWT wiki](https://github.com/jltsiren/gbwt/wiki/Construction-Interface) for further details on `build_gbwt` options.
 
 ## Fast merging
 
