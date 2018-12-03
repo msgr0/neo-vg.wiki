@@ -4,7 +4,7 @@ The [[index construction guidelines|Index Construction]] work best with datasets
 
 # GBWT construction for many samples
 
-The following examples use standalone GBWT tools in addition to `vg`. See the [GBWT wiki](https://github.com/jltsiren/gbwt/wiki) for further documentation.
+Many of these techniques use standalone GBWT tools in addition to `vg`. See the [GBWT wiki](https://github.com/jltsiren/gbwt/wiki) for further documentation.
 
 ## Haplotype identifiers
 
@@ -29,9 +29,21 @@ vg index -v variants.vcf.gz -e parse graph.vg
 build_gbwt -p -o graph parse_chr1 parse_chr2
 ```
 
-## Fast merging
+## Merging GBWT indexes over the same contig
 
 * Version 1.13.0 or later ([PR #2002](https://github.com/vgteam/vg/pull/2002); November 28, 2018)
+
+The default GBWT merging algorithm (`vg gbwt -m`) is mostly suited for merging small indexes, as it is slower than direct construction. The fast algorithm (`vg index -f`) only works with GBWT indexes over different contigs. In order to merge GBWT indexes over the same contig quickly, we need the parallel algorithm from the standalone tool `deps/gbwt/merge_gbwt`.
+
+In the following, we first parse `graph.vg`, which contains VCF contig `chr1`, and write the phasing information in batches of 200 samples. Then we build GBWT indexes for each batch using 8 parallel jobs. Finally we merge the partial indexes `parse_chr1_*.gbwt` into a single index `graph.gbwt`.
+
+```
+vg index -v variants.vcf.gz -e parse graph.vg
+ls parse_chr1_*  | parallel -j 8 "build_gbwt -p -P {} -o {} parse_chr1"
+merge_gbwt -p -o graph parse_chr1_*.gbwt
+```
+
+The thread identifiers are determined by the order of the partial indexes in the arguments of `merge_gbwt`. Thread databases cannot be merged at the moment.
 
 # GCSA construction for a dense graph
 
