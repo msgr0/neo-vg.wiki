@@ -67,11 +67,11 @@ vg paths -L  -v k12_and_o157.vg
 ```
 
 The bed file, from Ensembl genomes, first column will have the value `Chromosome` this needs to 
-be changed to match the name of the path in the VG graph representing that Chromosome. I use this quick sed/bash one liner. (Note that I had a typo above, 1hromsome, repeated in the data here)
+be changed to match the name of the path in the VG graph representing that Chromosome. I use this quick sed/bash one liner.
 
 ```
 sed 
-  "s/Chromosome/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v:1hromosome/" \
+  "s/Chromosome/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v:Chromosome/" \
     Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.bed > 
     Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.bed.fixed
 ```
