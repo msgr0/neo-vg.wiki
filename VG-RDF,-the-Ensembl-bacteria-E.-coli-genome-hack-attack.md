@@ -63,7 +63,7 @@ Get BED file from [Ensembl Genomes (click export button)](http://bacteria.ensemb
 Then the BED file first column needs to correspond with your VG paths, you can check the paths in your vg file with this command
 
 ```bash
-vg paths -L k12_and_o157.vg 
+vg paths -L  -v k12_and_o157.vg 
 ```
 
 The bed file, from Ensembl genomes, first column will have the value `Chromosome` this needs to 
