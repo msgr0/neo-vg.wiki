@@ -26,10 +26,11 @@ in the release issue.
 ### Release process
 To cut a new release:  
 1. [ ] Create a new release [on Github](https://github.com/vgteam/vg/releases/new)
-    1. [ ] Tag it  **vX.Y.Z**
-    2. [ ] Title it **vg X.Y.Z - Codename Here**
-    3. [ ] Mark it as a prerelease
-    4. [ ] Publish it (which tags the commit)
+    1. [ ] Look up the next scheduled codename in [`version.cpp`](https://github.com/vgteam/vg/blob/master/src/version.cpp). If we have run to the end of the list of codenames, quickly PR some more to `master`.
+    2. [ ] Tag it  **vX.Y.Z**
+    3. [ ] Title it **vg X.Y.Z - Codename Here**
+    4. [ ] Mark it as a prerelease
+    5. [ ] Publish it (which tags the commit)
 2. [ ] Produce a buildable source tarball, containing code for `vg` and all submodules, and upload it to the release.
     ```
     mkdir source-tarball
