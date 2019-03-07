@@ -12,7 +12,7 @@ We start with a graph. This is either given as input (`vg msga -g x.vg`) or gene
 
 ## example
 
-Using the [HGVM pilot regions](http://hgwdev.sdsc.edu/~anovak/hgvm/), we can make an assembly of the GRCh38 alternate haplotypes for the MHC.
+Using the [HGVM pilot regions](http://public.gi.ucsc.edu/~anovak/hgvm/), we can make an assembly of the GRCh38 alternate haplotypes for the MHC.
 
 ```bash
 wget http://hgwdev.sdsc.edu/~anovak/hgvm/hgvm.tar.gz
