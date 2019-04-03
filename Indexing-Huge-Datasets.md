@@ -31,7 +31,7 @@ build_gbwt -p -r -o graph parse_chr1 parse_chr2
 
 ## Merging GBWT indexes over the same contig
 
-* Version 1.13.0 or later ([PR #2002](https://github.com/vgteam/vg/pull/2002); November 28, 2018)
+* Version 1.13.0 or later
 
 GBWT construction for tens of thousands of samples can be 2x to 3x faster, if we first build indexes for batches of e.g. 2500 samples in parallel, and then merge the partial indexes.
 
@@ -49,7 +49,14 @@ Script `build_gbwt.sh` builds the GBWT index for the files in `chr1_$1.txt` in b
 
 ```
 #!/bin/bash
-build_gbwt -r -b 500 -s 16384 -p -o chr1_$1 $(for i in $(cat chr1_$1.txt); do echo "-P $i"; done) > /dev/null 2> /dev/null
+build_gbwt -r -b 500 -s 16384 -p -o chr1_$1 $(for i in $(cat chr1_$1.txt); do echo "-P $i"; done) parse > /dev/null 2> /dev/null
+```
+
+Starting from version 1.15.0, `build_gbwt` can read the lists of phasing files directly:
+
+```
+#!/bin/bash
+build_gbwt -r -b 500 -s 16384 -p -o chr1_$1 -L chr1_$1.txt parse > /dev/null 2> /dev/null
 ```
 
 The thread identifiers are determined by the order of the partial indexes in the arguments of `merge_gbwt`. Thread databases cannot be merged at the moment.
