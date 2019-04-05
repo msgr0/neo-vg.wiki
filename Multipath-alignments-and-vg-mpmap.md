@@ -20,8 +20,8 @@ In `vg`, multipath alignments are stored in the GAMP (Graph Alignment MultiPath)
  "quality":"GyEhISEhGyEhISEhISEhISEhFhYbDwYGDwYGDw8=",
  "name":"NAME-OF-READ",
  "sample_name":"NAME-OF-SAMPLE",
- "read_group":"NAME-OF-GROUP",,
- "start":[0]
+ "read_group":"NAME-OF-GROUP",
+ "start":[0],
  "subpath":[
     {"path":{"mapping":[{"position":{"node_id":"1613"},"edit":[{"from_length":3,"to_length":3}],"rank":"1"}]},
      "next":[1,2],
