@@ -53,6 +53,7 @@ Some of the fields will be familiar to users of the SAM/BAM file formats: `seque
 * A `path` that expresses a sequence-to-path alignment of some portion of the read
 * A `score` for that part of the alignment
 * A list of `next` subpaths which could be concatenated to the end of this partial alignment (i.e. the edges of the multipath alignment graph), referred to by their 0-based index in the array of subpaths.
+
 Finally, the optional field `starts` indicates all of the subpaths, again referred to by 0-based index, that could be the first subpath in a path of partial alignments (i.e. the source nodes in the multipath alignment graph).
 
 In this example there was only one of these records in the GAMP file, but in general this is not the case. A GAMP file typically consists of a series of records, each indicating a multipath alignment of one sequence to a graph. 
