@@ -73,3 +73,28 @@ GAMs can also be converted to GAMP. This conversion is lossless. It produces a G
 # -a for GAM input, -k for GAMP output
 > vg view -a -k example.gam > example.gamp
 ```
+
+## Producing multipath alignments with `vg mpmap`
+
+The `vg` toolkit has a subcommand implemented that can produce multipath alignments against a graph. It is optimized for short read sequencing data and VCF-based reference graphs. However, it is functional for some other sequences and graph topologies as well, with somewhat lower performance. 
+
+The command line interface for `vg mpmap` is mostly similar to `vg map`. Like `vg map`, it requires an XG index of the graph and a GCSA index for substring search (see [Index Construction](https://github.com/vgteam/vg/wiki/Index-Construction)).
+
+```
+# -x for XG index, -g for GCSA index, -f for FASTQ reads
+> vg mpmap -x graph.xg -g graph.gcsa -f reads.fq > mapped_reads.gamp
+```
+
+Paired end reads are also supported. Read pairs can be given either as two matched FASTQ files or as a FASTQ file with interleaved pairs.
+
+```
+# second -f for the matched FASTQ file containing the read pairs
+> vg mpmap -x graph.xg -g graph.gcsa -f reads_1.fq -f reads_2.fq > mapped_reads.gamp
+
+# -i indicates interleaved read pairs
+> vg mpmap -x graph.xg -g graph.gcsa -f read_pairs.fq -i > mapped_reads.gamp
+```
+
+### Using `vg mpmap` as a single path aligner
+
+Since there is a simple conversion from GAMP to GAM, it is possible to use `vg mpmap` as a sequence-to-path mapper as well. To do so, there is an option `-S` to execute in "single path mode", which produces GAM output and implements some heuristics that are more appropriate for single path alignments.
