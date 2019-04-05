@@ -32,7 +32,7 @@ In `vg`, multipath alignments are stored in the GAMP (Graph Alignment MultiPath)
      "score":-4
     },
     {"path":{"mapping":[{"position":{"node_id":"1614"},"edit":[{"from_length":1,"to_length":1}],"rank":"2"}]},
-     "next":[4],
+     "next":[3],
      "score":1
     },
     {"path":{"mapping":[{"position":{"node_id":"1616"},"edit":[{"from_length":5,"to_length":5}],"rank":"1"},
