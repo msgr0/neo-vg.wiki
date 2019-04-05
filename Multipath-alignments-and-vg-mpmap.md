@@ -55,4 +55,20 @@ Some of the fields will be familiar to users of the SAM/BAM file formats: `seque
 * A list of `next` subpaths which could be concatenated to the end of this partial alignment (i.e. the edges of the multipath alignment graph), referred to by their 0-based index in the array of subpaths.
 Finally, the optional field `starts` indicates all of the subpaths, again referred to by 0-based index, that could be the first subpath in a path of partial alignments (i.e. the source nodes in the multipath alignment graph).
 
-In this example there was only one of these records in the GAMP file, but in general this is not the case. A GAMP file typically consists of a series of these records, each indicating a multipath alignment of one sequence to a graph. 
+In this example there was only one of these records in the GAMP file, but in general this is not the case. A GAMP file typically consists of a series of records, each indicating a multipath alignment of one sequence to a graph. 
+
+### Converting between GAM and GAMP
+
+A GAMP can be converted to a GAM using `vg view`. Since a GAM can only align to a single path, the path through the multipath alignment graph that has the highest score is used (ties broken arbitrarily):
+
+```
+# -K for GAMP input, -G for GAM output
+> vg view -K -G example.gamp > example.gam
+```
+
+GAMs can also be converted to GAMP. This conversion is lossless. It produces a GAMP with a single `subpath`, which corresponds to the GAM's path.
+
+```
+# -a for GAM input, -k for GAMP output
+> vg view -a -k example.gam > example.gamp
+```
