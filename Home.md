@@ -30,7 +30,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Long read assemblies using vg msga]]
 * [[SV calling with vg]]
 * [[Simulating reads with vg sim]]
-* [[Multipath alignments and vg mpmap]]
+* [[Multipath alignments and vg mpmap]](https://github.com/vgteam/vg/wiki/Multipath-alignments-and-vg-mpmap)
 
 ## VG RDF
 
