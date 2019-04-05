@@ -85,6 +85,8 @@ The command line interface for `vg mpmap` is mostly similar to `vg map`. Like `v
 > vg mpmap -x graph.xg -g graph.gcsa -f reads.fq > mapped_reads.gamp
 ```
 
+### Paired end data
+
 Paired end reads are also supported. Read pairs can be given either as two matched FASTQ files or as a FASTQ file with interleaved pairs.
 
 ```
@@ -95,6 +97,28 @@ Paired end reads are also supported. Read pairs can be given either as two match
 > vg mpmap -x graph.xg -g graph.gcsa -f read_pairs.fq -i > mapped_reads.gamp
 ```
 
+### Producing better multipath alignment topologies
+
+`vg mpmap` always tries to identify "neighboring" parts of the graph that it should align the same part of the read to. However, this is a challenging problem without any additional information. It can do a much better job with some global information about the structure of the graph. In particular, it wants to know the graph's "snarl decomposition", which is essentially the structure of "bubbles" in the graph (see [here](https://www.biorxiv.org/node/28817.article-metrics) for a more precise explanation).
+
+The snarl decomposition should first be computed using the `vg snarls` command:
+
+```
+> vg snarls graph.vg > graph.snarls
+```
+
+The snarl decomposition can then be passed to `vg mpmap` with the `-s` flag:
+
+```
+# -s for the snarl decomposition
+> vg mpmap -x graph.xg -g graph.gcsa -s graph.snarls -f reads.fq > mapped_reads.gamp
+```
+
 ### Using `vg mpmap` as a single path aligner
 
 Since there is a simple conversion from GAMP to GAM, it is possible to use `vg mpmap` as a sequence-to-path mapper as well. To do so, there is an option `-S` to execute in "single path mode", which produces GAM output and implements some heuristics that are more appropriate for single path alignments.
+
+```
+# -S to produce GAM instead of GAMP
+> vg mpmap -x graph.xg -g graph.gcsa -f reads.fq -S > mapped_reads.gam
+```
