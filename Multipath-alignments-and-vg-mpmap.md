@@ -46,6 +46,7 @@ In `vg`, multipath alignments are stored in the GAMP (Graph Alignment MultiPath)
              },
       "score":30
      }
+  ]
 }
 ```
 Some of the fields will be familiar to users of the SAM/BAM file formats: `sequence`, `name`, `sample_name`, and `read_group` all are analogous fields. The `quality` field refers to base quality, but the JSON rendering will express the values in [Base64 encoding](https://www.base64decode.org/) rather than Phred. The rest of the fields encode the topology of the multipath alignment. Each of the partial alignments corresponds to one `subpath` record. Each `subpath` contains three pieces of information:
