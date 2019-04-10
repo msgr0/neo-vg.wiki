@@ -21,7 +21,7 @@
 
             ## Ok, now that we have graph.xg and graph.gcsa we can map some reads.
             ## for single end reads:
-            ./bin/vg map -x graph.xg -g graph.gcsa -f se_reads.fq > se_reads.fq
+            ./bin/vg map -x graph.xg -g graph.gcsa -f se_reads.fq > se_reads.gam
 
             ## For paired-end reads, put your forward reads first and just
             ## use a second -f for your reverse reads
