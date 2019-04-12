@@ -2,6 +2,7 @@
 
 This page gives an overview of index construction with `vg index`. It assumes VG version 1.10.0 or later. Some details require newer versions:
 * Version 1.11.0 or later: GBWT construction buffer size; indexing complex graphs with many paths.
+* Version 1.16.0 or later (PR #2211, 2019-04-11): Thread names are stored in the GBWT index instead of the XG index.
 
 There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
 
@@ -33,7 +34,7 @@ These files are used by various VG subcommands. They remain valid in the long te
 These files are used internally in various workflows. They can be safely deleted once the workflow has finished. Old files are probably no longer valid.
 
 * Node mappings: Created by `vg ids`, updated by `vg prune -u`, used in GCSA construction. When `vg prune -u` simplifies the graph, it creates duplicates of original nodes. The node mapping is used to create a GCSA index that maps kmers to the original nodes.
-* Thread databases: Created by GBWT construction, used in XG construction. The database contains information on the haplotypes in the GBWT index. It is stored in the XG index.
+* Thread databases: Created by GBWT construction, used in XG construction. The database contains information on the haplotypes in the GBWT index. It is stored in the XG index. **Thread databases are no longer used in v1.16.0.**
 * Kmer files: Created by `vg kmers` or as temporary files in GCSA construction (see below). In the former case, the typical extension is `.graph`.
 
 ## Temporary files
@@ -257,7 +258,7 @@ for i in $(seq 1 22; echo X; echo Y); do
 done
 ```
 
-In addition to the GBWT index, each job also produces a thread database (e.g. `chr12.threads`).
+In addition to the GBWT index, each job also produces a thread database (e.g. `chr12.threads`). **Version 1.16.0 or later:** Thread databases are no longer used and the `-F chr${i}.threads` option should be removed.
 
 GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in the graph. Every indexing job uses two threads. If we have sufficient memory and CPU cores, we can run multiple jobs in parallel. For example, a system with 32 cores and 244 GB of memory can build the 1000GP GBWT using 14 jobs:
 
@@ -295,7 +296,7 @@ vg index -x all.xg \
     $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 ```
 
-The thread databases (`chr*.threads`) are no longer necessary and can be safely deleted. We may also want to keep them around if we need to rebuild the XG index.
+The thread databases (`chr*.threads`) are no longer necessary and can be safely deleted. We may also want to keep them around if we need to rebuild the XG index. **Version 1.16.0 or later:** Thread databases are no longer used and the second line with `-F` options should be removed.
 
 ## 5. Graph pruning
 
