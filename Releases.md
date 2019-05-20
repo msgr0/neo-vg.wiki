@@ -87,9 +87,8 @@ To cut a new release:
 7. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Gihub issues page](https://github.com/vgteam/vg/issues/new), using the checklist template [from the wiki](https://github.com/vgteam/vg/wiki/Releases).
     1. [ ] Assign it to the milestone.
 8. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
-9. [ ] When the Docker build finishes, add the tag into the release description.
-10. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
-11. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
+9. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
+10. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
 
 
 ### References
