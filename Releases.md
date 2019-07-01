@@ -19,7 +19,7 @@ The vgteam docker register also receives a new docker image when a release is cu
 These live at [quay.io/vgteam/vg](quay.io/vgteam/vg).
 
 ### Before a release
-1. Run all unit and integration tests (both Travis and Jenkins).
+1. Check that all unit and integration tests (both Travis and GitLab) have been ran.
 2. Make note of any breaking changes (e.g. deprecated functions, new submodules, additional dependencies, etc)
 in the release issue.
 
@@ -49,7 +49,7 @@ To cut a new release:
     tar -czf "vg-${LATEST_TAG}.tar.gz" "vg-${LATEST_TAG}"
     rm -Rf "vg-${LATEST_TAG}"
     ```         
-3. [ ] Build and upload a static Linux binary for the release  (Mac OS X can't build static binaries.)
+3. [ ] Build and upload a static Linux binary (/bin/vg file) for the release  (Mac OS X can't build static binaries.)
     ```
     cd vg
     git remote add upstream https://github.com/vgteam/vg.git || true
