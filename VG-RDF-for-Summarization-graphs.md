@@ -15,6 +15,8 @@ could be minted for this.
 
 Like normal VG RDF steps are the key link between paths and nodes. Here they
 are only different in the type otherwise the structure is the same.
+To give a quick way to find the Steps by an offset from the start of the path we can reuse
+`vg:position`
 
 # vg:SummationPath 
 
@@ -38,10 +40,12 @@ summationnodelevel1:2 a vg:SummationNode ;
 
 summationstep1:1 a vg:SummationStep ;
   vg:rank 1 ;
+  vg:position 0 ;
   vg:path summationpath:x_at_zoom_2 ;
   vg:summaryOf path:x .
 
 summationstep1:2 a vg:SummationStep ;
+  vg:position 64 ;
   vg:rank 2 ;
   vg:path summationpath:x_at_zoom_2 ;  
   vg:summaryOf path:x .
