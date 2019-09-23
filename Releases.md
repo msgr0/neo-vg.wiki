@@ -3,9 +3,9 @@ The latest stable release of vg can always be found at: [https://github.com/vgte
 ### Release schedule
 vg aims to make a new release available every six weeks.
 
-The next release, **1.19.0**, is scheduled for **September 23, 2019**.
-* [Release Issue](https://github.com/vgteam/vg/issues/2389)
-* [Release Milestone](https://github.com/vgteam/vg/milestone/51) 
+The next release, **1.20.0**, is scheduled for **November 4, 2019**.
+* [Release Issue](https://github.com/vgteam/vg/issues/2478)
+* [Release Milestone](https://github.com/vgteam/vg/milestone/52) 
 
 ### Versioning
 vg currently does not implement semantic versioning. We do try
@@ -30,7 +30,7 @@ To cut a new release:
     2. [ ] Tag it  **vX.Y.Z**
     3. [ ] Title it **vg X.Y.Z - Codename Here**
     4. [ ] Mark it as a prerelease
-    5. [ ] Publish it (which tags the commit)
+    5. [ ] Publish it (which tags the commit and kicks off the Docker build on Quay)
 2. [ ] Produce a buildable source tarball, containing code for `vg` and all submodules, and upload it to the release.
     ```
     mkdir source-tarball
@@ -67,28 +67,12 @@ To cut a new release:
     2. [ ] Any new dependencies.
     3. [ ] Any updated or new submodules
     It may help to consult the log of commits since the last release.
-5. [ ] Kick off a build of the Docker image. If you already have a clone of https://github.com/vgteam/vg_docker you can do:
-    ```
-    cd vg_docker
-    git checkout master
-    git pull origin
-    git submodule sync
-    git submodule update --init
-    cd vg
-    git fetch --tags
-    LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
-    git checkout "${LATEST_TAG}"
-    cd ..
-    git add vg
-    git commit -m "Release vg ${LATEST_TAG}"
-    git push origin master
-    ```
-6. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
-7. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Gihub issues page](https://github.com/vgteam/vg/issues/new), using the checklist template [from the wiki](https://github.com/vgteam/vg/wiki/Releases).
+5. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
+6. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Gihub issues page](https://github.com/vgteam/vg/issues/new), using the checklist template [from the wiki](https://github.com/vgteam/vg/wiki/Releases).
     1. [ ] Assign it to the milestone.
-8. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
-9. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
-10. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
+7. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
+8. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
+9. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
 
 
 ### References
