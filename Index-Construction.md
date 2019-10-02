@@ -1,8 +1,6 @@
 # General
 
-This page gives an overview of index construction with `vg index`. It assumes VG version 1.10.0 or later. Some details require newer versions:
-* Version 1.11.0 or later: GBWT construction buffer size; indexing complex graphs with many paths.
-* Version 1.16.0 or later (PR #2211, 2019-04-11): Thread names are stored in the GBWT index instead of the XG index.
+This page gives an overview of index construction with `vg index`. It assumes VG **version 1.19.0** or later, unless mentioned otherwise.
 
 There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
 
@@ -34,7 +32,6 @@ These files are used by various VG subcommands. They remain valid in the long te
 These files are used internally in various workflows. They can be safely deleted once the workflow has finished. Old files are probably no longer valid.
 
 * Node mappings: Created by `vg ids`, updated by `vg prune -u`, used in GCSA construction. When `vg prune -u` simplifies the graph, it creates duplicates of original nodes. The node mapping is used to create a GCSA index that maps kmers to the original nodes.
-* Thread databases: Created by GBWT construction, used in XG construction. The database contains information on the haplotypes in the GBWT index. It is stored in the XG index. **Thread databases are no longer used in v1.16.0.**
 * Kmer files: Created by `vg kmers` or as temporary files in GCSA construction (see below). In the former case, the typical extension is `.graph`.
 
 ## Temporary files
@@ -47,7 +44,7 @@ GBWT construction also uses temporary files to store run-length encoded phasing 
 
 Temporary files use the following naming schemes:
 
-* `vg-kmers-tmp-<random>`: Kmer files used as input to GCSA construction.
+* `vg-<random>/vg-kmers-tmp-<random>`: Kmer files used as input to GCSA construction.
 * `gcsa_<hostname>_<pid>_<counter>`: Temporary graphs created in GCSA construction.
 * `phasing_<hostname>_<pid>_<counter>`: Phasing information used in GBWT construction.
 
@@ -68,7 +65,7 @@ The directory for the temporary files is chosen according to the following rules
 When VG exits or fails in a controlled way, the temporary files are deleted. If VG crashes or is interrupted, some of the temporary files may remain. It is usually a good idea to remove the temporary files after GCSA construction:
 
 ```
-rm -f $TMPDIR/vg-kmers-temp-* $TMPDIR/gcsa_*
+rm -f $TMPDIR/vg-*/vg-kmers-tmp-* $TMPDIR/gcsa_*
 ```
 
 The same is true for GBWT construction:
@@ -81,14 +78,15 @@ The above assumes that the temporary directory has been set using environment va
 
 ## Haplotype paths
 
-GBWT construction (`vg index -G`) transforms a phased VCF file into a collection of haplotype paths in the graph. Every time there is a phase break, the construction starts a new path. There are two major causes of phase breaks:
+GBWT construction (`vg index -G`) transforms a phased VCF file into a collection of haplotype paths in the graph. Every time there is a phase break, the construction starts a new path. There are three major causes of phase breaks:
 
-* If a haplotype has alternate alleles at overlapping sites and the construction cannot resolve the overlap, there will be a phase break between the sites. There is an **experimental** option `-o` that discards the alternate allele at the second site when the overlap cannot be resolved.
-* Unphased genotypes cause two phase breaks: one before the site and another after the site. There is an **experimental** option `-P` that replaces unphased genotypes with randomly phased ones.
+* If a haplotype has alternate alleles at overlapping sites and the construction cannot resolve the overlap, there will be a phase break between the sites. With option `-o`, the construction replaces the alternate allele at the second site with a reference allele if the overlap cannot be resolved.
+* Unphased genotypes cause two phase breaks: one before the site and another after the site. Unphased genotypes can be replaced with randomly phased ones by using option `-P`.
+* Some VCF files list homozygous variants as unphased. By default, GBWT construction interprets them as phased. Option `-z` can be used to consider such variants unphased.
 
 If options `-o` and `-P` are both used, VG will typically generate chromosome-length haplotypes.
 
-**Version 1.11.0 or later:** The size of the GBWT construction buffers can be changed to `N` million nodes with option `-u N` (default 100). The size should be increased for large chromosomes with a large number or variants and when generating chromosome-length haplotypes. The buffers typically use 6`N` to 8`N` megabytes. For best performance, buffer size should be tens of times larger than most paths (e.g. `-N 500` or `-N 1000` if typical path length is 20 million nodes).
+The size of the GBWT construction buffers can be changed to `N` million nodes with option `-u N` (default 100). The size should be increased for large chromosomes with a large number or variants and when generating chromosome-length haplotypes. The buffers typically use 6`N` to 8`N` megabytes. For best performance, buffer size should be tens of times larger than most paths (e.g. `-N 500` or `-N 1000` if typical path length is 20 million nodes).
 
 # Indexing a small graph
 
@@ -171,7 +169,7 @@ rm -f graph.pruned.vg node_mapping
 
 ### With many paths
 
-**Version 1.11.0 or later:** We can unfold paths in a graph without a GBWT index This is primarily useful for graphs based on multiple alignment of sequences. Each of the sequences is embedded as a path in the graph, and pruning with `-r` would most likely just undo the pruning.
+We can unfold paths in a graph without a GBWT index This is primarily useful for graphs based on multiple alignment of sequences. Each of the sequences is embedded as a path in the graph, and pruning with `-r` would most likely just undo the pruning.
 
 First we build an XG index for the original graph, storing the paths in the index. Then we prune the graph and unfold the paths, storing a node mapping as in the previous case. Finally we build a GCSA index using the node mapping.
 
@@ -254,11 +252,9 @@ If we have haplotypes, the first index we need to build is the GBWT index:
 
 ```
 for i in $(seq 1 22; echo X; echo Y); do
-    vg index -G chr${i}.gbwt -v chr${i}.vcf.gz -F chr${i}.threads chr${i}.vg
+    vg index -G chr${i}.gbwt -v chr${i}.vcf.gz chr${i}.vg
 done
 ```
-
-In addition to the GBWT index, each job also produces a thread database (e.g. `chr12.threads`). **Version 1.16.0 or later:** Thread databases are no longer used and the `-F chr${i}.threads` option should be removed.
 
 GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in the graph. Every indexing job uses two threads. If we have sufficient memory and CPU cores, we can run multiple jobs in parallel. For example, a system with 32 cores and 244 GB of memory can build the 1000GP GBWT using 14 jobs:
 
@@ -280,23 +276,9 @@ This takes around 10 minutes with the 1000GP graphs.
 
 We build a single XG index `all.xg` for the entire genome.
 
-### Without haplotypes
-
 ```
 vg index -x all.xg $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 ```
-
-### With haplotypes
-
-We also store the thread databases in the XG index. Note that the order of the graphs must be the same as in the `vg gbwt` merging command:
-
-```
-vg index -x all.xg \
-    $(for i in $(seq 1 22; echo X; echo Y); do echo "-F chr${i}.threads"; done) \
-    $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
-```
-
-The thread databases (`chr*.threads`) are no longer necessary and can be safely deleted. We may also want to keep them around if we need to rebuild the XG index. **Version 1.16.0 or later:** Thread databases are no longer used and the second line with `-F` options should be removed.
 
 ## 5. Graph pruning
 
@@ -343,7 +325,7 @@ The GBWT indexes for individual chromosomes (`chr*.gbwt`) are no longer necessar
 
 ### Complex graph with many paths
 
-**Version 1.11.0 or later:** As with haplotypes, we start with an empty node mapping and update it with `-a -m`:
+As with haplotypes, we start with an empty node mapping and update it with `-a -m`:
 
 ```
 cp mapping.backup mapping
