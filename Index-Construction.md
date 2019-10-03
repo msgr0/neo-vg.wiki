@@ -2,6 +2,8 @@
 
 This page gives an overview of index construction with `vg index`. It assumes VG **version 1.19.0** or later, unless mentioned otherwise.
 
+* In **version 1.20.0** (PR #2494, 2019-10-02), it is possible to remove high-degree nodes in `vg prune`.
+
 There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
 
 ## Index types
@@ -121,6 +123,8 @@ vg index -x graph.xg -G graph.gbwt -v variants.vcf.gz -g graph.gcsa graph.vg
 ## Complex graph
 
 If the graph is complex, we must prune (simplify) it with `vg prune` before building the GCSA index. Pruning uses heuristics to identify complex regions and removes then completely. If we have a reference, a set of paths, or a set of haplotypes, we can replace the pruned regions with simplified versions of them.
+
+Pruning a graph requires enumerating all 24 bp paths in the graph. If the graph is too complex, this may take a very long time. Starting from **version 1.20.0**, it is possible to speed up the pruning by first removing all high-degree nodes. This can be achieved with option `-M 32`, which removes nodes with degree over 32. 
 
 ### Without a reference or haplotypes
 
@@ -283,6 +287,8 @@ vg index -x all.xg $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; d
 ## 5. Graph pruning
 
 We must prune the complex regions of the graph before building a GCSA index.
+
+Pruning a graph requires enumerating all 24 bp paths in the graph. If the graph is too complex, this may take a very long time. Starting from **version 1.20.0**, it is possible to speed up the pruning by first removing all high-degree nodes. This can be achieved with option `-M 32`, which removes nodes with degree over 32. 
 
 ### Simple graph
 
