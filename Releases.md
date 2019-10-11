@@ -58,7 +58,9 @@ To cut a new release:
     git checkout "${LATEST_TAG}"
     git submodule sync
     git submodule update --init --recursive
-    make -j8 static
+    rm -f lib/libsdsl.a
+    sed -i s/march=native/march=nehalem/ deps/sdsl-lite/CMakeLists.txt
+    CXXFLAGS=" -march=nehalem " make -j8 static
     strip -d bin/vg
     bin/vg test
     ```
