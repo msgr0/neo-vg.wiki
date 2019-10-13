@@ -42,13 +42,16 @@ GCSA construction creates large temporary files. These files typically take hund
 
 If the graph is more complex than expected, the construction may use orders of magnitude more space before ultimately failing. By default, `vg index -g` is allowed to use 2048 gigabytes of temporary disk space. The limit can be changed with option `-Z`.
 
-GBWT construction also uses temporary files to store run-length encoded phasing information. Most of the time, these files use similar space to the `.vcf.gz` file. Sometimes the files can be several times larger (e.g. human chromosome X with male and female samples in random order).
+GBWT construction uses temporary files to store run-length encoded phasing information. Most of the time, these files use similar space to the `.vcf.gz` file. Sometimes the files can be several times larger (e.g. human chromosome X with male and female samples in random order).
+
+XG construction also uses temporary files. These files typically take similar space to the final XG index.
 
 Temporary files use the following naming schemes:
 
 * `vg-<random>/vg-kmers-tmp-<random>`: Kmer files used as input to GCSA construction.
 * `gcsa_<hostname>_<pid>_<counter>`: Temporary graphs created in GCSA construction.
 * `phasing_<hostname>_<pid>_<counter>`: Phasing information used in GBWT construction.
+* `xg-<random>/xg-<random>*`: Temporary files used for XG construction.
 
 ### Temporary directory
 
@@ -67,13 +70,15 @@ The directory for the temporary files is chosen according to the following rules
 When VG exits or fails in a controlled way, the temporary files are deleted. If VG crashes or is interrupted, some of the temporary files may remain. It is usually a good idea to remove the temporary files after GCSA construction:
 
 ```
-rm -f $TMPDIR/vg-*/vg-kmers-tmp-* $TMPDIR/gcsa_*
+rm -rf $TMPDIR/vg-*
+rm -f $TMPDIR/gcsa_*
 ```
 
-The same is true for GBWT construction:
+The same is true for GBWT and XG construction:
 
 ```
 rm -f $TMPDIR/phasing_*
+rm -rf $TMPDIR/xg-*
 ```
 
 The above assumes that the temporary directory has been set using environment variable `TMPDIR`.
