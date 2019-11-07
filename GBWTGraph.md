@@ -31,3 +31,23 @@ Once the path cover has been found, we store it in GBWT index `output.gbwt`. We 
 * `-i N`: Store thread identifiers at one out of `N` nodes (default 1024). This functionality is not really used in VG at the moment.
 
 ## Sampling local haplotypes
+
+```
+vg gbwt [options] -g output.gg -o output.gbwt -x input-graph -l input.gbwt
+```
+
+This is a variant of the greedy path cover algorithm, but we use local haplotype frequencies from `input.gbwt` when extending the paths. Instead of choosing the extension with the lowest coverage, we select one with the highest
+
+```
+  true_frequency / (sampled_frequency + 1)
+```
+
+ratio. (This is similar to the D'Hondt method for proportional representation.) The idea is to build a smaller GBWT where the relative frequencies of local haplotypes approximate the original frequencies.
+
+Once the path cover has been found, we store it in GBWT index `output.gbwt`. We then build the GBWTGraph and store it in `output.gg`.
+
+* `-p`: Show progress information.
+* `-n N`: Find a `N`-path cover (default 16).
+* `-k N`: Use `N`-node contexts (default 4).
+* `-b N`: Use `N`-million node GBWT construction buffers (default 100). This should be at least an order of magnitude larger than the length of the paths.
+* `-i N`: Store thread identifiers at one out of `N` nodes (default 1024). This functionality is not really used in VG at the moment.
