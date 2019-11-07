@@ -23,6 +23,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Visualization]]
 * [[Working with a whole genome variation graph]]
 * [[Index construction|Index Construction]]
+  * [[GBWT from path cover|Path Cover GBWT]]
   * [[Dealing with huge datasets|Indexing Huge Datasets]]
 * [[Construction]]
 * [[Alignment]]
