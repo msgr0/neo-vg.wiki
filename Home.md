@@ -28,7 +28,6 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Construction]]
 * [[Alignment]]
 * [[Whole-genome calling and genoyping]]
-* [[SNP/INDEL calling with genotype]]
 * [[Long read assemblies using vg msga]]
 * [[SV genotyping with vg]]
 * [[Simulating reads with vg sim]]
