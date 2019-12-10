@@ -1,8 +1,6 @@
 ## Background
 Structural variants are large-scale changes (commonly defined as >50bp) changes in the genomic sequence. Variation graphs are well-suited for encoding, visualizing and genotyping SVs.
 
-Genotyping SVs at scale currently requires [toil-vg](https://github.com/vgteam/toil-vg), which has [an example in its wiki](https://github.com/vgteam/toil-vg/wiki/Genotyping-Structural-Variants).
-
 ## Construct an SV graph
 SVs can be encoded in a variation graph in the same manner as any other type of variant.  Large insertions and deletions can likewise be encoded in VCF in the same way as smaller variants, by specifying the relevant sequences in the REF and ALT fields.  The VCF format also contains support for "symbolic alleles" for SVs.  Of these, `vg construct` supports `<INS>, <DEL>` and `<INV>`.
 
@@ -27,31 +25,16 @@ svaha -r ref.fa -v vars.vcf > graph.vg
 
 ## SV Genotyping with vg call
 
-The first step is to compute read supports with `vg augment --recall`:
+The first step is to compute read supports with `vg pack`, filtering by MAPQ>=5:
 ```
-vg augment graph.vg mapped.gam -a pileup -S aug.support -Z aug.trans --recall > aug.vg 
+vg pack -x graph.vg -g mapped.gam -o graph.pack -Q 5
+```
+Then the snarls should be precomputed (if this step is skipped, vg call will compute them on the fly)
+```
+vg snarls graph.vg > graph.snarls
 ```
 The VCF (that was used to construct the graph with `vg construct -a`) can then be genotyped from the GAM as follows
 ```
-vg call aug.vg -s aug.support -z aug.trans -f vars.vcf.gz -u -G 3 -n 0 -S <SAMPLE> -r <CHROM> > genotypes.vcf
+vg call graph.vg -k graph.pack -r graph.snarls -v vars.vcf.gz -s <SAMPLE> > genotypes.vcf
 ```
-If an insertion fasta file was needed to `construct` with `-I`, it must be passed to `call` with `-Z`.
-
-## SV Genotyping with vg genotype
-
-**Note**: The `vg call` method above as been better validated.
-
-You'll need a RocksDB GAM index to determine to which nodes in the graph a read mas. The command you'll need to run to generate this is:
-
-```
-vg index -d mapped.gam.index -N mapped.gam
-```
-
-This will create an index (which looks like a directory) called mapped.gam.index.
-
-VG genotype will produce SV calls if variants are labeled as alt_paths in the graph with the `-a` flag passed to construct. (`-I <insertions.fa>` can be passed below if it was used in `construct`)
-
-```
-vg genotype -V vars.vcf.gz -v graph.vg alns.gam.index > calls.vcf
-```
-
+If an insertion fasta file was needed to `construct` with `-I`, it must be passed to `call` with `-i`.
