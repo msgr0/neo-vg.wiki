@@ -14,12 +14,11 @@ This method requires a fasta and a bgziped + tabixed VCF file. `insertions.fa` i
 
 *Note*: The `-f` and `-a` options are important whether or not `-S` is needed.
 
-SVAHA(https://github.com/edawson/lasso.git) is another method for constructing SV graphs (including SNPs) in the GFA format. It takes as its arguments a plain-text VCF and a fasta file:  
+SVAHA2(https://github.com/edawson/svaha2) is another method for constructing SV graphs in the GFA format. It takes as its arguments a plain-text VCF and a fasta file:  
 ```          
-svaha -r ref.fa -v vars.vcf > graph.vg
+svaha2 -r ref.fa -v vars.vcf > graph.gfa
 ```
 
-**NB:** If you want to use a svaha graph in vg, you'll need to include the `-m 128` flag in your construction to limit node size to 128 (or at least <1024) base pairs. 
 
 **We recommend you use vg construct currently for structural variation calling.** 
 
