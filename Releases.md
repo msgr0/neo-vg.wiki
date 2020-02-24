@@ -60,6 +60,7 @@ To cut a new release:
     git submodule update --init --recursive
     rm -f lib/libsdsl.a
     sed -i s/march=native/march=nehalem/ deps/sdsl-lite/CMakeLists.txt
+    locate libz.a || (sudo apt-get update && make get-deps)
     CXXFLAGS=" -march=nehalem " make -j8 static
     strip -d bin/vg
     bin/vg test
