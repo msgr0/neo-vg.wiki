@@ -19,7 +19,7 @@ Haplotypes are represented as threads in the graph. Threads are prefixed by `_th
 To create a graph with only threads from sample *SAMP*, chromosome *x* and haplotype *0*:
 
 ```sh
-vg mod -D graph.vg > thread.merge.vg
+vg paths -d -v graph.vg > thread.merge.vg
 vg paths --gbwt graph.gbwt --extract-vg -x graph.xg -Q _thread_SAMP_x_0 >> thread.merge.vg
 vg mod -N thread.merge.vg > thread_SAMP_0.vg
 ```
