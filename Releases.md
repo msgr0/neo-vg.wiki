@@ -71,7 +71,7 @@ To cut a new release:
     3. [ ] Any updated or new submodules
     It may help to consult the log of commits since the last release.
 5. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
-6. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Gihub issues page](https://github.com/vgteam/vg/issues/new), using the checklist template [from the wiki](https://github.com/vgteam/vg/wiki/Releases).
+6. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template [from the wiki](https://github.com/vgteam/vg/wiki/Releases).
     1. [ ] Assign it to the milestone.
 7. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
 8. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
