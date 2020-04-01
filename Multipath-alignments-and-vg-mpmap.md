@@ -122,3 +122,24 @@ Since there is a simple conversion from GAMP to GAM, it is possible to use `vg m
 # -S to produce GAM instead of GAMP
 > vg mpmap -x graph.xg -g graph.gcsa -f reads.fq -S > mapped_reads.gam
 ```
+
+### Using `vg mpmap` for aligning RNA sequencing data
+
+With the right parameters, `vg mpmap` works quite well for mapping RNA sequencing data to a splice-variation graph, such as those produced by [`vg rna`]. The primary difference is that one additional index is needed (for efficiently measuring minimum distances, see our [preprint](https://www.biorxiv.org/content/10.1101/2019.12.20.884924v1?rss=1)). To build the distance index, first compute the snarl decomposition of the graph, and then use the `vg index`
+
+```
+# compute snarls, note: use of -T differs from above
+> vg snarls -T graph.xg > graph.trivial.snarls
+# compute the distance index
+> vg index -x graph.xg -s graph.trivial.snarls -j graph.dist
+```
+
+A somewhat annoying point: the snarls computed for the distance index must include "trivial snarls" using the `-T` option, which consist of a single edge along a non-branching path in the graph. However, the snarls we supply to `vg mpmap` (for producing good multipath alignments, see above) ideally should not include the trivial snarls, as they slow down the mapping somewhat. We hope to make this process simpler in a future release.
+
+Now that the distance index is computed, we supply it to `vg mpmap` using the `-d` flag.
+
+```
+> vg mpmap -x graph.xg -g graph.gcsa -d graph.dist -f reads.fq > mapped_reads.gamp
+```
+
+Any of the other modifications to the `vg mpmap` algorithm discussed above are also compatible with the distance index option.
