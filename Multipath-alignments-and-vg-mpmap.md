@@ -99,7 +99,7 @@ Paired end reads are also supported. Read pairs can be given either as two match
 
 ### Producing better multipath alignment topologies
 
-`vg mpmap` always tries to identify "neighboring" parts of the graph that it should align the same part of the read to. However, this is a challenging problem without any additional information. It can do a much better job with some global information about the structure of the graph. In particular, it wants to know the graph's "snarl decomposition", which is essentially the structure of "bubbles" in the graph (see [here](https://www.biorxiv.org/node/28817.article-metrics) for a more precise explanation).
+`vg mpmap` always tries to identify "neighboring" parts of the graph that it should align the same part of the read to. However, this is a challenging problem without any additional information. It can do a much better job with some global information about the structure of the graph. In particular, it wants to know the graph's "snarl decomposition", which is essentially the structure of "bubbles" in the graph (see our [paper](https://www.ncbi.nlm.nih.gov/pubmed/29461862) or [preprint](https://www.biorxiv.org/node/28817.article-metrics) for a more rigorous explanation).
 
 The snarl decomposition should first be computed using the `vg snarls` command:
 
