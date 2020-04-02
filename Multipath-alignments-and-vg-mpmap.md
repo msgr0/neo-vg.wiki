@@ -125,7 +125,7 @@ Since there is a simple conversion from GAMP to GAM, it is possible to use `vg m
 
 ### Using `vg mpmap` for aligning RNA sequencing data or graphs with many structural variants
 
-With the right parameters, `vg mpmap` works quite well for mapping RNA sequencing data to a splice-variation graph, such as those produced by `vg rna`. The problem of aligning to graphs with structural variants also turns out to be fairly similar. The primary difference is that one additional index is needed (for efficiently measuring minimum distances, see our [preprint](https://www.biorxiv.org/content/10.1101/2019.12.20.884924v1?rss=1)). To build the distance index, first compute the snarl decomposition of the graph, and then use the `vg index`
+With the right parameters, `vg mpmap` works quite well for mapping RNA sequencing data to a splice-variation graph, such as those produced by `vg rna`. The problem of aligning to graphs with structural variants also turns out to be fairly similar. The primary difference for mapping in these two situations is that one additional index is needed (for efficiently measuring minimum distances, see our [preprint](https://www.biorxiv.org/content/10.1101/2019.12.20.884924v1?rss=1)). To build the distance index, first compute the snarl decomposition of the graph, and then use the `vg index`
 
 ```
 # compute snarls, note: use of -T differs from above
