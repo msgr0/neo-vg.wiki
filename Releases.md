@@ -74,8 +74,9 @@ To cut a new release:
 6. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template [from the wiki](https://github.com/vgteam/vg/wiki/Releases).
     1. [ ] Assign it to the milestone.
 7. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
-8. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
-9. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
+8. [ ] Check [the Quay build log](https://quay.io/repository/vgteam/vg?tab=builds) to make sure that the Docker build succeeded.
+9. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
+10. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
 
 
 ### References
