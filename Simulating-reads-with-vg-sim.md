@@ -37,6 +37,14 @@ By default `vg sim` outputs reads in a text format. Using `-a` it outputs reads 
 
 Repeat the process above for both haplotypes and concatenate the output FASTQ files.
 
+## Simulating reads from a specific sample (vg 1.24.0 and later)
+
+Version 1.24.0 adds options `-g`/`--gbwt-name` and `-m`/`--sample-name` for simulating reads from all haplotypes corresponding to a specific sample:
+
+```
+vg sim -x graph.xg -g graph.gbwt -m SAMPLE -n 1000 -l 150 -a > SAMPLE.gam
+```
+
 ## Paired-end reads
 
 We can specify the fragment size and its standard deviation using the `-p` and `-v` arguments. For example:
