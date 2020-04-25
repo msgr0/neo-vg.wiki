@@ -2,6 +2,8 @@
 
 This page gives an overview of index construction with `vg index`. It assumes VG **version 1.20.0** or later, unless mentioned otherwise.
 
+There are some [[example scripts|Construction Examples]] for building the indexes for a 1000GP graph.
+
 There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
 
 ## Index types
