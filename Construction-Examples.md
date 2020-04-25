@@ -38,7 +38,6 @@ echo "Construction: $(($STOP-$START)) seconds" >> $LOGFILE
 
 # Harmonize the node ids
 $VG ids -j -m $MAPPING  $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
-cp $MAPPING ${MAPPING}.backup
 
 STOP=$(date +%s)
 echo >> $LOGFILE
@@ -144,3 +143,37 @@ echo "Finish time: $STOP" >> $LOGFILE
 echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
 
+## Graph pruning
+
+```
+#!/bin/bash
+
+VG=${HOME}/vg/bin/vg
+GRAPHS=${HOME}/graphs
+INDEXES=${HOME}/indexes
+INPUT_MAPPING=${GRAPHS}/node_mapping
+OUTPUT_MAPPING=${INDEXES}/node_mapping
+
+LOGS=${HOME}/logs
+LOGFILE=${LOGS}/prune.log
+rm -f $LOGFILE
+
+START=$(date +%s)
+echo "Start time: $START" >> $LOGFILE
+echo >> $LOGFILE
+
+# Unfold haplotypes
+cp $INPUT_MAPPING $OUTPUT_MAPPING
+for i in $(seq 1 22; echo X; echo Y)
+  do
+    INPUT=chr${i}
+    $VG prune -u -g ${INDEXES}/${INPUT}.gbwt -a -m $OUTPUT_MAPPING -p \
+        ${GRAPHS}/${INPUT}.vg > ${GRAPHS}/${INPUT}_unfolded.vg 2>> $LOGFILE
+  done
+fi
+
+STOP=$(date +%s)
+echo >> $LOGFILE
+echo "Finish time: $STOP" >> $LOGFILE
+echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
+```
