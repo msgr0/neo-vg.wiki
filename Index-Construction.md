@@ -1,8 +1,6 @@
 # General
 
-This page gives an overview of index construction with `vg index`. It assumes VG **version 1.19.0** or later, unless mentioned otherwise.
-
-* In **version 1.20.0** (PR #2494, 2019-10-02), it is possible to remove high-degree nodes in `vg prune`.
+This page gives an overview of index construction with `vg index`. It assumes VG **version 1.20.0** or later, unless mentioned otherwise.
 
 There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
 
@@ -87,7 +85,7 @@ The above assumes that the temporary directory has been set using environment va
 
 GBWT construction (`vg index -G`) transforms a phased VCF file into a collection of haplotype paths in the graph. Every time there is a phase break, the construction starts a new path. There are three major causes of phase breaks:
 
-* If a haplotype has alternate alleles at overlapping sites and the construction cannot resolve the overlap, there will be a phase break between the sites. With option `-o`, the construction replaces the alternate allele at the second site with a reference allele if the overlap cannot be resolved.
+* If a haplotype has alternate alleles at overlapping sites and the construction cannot resolve the overlap, there will be a phase break between the sites. **This is particularly common with the 1000GP VCF files.** With option `-o`, the construction replaces the alternate allele at the second site with a reference allele if the overlap cannot be resolved.
 * Unphased genotypes cause two phase breaks: one before the site and another after the site. Unphased genotypes can be replaced with randomly phased ones by using option `-P`.
 * Some VCF files list homozygous variants as unphased. By default, GBWT construction interprets them as phased. Option `-z` can be used to consider such variants unphased.
 
@@ -129,7 +127,7 @@ vg index -x graph.xg -G graph.gbwt -v variants.vcf.gz -g graph.gcsa graph.vg
 
 If the graph is complex, we must prune (simplify) it with `vg prune` before building the GCSA index. Pruning uses heuristics to identify complex regions and removes then completely. If we have a reference, a set of paths, or a set of haplotypes, we can replace the pruned regions with simplified versions of them.
 
-Pruning a graph requires enumerating all 24 bp paths in the graph. If the graph is too complex, this may take a very long time. Starting from **version 1.20.0**, it is possible to speed up the pruning by first removing all high-degree nodes. This can be achieved with option `-M 32`, which removes nodes with degree over 32. 
+Pruning a graph requires enumerating all 24 bp paths in the graph. If the graph is too complex, this may take a very long time. In such cases, it is possible to speed up the pruning by first removing all high-degree nodes. This can be achieved with option `-M 32`, which removes nodes with degree over 32. 
 
 ### Without a reference or haplotypes
 
@@ -293,7 +291,7 @@ vg index -x all.xg $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; d
 
 We must prune the complex regions of the graph before building a GCSA index.
 
-Pruning a graph requires enumerating all 24 bp paths in the graph. If the graph is too complex, this may take a very long time. Starting from **version 1.20.0**, it is possible to speed up the pruning by first removing all high-degree nodes. This can be achieved with option `-M 32`, which removes nodes with degree over 32. 
+Pruning a graph requires enumerating all 24 bp paths in the graph. If the graph is too complex, this may take a very long time. In such cases, it is possible to speed up the pruning by first removing all high-degree nodes. This can be achieved with option `-M 32`, which removes nodes with degree over 32. 
 
 ### Simple graph
 
