@@ -113,3 +113,34 @@ echo >> $LOGFILE
 echo "Finish time: $STOP" >> $LOGFILE
 echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
+
+## XG construction
+
+```
+#!/bin/bash
+
+VG=${HOME}/vg/bin/vg
+GRAPHS=${HOME}/graphs
+INDEXES=${HOME}/indexes
+LOGS=${HOME}/logs
+
+export TMPDIR=/large_disk/tmp
+
+OUTPUT=all
+XG=${INDEXES}/${OUTPUT}.xg
+
+LOGFILE=${LOGS}/xg_${OUTPUT}.log
+rm -f $LOGFILE
+
+START=$(date +%s)
+echo "Start time: $START" >> $LOGFILE
+echo >> $LOGFILE
+
+$VG index -x $XG $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
+
+STOP=$(date +%s)
+echo >> $LOGFILE
+echo "Finish time: $STOP" >> $LOGFILE
+echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
+```
+
