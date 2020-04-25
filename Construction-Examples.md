@@ -154,6 +154,8 @@ INDEXES=${HOME}/indexes
 INPUT_MAPPING=${GRAPHS}/node_mapping
 OUTPUT_MAPPING=${INDEXES}/node_mapping
 
+export TMPDIR=/large_disk/tmp
+
 LOGS=${HOME}/logs
 LOGFILE=${LOGS}/prune.log
 rm -f $LOGFILE
@@ -171,6 +173,38 @@ for i in $(seq 1 22; echo X; echo Y)
         ${GRAPHS}/${INPUT}.vg > ${GRAPHS}/${INPUT}_unfolded.vg 2>> $LOGFILE
   done
 fi
+
+STOP=$(date +%s)
+echo >> $LOGFILE
+echo "Finish time: $STOP" >> $LOGFILE
+echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
+```
+
+## GCSA construction
+
+```
+#!/bin/bash
+
+VG=${HOME}/vg/bin/vg
+GRAPHS=${HOME}/graphs
+INDEXES=${HOME}/indexes
+MAPPING=${INDEXES}/node_mapping
+OUTPUT=all
+
+export TMPDIR=/large_disk/tmp
+
+LOGS=${HOME}/logs
+LOGFILE=${LOGS}/gcsa_${OUTPUT}.log
+rm -f $LOGFILE
+
+START=$(date +%s)
+echo "Start time: $START" >> $LOGFILE
+echo >> $LOGFILE
+
+$VG index -g ${INDEXES}/${OUTPUT}.gcsa -f $MAPPING -p \
+    $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}_unfolded.vg; done) 2>> $LOGFILE
+rm -f ${TMPDIR}/vg-kmers-tmp-*
+rm -f ${TMPDIR}/gcsa_*
 
 STOP=$(date +%s)
 echo >> $LOGFILE
