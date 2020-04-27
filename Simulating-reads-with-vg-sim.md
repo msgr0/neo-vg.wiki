@@ -58,7 +58,7 @@ vg sim -x thread_SAMP_0.xg -l 100 -n 1000 -a -p 500 -v 50 | vg view -X - > SAMP.
 A FASTQ file can be used to model the error profile using the `-F` argument. For example:
 
 ```sh
-FASTQ=ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/NA12878/NIST_NA12878_HG001_HiSeq_300x/131219_D00360_005_BH814YADXX/Project_RM8398/Sample_U5a/U5a_AGTCAA_L002_R1_007.fastq.gz
+FASTQ=ftp://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/NA12878/NIST_NA12878_HG001_HiSeq_300x/131219_D00360_005_BH814YADXX/Project_RM8398/Sample_U5a/U5a_AGTCAA_L002_R1_007.fastq.gz
 
 vg sim -x thread_SAMP_0.xg -n 1000 -a -p 500 -v 50 -F $FASTQ | vg view -X - > SAMP.fastq
 ```
