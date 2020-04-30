@@ -134,7 +134,7 @@ With the right parameters, `vg mpmap` works quite well for mapping RNA sequencin
 > vg index -x graph.xg -s graph.trivial.snarls -j graph.dist
 ```
 
-A somewhat annoying point: the snarls computed for the distance index must include "trivial snarls" using the `-T` option, which consist of a single edge along a non-branching path in the graph. However, the snarls we supply to `vg mpmap` (for producing good multipath alignments, see above) ideally should not include the trivial snarls, as they slow down the mapping somewhat. We hope to make this process simpler in a future release.
+A somewhat annoying point (as of April 2020): the snarls computed for the distance index must include "trivial snarls" using the `-T` option, which consist of a single edge along a non-branching path in the graph. However, the snarls we supply to `vg mpmap` (for producing good multipath alignments, see above) ideally should not include the trivial snarls, as they slow down the mapping somewhat. We hope to make this process simpler in a future release.
 
 Now that the distance index is computed, we supply it to `vg mpmap` using the `-d` flag.
 
