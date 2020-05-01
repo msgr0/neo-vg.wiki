@@ -123,9 +123,18 @@ Since there is a simple conversion from GAMP to GAM, it is possible to use `vg m
 > vg mpmap -x graph.xg -g graph.gcsa -f reads.fq -S > mapped_reads.gam
 ```
 
-### Using `vg mpmap` for aligning RNA-seq reads to splice-variation graphs or gDNA reads to graphs with many structural variants
+### Configuring `vg mpmap` for different types of data
 
-With the right parameters, `vg mpmap` works quite well for mapping RNA sequencing data to a splice-variation graph, such as those produced by `vg rna`. The problem of aligning to graphs with structural variants also turns out to be fairly similar. The primary difference for mapping in these two situations is that one additional index is needed (for efficiently measuring minimum distances, see our [preprint](https://www.biorxiv.org/content/10.1101/2019.12.20.884924v1?rss=1)). To build the distance index, first compute the snarl decomposition of the graph, and then use the `vg index`
+Like all read mappers, `vg mpmap` uses some computational heuristics to speed up read mapping. Invariably, tuning these heuristics requires making some assumptions about the kind of data the mapper is likely to see. By default, `vg mpmap` expects to see short-read NGS data for genomic DNA. However, the heuristics can be easily tuned using three intuitive presets that can be selected using command line options:
+
+* `-n`/`--nt-type`: `dna` for genomic DNA, `rna` for transcriptomic data (cDNA or direct RNA).
+* `-l`/`--read-length`: `very-short`, `short`, or `long` for reads that are approximately <50 bp, 50-500 bp, and >500 bp, respectively. 
+* `-e`/`--error-rate`: `low` or `high` for reads that have a base-wise accuracy of approximately PHRED >20 or PHRED <20, respectively.
+
+
+### Additional considerations for using `vg mpmap` for to map RNA-seq reads to splice-variation graphs
+
+With the right parameters, `vg mpmap` works quite well for mapping RNA sequencing data to a splice-variation graph, such as those produced by `vg rna`. For optimal performance, one additional index is needed (for efficiently measuring minimum distances, see our [preprint](https://www.biorxiv.org/content/10.1101/2019.12.20.884924v1?rss=1)). To build the distance index, first compute the snarl decomposition of the graph, and then use the `vg index`
 
 ```
 # compute snarls, note: use of -T differs from above
@@ -139,7 +148,7 @@ A somewhat annoying point (as of April 2020): the snarls computed for the distan
 Now that the distance index is computed, we supply it to `vg mpmap` using the `-d` flag.
 
 ```
-> vg mpmap -x graph.xg -g graph.gcsa -d graph.dist -f reads.fq > mapped_reads.gamp
+> vg mpmap -x graph.xg -g graph.gcsa -d graph.dist -n rna -f reads.fq > mapped_reads.gamp
 ```
 
-Any of the other modifications to the `vg mpmap` algorithm discussed above are also compatible with the distance index option.
+As an aside, all of the modifications to the `vg mpmap` algorithm discussed above are also compatible with the distance index option.
