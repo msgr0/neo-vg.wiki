@@ -155,4 +155,4 @@ As an aside, all of the modifications to the `vg mpmap` algorithm discussed abov
 
 ### Using `vg mpmap` to map reads to graphs with structural variants
 
-It turns out that this problem is very similar to mapping RNA-seq reads. After all, an intron is a type of large-scale deletion (in the transcript). Accordingly, it is possible to map to these graphs effectively using the approach described in the previous section. The only difference is that `-n rna` should not be provided as an option.
+It turns out that this problem is very similar to mapping RNA-seq reads. After all, an intron is a type of large-scale deletion (in the transcript). Accordingly, it is possible to effectively map reads to graphs of structural variants using the approach described in the previous section. The only difference is that `-n rna` should not be provided as an option.
