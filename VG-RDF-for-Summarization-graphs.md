@@ -1,3 +1,7 @@
+# IMPORTANT NOTE - DOCUMENT DEPRECATED
+The concept in this document was an exploration during the [Japan NBDC/DBCLS BioHackathon 2019](http://2019.biohackathon.org/). Graph summarization should have helped to generate zoom levels for visualization. The idea was not further pursued but a concept to generate zooming levels of pangenome graphs is currently under implementation at https://github.com/graph-genome/component_segmentation. For an overview of the whole `Pantograph` project, please go to https://graph-genome.github.io/.
+
+# Introduction
 Graph summarization introduces a new type of nodes and relations to existing vg data.
 
 A first proposal is to introduce three new types
