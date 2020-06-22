@@ -5,7 +5,8 @@ vg aims to make a new release available every six weeks.
 
 The next release, **1.26.0**, is scheduled for **August 3, 2020**.
 * [Release Issue](https://github.com/vgteam/vg/issues/2858)
-* [Release Milestone](https://github.com/vgteam/vg/milestone/58) 
+* [Release Milestone](https://github.com/vgteam/vg/milestone/58)
+* [Draft Changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog)
 
 ### Versioning
 vg currently does not implement semantic versioning. We do try
@@ -66,17 +67,18 @@ To cut a new release:
     bin/vg test
     ```
 4. [ ] In the new release describe:
-    1. [ ] Any breaking changes (e.g. a change in vg.proto)
-    2. [ ] Any new dependencies.
+    1. [ ] Changes from the [draft changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog)
+    2. [ ] Any new dependencies
     3. [ ] Any updated or new submodules
     It may help to consult the log of commits since the last release.
-5. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
-6. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template [from the wiki](https://github.com/vgteam/vg/wiki/Releases).
+5. [ ] Clear the [draft changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog) for the next release
+6. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
+7. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template [from the wiki](https://github.com/vgteam/vg/wiki/Releases).
     1. [ ] Assign it to the milestone.
-7. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
-8. [ ] Check [the Quay build log](https://quay.io/repository/vgteam/vg?tab=builds) to make sure that the Docker build succeeded.
-9. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
-10. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
+8. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
+9. [ ] Check [the Quay build log](https://quay.io/repository/vgteam/vg?tab=builds) to make sure that the Docker build succeeded.
+10. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
+11. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
 
 
 ### References
