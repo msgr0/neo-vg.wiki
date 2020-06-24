@@ -8,7 +8,7 @@
 vg gbwt [options] -g output.gg -x input-graph input.gbwt
 ```
 
-The basic construction option builds GBWTGraph `output.gg` from graph `input-graph` and GBWT index `input.gbwt`.
+The basic construction approach builds GBWTGraph `output.gg` from graph `input-graph` and GBWT index `input.gbwt`.
 
 * `-p`: Show progress information.
 
@@ -46,8 +46,18 @@ ratio. (This is similar to the D'Hondt method for proportional representation.) 
 
 Once the path cover has been found, we store it in GBWT index `output.gbwt`. We then build the GBWTGraph and store it in `output.gg`.
 
-* `-p`: Show progress information.
-* `-n N`: Find a `N`-path cover (default 16).
-* `-k N`: Use `N`-node contexts (default 4).
-* `-b N`: Use `N`-million node GBWT construction buffers (default 100). This should be at least an order of magnitude larger than the length of the paths.
-* `-i N`: Store thread identifiers at one out of `N` nodes (default 1024). This functionality is not really used in VG at the moment.
+See greedy path cover for options.
+
+## Path cover of components without haplotypes
+
+**Requires vg v1.26.0 or later.**
+
+```
+vg gbwt [options] -g output.gg -o output.gbwt -x input-graph -a input.gbwt
+```
+
+Augment `input.gbwt` with a greedy path cover of the components of `input-graph` with no haplotypes. This option is useful when the graph includes decoy sequences or unlocalized contigs.
+
+Once the path cover has been found, we store the augmented GBWT index in `output.gbwt`. We then build the GBWTGraph and store it in `output.gg`.
+
+See greedy path cover for options.
