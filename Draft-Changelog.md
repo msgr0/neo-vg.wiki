@@ -5,6 +5,5 @@ When you merge a PR, add a bullet point to this page.
 When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
-* Add
-* Changes
-* Here
+
+* `vg gbwt -a` adds a path cover of components without haplotypes to an existing GBWT. This resolves the Giraffe issue with a large number of incorrect mapq 60 reads in some graphs with the full GBWT.
