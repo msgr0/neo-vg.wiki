@@ -18,6 +18,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 ## VG Project Management
 * [[Releases]]
 * [[Roadmap]]
+* [[Draft Changelog]]
 
 ## VG tools in detail
 * [[Visualization]]
