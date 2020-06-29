@@ -7,3 +7,7 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * `vg gbwt -a` adds a path cover of components without haplotypes to an existing GBWT. This resolves the Giraffe issue with a large number of incorrect mapq 60 reads in some graphs with the full GBWT.
+* New seeding algorithm targeted at miRNA
+* More flexible build system
+* Pangenome ontology now has linkZoomLayer
+
