@@ -10,4 +10,5 @@ When you do a release, copy the changelog from this page and clear it out.
 * New seeding algorithm targeted at miRNA
 * More flexible build system
 * Pangenome ontology now has linkZoomLayer
+* Synchronized semantics for OVERLAP_THRESHOLD
 
