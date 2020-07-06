@@ -12,6 +12,6 @@ When you do a release, copy the changelog from this page and clear it out.
 * Pangenome ontology now has linkZoomLayer
 * Synchronized semantics for OVERLAP_THRESHOLD
 * Chopping with `mod -X` changed to run natively on handle graphs
-* vg stats -F prints graph format
+* `vg stats` -F prints graph format
 
 
