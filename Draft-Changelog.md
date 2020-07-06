@@ -13,5 +13,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Synchronized semantics for OVERLAP_THRESHOLD
 * Chopping with `mod -X` changed to run natively on handle graphs
 * `vg stats` -F prints graph format
+* Major `vg index` refactor.
+* Always build GBWT from a single graph with a single thread source (VCF, GAM, GAF, paths).
+* Index embedded paths as samples instead of contigs with `vg index` option `--paths-as-samples`.
 
 
