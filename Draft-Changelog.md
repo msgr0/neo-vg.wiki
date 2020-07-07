@@ -16,5 +16,6 @@ When you do a release, copy the changelog from this page and clear it out.
 * Major `vg index` refactor.
 * Always build GBWT from a single graph with a single thread source (VCF, GAM, GAF, paths).
 * Index embedded paths as samples instead of contigs with `vg index` option `--paths-as-samples`.
+* Correct names for long options in `vg gbwt`.
 
 
