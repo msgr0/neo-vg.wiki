@@ -20,4 +20,4 @@ When you do a release, copy the changelog from this page and clear it out.
 * Ignore metadata in empty indexes when merging GBWTs.
 * add vg stats -D option to print degree distribution
 * GAM/GAF I/O code moved into libvgio
-
+* Ability to specify contig ploidy in vg sim
