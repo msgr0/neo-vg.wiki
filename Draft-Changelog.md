@@ -18,5 +18,6 @@ When you do a release, copy the changelog from this page and clear it out.
 * Index embedded paths as samples instead of contigs with `vg index` option `--paths-as-samples`.
 * Correct names for long options in `vg gbwt`.
 * Ignore metadata in empty indexes when merging GBWTs.
-
+* add vg stats -D option to print degree distribution
+* GAM/GAF I/O code moved into libvgio
 
