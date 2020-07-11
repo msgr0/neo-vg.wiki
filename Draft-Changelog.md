@@ -21,3 +21,5 @@ When you do a release, copy the changelog from this page and clear it out.
 * add vg stats -D option to print degree distribution
 * GAM/GAF I/O code moved into libvgio
 * Ability to specify contig ploidy in vg sim
+* Alignment with dozeu can now handle large full length bonuses without crashing
+* dozeu is now non-x86 compatible.
