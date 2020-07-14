@@ -23,3 +23,4 @@ When you do a release, copy the changelog from this page and clear it out.
 * Ability to specify contig ploidy in vg sim
 * Alignment with dozeu can now handle large full length bonuses without crashing
 * dozeu is now non-x86 compatible.
+* Made match pruning in mpmap less aggressive for very short reads
