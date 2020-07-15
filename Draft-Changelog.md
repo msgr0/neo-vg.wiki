@@ -24,3 +24,4 @@ When you do a release, copy the changelog from this page and clear it out.
 * Alignment with dozeu can now handle large full length bonuses without crashing
 * dozeu is now non-x86 compatible.
 * Made match pruning in mpmap less aggressive for very short reads
+* mpmap can now use the distance index's algorithm for rescue graph extraction
