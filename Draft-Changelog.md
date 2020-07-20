@@ -26,3 +26,4 @@ When you do a release, copy the changelog from this page and clear it out.
 * Made match pruning in mpmap less aggressive for very short reads
 * mpmap can now use the distance index's algorithm for rescue graph extraction
 * mpmap now can use the distance index in place of a snarl manager to guide the structure of multipath alignments
+* Better `vg map` error message when xg input not found
