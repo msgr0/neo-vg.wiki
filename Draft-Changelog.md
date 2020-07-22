@@ -27,3 +27,4 @@ When you do a release, copy the changelog from this page and clear it out.
 * mpmap can now use the distance index's algorithm for rescue graph extraction
 * mpmap now can use the distance index in place of a snarl manager to guide the structure of multipath alignments
 * Better `vg map` error message when xg input not found
+* GBWT construction from GAM/GAF is faster and handles duplicate read names correctly.
