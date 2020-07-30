@@ -28,6 +28,6 @@ When you do a release, copy the changelog from this page and clear it out.
 * mpmap now can use the distance index in place of a snarl manager to guide the structure of multipath alignments
 * Better `vg map` error message when xg input not found
 * GBWT construction from GAM/GAF is faster and handles duplicate read names correctly.
-* `vg sim` can now output a table of the number of reads simulated from each path
+* `vg sim` can now output a table of the path positions that reads were simulated from
 * Added a subcommand `gampcompare` to evaluate mapping correctness of multipath alignments
 * libvgio now only tries to find Protobuf once
