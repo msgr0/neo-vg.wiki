@@ -32,3 +32,4 @@ When you do a release, copy the changelog from this page and clear it out.
 * Added a subcommand `gampcompare` to evaluate mapping correctness of multipath alignments
 * libvgio now only tries to find Protobuf once
 * Memory should no longer blow up in `mpmap` on splice-abundant graphs
+* GaplessExtender returns all non-overlapping full-length extensions.
