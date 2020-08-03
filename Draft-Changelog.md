@@ -33,3 +33,4 @@ When you do a release, copy the changelog from this page and clear it out.
 * libvgio now only tries to find Protobuf once
 * Memory should no longer blow up in `mpmap` on splice-abundant graphs
 * GaplessExtender returns all non-overlapping full-length extensions.
+* The statistic used to detect mismapping in `mpmap` has been changed back to alignment score, but with some bugs fixed.
