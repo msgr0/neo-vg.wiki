@@ -4,8 +4,8 @@ The latest stable release of vg can always be found at: [https://github.com/vgte
 vg aims to make a new release available every six weeks.
 
 The next release, **1.27.0**, is scheduled for **September 14, 2020**.
-* [Release Issue](https://github.com/vgteam/vg/issues/2858)
-* [Release Milestone](https://github.com/vgteam/vg/milestone/58)
+* [Release Issue](https://github.com/vgteam/vg/issues/2940)
+* [Release Milestone](https://github.com/vgteam/vg/milestone/59)
 * [Draft Changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog)
 
 ### Versioning
