@@ -7,6 +7,8 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * Multipath alignments have correct copy and move operators
+* `vg annotate -m` can annotate reads with a path position for each Mapping to a node
+* `vg annotate` now actually respects passed search limit (`-l`)
 
 # New and Updated Submodules
 
