@@ -10,6 +10,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg annotate -m` can annotate reads with a path position for each Mapping to a node
 * `vg annotate` now actually respects passed search limit (`-l`)
 * Align promising partial extensions in Giraffe.
+* `gampcompare` now returns the correct distances with the `-d` option
 
 # New and Updated Submodules
 
