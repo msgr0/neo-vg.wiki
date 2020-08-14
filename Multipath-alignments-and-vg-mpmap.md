@@ -76,7 +76,7 @@ GAMs can also be converted to GAMP. This conversion is lossless. It produces a G
 
 ## Producing multipath alignments with `vg mpmap`
 
-The `vg` toolkit has a subcommand implemented that can produce multipath alignments against a graph. It is optimized for short read sequencing data and VCF-based reference graphs. However, it is functional for some other sequences and graph topologies as well, with somewhat lower performance. 
+The `vg` toolkit has a subcommand implemented that can produce multipath alignments against a graph. It is best-optimized for short read sequencing data. However, it is functional for other sequencing types as well. 
 
 The command line interface for `vg mpmap` is mostly similar to `vg map`. Like `vg map`, it requires an XG index of the graph and a GCSA index for substring search (see [Index Construction](https://github.com/vgteam/vg/wiki/Index-Construction)).
 
