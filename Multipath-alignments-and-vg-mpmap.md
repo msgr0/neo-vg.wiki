@@ -11,7 +11,7 @@ This diagram demonstrates the multipath alignment concept. The read (_top_) is a
 
 ### Multipath alignments in `vg`
 
-In `vg`, multipath alignments are stored in the GAMP (Graph Alignment MultiPath) format, which uses the extension `.gamp`. Like many formats in `vg`, GAMP is a Protocol Buffer-based format with a schema defined in [vg.proto](https://github.com/vgteam/libvgio/blob/master/deps/vg.proto). For easy examination, it can be converted to a JSON object using `vg view`. Let's take a look at an example (with some manual formatting for readability).
+In `vg`, multipath alignments are stored in the GAMP (Graph Alignment MultiPath) format, which uses the extension `.gamp`. Like many formats in `vg`, GAMP is a Protocol Buffer-based format with a schema defined in [vg.proto](https://github.com/vgteam/libvgio/blob/master/deps/vg.proto). To program using these objects, developers should look at our [IO library](https://github.com/vgteam/libvgio). For examining GAMPs by eye, they can be converted to a JSON object using `vg view`. Let's take a look at an example (with some manual formatting for readability).
 
 ```
 # -K for GAMP input, -j for JSON output
