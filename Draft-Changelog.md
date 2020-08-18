@@ -13,6 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `gampcompare` now returns the correct distances with the `-d` option
 * `vg mpmap -a` now agglomerates  multipath alignments into a single disconnected alignment (`-a` no longer controls the maximum alignments through a snarl)
 * `mpmap`s MAPQ now incorporates multiplicities from cluster and alignment hard caps
+* `vg depth` now supports GAF input
 
 # New and Updated Submodules
 
