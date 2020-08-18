@@ -14,6 +14,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg mpmap -a` now agglomerates  multipath alignments into a single disconnected alignment (`-a` no longer controls the maximum alignments through a snarl)
 * `mpmap`s MAPQ now incorporates multiplicities from cluster and alignment hard caps
 * `vg depth` now supports GAF input
+* "no sequence" mode using `vg view -du` where the node sequence is replaced by its size, e.g. to visualize large graphs with dot
 
 # New and Updated Submodules
 
