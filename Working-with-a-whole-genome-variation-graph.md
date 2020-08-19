@@ -55,7 +55,7 @@ We build the xg index in one step:
 vg index -x wg.xg $(for i in $(seq 22; echo X; echo Y); do echo $i.vg; done)
 ```
 
-It should take about an hour and a half. The resulting index is 30G, and takes up about the same amount of space on disk and in memory. It also provides near constant-time queries for entities of interest in the graph.
+It should take 2-3 hours. The resulting index is 15G (30G in older versions), and takes up about the same amount of space on disk and in memory. It also provides near constant-time queries for entities of interest in the graph.
 
 The GCSA index requires graph simplification. We mask out high-complexity regions from the graph and replace them with paths corresponding to the reference sequence.
 
@@ -72,7 +72,7 @@ Although it masks regions of the graph, the complexity reduction does not destro
 vg index -g wg.gcsa $(for i in $(seq 22; echo X; echo Y); do echo $i.pruned.vg; done)
 ```
 
-This takes about 32 hours on a 32 core system. The resulting GCSA2 index will be named `wg.gcsa` and the LCP array stored as `wg.gcsa.lcp`. In this case we've done 3 rounds of prefix doubling (16 to 32, 32 to 64, and 64 to 128), so the index will allow queries of up to length 128. We need many terabytes of I/O to build the index, but only around 100G of RAM at peak.  **Important**: The location of the temporary files created for this process is specified using the TMPDIR environment variable. Make sure it is set to a volume a couple of terabytes of free space. 
+This takes about 32 hours on a 32 core system. The resulting GCSA2 index will be named `wg.gcsa` and the LCP array stored as `wg.gcsa.lcp`. In this case we've done 4 rounds of prefix doubling (16 to 32, 32 to 64, 64 to 128, and 128 to 256), so the index will allow queries of up to length 256. We need many terabytes of I/O to build the index, but only around 110G of RAM at peak.  **Important**: The location of the temporary files created for this process is specified using the TMPDIR environment variable. Make sure it is set to a volume a couple of terabytes of free space. 
 
 ## Alignment
 
