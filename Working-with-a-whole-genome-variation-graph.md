@@ -31,7 +31,7 @@ echo constructing graph
 (seq 1 22; echo X; echo Y) | parallel -j 24 "time vg construct -C -R {} -r $ref -v $vars -t 1 -m 32 >{}.vg"
 ```
 
-This step should take about half an hour when using 24 cores. The result will be around 4.5G of `.vg` files, which are compressed [protobufv3](github.com/google/protobuf) defined by the vg [format specification](https://github.com/ekg/vg/blob/master/vg.proto) with a chunked on-disk format implemented by [stream.hpp](https://github.com/ekg/stream).
+This step should take about half an hour when using 24 cores. The result will be around 4.5G of `.vg` files.
 
 ## Node ID coordination
 
