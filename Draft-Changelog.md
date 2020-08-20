@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg depth` now supports GAF input
 * "no sequence" mode using `vg view -du` where the node sequence is replaced by its size, e.g. to visualize large graphs with dot
 * `vg sim -E` now produces correct positions in single-end simulations
+* `vg gampcompare` output now includes a column to indicate if a read was mapped
 
 # New and Updated Submodules
 
