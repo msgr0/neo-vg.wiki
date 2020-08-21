@@ -17,6 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * "no sequence" mode using `vg view -du` where the node sequence is replaced by its size, e.g. to visualize large graphs with dot
 * `vg sim -E` now produces correct positions in single-end simulations
 * `vg gampcompare` output now includes a column to indicate if a read was mapped
+* `vg surject -S` no longer produces occasional malformed BAM records
 
 # New and Updated Submodules
 
