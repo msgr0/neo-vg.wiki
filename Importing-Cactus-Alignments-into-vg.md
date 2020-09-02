@@ -1,3 +1,7 @@
+## Update (2020-09-02):
+
+This wiki is out of date and contains broken links.  Please see https://github.com/vgteam/vg/issues/2969 for details.  
+
 ## Installing Cactus and hal2vg
  
 [hal2vg](https://github.com/ComparativeGenomicsToolkit/hal2vg/blob/master/README.md) can be used to import multiple sequence alignments into vg format.  Assuming vg has already been built, the steps for building hal2vg are as follows
