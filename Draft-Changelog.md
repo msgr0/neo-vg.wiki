@@ -20,5 +20,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject -S` no longer produces occasional malformed BAM records
 * Improved heuristic for choosing the extensions to align in Giraffe.
 * New option `-a` for `vg call` includes `0/0` calls. It can help compare and merge VCFs from multiple samples called against the same graph.
+* `vg mpmap -a` no longer crashes on read pairs that fail to find a consistent pair of mappings
+
 # New and Updated Submodules
 
