@@ -11,7 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * GAF support in `vg augment`
 * `vg mpmap` can now produce spliced alignments when using the `rna` preset
 * Build an r-index with `vg gbwt`.
-
+* `vg snarls -e` will output a traversal for every embedded path through each snarl, regardless of snarl complexity
 
 # New and Updated Submodules
 
