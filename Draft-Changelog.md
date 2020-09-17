@@ -9,7 +9,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * No longer crashes when converting GFAs that lack a header line
 * GAF support in `vg paths`
 * GAF support in `vg augment`
+* `vg mpmap` can now produce spliced alignments when using the `rna` preset
 
 
 # New and Updated Submodules
 
+`libvgio` has been updated.
