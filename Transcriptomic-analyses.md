@@ -4,13 +4,17 @@ This wiki describes how to use *vg rna* and related tools for transcriptomic ana
 
 Similar to how genomic variant information can be represented using a variation graph, the splicing structure of a gene can also be represented as a graph. 
 
-![Spliced reference graph](https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/spliced_reference_graph.pdf)
+<p align="center">
+<img src="https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/spliced_reference_graph.png" width="750">
+</p>
 
 Here nodes and edges correspond to exons and splice-junctions, respectively. With transcripts represented as paths through the graph. Without the introns and intergenic regions these are also known as splice graphs.
 
 This spliced reference graph can be combined with a variation graph to produce a spliced variation graph containing both the transcriptomic splicing information and genomic variant information. 
 
-![Spliced variation graph](https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/spliced_variation_graph.pdf)
+<p align="center">
+<img src="https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/spliced_variation_graph.png" width="750">
+</p>
 
 Paths through can still represent haplotypes and transcripts, but also now haplotype-specific transcripts (not shown above).  
 
@@ -36,7 +40,9 @@ with the following options available:
 
 ## Haplotype-specific transcripts
 
-![Haplotype transcript paths](https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/haplotype_transcript_paths.png)
+<p align="center">
+<img src="https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/haplotype_transcript_paths.png" width="750">
+</p>
 
 More to come soon.
 
