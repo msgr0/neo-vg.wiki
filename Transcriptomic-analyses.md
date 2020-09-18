@@ -5,7 +5,7 @@ This wiki describes how to use *vg rna* and related tools for transcriptomic ana
 Similar to how genomic variant information can be represented using a variation graph, the splicing structure of a gene can also be represented as a graph. 
 
 <p align="center">
-<img src="https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/spliced_reference_graph.png" width="750">
+<img src="https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/spliced_reference_graph.png" width="600">
 </p>
 
 Here nodes and edges correspond to exons and splice-junctions, respectively. With transcripts represented as paths through the graph. Without the introns and intergenic regions these are also known as splice graphs.
