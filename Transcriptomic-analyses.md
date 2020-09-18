@@ -36,7 +36,7 @@ with the following options available:
 
 ## Haplotype-specific transcripts
 
-![Haplotype transcript paths](https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/haplotype_transcript_paths.pdf)
+![Haplotype transcript paths](https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/haplotype_transcript_paths.png)
 
 More to come soon.
 
