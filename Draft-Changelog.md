@@ -13,6 +13,10 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg gampcompare` now handles spliced GAMP files correctly
 * Build an r-index with `vg gbwt`.
 * `vg snarls -e` will output a traversal for every embedded path through each snarl, regardless of snarl complexity
+* Refactored `vg gbwt`.
+* Fixed a rare `GaplessExtender` bug.
+* Use the same temp directory for all submodules in `vg index`.
+
 
 # New and Updated Submodules
 
