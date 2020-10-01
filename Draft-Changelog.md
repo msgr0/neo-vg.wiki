@@ -17,6 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Fixed a rare `GaplessExtender` bug.
 * Use the same temp directory for all submodules in `vg index`.
 * Faster parallel GAF input streaming, especially in `vg pack`.
+* `vg surject` now supports GAF input with `-G`.
 
 
 # New and Updated Submodules
