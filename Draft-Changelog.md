@@ -18,6 +18,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Use the same temp directory for all submodules in `vg index`.
 * Faster parallel GAF input streaming, especially in `vg pack`.
 * `vg surject` now supports GAF input with `-G`.
+* Divided handles with reversing self-edges no longer drop the edge.
 
 
 # New and Updated Submodules
