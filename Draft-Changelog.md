@@ -19,6 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Faster parallel GAF input streaming, especially in `vg pack`.
 * `vg surject` now supports GAF input with `-G`.
 * Divided handles with reversing self-edges no longer drop the edge.
+* New path cover GBWT defaults: n = 64 for local haplotypes and 16 otherwise.
 
 
 # New and Updated Submodules
@@ -26,3 +27,4 @@ When you do a release, copy the changelog from this page and clear it out.
 * `libvgio` has been updated.
 * `gfakluge` has been updated.
 * `gbwt` has been updated.
+* `gbwtgraph` has been updated.
