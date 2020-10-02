@@ -15,6 +15,4 @@ When you do a release, copy the changelog from this page and clear it out.
 # New and Updated Submodules
 
 * `libvgio` has been updated.
-* `gfakluge` has been updated.
-* `gbwt` has been updated.
-* `gbwtgraph` has been updated.
+
