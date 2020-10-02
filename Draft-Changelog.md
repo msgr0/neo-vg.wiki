@@ -6,7 +6,6 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-* Giraffe now properly sets paired end read cross-references
 * No longer crashes when converting GFAs that lack a header line
 * GAF support in `vg paths`
 * GAF support in `vg augment`
@@ -21,6 +20,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject` now supports GAF input with `-G`.
 * Divided handles with reversing self-edges no longer drop the edge.
 * New path cover GBWT defaults: n = 64 for local haplotypes and 16 otherwise.
+* Giraffe now properly sets paired end read cross-references
 
 
 # New and Updated Submodules
