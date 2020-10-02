@@ -6,6 +6,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+* Giraffe now properly sets paired end read cross-references
 * No longer crashes when converting GFAs that lack a header line
 * GAF support in `vg paths`
 * GAF support in `vg augment`
