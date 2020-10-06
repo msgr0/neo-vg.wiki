@@ -14,5 +14,6 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # New and Updated Submodules
 
-* `libvgio` has been updated.
+* `libvgio` and `vcflib` have been updated.
+* `htslib` has been removed. We now use the HTSlib from vcflib.
 
