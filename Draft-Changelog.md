@@ -7,6 +7,7 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * `vg surject` now supports GAF input with `-G`.
+* `vg surject` can now take GAMP files from `vg mpmap` as input with `-m`
 * Divided handles with reversing self-edges no longer drop the edge.
 * New path cover GBWT defaults: n = 64 for local haplotypes and 16 otherwise.
 * Giraffe now properly sets paired end read cross-references
