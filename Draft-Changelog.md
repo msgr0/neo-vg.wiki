@@ -12,6 +12,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * New path cover GBWT defaults: n = 64 for local haplotypes and 16 otherwise.
 * Giraffe now properly sets paired end read cross-references
 * `vg deconstruct` includes new option `-a` to process every snarl (instead of just top-level snarls)
+* `vg mpmap -m` now correctly removes the full length bonus from reported scores
 
 # New and Updated Submodules
 
