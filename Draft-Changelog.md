@@ -14,6 +14,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg deconstruct` includes new option `-a` to process every snarl (instead of just top-level snarls)
 * `vg mpmap -m` now correctly removes the full length bonus from reported scores
 * -lpthread and -lm can be linked dynamically again
+* Base quality-adjusted scoring now adjusts the full length bonus.
 
 # New and Updated Submodules
 
