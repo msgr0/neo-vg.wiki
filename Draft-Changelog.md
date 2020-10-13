@@ -15,9 +15,13 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg mpmap -m` now correctly removes the full length bonus from reported scores
 * -lpthread and -lm can be linked dynamically again
 * Base quality-adjusted scoring now adjusts the full length bonus.
+* Updated with less-patched Raptor dependency
+* `vg convert` calls with `-g` as the last option will now convert to the correct format, not always Protobuf
+* `vg msga` handles terrible alignments better.
+
 
 # New and Updated Submodules
 
-* `libvgio` and `vcflib` have been updated.
+* `libvgio`, `raptor`, and `vcflib` have been updated.
 * `htslib` has been removed. We now use the HTSlib from vcflib.
 
