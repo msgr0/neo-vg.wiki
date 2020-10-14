@@ -9,6 +9,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject` now supports GAF input with `-G`.
 * `vg surject` can now take GAMP files from `vg mpmap` as input with `-m`
 * `vg surject` is now substantially faster
+* `vg mpmap` can now toggle between output formats (including single path and linear formats) with a single option. Some command line arguments have changed semantic meaning.
 * Divided handles with reversing self-edges no longer drop the edge.
 * New path cover GBWT defaults: n = 64 for local haplotypes and 16 otherwise.
 * Giraffe now properly sets paired end read cross-references
@@ -23,6 +24,6 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # New and Updated Submodules
 
-* `libvgio`, `raptor`, and `vcflib` have been updated.
+* `libvgio`, `raptor`, `dozeu`, and `vcflib` have been updated.
 * `htslib` has been removed. We now use the HTSlib from vcflib.
 
