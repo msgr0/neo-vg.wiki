@@ -6,6 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+**NOTE TO RELEASER: fix the libbdsg tutorial not to ask for `vg view --extract-tag` as it will no longer work and is no longer necessary after this release.**
+
 * `vg surject` now supports GAF input with `-G`.
 * `vg surject` can now take GAMP files from `vg mpmap` as input with `-m`
 * `vg surject` is now substantially faster
@@ -19,6 +21,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Base quality-adjusted scoring now adjusts the full length bonus.
 * Updated with less-patched Raptor dependency
 * `vg convert` calls with `-g` as the last option will now convert to the correct format, not always Protobuf
+* Now vg outputs raw handle graph files readable by libbdsg without the need for `vg view -x/--extract-tag`.
 * `vg msga` handles terrible alignments better.
 
 
