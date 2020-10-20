@@ -24,6 +24,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Now vg outputs raw handle graph files readable by libbdsg without the need for `vg view -x/--extract-tag`.
 * `vg msga` handles terrible alignments better.
 * `vg giraffe` can now output to SAM/BAM/CRAM directly
+* Dependency retrieval no longer upgrades already-installed packages
 
 
 # New and Updated Submodules
