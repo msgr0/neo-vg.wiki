@@ -25,6 +25,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg msga` handles terrible alignments better.
 * `vg giraffe` can now output to SAM/BAM/CRAM directly
 * Dependency retrieval no longer upgrades already-installed packages
+ * `vg giraffe`, `vg map`, `vg mpmap`, and `vg surject` now take a `.dict` file to order HTSlib sequence headers via `--ref-paths`. 
 
 
 # New and Updated Submodules
