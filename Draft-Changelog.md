@@ -29,6 +29,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe`, `vg map`, `vg mpmap`, and `vg surject` now take a `.dict` file to order HTSlib sequence headers via `--ref-paths`. 
 * `GaplessExtender` no longer matches non-ACGT characters.
 * SAM header lines in dict files are now tested
+* `vg add` now supports overlapping reference paths, as in Cactus graphs
 
 # New and Updated Submodules
 
