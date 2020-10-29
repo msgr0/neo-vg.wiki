@@ -12,6 +12,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject` can now take GAMP files from `vg mpmap` as input with `-m`
 * `vg surject` is now substantially faster
 * `vg mpmap` can now toggle between output formats (including single path and linear formats) with a single option. Some command line arguments have changed semantic meaning.
+* `vg mpmap`'s spliced alignment is now significantly more accurate.
 * Divided handles with reversing self-edges no longer drop the edge.
 * New path cover GBWT defaults: n = 64 for local haplotypes and 16 otherwise.
 * Giraffe now properly sets paired end read cross-references
