@@ -8,8 +8,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 **NOTE TO RELEASER: fix the libbdsg tutorial not to ask for `vg view --extract-tag` as it will no longer work and is no longer necessary after this release.**
 
-...
+* XG indexing now uses the temporary directory also for SDSL temp files.
 
 # New and Updated Submodules
 
-...
+* Updated xg and mmmultimap.
