@@ -19,7 +19,7 @@ There are several steps in the pipeline. Most steps require either one input GBW
 5. Build a GBWTGraph.
 6. Build an r-index.
 7. Print GBWT metadata.
-8. Extract the GBWT threads.
+8. Extract threads from a GBWT index.
 
 If the pipeline produces an output GBWT, it will be written after step 4.
 
@@ -27,7 +27,7 @@ If the pipeline produces an output GBWT, it will be written after step 4.
 
 The following steps create temporary files:
 
-* Step 1: construction from phased VCF files. VCF parse files usually require similar space to the compressed VCF files. If the construction produces multiple temporary GBWT indexes, they will usually take similar space to the final GBWT index.
+* Step 1: Construction from phased VCF files. VCF parse files usually require similar space to the compressed VCF files. If the construction produces multiple GBWT indexes, these temporary indexes will usually take similar space to the final GBWT index.
 
 Temporary files are deleted when VG exits or fails in a controlled way. If VG crashes, the temporary files may remain.
 
