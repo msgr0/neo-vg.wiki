@@ -63,6 +63,22 @@ If the construction creates multiple jobs (see below), the resulting temporary G
 
 ### VCF parsing options
 
+* `--ignore-missing`: Do not warn when variants encountered in the VCF file are missing from the input graph.
+* `--actual-phasing`: By default, GBWT construction treats unphased homozygous genotypes as phased. With this option, they will remain unphased and create phase breaks in the threads.
+* `--force-phasing`: Randomly phase unphased genotypes.
+* `--discard-overlaps`: If a haplotype contains overlapping alternate alleles and the overlap cannot be resolved, replace the second alternate allele with the reference allele instead of creating a phase break.
+* `--batch-size N`: Generate threads in batches of `N` samples (default 200). Each construction job will buffer the threads generated from the current batch until the haplotype is finished or a phase break occurs. If thread length is `M` nodes, buffering `N` diploid samples typically takes around 8`MN` bytes for that job.
+
+With options `--force-phasing` and `--discard-overlaps`, the generated haplotypes will generally be chromosome-length.
+
+The following options are rarely necessary:
+
+* `--sample-range X-Y`: Index only samples with identifiers `X` to `Y` (inclusive, 0-based).
+* `--rename V=P`: VCF contig `V` is the same as reference path `P` in the input graph (may repeat). By default, contig names are assumed to match path names.
+* `--vcf-variants`: The names of alt paths in the input graph are based on VCF contig names instead of reference path names.
+* `--vcf-region C:X-Y`: Restrict the VCF contig with name `C` to region `X-Y` (inclusive, 1-based; may repeat). This only makes sense if the graph was built with a similar restriction.
+* `--exclude-sample X`: Do not index the sample with name `X` (may repeat). This is generally faster than removing the threads in step 3.
+
 ### Presets
 
 ### Construction jobs
