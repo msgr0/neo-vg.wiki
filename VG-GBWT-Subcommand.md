@@ -25,6 +25,8 @@ There are several steps in the pipeline. Most steps require either one input GBW
 7. Print GBWT metadata.
 8. Extract the GBWT threads.
 
+If the pipeline produces an output GBWT, it will be written after step 4.
+
 # GBWT construction and merging (steps 1 and 2)
 
 # Path cover GBWTs (step 4)
