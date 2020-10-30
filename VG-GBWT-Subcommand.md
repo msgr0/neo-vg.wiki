@@ -10,7 +10,7 @@ The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexe
 
 ## Pipeline
 
-There are several steps in the pipeline. Most steps require either one input GBWT or multiple input GBWTs. The input GBWTs are either loaded from the files specified in the input args or built in earlier steps. Option `-p` enables printing progress information to stderr.
+There are several steps in the pipeline. Most steps require either one input GBWT or multiple input GBWTs. The input GBWTs are either loaded from the files specified in the input args or built in earlier steps. Option `-p` / `--progress` enables printing progress information to stderr.
 
 1. Build GBWT indexes from phased VCF files, paths embedded in the graph, or alignments in GAF/GAM files.
 2. Merge multiple GBWT indexes.
@@ -31,11 +31,26 @@ The following steps create temporary files:
 
 Temporary files are deleted when VG exits or fails in a controlled way. If VG crashes, the temporary files may remain.
 
-Temporary directory can be specified with option `-d`. If the option is not specified, VG tries to determine it using environment variables `TMPDIR`, `TMP`, `TEMP`, `TEMPDIR`, and `USERPROFILE` (in that order). If none of the variables is defined, VG defaults to `/tmp`.
+Temporary directory can be specified with option `-d` / `--temp-dir`. If the option is not specified, VG tries to determine it using environment variables `TMPDIR`, `TMP`, `TEMP`, `TEMPDIR`, and `USERPROFILE` (in that order). If none of the variables is defined, VG defaults to `/tmp`.
+
+## GBWT construction parameters
+
+New GBWT indexes are built in steps 1 and 4. The construction uses the following computational parameters:
+
+* `-b N` / `--buffer-size N`: Use a buffer of `N` million nodes for each construction job (default 100). The buffers typically require 8`N` MiB for each construction job. For best performance, buffer size should be at least an order of magnitude larger than the length of the threads.
+* `-i N` / `--id-interval N`: Sample thread is at one out of `N` nodes (default 1024). This is a time-space trade-off. The samples use space proportional to 1/`N`, while `locate()` takes time proportional to `N`. The default is intended for 1000GP indexes, where the samples take similar space to the GBWT itself.
 
 # GBWT construction and merging (steps 1 and 2)
 
+Construction and merging both require an input graph (`-x` / `--xg-name`) and an output GBWT (`-o` / `--output`).
+
 ## Construction from phased VCF files
+
+Option `-v` enables construction from phased VCF files. Input args are now interpreted as VCF files instead of GBWT files. The input graph
+
+### VCF parsing parameters
+
+### Presets
 
 ## Construction from embedded paths
 
