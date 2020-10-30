@@ -29,6 +29,14 @@ If the pipeline produces an output GBWT, it will be written after step 4.
 
 # GBWT construction and merging (steps 1 and 2)
 
+## Construction from phased VCF files
+
+## Construction from embedded paths
+
+## Construction from GAF/GAM files
+
+## Merging
+
 # Path cover GBWTs (step 4)
 
 # GBWTGraph construction (step 5)
