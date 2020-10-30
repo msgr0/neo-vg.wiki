@@ -12,7 +12,7 @@ The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexe
 
 There are several steps in the pipeline. Most steps require either one input GBWT or multiple input GBWTs. The input GBWTs are either loaded from the files specified in the input args or built in earlier steps. Option `-p` / `--progress` enables printing progress information to stderr.
 
-1. Build GBWT indexes from phased VCF files, paths embedded in the graph, or alignments in GAF/GAM files.
+1. Build GBWT indexes from phased VCF files, paths embedded in the graph, or alignments in GAF/GAM files. Requires **VG version 1.29.0** or later.
 2. Merge multiple GBWT indexes.
 3. Remove a sample from the GBWT index.
 4. Build, augment, or replace the GBWT index with a greedy path cover algorithm.
