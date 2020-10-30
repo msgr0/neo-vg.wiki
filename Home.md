@@ -24,7 +24,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Visualization]]
 * [[Working with a whole genome variation graph]]
 * [[Index construction|Index Construction]]
-  * [[Building and manipulating GBWTs with `vg gbwt`|GBWTGraph]]
+  * [[Building and manipulating GBWTs with vg gbwt|GBWTGraph]]
   * [[Dealing with huge datasets|Indexing Huge Datasets]]
 * [[Construction]]
 * [[Alignment]]
