@@ -14,7 +14,7 @@ The [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `HandleGraph` imple
 
 ## Pipeline
 
-There are several steps in the pipeline. Most steps require either one input GBWT or multiple input GBWTs. The input GBWTs are either loaded from the files specified in the input args or built in earlier steps.
+There are several steps in the pipeline. Most steps require either one input GBWT or multiple input GBWTs. The input GBWTs are either loaded from the files specified in the input args or built in earlier steps. Option `-p` enables printing progress information to stderr.
 
 1. Build GBWT indexes from phased VCF files, paths embedded in the graph, or alignments in GAF/GAM files.
 2. Merge multiple GBWT indexes.
@@ -26,6 +26,16 @@ There are several steps in the pipeline. Most steps require either one input GBW
 8. Extract the GBWT threads.
 
 If the pipeline produces an output GBWT, it will be written after step 4.
+
+## Temporary files
+
+The following steps create temporary files:
+
+* Step 1: construction from phased VCF files. VCF parse files usually require similar space to the compressed VCF files. If the construction produces multiple temporary GBWT indexes, they will usually take similar space to the final GBWT index.
+
+Temporary files are deleted when VG exits or fails in a controlled way. If VG crashes, the temporary files may remain.
+
+Temporary directory can be specified with option `-d`. If the option is not specified, VG tries to determine it using environment variables `TMPDIR`, `TMP`, `TEMP`, `TEMPDIR`, and `USERPROFILE` (in that order). If none of the variables is defined, VG defaults to `/tmp`.
 
 # GBWT construction and merging (steps 1 and 2)
 
