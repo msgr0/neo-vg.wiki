@@ -57,7 +57,7 @@ vg gbwt -x graph-with-alts.xg -o 1000gp.gbwt --preset 1000gp --num-jobs 14 -v \
     $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vcf.gz; done)
 ```
 
-Option `-v` / `--vcf-input` enables construction from phased VCF files. Input args are now interpreted as VCF files instead of GBWT files. The VCF files must the ones used for building the graph or a subset of them. The input graph must contain variant information (often called alt paths) created by `vg construct` option `-a`. An XG index will store the alt paths if it is built with `vg index` option `-L`. (Note that this XG index can be several times larger than an index without alt paths.)
+Option `-v` / `--vcf-input` enables construction from phased VCF files. Input args are now interpreted as VCF files instead of GBWT files and each contig must be present in at most one VCF file. The VCF files must the ones used for building the graph or a subset of them. The input graph must contain variant information (often called alt paths) created by `vg construct` option `-a`. An XG index will store the alt paths if it is built with `vg index` option `-L`. (Note that this XG index can be several times larger than an index without alt paths.)
 
 If the construction creates multiple jobs (see below), the resulting temporary GBWTs will automatically be merged in step 2 using the fast algorithm.
 
@@ -73,7 +73,7 @@ With options `--force-phasing` and `--discard-overlaps`, the generated haplotype
 
 The following options are rarely necessary:
 
-* `--sample-range X-Y`: Index only samples with identifiers `X` to `Y` (inclusive, 0-based).
+* `--sample-range X-Y`: Index only samples in range `X` to `Y` (inclusive, 0-based).
 * `--rename V=P`: VCF contig `V` is the same as reference path `P` in the input graph (may repeat). By default, contig names are assumed to match path names.
 * `--vcf-variants`: The names of alt paths in the input graph are based on VCF contig names instead of reference path names.
 * `--vcf-region C:X-Y`: Restrict the VCF contig with name `C` to region `X-Y` (inclusive, 1-based; may repeat). This only makes sense if the graph was built with a similar restriction.
@@ -88,6 +88,10 @@ The following presets are currently available:
 * `1000gp`: Generate chromosome-length haplotypes from 1000GP VCF files. Corresponds to `--buffer-size 200 --batch-size 100 --force-phasing --discard-overlaps`.
 
 ### Construction jobs
+
+The construction will automatically create one or more jobs for each VCF file, each of them corresponding to one or more contigs (non-alt paths in the input graph). The size of a job is the total length of the paths in it (in nodes), and the maximum size of a job is the length of the longest path in the graph. By default, contigs are assigned to jobs using a first-fit heuristic in decreasing order by length. This can be overridden with option `--inputs-as-jobs`, which creates one job for each VCF file.
+
+Each construction job uses two parallel threads, but one of the threads is usually idle. By default, `vg gbwt` runs `N`/2 construction jobs in parallel, where `N` is the number of logical CPU cores. This can be changed with option `--num-jobs N` (e.g. if there are memory constraints).
 
 ## Construction from embedded paths
 
