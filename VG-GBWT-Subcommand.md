@@ -46,11 +46,26 @@ Construction and merging both require an input graph (`-x` / `--xg-name`) and an
 
 ## Construction from phased VCF files
 
-Option `-v` enables construction from phased VCF files. Input args are now interpreted as VCF files instead of GBWT files. The input graph
+**Example:** 1000GP GBWT construction.
+```
+# Combine multiple input graphs built with `vg construct -a`.
+vg index -x graph-with-alts.xg -L $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 
-### VCF parsing parameters
+# Build the GBWT using 14 parallel jobs. This requires ~200 GiB memory. Construction
+# time is bounded by the time required for indexing chr2.
+vg gbwt -x graph-with-alts.xg -o 1000gp.gbwt --preset 1000gp --num-jobs 14 \
+    $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vcf.gz; done)
+```
+
+Option `-v` / `--vcf-input` enables construction from phased VCF files. Input args are now interpreted as VCF files instead of GBWT files. The VCF files must the ones used for building the graph or a subset of them. The input graph must contain variant information (often called alt paths) created by `vg construct` option `-a`. An XG index will store the alt paths if it is built with `vg index` option `-L`. (Note that this XG index can be several times larger than an index without alt paths.)
+
+If the construction creates multiple jobs (see below), the resulting temporary GBWTs will automatically be merged in step 2 using the fast algorithm.
+
+### VCF parsing options
 
 ### Presets
+
+### Construction jobs
 
 ## Construction from embedded paths
 
