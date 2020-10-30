@@ -53,7 +53,7 @@ vg index -x graph-with-alts.xg -L $(for i in $(seq 1 22; echo X; echo Y); do ech
 
 # Build the GBWT using 14 parallel jobs. This requires ~200 GiB memory. Construction
 # time is bounded by the time required for indexing chr2.
-vg gbwt -x graph-with-alts.xg -o 1000gp.gbwt --preset 1000gp --num-jobs 14 \
+vg gbwt -x graph-with-alts.xg -o 1000gp.gbwt --preset 1000gp --num-jobs 14 -v \
     $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vcf.gz; done)
 ```
 
@@ -80,6 +80,12 @@ The following options are rarely necessary:
 * `--exclude-sample X`: Do not index the sample with name `X` (may repeat). This is generally faster than removing the threads in step 3.
 
 ### Presets
+
+Presets replace the default GBWT construction parameters and VCF parsing options. Preset `X` can be chosen with option `--preset X` and it can be further modified with subsequent command line arguments.
+
+The following presets are currently available:
+
+* `1000gp`: Generate chromosome-length haplotypes from 1000GP VCF files. Corresponds to `--buffer-size 200 --batch-size 100 --force-phasing --discard-overlaps`.
 
 ### Construction jobs
 
