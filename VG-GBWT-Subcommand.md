@@ -95,6 +95,15 @@ Each construction job uses two parallel threads, but one of the threads is usual
 
 ## Construction from embedded paths
 
+**Example:**
+```
+# Build a GBWT of the embedded (reference) paths with each path as a contig in
+# the GBWT metadata.
+vg gbwt -x graph.xg -o ref-paths.gbwt -E
+```
+
+The embedded paths in a graph can be indexed as GBWT threads with option `-E` / `--index-paths`. This construction option does not use input args. By default, the paths are assumed to be reference paths. GBWT metadata will store path names as contig names and use an artificial sample name `ref` for all paths. This can be reversed with option `--paths-as-samples`: path names become sample names and all paths will be over an artificial contig with name `0`.
+
 ## Construction from GAF/GAM files
 
 ## Merging
