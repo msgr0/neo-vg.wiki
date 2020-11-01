@@ -10,6 +10,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * XG indexing now uses the temporary directory also for SDSL temp files.
 * New GBWT construction interface in `vg gbwt`.
+* `vg mpmap` now can perform multiple spliced alignments on one read and spliced alignments on multiple mappings.
 
 # New and Updated Submodules
 
