@@ -42,7 +42,7 @@ New GBWT indexes are built in steps 1 and 4. The construction uses the following
 
 # GBWT construction and merging (steps 1 and 2)
 
-Construction and merging both require an input graph (`-x` / `--xg-name`) and an output GBWT (`-o` / `--output`).
+Construction and merging both require an output GBWT (`-o` / `--output`). Construction also requires an input graph (`-x` / `--xg-name`).
 
 ## Construction from phased VCF files
 
@@ -117,17 +117,27 @@ The paths corresponding to alignments can be converted to threads and stored in 
 
 ## Merging
 
-**Example:** Merging overlapping GBWT indexes.
+There are multiple algorithms for merging GBWT indexes. The insertion algorithm is slower but works with any input GBWTs. The fast algorithm requires that the input GBWTs do not overlap. VG does not currently support the parallel algorithm, but it can be used with the `merge_gbwt` tool included in the GBWT repository.
+
+### Insertion algorithm
+
+**Example:**
 ```
 # Merge three batches of haplotypes into a single index.
 vg gbwt -o merged.gbwt -m batch1.gbwt batch2.gbwt batch3.gbwt
 ```
 
-**Example:** Merging non-overlapping GBWT indexes.
+Multiple input GBWTs can be merged into a single index with option `-m` / `--merge`. The default (insertion) algorithm uses the first input as the base index. It then loads the subsequent inputs one by one, extracts the threads from them, and inserts them into the base index using the construction algorithm. This is somewhat slower than building the indexes in the first place. Hence the largest index should be used as the base index.
+
+### Fast merging of non-overlapping indexes
+
+**Example:**
 ```
 # Merge GBWTs of individual chromosomes into a single index.
 vg gbwt -o all.gbwt -f $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.gbwt; done)
 ```
+
+If each input GBWT uses separate node identifiers, they can be merged quickly with option `-f`/ `--fast`. This is usually the case when the input GBWTs are over separate chromosomes. The fast algorithm is automatically used when the construction from input VCFs creates multiple jobs.
 
 # Path cover GBWTs (step 4)
 
