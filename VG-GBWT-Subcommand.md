@@ -117,6 +117,18 @@ The paths corresponding to alignments can be converted to threads and stored in 
 
 ## Merging
 
+**Example:** Merging overlapping GBWT indexes.
+```
+# Merge three batches of haplotypes into a single index.
+vg gbwt -o merged.gbwt -m batch1.gbwt batch2.gbwt batch3.gbwt
+```
+
+**Example:** Merging non-overlapping GBWT indexes.
+```
+# Merge GBWTs of individual chromosomes into a single index.
+vg gbwt -o all.gbwt -f $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.gbwt; done)
+```
+
 # Path cover GBWTs (step 4)
 
 # GBWTGraph construction (step 5)
