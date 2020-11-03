@@ -40,9 +40,9 @@ New GBWT indexes are built in steps 1 and 4. The construction uses the following
 * `-b N` / `--buffer-size N`: Use a buffer of `N` million nodes for each construction job (default 100). The buffers typically require 8`N` MiB for each construction job. For best performance, buffer size should be at least an order of magnitude larger than the length of the threads.
 * `-i N` / `--id-interval N`: Sample thread is at one out of `N` nodes (default 1024). This is a time-space trade-off. The samples use space proportional to 1/`N`, while `locate()` takes time proportional to `N`. The default is intended for 1000GP indexes, where the samples take similar space to the GBWT itself.
 
-# GBWT construction and merging (steps 1 and 2)
+# GBWT construction (step 1)
 
-Construction and merging both require an output GBWT (`-o` / `--output`). Construction also requires an input graph (`-x` / `--xg-name`).
+Construction requires an input graph (`-x` / `--xg-name`) and an output GBWT (`-o` / `--output`).
 
 ## Construction from phased VCF files
 
@@ -115,11 +115,13 @@ vg gbwt -x graph.xg -o alignments.gbwt -A aln1.gaf aln2.gaf
 
 The paths corresponding to alignments can be converted to threads and stored in a GBWT index with option `-A`/ `--alignment-input`. Multiple alignment files can be given as input args, but they will be processed sequentially. The default input format is GAF. Alignment files in the GAM format used by older versions of VG can be indexed with option `--gam-format`.
 
-## Merging
+# Merging GBWT indexes (step 2)
 
 There are multiple algorithms for merging GBWT indexes. The insertion algorithm is slower but works with any input GBWTs. The fast algorithm requires that the input GBWTs do not overlap. VG does not currently support the parallel algorithm, but it can be used with the `merge_gbwt` tool included in the GBWT repository.
 
-### Insertion algorithm
+Merging requires an output GBWT (`-o` / `--output`).
+
+## Insertion algorithm
 
 **Example:**
 ```
@@ -129,7 +131,7 @@ vg gbwt -o merged.gbwt -m batch1.gbwt batch2.gbwt batch3.gbwt
 
 Multiple input GBWTs can be merged into a single index with option `-m` / `--merge`. The default (insertion) algorithm uses the first input as the base index. It then loads the subsequent inputs one by one, extracts the threads from them, and inserts them into the base index using the construction algorithm. This is somewhat slower than building the indexes in the first place. Hence the largest index should be used as the base index.
 
-### Fast merging of non-overlapping indexes
+## Fast merging of non-overlapping indexes
 
 **Example:**
 ```
@@ -141,6 +143,14 @@ If each input GBWT uses separate node identifiers, they can be merged quickly wi
 
 # Path cover GBWTs (step 4)
 
-# GBWTGraph construction (step 5)
-
 # Other steps
+
+## Removing samples (step 3)
+
+## GBWTGraph construction (step 5)
+
+## R-index construction (step 6)
+
+## Metadata (step 7)
+
+## Thread extraction (step 8)
