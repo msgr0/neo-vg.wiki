@@ -106,6 +106,15 @@ The embedded paths in a graph can be indexed as GBWT threads with option `-E` / 
 
 ## Construction from GAF/GAM files
 
+**Example:**
+
+```
+# Build a GBWT of the alignments in the GAF files.
+vg gbwt -x graph.xg -o alignments.gbwt -A aln1.gaf aln2.gaf
+```
+
+The paths corresponding to alignments can be converted to threads and stored in a GBWT index with option `-A`/ `--alignment-input`. Multiple alignment files can be given as input args, but they will be processed sequentially. The default input format is GAF. Alignment files in the GAM format used by older versions of VG can be indexed with option `--gam-format`.
+
 ## Merging
 
 # Path cover GBWTs (step 4)
