@@ -143,6 +143,36 @@ If each input GBWT uses separate node identifiers, they can be merged quickly wi
 
 # Path cover GBWTs (step 4)
 
+This step builds a GBWT based on artificially generated paths. The path generation algorithm is similar to the one used in the Pan-genome Seed Index (PSI). We generate `N` paths for each component in the graph, starting each from an arbitrary node with the highest priority. We extend the path greedily, always choosing the extension with the highest priority. See the comments in the [header](https://github.com/jltsiren/gbwtgraph/blob/master/include/gbwtgraph/path_cover.h) for further details.
+
+Note that this is a greedy algorithm for a maximum coverage problem. We try to cover as many nodes as evenly as possible with the `N` paths, but some nodes may not be covered.
+
+Path cover requires an input graph (`-x` / `--xg-name`) and an output GBWT (`-o` / `--output`).
+
+## Greedy path cover
+
+**Example:**
+```
+#
+vg gbwt
+```
+
+## Sampling local haplotypes
+
+**Example:**
+```
+#
+vg gbwt
+```
+
+## Path cover of missing components
+
+**Example:**
+```
+#
+vg gbwt
+```
+
 # Other steps
 
 ## Removing samples (step 3)
