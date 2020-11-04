@@ -145,7 +145,7 @@ If each input GBWT uses separate node identifiers, they can be merged quickly wi
 
 This step builds a GBWT based on artificially generated paths (threads). The path generation algorithm is similar to the one used in the Pan-genome Seed Index (PSI). We generate `N` threads for each component in the graph, starting each from an arbitrary node with the highest priority. We extend the thread greedily, always choosing the extension with the highest priority. See the comments in the [header](https://github.com/jltsiren/gbwtgraph/blob/master/include/gbwtgraph/path_cover.h) for further details.
 
-Note that this is a greedy algorithm for a maximum coverage problem. We try to cover as many nodes as evenly as possible with the `N` threads, but some nodes may not be covered.
+Note that this is a greedy algorithm for a maximum coverage problem. We try to cover as many nodes as possible with the `N` threads while taking the priorities into account, but some nodes may not be covered.
 
 ## Path cover options
 
@@ -240,6 +240,16 @@ We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `-
 GBWTGraph construction requires one input GBWT and an input graph (`-x` / `--xg-name`).
 
 ## R-index construction (step 6)
+
+**Example:**
+```
+# Build an r-index for the input GBWT.
+vg gbwt -r haplotypes.ri haplotypes.gbwt
+```
+
+We can build an r-index corresponding to the final GBWT with option `-r X` / `--r-index X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. The r-index requires the final GBWT. It does not work without it or with other GBWT indexes.
+
+R-index construction requires one input GBWT.
 
 ## Metadata (step 7)
 
