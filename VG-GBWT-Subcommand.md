@@ -147,7 +147,12 @@ This step builds a GBWT based on artificially generated paths. The path generati
 
 Note that this is a greedy algorithm for a maximum coverage problem. We try to cover as many nodes as evenly as possible with the `N` paths, but some nodes may not be covered.
 
+## Path cover options
+
 Path cover requires an input graph (`-x` / `--xg-name`) and an output GBWT (`-o` / `--output`).
+
+* `-n N` / `--num-paths N`: Generate `N` paths for each component (default 16 for most options).
+* `-k K` / `--context-length N`: Use subpaths of length `K` for determining the priority of possible extensions.
 
 ## Greedy path cover
 
