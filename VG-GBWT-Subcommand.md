@@ -143,40 +143,69 @@ If each input GBWT uses separate node identifiers, they can be merged quickly wi
 
 # Path cover GBWTs (step 4)
 
-This step builds a GBWT based on artificially generated paths. The path generation algorithm is similar to the one used in the Pan-genome Seed Index (PSI). We generate `N` paths for each component in the graph, starting each from an arbitrary node with the highest priority. We extend the path greedily, always choosing the extension with the highest priority. See the comments in the [header](https://github.com/jltsiren/gbwtgraph/blob/master/include/gbwtgraph/path_cover.h) for further details.
+This step builds a GBWT based on artificially generated paths (threads). The path generation algorithm is similar to the one used in the Pan-genome Seed Index (PSI). We generate `N` threads for each component in the graph, starting each from an arbitrary node with the highest priority. We extend the thread greedily, always choosing the extension with the highest priority. See the comments in the [header](https://github.com/jltsiren/gbwtgraph/blob/master/include/gbwtgraph/path_cover.h) for further details.
 
-Note that this is a greedy algorithm for a maximum coverage problem. We try to cover as many nodes as evenly as possible with the `N` paths, but some nodes may not be covered.
+Note that this is a greedy algorithm for a maximum coverage problem. We try to cover as many nodes as evenly as possible with the `N` threads, but some nodes may not be covered.
 
 ## Path cover options
 
-Path cover requires an input graph (`-x` / `--xg-name`) and an output GBWT (`-o` / `--output`).
+Path cover generation requires an input graph (`-x` / `--xg-name`), an output GBWT (`-o` / `--output`), and one algorithm.
 
-* `-n N` / `--num-paths N`: Generate `N` paths for each component (default 16 for most options).
-* `-k K` / `--context-length N`: Use subpaths of length `K` for determining the priority of possible extensions.
+* `-a` / `--augment-gbwt`: Augment the input GBWT with a greedy path cover of components with no threads.
+* `-l`/ `--local-haplotypes`: Create a path cover based on sampling local haplotypes in the same proportions as in the input GBWT.
+* `-P` / `--path-cover`: Create a greedy path cover of all components.
+* `-n N` / `--num-paths N`: Generate `N` threads for each component (default 16 for most options).
+* `-k K` / `--context-length K`: Use subpaths of length `K` for determining the priority of extensions.
 
 ## Greedy path cover
 
 **Example:**
 ```
-#
-vg gbwt
+# Generate a greedy cover with 16 threads per component.
+vg gbwt -x graph.xg -o greedy-cover.gbwt -P
 ```
+
+The basic greedy path cover algorithm (option `-P` / `--path-cover`) assumes that each path in the graph is equally likely. High-priority nodes and subpaths are those with the lowest coverage in the generated threads so far.
+
+Greedy path cover does not use input GBWTs.
 
 ## Sampling local haplotypes
 
 **Example:**
 ```
-#
-vg gbwt
+# Generate 64 threads per component by sampling the local haplotypes proportionally.
+vg gbwt -x graph.xg -o sampled.gbwt -l haplotypes.gbwt
 ```
+
+The sampling algorithm (option `-l` / `--local-haplotypes`) samples the local haplotypes proportionally. If the input GBWT contains threads for the current component, the highest priority is given to the nodes and subpaths with the highest ratio
+```
+  true_frequency / (sampled_frequency + 1)
+```
+so far. If there are no threads, the algorithm generates a greedy path cover for the component.
+
+Sampling requires one input GBWT. The default number of generated threads is `N` = 64.
 
 ## Path cover of missing components
 
-**Example:**
+**Example:** Simple augmentation.
 ```
-#
-vg gbwt
+# Augment the GBWT with a greedy path cover of missing components.
+vg gbwt -x graph.xg -o augmented.gbwt -a haplotypes.gbwt
 ```
+
+**Example:** Build and augment.
+```
+# Combine multiple input graphs built with `vg construct -a` and a decoy graph.
+vg index -x graph-with-alts.xg -L $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done) decoy.vg
+
+# Build the GBWT using 14 parallel jobs. Then augment it with a path cover of the decoy graph.
+vg gbwt -x graph-with-alts.xg -o 1000gp.gbwt --preset 1000gp --num-jobs 14 -v -a \
+    $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vcf.gz; done)
+```
+
+The augmentation algorithm (option `-a` / `--augment-gbwt`) augments the input GBWT with a greedy path cover of graph components without threads.
+
+Augmentation requires one input GBWT.
 
 # Other steps
 
