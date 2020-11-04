@@ -4,6 +4,8 @@ This page gives an overview of index construction with `vg index`. It assumes VG
 
 There are some [[example scripts|Construction Examples]] for building the indexes for a 1000GP graph.
 
+VG **version 1.29.0** includes a new GBWT construction interface in the [[vg gbwt subcommand|VG GBWT Subcommand]]. This interface will eventually replace the one using `vg index`.
+
 There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
 
 ## Index types
