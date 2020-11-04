@@ -223,6 +223,22 @@ Removing a sample requires one input GBWT and an output GBWT (`-o` / `--output`)
 
 ## GBWTGraph construction (step 5)
 
+**Example:** Simple GBWTGraph construction.
+```
+# Build a GBWTGraph based on the input GBWT.
+vg gbwt -x graph.xg -g graph.gg haplotypes.gbwt
+```
+
+**Example:** Haplotype sampling and GBWTGraph construction.
+```
+# Sample the local haplotypes and build a GBWTGraph based on the sampled GBWT.
+vg gbwt -x graph.xg -o sampled.gbwt -g sampled.gg -l haplotypes.gbwt
+```
+
+We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. The graph requires the final GBWT. It does not work without it or with other GBWT indexes.
+
+GBWTGraph construction requires one input GBWT and an input graph (`-x` / `--xg-name`).
+
 ## R-index construction (step 6)
 
 ## Metadata (step 7)
