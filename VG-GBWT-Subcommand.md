@@ -251,6 +251,24 @@ We can build an r-index corresponding to the final GBWT with option `-r X` / `--
 
 R-index construction requires one input GBWT.
 
-## Metadata (step 7)
+## Metadata output (step 7)
+
+There are several options for printing metadata from the input GBWT to stdout.
+
+* `M` / `--metadata`: Print basic metadata information.
+* `C` / `--contigs`: Print the total number of contigs.
+* `H` / `--haplotypes`: Print the total number of haplotypes.
+* `S` / `--samples`: Print the total number of samples.
+* `L` / `--list-names`: When used with `-C` or `-S`, prints the names of the contigs or the samples instead of the total.
+* `T` / `--thread-names`: Print the names of all threads.
+
+Metadata output requires one input GBWT.
 
 ## Thread extraction (step 8)
+
+These options extract threads from the input GBWT. They work even when the GBWT index has been built without metadata.
+
+* `-c` / `--count-threads`: Print the total number of threads to stdout.
+* `-e X` / `--extract X`: Extract the threads as `sdsl::int_vector_buffer<0>` to file `X`. This format can be used by the `build_gbwt` tool included in the GBWT repository.
+
+Thread extraction requires one input GBWT.
