@@ -13,6 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg mpmap` now can perform multiple spliced alignments on one read and spliced alignments on multiple mappings.
 * Update to latest vcflib ("Configure for default, libcurl-using HTSLib config") to get non-x86 support
 * Cross building for other architectures is now easier due to the use of `$PKG_CONFIG` for specifying `pkg-config` binary
+* SAM/BAM/CRAM TLENs should now match BWA's for identical alignments
 
 # New and Updated Submodules
 
