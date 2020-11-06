@@ -11,6 +11,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * XG indexing now uses the temporary directory also for SDSL temp files.
 * New GBWT construction interface in `vg gbwt`.
 * `vg mpmap` now can perform multiple spliced alignments on one read and spliced alignments on multiple mappings.
+* Update to latest vcflib ("Configure for default, libcurl-using HTSLib config") to get non-x86 support
+* Cross building for other architectures is now easier due to the use of `$PKG_CONFIG` for specifying `pkg-config` binary
 
 # New and Updated Submodules
 
