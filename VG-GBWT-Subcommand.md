@@ -217,9 +217,9 @@ Augmentation requires one input GBWT.
 vg gbwt -o removed.gbwt -R NA12878 1000gp.gbwt
 ```
 
-Option `-R` / `--remove-sample` removes all threads corresponding to the sample with name `X` from the input GBWT.
+Option `-R` / `--remove-sample` removes all threads corresponding to the sample with name `X` from the input GBWT (may repeat).
 
-Removing a sample requires one input GBWT and an output GBWT (`-o` / `--output`). Removing multiple samples at the same time is not currently supported.
+Removing samples requires one input GBWT and an output GBWT (`-o` / `--output`).
 
 ## GBWTGraph construction (step 5)
 
