@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * SAM/BAM/CRAM TLENs should now match BWA's for identical alignments
 * Remove multiple samples with `vg gbwt -R`.
 * Mac builds on Catalina no longer fail with a "missing separator" error.
+* CIGAR strings in SAM/BAM/CRAM should now consistently coalesce runs of adjacent insertions and deletions.
 
 # New and Updated Submodules
 
