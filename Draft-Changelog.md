@@ -17,6 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Remove multiple samples with `vg gbwt -R`.
 * Mac builds on Catalina no longer fail with a "missing separator" error.
 * CIGAR strings in SAM/BAM/CRAM should now consistently coalesce runs of adjacent insertions and deletions.
+* Readme no longer encourages using the unsupported GNU GCC build on Mac.
 
 # New and Updated Submodules
 
