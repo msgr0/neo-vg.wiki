@@ -19,6 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * CIGAR strings in SAM/BAM/CRAM should now consistently coalesce runs of adjacent insertions and deletions.
 * Readme no longer encourages using the unsupported GNU GCC build on Mac.
 * `vg filter` can now work on GAMP files with `-M`, and reads with a given subsequence can be filtered with `-a` and `-A`.
+* `vg mod -n` should now work properly when self loops happen at the ends of merged nodes 
 
 # New and Updated Submodules
 
