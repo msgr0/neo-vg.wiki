@@ -40,6 +40,12 @@ New GBWT indexes are built in steps 1 and 4. The construction uses the following
 * `--buffer-size N`: Use a buffer of `N` million nodes for each construction job (default 100). The buffers typically require 8`N` MiB for each construction job. For best performance, buffer size should be at least an order of magnitude larger than the length of the threads.
 * `--id-interval N`: Sample thread is at one out of `N` nodes (default 1024). This is a time-space trade-off. The samples use space proportional to 1/`N`, while `locate()` takes time proportional to `N`. The default is intended for 1000GP indexes, where the samples take similar space to the GBWT itself.
 
+## Search parameters
+
+Parallel GBWT merging (`-b` / `--parallel`) and r-index construction (`-r` / `--r-index`) extract all paths from a GBWT index using multiple parallel search threads.
+
+* `--num-threads N`: Use `N` parallel search threads. The default is the number of logical CPU cores.
+
 # GBWT construction (step 1)
 
 Construction requires an input graph (`-x` / `--xg-name`) and an output GBWT (`-o` / `--output`).
