@@ -19,6 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Spliced multipath alignments are strand consistent and have a more complete representation of variation near splice sites.
 * `vg filter` can now work on GAMP files with `-M`, and reads with a given subsequence can be filtered with `-a` and `-A`.
 * `vg mod -n` should now work properly when self loops happen at the ends of merged nodes 
+* CIGAR strings for spliced surjection from GAM files now have correct intron lengths
 
 # New and Updated Submodules
 
