@@ -20,6 +20,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg filter` can now work on GAMP files with `-M`, and reads with a given subsequence can be filtered with `-a` and `-A`.
 * `vg mod -n` should now work properly when self loops happen at the ends of merged nodes 
 * CIGAR strings for spliced surjection from GAM files now have correct intron lengths
+* CI now tests macOS 10.15
+* vg now uses (and needs!) system Boost for Vowpal Wabbit instead of bundling a subset
 
 # New and Updated Submodules
 
