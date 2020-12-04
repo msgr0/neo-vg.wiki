@@ -13,7 +13,7 @@ The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexe
 There are several steps in the pipeline. Most steps require either one input GBWT or multiple input GBWTs. The input GBWTs are either loaded from the files specified in the input args or built in earlier steps. Option `-p` / `--progress` enables printing progress information to stderr.
 
 1. Build GBWT indexes from phased VCF files, paths embedded in the graph, or alignments in GAF/GAM files. Requires **VG version 1.29.0** or later.
-2. Merge multiple GBWT indexes.
+2. Merge multiple GBWT indexes. Parallel algorithm requires **VG version 1.29.0** or later.
 3. Remove a sample from the GBWT index.
 4. Build, augment, or replace the GBWT index with a greedy path cover algorithm.
 5. Build a GBWTGraph.
@@ -28,6 +28,7 @@ If the pipeline produces an output GBWT, it will be written after step 4.
 The following steps create temporary files:
 
 * Step 1: Construction from phased VCF files. VCF parse files usually require similar space to the compressed VCF files. If the construction produces multiple GBWT indexes, these temporary indexes will usually take similar space to the final GBWT index.
+* Step 2: Parallel merging algorithm. The algorithm uses the first input GBWT as the base index. For each subsequent input GBWT, the algorithm creates temporary files that take roughly one byte per node (e.g. ~20 GB for 1000 paths and their reverse complements with 10 million nodes each). The files are deleted when the merging proceeds to the next input.
 
 Temporary files are deleted when VG exits or fails in a controlled way. If VG crashes, the temporary files may remain.
 
