@@ -124,7 +124,7 @@ The paths corresponding to alignments can be converted to threads and stored in 
 
 # Merging GBWT indexes (step 2)
 
-There are multiple algorithms for merging GBWT indexes. The insertion algorithm is slower but works with any input GBWTs. The fast algorithm requires that the input GBWTs do not overlap. VG does not currently support the parallel algorithm, but it can be used with the `merge_gbwt` tool included in the GBWT repository.
+There are multiple algorithms for merging GBWT indexes. The insertion and parallel algorithms work with any input GBWTs, while the fast algorithm requires that node identifiers do not overlap between the inputs.
 
 Merging requires an output GBWT (`-o` / `--output`).
 
@@ -147,6 +147,24 @@ vg gbwt -o all.gbwt -f $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.g
 ```
 
 If each input GBWT uses separate node identifiers, they can be merged quickly with option `-f`/ `--fast`. This is usually the case when the input GBWTs are over separate chromosomes. The fast algorithm is automatically used when the construction from input VCFs creates multiple jobs.
+
+## Parallel merging of overlapping indexes
+
+**Example:**
+```
+# Merge three batches of haplotypes into a single index.
+vg gbwt -o merged.gbwt -b batch1.gbwt batch2.gbwt batch3.gbwt
+```
+
+Parallel merging algorithm can be used with option `-b` / `--parallel`. It is primarily intended for merging large GBWTs that already contain thousands of human haplotypes. The algorithm uses the first input as the base index. Then, for each subsequent input, it first extracts all paths from the index, searches simultaneously for them in the base index, and writes the rank array into a number of temporary files. Then it launches a number of merge jobs that stream the rank array from the files and use the information for interleaving the two GBWTs.
+
+### Parallel merging options
+
+* `--chunk-size N`: Search in chunks of `N` sequences (default 1). Each thread is represented using two sequences. If the threads are short (e.g. alignments), larger chunk size may increase speed.
+* `--pos-buffer N`: Use `N` MiB position buffers for each search thread (default 64).
+* `--thread-buffer N`: Use `N` MiB thread buffers for each search thread (default 256). The compressed thread buffers should be several times larger than the uncompressed position buffers.
+* `--merge-buffers N`: Merge 2^`N` thread buffers into one file per merge job (default 6). Larger numbers increase memory usage and make the temporary files larger. Smaller numbers create more temporary files and may make the merge jobs slower.
+* `--merge-jobs N`: Run `N` parallel merge jobs. The default `M`/2 jobs on a system with `M` logical CPU cores, but no more than 4 jobs.
 
 # Path cover GBWTs (step 4)
 
