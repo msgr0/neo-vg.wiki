@@ -66,10 +66,11 @@ To cut a new release:
     strip -d bin/vg
     bin/vg test
     ```
-4. [ ] In the new release describe:
-    1. [ ] Changes from the [draft changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog)
-    2. [ ] Any new dependencies
-    3. [ ] Any updated or new submodules
+4. [ ] In the new release:
+    1. [ ] Copy-paste the description of the previous release.
+    2. [ ] Insert changes from the [draft changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog)
+    3. [ ] List any new dependencies
+    4. [ ] List any updated, moved, new, or removed submodules
     It may help to consult the log of commits since the last release.
 5. [ ] Clear the [draft changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog) for the next release
 6. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
