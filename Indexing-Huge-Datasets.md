@@ -2,70 +2,53 @@
 
 The [[index construction guidelines|Index Construction]] work best with datasets that are no larger than the 1000 Genomes Project (2500 human samples). This page describes techniques that may be useful when trying to index larger datasets.
 
-# GBWT construction for many samples
+This page now assumes **VG version 1.29.0** or later and uses `vg gbwt` for GBWT construction. See [[VG GBWT Subcommand]] for further documentation.
 
-Many of these techniques use standalone GBWT tools in addition to `vg`. See the [GBWT wiki](https://github.com/jltsiren/gbwt/wiki) for further documentation.
+# GBWT construction for many samples
 
 ## Haplotype identifiers
 
-* Version 1.11.0 or later
-
-By default, GBWT stores haplotype identifiers at one out of 1024 positions on each path. The distance can be changed by using option `-n N` of `vg index -G`. This is a time/space trade-off. Each stored identifier typically takes 3 to 4 bytes of memory, while the time required for determining the haplotypes containing a particular subpath is proportional to the distance between stored identifiers. In a 1000GP GBWT with the default distance, the stored identifiers take roughly as much space as the GBWT itself. If the number of samples is larger, the distance should also be proportionally larger.
-
-In the standalone tool `deps/gbwt/build_gbwt`, the corresponding option is `-s N`.
+By default, GBWT stores haplotype identifiers at one out of 1024 positions on each path. The distance can be changed by using option `--id-interval N`. This is a time/space trade-off. Each stored identifier typically takes 3 to 4 bytes of memory, while the time required for determining the haplotypes containing a particular subpath is proportional to the distance between stored identifiers. In a 1000GP GBWT with the default distance, the stored identifiers take roughly as much space as the GBWT itself. If the number of samples is larger, the distance should also be proportionally larger.
 
 ## VCF parsing
 
-* Version 1.11.0 or later
+Parsing a massive VCF file can take hours or even days. Because the parse does not depend on GBWT construction parameters other than `--force-phasing`, parsing the file only once and storing the intermediate data on disk may save time when trying different GBWT construction parameters. With option `--parse-only`, `vg gbwt` will output the intermediate data to files instead of building a GBWT index.
 
-Parsing a massive VCF file can take hours or even days. Because the parse does not depend on GBWT construction parameters other than `-P`, parsing the file only once and storing the intermediate data on disk may save time when trying different GBWT construction parameters. By replacing the option `-G FILE` with `-e FILE`, `vg index` will write the intermediate data to files with prefix `FILE` instead of building a GBWT index.
+File `<prefix>_contig` will contain the reference path and the paths for each alternate allele for VCF contig `contig`, while files `<prefix>_contig_X_Y` will contain the phasing information for samples `X` to `X`+`Y`-1. These files can then be used as an input to the standalone GBWT construction tool `deps/gbwt/build_gbwt`.
 
-File `FILE_contig` will contain the reference path and the paths for each alternate allele for VCF contig `contig`, while files `FILE_contig_X_Y` will contain the phasing information for samples `X` to `X`+`Y`-1. These files can then be used as an input to the standalone GBWT construction tool `deps/gbwt/build_gbwt`.
-
-In the following example, we index `graph.vg`, which contains VCF contigs `chr1` and `chr2`. The output is written to `graph.gbwt`.
+In the following example, we index `graph-with-alts.xg`, which contains VCF contigs `chr1` and `chr2`. The output is written to `graph.gbwt`.
 
 ```
-vg index -v variants.vcf.gz -e parse graph.vg
+vg gbwt -x graph-with-alts.xg -o parse --parse-only -v variants.vcf.gz
 build_gbwt -p -r -o graph parse_chr1 parse_chr2
 ```
 
 ## Merging GBWT indexes over the same contig
 
-* Version 1.13.0 or later
-
 GBWT construction for tens of thousands of samples can be 2x to 3x faster, if we first build indexes for batches of e.g. 2500 samples in parallel, and then merge the partial indexes.
 
-The default GBWT merging algorithm (`vg gbwt -m`) is mostly suited for merging small indexes, as it is slower than direct construction. The fast algorithm (`vg gbwt -f`) only works with GBWT indexes over different contigs. In order to merge GBWT indexes over the same contig quickly, we need the parallel algorithm from the standalone tool `deps/gbwt/merge_gbwt`.
+The default GBWT merging algorithm (`vg gbwt -m`) is mostly suited for merging small indexes, as it is slower than direct construction. The fast algorithm (`vg gbwt -f`) only works with GBWT indexes over different contigs. In order to merge GBWT indexes over the same contig quickly, we need the parallel algorithm (`vg gbwt -b`).
 
 In the following, we first parse the VCF file and write the phasing information in batches to `parse_chr1_*`. Then we assume that the names of the phasing files have been split into 12 larger batches in files `chr1_1.txt` to `chr1_12.txt`. We build GBWT indexes for the large batches using 4 parallel jobs. Finally we merge the partial indexes using the parallel algorithm and write the result to `chr1.gbwt`.
 
 ```
-vg index -v chr1.vcf.gz -e parse chr1.vg
+vg gbwt -x chr1.vg -o parse --parse-only -v chr1.vcf.gz
 seq 1 12 | parallel -j 4 "./build_gbwt.sh {}"
-merge_gbwt -p -o chr1 $(for i in $(seq 1 12); do echo chr1_${i}; done)
+vg gbwt -b -o chr1.gbwt $(for i in $(seq 1 12); do echo chr1_${i}.gbwt; done)
 ```
 
 Script `build_gbwt.sh` builds the GBWT index for the files in `chr1_$1.txt` in both orientations (`-r`) using 500-million node buffers (`-b 500`) and sample interval 16384 (`-s 16384`). By adding `-S`, we could instruct it to skip overlapping variants, effectively generating chromosome-length haplotypes.
 
 ```
 #!/bin/bash
-build_gbwt -r -b 500 -s 16384 -p -o chr1_$1 $(for i in $(cat chr1_$1.txt); do echo "-P $i"; done) parse > /dev/null 2> /dev/null
+build_gbwt -r -b 500 -s 16384 -p -o chr1_$1 -L chr1_${1}.txt parse > /dev/null 2> /dev/null
 ```
 
-Starting from version 1.15.0, `build_gbwt` can read the lists of phasing files directly:
-
-```
-#!/bin/bash
-build_gbwt -r -b 500 -s 16384 -p -o chr1_$1 -L chr1_$1.txt parse > /dev/null 2> /dev/null
-```
-
-The thread identifiers are determined by the order of the partial indexes in the arguments of `merge_gbwt`. Thread databases cannot be merged at the moment.
+The thread identifiers are determined by the order of the partial indexes in the arguments of `vg gbwt -b`.
 
 Merging takes the first GBWT index as the base. Then, for each subsequent index in the argument list, it builds the rank array for that index relative to the base index, and interleaves the indexes according to the rank array. The merging is heavily parallelized and uses plenty of temporary disk space (2-3 bytes times the total length of the threads in the batch). By default, the temporary files are written to the current directory, but the directory can be changed with `-t DIR`.
 
 # GCSA construction for a dense graph
-
-* Version 1.12.0 or later
 
 In the 1000GP graph, the average distance between variants is around 35 bp. As the distance decreases, we will eventually cross a threshold, after which most of the graph consists of complex regions. If we prune the graph, the complex regions will be removed. If we have many samples, unfolding the haplotypes in pruned regions will result in too much node duplication, making GCSA constrution infeasible.
 
@@ -83,10 +66,11 @@ We can use occurrence counts instead of frequencies by replacing option `-f` wit
 
 ## Pruning the simplified graph
 
-In order to unfold haplotypes in the simplified graph, we need a temporary GBWT index over the simplified graph. Because the simplified graph does not contain the paths corresponding to rare variants, we should add option `-W` to the `vg index -e` or `vg index -W` command to suppress the warnings.
+In order to unfold haplotypes in the simplified graph, we need a temporary GBWT index over the simplified graph. Because the simplified graph does not contain the paths corresponding to rare variants, we should add option `--ignore-missing` to suppress the warnings.
 
 ```
-vg index -v variants.vcf.gz -e simplified -W graph.simplified.vg
+vg gbwt -x graph.simplified.vg -o simplified --parse-only --ignore-missing -v variants.vcf.gz
+
 # Build graph.simplified.gbwt from the parse in simplified_contig*
 ```
 
