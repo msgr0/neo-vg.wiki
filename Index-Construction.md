@@ -4,7 +4,7 @@ This page gives an overview of index construction with `vg index`. It assumes VG
 
 There are some [[example scripts|Construction Examples]] for building the indexes for a 1000GP graph.
 
-VG **version 1.29.0** includes a new GBWT construction interface in the [[vg gbwt subcommand|VG GBWT Subcommand]]. This interface will eventually replace the one using `vg index`.
+VG **version 1.29.0** includes a new GBWT construction interface in the [[vg gbwt subcommand|VG GBWT Subcommand]]. It simplifies the GBWT construction for large graphs.
 
 There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
 
@@ -17,7 +17,7 @@ There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (
 ## Multithreading
 
 * XG construction is sequential.
-* GBWT construction uses two parallel threads.
+* GBWT construction uses two parallel threads for each construction job. `vg index` uses one construction job, while `vg gbwt` may create multiple jobs with option `--num-jobs`.
 * Parts of GCSA construction are multithreaded using OpenMP. The number of threads defaults to the number of cores, but it can be changed with command line option `-t` or with environment variable `OMP_NUM_THREADS`.
 * Parts of `vg prune` are also multithreaded using OpenMP.
 
@@ -46,6 +46,8 @@ If the graph is more complex than expected, the construction may use orders of m
 
 GBWT construction uses temporary files to store run-length encoded phasing information. Most of the time, these files use similar space to the `.vcf.gz` file. Sometimes the files can be several times larger (e.g. human chromosome X with male and female samples in random order).
 
+GBWT construction for a multi-chromosome graph using `vg gbwt` creates temporary GBWT indexes for individual chromosomes. These files require similar space to the final GBWT index.
+
 XG construction also uses temporary files. These files typically take similar space to the final XG index.
 
 Temporary files use the following naming schemes:
@@ -53,6 +55,7 @@ Temporary files use the following naming schemes:
 * `vg-<random>/vg-kmers-tmp-<random>`: Kmer files used as input to GCSA construction.
 * `gcsa_<hostname>_<pid>_<counter>`: Temporary graphs created in GCSA construction.
 * `phasing_<hostname>_<pid>_<counter>`: Phasing information used in GBWT construction.
+* `gbwt-<counter>-<random>`: Temporary GBWT indexes created by `vg gbwt`.
 * `xg-<random>/xg-<random>*`: Temporary files used for XG construction.
 
 ### Temporary directory
@@ -80,6 +83,7 @@ The same is true for GBWT and XG construction:
 
 ```
 rm -f $TMPDIR/phasing_*
+rm -f $TMPDIR/gbwt-*
 rm -rf $TMPDIR/xg-*
 ```
 
@@ -273,15 +277,32 @@ GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in th
 (echo X; seq 1 22; echo Y) | parallel -j 14 "vg index -G chr{}.gbwt -v chr{}.vcf.gz chr{}.vg"
 ```
 
-Each job takes time proportional to the size of the chromosome. We start the job for chrX first, as we want to start long jobs early. The total time is 10-15 for the 1000GP graphs.
+Each job takes time proportional to the size of the chromosome. We start the job for chrX first, as we want to start long jobs early. The total time is 10-15 hours for the 1000GP graphs.
 
 Finally we merge the GBWT indexes for individual chromosomes into a single file `all.gbwt`:
 
 ```
-vg gbwt -m -f -o all.gbwt $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.gbwt; done)
+vg gbwt -f -o all.gbwt $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.gbwt; done)
 ```
 
 This takes around 10 minutes with the 1000GP graphs.
+
+### With haplotypes, using vg gbwt
+
+First we need to collect all graphs into a single file. In this case, we use a temporary XG index that also stores the variant paths:
+
+```
+vg index -x graph-with-alts.xg -L $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
+```
+
+This may take several hours. With the temporary XG, we can now build the final GBWT using a single command:
+
+```
+vg gbwt -x graph-with-alts.xg -o all.gbwt --num-jobs 14 -v \
+    $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vcf.gz; done)
+```
+
+Time and memory usage are similar to the `vg index` alternative.
 
 ## 4. XG construction
 
