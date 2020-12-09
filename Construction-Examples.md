@@ -47,8 +47,6 @@ echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 
 ## GBWT construction
 
-### Main script
-
 ```
 #!/bin/bash
 
@@ -73,7 +71,8 @@ echo >> $LOGFILE
 XG_ALTS=${TMPDIR}/graph-with-alts.xg
 
 # Build a temporary XG index with alt paths.
-$VG index -x $XG_ALTS -L -p $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done) >> $LOGFILE
+$VG index -x $XG_ALTS -L -p \
+    $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done) >> $LOGFILE
 
 MID=$(date +%s)
 echo >> $LOGFILE
