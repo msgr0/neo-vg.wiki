@@ -6,8 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-* `vg paths` gets `-C` option to list which paths are cyclic and which aren't
-* fix `vg view bug` where GFA output mode used too much memory
+* `vg paths` now has `-C` option to list which paths are cyclic and which aren't
+* fixed `vg view` which caused outputting to GFA to use too much memory
 
 # New and Updated Submodules
 
