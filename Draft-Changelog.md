@@ -6,7 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-* Add changes here
+* `vg paths` gets `-C` option to list which paths are cyclic and which aren't
+* fix `vg view bug` where GFA used too much memory
 
 # New and Updated Submodules
 
