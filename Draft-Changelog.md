@@ -9,6 +9,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg paths` now has `-C` option to list which paths are cyclic and which aren't
 * fixed `vg view` bug which caused outputting to GFA to use too much memory
 * Giraffe can now `--show-work` to explain itself.
+* Giraffe funnel plots no longer invent fake candidates
 
 # New and Updated Submodules
 
