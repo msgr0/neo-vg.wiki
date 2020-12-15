@@ -21,7 +21,7 @@ These are things we are working on, with no particular delivery date goal.
 These are things we would like to do eventually.
 
 - Alignment
-    - [ ] Easy Giraffe (https://github.com/vgteam/vg/issues/3126)
+    - [ ] Easy Giraffe [#3126](https://github.com/vgteam/vg/issues/3126)
         - [ ] `vg index --giraffe`
         - [ ] Less cruft in `vg index`
         - [ ] Low-memory construction of indexes for Giraffe from extended GFA text
