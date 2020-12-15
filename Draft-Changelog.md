@@ -10,6 +10,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * fixed `vg view` bug which caused outputting to GFA to use too much memory
 * Giraffe can now `--show-work` to explain itself.
 * Giraffe funnel plots no longer invent fake candidates
+* Giraffe now maps and caps MAPQs properly with syncmers
 
 # New and Updated Submodules
 
