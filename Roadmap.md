@@ -12,6 +12,10 @@ These are the things we hope to achieve on several planning horizons:
 ### Next 6 Months
 
 - [ ] Adapt all snarl usage to go through new handle-based API
+- [ ] Easy Giraffe [#3126](https://github.com/vgteam/vg/issues/3126)
+    - [ ] `vg index --giraffe`
+    - [ ] Less cruft in `vg index`
+    - [ ] Low-memory construction of indexes for Giraffe from extended GFA text
 
 ### Next Year
 
@@ -26,10 +30,6 @@ These are things we are working on, with no particular delivery date goal.
 These are things we would like to do eventually.
 
 - Alignment
-    - [ ] Easy Giraffe [#3126](https://github.com/vgteam/vg/issues/3126)
-        - [ ] `vg index --giraffe`
-        - [ ] Less cruft in `vg index`
-        - [ ] Low-memory construction of indexes for Giraffe from extended GFA text
     - [ ] Adoption of the multipath alignment paradigm as the default
 - Variant Calling
     - [ ] Implementation of an HHGA-like machine learning based variant caller
