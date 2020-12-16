@@ -8,6 +8,7 @@ These are the things we hope to achieve on several planning horizons:
 
 - [ ] Implement Distance Index 2, which also works as a snarl manager
 - [ ] Drop Cactus-library-based snarl finder
+- [ ] Drop pinch graph library and refer people to [GetBlunted](https://github.com/vgteam/GetBlunted) for non-blunt GFA import.
 
 ### Next 6 Months
 
