@@ -63,6 +63,11 @@ These are things we would like to do eventually.
             - [ ] Update `vg vectorize` to modern, system Vowpal Wabbit
             - [ ] Or pull it out into its own submodule and remove Vowpal Wabbit dependency from vg
         - [ ] Eliminate RocksDB from vg; everybody using `vg map` uses GCSA indexes now.
+    - [ ] More cross-language support
+        - [ ] Interoperate with Rust handle graph users/providers
+        - [ ] Interoperate with Java handle graph users/providers
+        
+
     
 
 
