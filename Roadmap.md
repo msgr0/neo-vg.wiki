@@ -6,7 +6,12 @@ These are the things we hope to achieve on several planning horizons:
 
 ### Next 3 Months
 
+- [ ] Implement Distance Index 2, which also works as a snarl manager
+- [ ] Drop Cactus-library-based snarl finder
+
 ### Next 6 Months
+
+- [ ] Adapt all snarl usage to go through new handle-based API
 
 ### Next Year
 
@@ -29,11 +34,19 @@ These are things we would like to do eventually.
 - Variant Calling
     - [ ] Implementation of an HHGA-like machine learning based variant caller
     - [ ] Integration of variant calling and assembly polishing processes
+    - [ ] Prune the zoo of TraversalFinders, and expose the useful ones to Python
 - Infrastructure
     - [ ] Instant load/memory mapping
         - [ ] For tube map, to enable interactive whole-genome use
         - [ ] For Giraffe
         - [ ] For graph access from Python via `libbdsg`
+    - [ ] Destructively modernize and unify IO
+        - [ ] Push all the buffering stream stuff down into `libvgio`
+        - [ ] Magic format registration for `libvgio` magic numbers
+        - [ ] Pull `libvgio` into `libbdsg` to do the IO there and pick the right handle graph implementation
+        - [ ] Eliminate VPKG framing if possible in favor of magic numbers everywhere
+            - [ ] Resolve ensuing questions about GAM format
+    - [ ] Replace Protobuf internal formats with faster ones
     - [ ] Revision of ID assignment logic to allow deterministic node breaking
     - [ ] Algorithms in `libbdsg`, available from Python
     - [ ] Eliminate `vg::VG`
@@ -43,6 +56,12 @@ These are things we would like to do eventually.
         - [ ] Abstract away node boundaries
         - [ ] View all sequence as C++17 string_views instead of sequence-owning strings
         - [ ] O(1) reverse complement DNAStringView
+    - [ ] CMake-ify the main vg build
+    - [ ] Eliminate old systems and their associated submodules, or factor them out into their own projects
+        - [ ] `vg vectorize` could be its own project
+            - [ ] Update `vg vectorize` to modern, system Vowpal Wabbit
+            - [ ] Or pull it out into its own submodule and remove Vowpal Wabbit dependency from vg
+        - [ ] Eliminate RocksDB from vg; everybody using `vg map` uses GCSA indexes now.
     
 
 
