@@ -8,7 +8,15 @@ These are the things we hope to achieve on several planning horizons:
 
 - [ ] Implement Distance Index 2, which also works as a snarl manager
 - [ ] Drop Cactus-library-based snarl finder
-- [ ] Drop pinch graph library and refer people to [GetBlunted](https://github.com/vgteam/GetBlunted) for non-blunt GFA import.
+- [ ] GFA compatibility improvement push
+    - [ ] Drop pinch graph library and refer people to [GetBlunted](https://github.com/vgteam/GetBlunted) for non-blunt GFA import.
+    - [ ] Accept non-numeric ids in GFA import (bonus points for preserving minigraph `s<ID>` as `<ID>` internally).
+    - [ ] Convert rGFA tags (SN SO SR...) into paths, for at least rank-0
+    - [ ] Accept gzipped GFA
+    - [ ] Accept GFA-style paths that contain sample and haplotype ids instead of names for haplotype import.
+    - [ ] Define and emit translation from chopped graph back to input GFA coordinates, for manual import
+
+
 
 ### Next 6 Months
 
@@ -16,7 +24,9 @@ These are the things we hope to achieve on several planning horizons:
 - [ ] Easy Giraffe [#3126](https://github.com/vgteam/vg/issues/3126)
     - [ ] `vg index --giraffe`
     - [ ] Less cruft in `vg index`
-    - [ ] Low-memory construction of indexes for Giraffe from extended GFA text
+    - [ ] Low-memory construction of indexes for Giraffe from extended GFA text (with translation saving)
+- [ ] Transparently load GFA into `HashGraph` for any tool that reads a handle graph.
+    - Probably better than a mapped GFA file backed graph
 
 ### Next Year
 
