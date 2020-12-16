@@ -36,6 +36,14 @@ These are things we would like to do eventually.
         - [ ] For graph access from Python via `libbdsg`
     - [ ] Revision of ID assignment logic to allow deterministic node breaking
     - [ ] Algorithms in `libbdsg`, available from Python
+    - [ ] Eliminate `vg::VG`
+        - [ ] Steal all the things only it can do away from it
+    - [ ] Saving, loading, and using coordinate translations to/from node-coalesced, string-ID'd input GFA space
+    - [ ] Improved HandleGraph API
+        - [ ] Abstract away node boundaries
+        - [ ] View all sequence as C++17 string_views instead of sequence-owning strings
+        - [ ] O(1) reverse complement DNAStringView
+    
 
 
 
