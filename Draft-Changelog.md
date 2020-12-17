@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Giraffe can now `--show-work` to explain itself.
 * Giraffe funnel plots no longer invent fake candidates
 * Giraffe now maps and caps MAPQs properly with syncmers
+* `vg mpmap` produces more complete multipath alignments around indels in low complexity sequences.
 
 # New and Updated Submodules
 
