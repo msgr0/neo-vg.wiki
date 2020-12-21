@@ -13,10 +13,10 @@ These are the things we hope to achieve on several planning horizons:
     - [ ] Less cruft in `vg index`
     - [ ] Low-memory construction of indexes for Giraffe from extended GFA text (with translation saving)
 - [ ] GFA compatibility improvement push
-    - [ ] Drop pinch graph library and refer people to [GetBlunted](https://github.com/vgteam/GetBlunted) for non-blunt GFA import.
+    - [ ] Refer people to [GetBlunted](https://github.com/vgteam/GetBlunted) for non-blunt GFA import.
     - [ ] Accept non-numeric ids in GFA import (bonus points for preserving minigraph `s<ID>` as `<ID>` internally).
-    - [ ] Convert rGFA tags (SN SO SR...) into paths, for at least rank-0
-    - [ ] Accept gzipped GFA
+    - [ ] Convert rGFA tags (SN SO SR...) into paths, for at least rank-0 (the primary reference)
+    - [ ] Check if text GFA is feasible at HPRC scale
     - [ ] Accept GFA-style paths that contain sample and haplotype ids instead of names for haplotype import.
     - [ ] Define and emit translation from chopped graph back to input GFA coordinates, for manual import
     - [ ] Saving, loading, and using coordinate translations to/from node-coalesced, string-ID'd input GFA space
@@ -64,6 +64,7 @@ These are things we would like to do eventually.
     - [ ] Revision of ID assignment logic to allow deterministic node breaking
     - [ ] Eliminate `vg::VG`
         - [ ] Steal all the things only it can do away from it
+    - [ ] Accept gzipped GFA if practical (can't mmap)
     - [ ] Improved HandleGraph API
         - [ ] Abstract away node boundaries
         - [ ] View all sequence as C++17 string_views instead of sequence-owning strings
