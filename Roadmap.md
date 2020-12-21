@@ -53,11 +53,11 @@ These are things we would like to do eventually.
     - [ ] Prune the zoo of TraversalFinders, and expose the useful ones to Python
 - Infrastructure
     - [ ] Destructively modernize and unify IO
-        - [ ] Push all the buffering stream stuff down into `libvgio`
-        - [ ] Magic format registration for `libvgio` magic numbers
-        - [ ] Pull `libvgio` into `libbdsg` to do the IO there and pick the right handle graph implementation
         - [ ] Eliminate VPKG framing if possible in favor of magic numbers everywhere
             - [ ] Resolve ensuing questions about GAM format
+        - [ ] Just save from the object; no more `save_handle_graph`
+        - [ ] Magic format registration for `libvgio` magic numbers for loading
+        - [ ] Depend on `libvgio` in `libbdsg` to do the IO there and pick the right handle graph implementation
     - [ ] Replace Protobuf internal formats with faster ones
     - [ ] Revision of ID assignment logic to allow deterministic node breaking
     - [ ] Eliminate `vg::VG`
