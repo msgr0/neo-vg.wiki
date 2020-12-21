@@ -19,11 +19,13 @@ These are the things we hope to achieve on several planning horizons:
     - [ ] Check if text GFA is feasible at HPRC scale
     - [ ] Accept GFA-style paths that contain sample and haplotype ids instead of names for haplotype import.
     - [ ] Accept extended GFA haplotypes
+        - [ ] Basic subpath support in vg
     - [ ] Define and emit translation from chopped graph back to input GFA coordinates, for manual import
     - [ ] Saving, loading, and using coordinate translations to/from node-coalesced, string-ID'd input GFA space
 
 ### Next 6 Months
 
+- [ ] Full subpath support in vg
 - [ ] Implement Distance Index 2, which also works as a snarl manager
 - [ ] Drop Cactus-library-based snarl finder
 - [ ] Adapt all snarl usage to go through new handle-based API
