@@ -8,6 +8,8 @@ These are the things we hope to achieve on several planning horizons:
 
 - [ ] Easy Giraffe [#3126](https://github.com/vgteam/vg/issues/3126)
     - [ ] `vg index --giraffe`
+    - [ ] `vg index --mpmap`
+    - [ ] `vg index --map`
     - [ ] Less cruft in `vg index`
     - [ ] Low-memory construction of indexes for Giraffe from extended GFA text (with translation saving)
 - [ ] GFA compatibility improvement push
