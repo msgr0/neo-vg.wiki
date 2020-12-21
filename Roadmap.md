@@ -18,6 +18,7 @@ These are the things we hope to achieve on several planning horizons:
     - [ ] Convert rGFA tags (SN SO SR...) into paths, for at least rank-0 (the primary reference)
     - [ ] Check if text GFA is feasible at HPRC scale
     - [ ] Accept GFA-style paths that contain sample and haplotype ids instead of names for haplotype import.
+    - [ ] Accept extended GFA haplotypes
     - [ ] Define and emit translation from chopped graph back to input GFA coordinates, for manual import
     - [ ] Saving, loading, and using coordinate translations to/from node-coalesced, string-ID'd input GFA space
 
