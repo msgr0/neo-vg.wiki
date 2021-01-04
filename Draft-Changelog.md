@@ -12,10 +12,12 @@ When you do a release, copy the changelog from this page and clear it out.
 * Giraffe funnel plots no longer invent fake candidates
 * Giraffe now maps and caps MAPQs properly with syncmers
 * `vg mpmap` produces more complete multipath alignments around indels in low complexity sequences.
+* Update libvgio dependency (fixed cmake handlegraph dependency)
 
 # New and Updated Submodules
 
 * `libbdsg`
 * `libhandlegraph`
+* `libvgio`
 
 
