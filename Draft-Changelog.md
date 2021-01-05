@@ -15,6 +15,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Update libvgio dependency (fixed cmake handlegraph dependency)
 * The following subcommands are now deprecated: `combine`, `compare`, `explode`, `join`, `kmers`, `locify`, `msga`, `recalibrate`, `sift`, `sort`, `srpe`, `translate`.
 * The following subcommands have been deleted: `bugs`, `crash`.
+* Crash reports now direct users directly to the new issue URL
 
 # New and Updated Submodules
 
