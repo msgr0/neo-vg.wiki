@@ -7,7 +7,7 @@ These are the things we hope to achieve on several planning horizons:
 ### Next 3 Months
 
 - [ ] Easy Giraffe [#3126](https://github.com/vgteam/vg/issues/3126)
-    - [ ] `vg index --giraffe` (Adam, Jordan)
+    - [ ] `vg index --giraffe` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
     - [ ] `vg index --mpmap` (Adam, Jordan)
     - [ ] `vg index --map` (Adam, Jordan)
     - [ ] Less cruft in `vg index` (Adam, Jordan)
