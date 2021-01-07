@@ -71,12 +71,12 @@ XG_ALTS=${TMPDIR}/graph-with-alts.xg
 
 # Build a temporary XG index with alt paths.
 $VG index -x $XG_ALTS -L -p \
-    $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done) >> $LOGFILE
+    $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done) 2>> $LOGFILE
 
 MID=$(date +%s)
 echo >> $LOGFILE
 echo "Checkpoint: $MID" >> $LOGFILE
-echo "Temporary XG construction: $(($MID-$START)) seconds" >> $LOGFILE
+echo "Temporary XG construction: $(($MID-$START)) seconds" 2>> $LOGFILE
 echo >> $LOGFILE
 
 # Build the GBWT.
