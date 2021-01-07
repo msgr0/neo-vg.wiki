@@ -12,7 +12,7 @@ These are the things we hope to achieve on several planning horizons:
         - [ ] `vg index --mpmap` (Adam, Jordan)
         - [ ] `vg index --map` (Adam, Jordan)
         - [ ] Less cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
-    - [ ] Document this in a way that is under test
+    - [ ] Document this in a way that is under test [#3145](https://github.com/vgteam/vg/issues/3145)
     - [ ] Low-memory construction of indexes (100 genomes, 100m variants) for Giraffe from extended GFA text (with translation saving) (Jouni)
         - [ ] Get working in 200 GB memory (scales with graph node count) for easy/current GBWT build implementation
             - [ ] Split by contig and merge?
