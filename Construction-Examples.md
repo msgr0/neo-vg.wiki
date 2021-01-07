@@ -54,12 +54,14 @@ LOGS=${HOME}/logs
 DATA=${HOME}/data
 GRAPHS=${HOME}/graphs
 INDEXES=${HOME}/indexes
-OUTPUT=${INDEXES}/all.gbwt
 JOBS=14
 
 export TMPDIR=/large_disk/tmp
 
-LOGFILE=${LOGS}/gbwt_all.log
+OUTPUT=all
+GBWT=${INDEXES}/${OUTPUT}.gbwt
+
+LOGFILE=${LOGS}/gbwt_${OUTPUT}.log
 rm -f $LOGFILE
 
 START=$(date +%s)
@@ -80,7 +82,7 @@ echo "Temporary XG construction: $(($MID-$START)) seconds" 2>> $LOGFILE
 echo >> $LOGFILE
 
 # Build the GBWT.
-$VG gbwt -x $XG_ALTS -o $OUTPUT --preset 1000gp --num-jobs $JOBS -p -v \
+$VG gbwt -x $XG_ALTS -o $GBWT --preset 1000gp --num-jobs $JOBS -p -v \
     $(for i in $(seq 1 22; echo X; echo Y); do echo ${DATA}/chr${i}.vcf.gz; done) >> $LOGFILE
 
 rm -f $XG_ALTS
