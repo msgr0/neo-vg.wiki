@@ -83,7 +83,7 @@ echo >> $LOGFILE
 $VG gbwt -x $XG_ALTS -index -o $OUTPUT --preset 1000gp --num-jobs $JOBS -p -v \
     $(for i in $(seq 1 22; echo X; echo Y); do echo ${DATA}/chr${i}.vcf.gz; done) >> $LOGFILE
 
-rm -f xg-alts
+rm -f $XG_ALTS
 
 STOP=$(date +%s)
 echo >> $LOGFILE
