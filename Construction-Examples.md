@@ -38,6 +38,7 @@ echo "Construction: $(($STOP-$START)) seconds" >> $LOGFILE
 
 # Harmonize the node ids
 $VG ids -j -m $MAPPING  $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
+cp $MAPPING ${MAPPING}.backup
 
 STOP=$(date +%s)
 echo >> $LOGFILE
