@@ -80,7 +80,7 @@ echo "Temporary XG construction: $(($MID-$START)) seconds" >> $LOGFILE
 echo >> $LOGFILE
 
 # Build the GBWT.
-$VG gbwt -x $XG_ALTS -index -o $OUTPUT --preset 1000gp --num-jobs $JOBS -p -v \
+$VG gbwt -x $XG_ALTS -o $OUTPUT --preset 1000gp --num-jobs $JOBS -p -v \
     $(for i in $(seq 1 22; echo X; echo Y); do echo ${DATA}/chr${i}.vcf.gz; done) >> $LOGFILE
 
 rm -f $XG_ALTS
