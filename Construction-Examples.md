@@ -25,7 +25,6 @@ rm -f $LOGFILE
 
 START=$(date +%s)
 echo "Start time: $START" >> $LOGFILE
-echo >> $LOGFILE
 
 # Build the VG graphs
 (seq 1 22; echo X; echo Y) | parallel -j 24 \
