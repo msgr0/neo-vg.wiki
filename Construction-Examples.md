@@ -20,7 +20,7 @@ GRAPHS=${HOME}/graphs
 MAPPING=${GRAPHS}/node_mapping
 
 LOGS=${HOME}/logs
-LOGFILE=${LOGS}/build_vg.log
+LOGFILE=${LOGS}/vg_all.log
 rm -f $LOGFILE
 
 START=$(date +%s)
@@ -59,7 +59,7 @@ JOBS=14
 
 export TMPDIR=/large_disk/tmp
 
-LOGFILE=${LOGS}/gbwt.log
+LOGFILE=${LOGS}/gbwt_all.log
 rm -f $LOGFILE
 
 START=$(date +%s)
