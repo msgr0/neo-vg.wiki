@@ -78,12 +78,12 @@ $VG index -x $XG_ALTS -L -p \
 MID=$(date +%s)
 echo >> $LOGFILE
 echo "Checkpoint: $MID" >> $LOGFILE
-echo "Temporary XG construction: $(($MID-$START)) seconds" 2>> $LOGFILE
+echo "Temporary XG construction: $(($MID-$START)) seconds" >> $LOGFILE
 echo >> $LOGFILE
 
 # Build the GBWT.
 $VG gbwt -x $XG_ALTS -o $GBWT --preset 1000gp --num-jobs $JOBS -p -v \
-    $(for i in $(seq 1 22; echo X; echo Y); do echo ${DATA}/chr${i}.vcf.gz; done) >> $LOGFILE
+    $(for i in $(seq 1 22; echo X; echo Y); do echo ${DATA}/chr${i}.vcf.gz; done) 2>> $LOGFILE
 
 rm -f $XG_ALTS
 
