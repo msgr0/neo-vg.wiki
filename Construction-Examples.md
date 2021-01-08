@@ -1,25 +1,36 @@
+<!-- !test program bash -eo pipefail -->
 # 1000GP index construction
 
 We assume the following directory structure:
 
-* `${HOME}/vg` contains the VG repository.
-* `${HOME}/data` constains the reference (`hs37d5.fa`) and VCF files (`chrN.vcf.gz`) with phasing information.
-* `${HOME}/graphs` contains the graphs.
-* `${HOME}/indexes` contains the indexes.
-* `${HOME}/logs` contains the log files.
-* `/large_disk/tmp` is a temporary directory with at least 1.5 TB space.
+* The `vg` tool is on your PATH
+* `${CONSTRUCTION}/data` constains the reference (`hs37d5.fa`) and VCF files (`chrN.vcf.gz`) with phasing information.
+* `${CONSTRUCTION}/graphs` contains the graphs.
+* `${CONSTRUCTION}/indexes` contains the indexes.
+* `${CONSTRUCTION}/logs` contains the log files.
+* `${LARGE_DISK_TMP}` is a temporary directory with at least 1.5 TB space.
 
 ## Graph construction
 
+<!-- !test check Construct an hs37d5 graph -->
 ```
+
+# If you just want to follow along without really building a whoile genome
+# graph, from the vg test directory, you can set:
+CONSTRUCTION=./wiki-data/mock-hs37d5
+LARGE_DISK_TMP="$(dirname "$(mktemp -u)")"
+
 #!/bin/bash
-VG=${HOME}/vg/bin/vg
-DATA=${HOME}/data
+DATA=${CONSTRUCTION}/data
 REFERENCE=${DATA}/hs37d5.fa
-GRAPHS=${HOME}/graphs
+GRAPHS=${CONSTRUCTION}/graphs
 MAPPING=${GRAPHS}/node_mapping
 
-LOGS=${HOME}/logs
+mkdir -p ${GRAPHS}
+mkdir -p ${MAPPING}
+
+LOGS=${CONSTRUCTION}/logs
+mkdir -p ${LOGS}
 LOGFILE=${LOGS}/vg_all.log
 rm -f $LOGFILE
 
@@ -28,7 +39,7 @@ echo "Start time: $START" >> $LOGFILE
 
 # Build the VG graphs
 (seq 1 22; echo X; echo Y) | parallel -j 24 \
-    "$VG construct -r $REFERENCE -v ${DATA}/chr{}.vcf.gz -R {} -C -a > ${GRAPHS}/chr{}.vg"
+    "vg construct -r $REFERENCE -v ${DATA}/chr{}.vcf.gz -R {} -C -a > ${GRAPHS}/chr{}.vg"
 
 STOP=$(date +%s)
 echo >> $LOGFILE
@@ -36,7 +47,7 @@ echo "Checkpoint: $STOP" >> $LOGFILE
 echo "Construction: $(($STOP-$START)) seconds" >> $LOGFILE
 
 # Harmonize the node ids
-$VG ids -j -m $MAPPING $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
+vg ids -j -m $MAPPING $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
 
 STOP=$(date +%s)
 echo >> $LOGFILE
@@ -49,14 +60,13 @@ echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
 #!/bin/bash
 
-VG=${HOME}/vg/bin/vg
-LOGS=${HOME}/logs
-DATA=${HOME}/data
-GRAPHS=${HOME}/graphs
-INDEXES=${HOME}/indexes
+LOGS=${CONSTRUCTION}/logs
+DATA=${CONSTRUCTION}/data
+GRAPHS=${CONSTRUCTION}/graphs
+INDEXES=${CONSTRUCTION}/indexes
 JOBS=14
 
-export TMPDIR=/large_disk/tmp
+export TMPDIR=${LARGE_DISK_TMP}
 
 OUTPUT=all
 GBWT=${INDEXES}/${OUTPUT}.gbwt
@@ -72,7 +82,7 @@ echo >> $LOGFILE
 XG_ALTS=${TMPDIR}/graph-with-alts.xg
 
 # Build a temporary XG index with alt paths.
-$VG index -x $XG_ALTS -L -p \
+vg index -x $XG_ALTS -L -p \
     $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done) 2>> $LOGFILE
 
 MID=$(date +%s)
@@ -82,7 +92,7 @@ echo "Temporary XG construction: $(($MID-$START)) seconds" >> $LOGFILE
 echo >> $LOGFILE
 
 # Build the GBWT.
-$VG gbwt -x $XG_ALTS -o $GBWT --preset 1000gp --num-jobs $JOBS -p -v \
+vg gbwt -x $XG_ALTS -o $GBWT --preset 1000gp --num-jobs $JOBS -p -v \
     $(for i in $(seq 1 22; echo X; echo Y); do echo ${DATA}/chr${i}.vcf.gz; done) 2>> $LOGFILE
 
 rm -f $XG_ALTS
@@ -99,12 +109,11 @@ echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
 #!/bin/bash
 
-VG=${HOME}/vg/bin/vg
-GRAPHS=${HOME}/graphs
-INDEXES=${HOME}/indexes
-LOGS=${HOME}/logs
+GRAPHS=${CONSTRUCTION}/graphs
+INDEXES=${CONSTRUCTION}/indexes
+LOGS=${CONSTRUCTION}/logs
 
-export TMPDIR=/large_disk/tmp
+export TMPDIR=${LARGE_DISK_TMP}
 
 OUTPUT=all
 XG=${INDEXES}/${OUTPUT}.xg
@@ -116,7 +125,7 @@ START=$(date +%s)
 echo "Start time: $START" >> $LOGFILE
 echo >> $LOGFILE
 
-$VG index -x $XG $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
+vg index -x $XG $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
 
 STOP=$(date +%s)
 echo >> $LOGFILE
@@ -129,15 +138,14 @@ echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
 #!/bin/bash
 
-VG=${HOME}/vg/bin/vg
-GRAPHS=${HOME}/graphs
-INDEXES=${HOME}/indexes
+GRAPHS=${CONSTRUCTION}/graphs
+INDEXES=${CONSTRUCTION}/indexes
 INPUT_MAPPING=${GRAPHS}/node_mapping
 OUTPUT_MAPPING=${INDEXES}/node_mapping
 
-export TMPDIR=/large_disk/tmp
+export TMPDIR=${LARGE_DISK_TMP}
 
-LOGS=${HOME}/logs
+LOGS=${CONSTRUCTION}/logs
 LOGFILE=${LOGS}/prune.log
 rm -f $LOGFILE
 
@@ -150,7 +158,7 @@ cp $INPUT_MAPPING $OUTPUT_MAPPING
 for i in $(seq 1 22; echo X; echo Y)
   do
     INPUT=chr${i}
-    $VG prune -u -g ${INDEXES}/${INPUT}.gbwt -a -m $OUTPUT_MAPPING -p \
+    vg prune -u -g ${INDEXES}/${INPUT}.gbwt -a -m $OUTPUT_MAPPING -p \
         ${GRAPHS}/${INPUT}.vg > ${GRAPHS}/${INPUT}_unfolded.vg 2>> $LOGFILE
   done
 fi
@@ -166,15 +174,14 @@ echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
 #!/bin/bash
 
-VG=${HOME}/vg/bin/vg
-GRAPHS=${HOME}/graphs
-INDEXES=${HOME}/indexes
+GRAPHS=${CONSTRUCTION}/graphs
+INDEXES=${CONSTRUCTION}/indexes
 MAPPING=${INDEXES}/node_mapping
 OUTPUT=all
 
-export TMPDIR=/large_disk/tmp
+export TMPDIR=${LARGE_DISK_TMP}
 
-LOGS=${HOME}/logs
+LOGS=${CONSTRUCTION}/logs
 LOGFILE=${LOGS}/gcsa_${OUTPUT}.log
 rm -f $LOGFILE
 
@@ -182,7 +189,7 @@ START=$(date +%s)
 echo "Start time: $START" >> $LOGFILE
 echo >> $LOGFILE
 
-$VG index -g ${INDEXES}/${OUTPUT}.gcsa -f $MAPPING -p \
+vg index -g ${INDEXES}/${OUTPUT}.gcsa -f $MAPPING -p \
     $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}_unfolded.vg; done) 2>> $LOGFILE
 rm -f ${TMPDIR}/vg-kmers-tmp-*
 rm -f ${TMPDIR}/gcsa_*
