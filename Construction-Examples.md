@@ -127,7 +127,6 @@ echo >> $LOGFILE
 vg index -x $XG $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
 
 STOP=$(date +%s)
-echo >> $LOGFILE
 echo "Finish time: $STOP" >> $LOGFILE
 echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
