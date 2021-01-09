@@ -14,20 +14,19 @@ We assume the following directory structure:
 
 <!-- !test check Construct an hs37d5 graph -->
 ```
+#!/bin/bash
 
-# If you just want to follow along without really building a whoile genome
+# If you just want to follow along without really building a whole genome
 # graph, from the vg test directory, you can set:
 CONSTRUCTION=./wiki-data/mock-hs37d5
 LARGE_DISK_TMP="$(dirname "$(mktemp -u)")"
 
-#!/bin/bash
 DATA=${CONSTRUCTION}/data
 REFERENCE=${DATA}/hs37d5.fa
 GRAPHS=${CONSTRUCTION}/graphs
 MAPPING=${GRAPHS}/node_mapping
 
 mkdir -p ${GRAPHS}
-mkdir -p ${MAPPING}
 
 LOGS=${CONSTRUCTION}/logs
 mkdir -p ${LOGS}
