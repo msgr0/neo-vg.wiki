@@ -98,7 +98,6 @@ vg gbwt -x $XG_ALTS -o $GBWT --preset 1000gp --num-jobs $JOBS -p -v \
 rm -f $XG_ALTS
 
 STOP=$(date +%s)
-echo >> $LOGFILE
 echo "Finish time: $STOP" >> $LOGFILE
 echo "GBWT construction: $(($STOP-$MID)) seconds" >> $LOGFILE
 echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
