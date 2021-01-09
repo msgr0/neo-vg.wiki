@@ -132,6 +132,8 @@ echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 
 ## Graph pruning
 
+Using a whole-genome GBWT for unfolding haplotypes requires VG **version 1.30.0**.
+
 ```
 #!/bin/bash
 
