@@ -142,8 +142,11 @@ OUTPUT_MAPPING=${INDEXES}/node_mapping
 
 export TMPDIR=${LARGE_DISK_TMP}
 
+INPUT=all
+GBWT=${INDEXES}/${INPUT}.gbwt
+
 LOGS=${CONSTRUCTION}/logs
-LOGFILE=${LOGS}/prune.log
+LOGFILE=${LOGS}/prune_${INPUT}.log
 rm -f $LOGFILE
 
 START=$(date +%s)
@@ -152,16 +155,14 @@ echo >> $LOGFILE
 
 # Unfold haplotypes
 cp $INPUT_MAPPING $OUTPUT_MAPPING
-for i in $(seq 1 22; echo X; echo Y)
-  do
-    INPUT=chr${i}
-    vg prune -u -g ${INDEXES}/${INPUT}.gbwt -a -m $OUTPUT_MAPPING -p \
-        ${GRAPHS}/${INPUT}.vg > ${GRAPHS}/${INPUT}_unfolded.vg 2>> $LOGFILE
-  done
-fi
+for i in $(seq 1 22; echo X; echo Y); do
+  CHR=${GRAPHS}/chr${i}
+  GBWT_INDEX=${INDEXES}/${INPUT}.gbwt
+  $VG prune -u -g $GBWT -a -m $OUTPUT_MAPPING -p ${CHR}.vg > ${CHR}_unfolded.vg 2>> $LOGFILE
+  echo >> $LOGFILE
+done
 
 STOP=$(date +%s)
-echo >> $LOGFILE
 echo "Finish time: $STOP" >> $LOGFILE
 echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
