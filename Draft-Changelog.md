@@ -23,7 +23,6 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg gamsort` can no longer sort using the RocksDB order.
 * `vg compare` has been removed.
 * `vg locify` has been removed.
-* `vg bugs` and `vg crash` have been removed.
 * The following subcommands are now deprecated: `concat`, `explode`, `join`, `kmers`, `msga`, `recalibrate`, `sift`, `sort`, `srpe`, `translate`.
 
 # New and Updated Submodules
