@@ -16,7 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * The following subcommands are now deprecated: `combine`, `compare`, `explode`, `join`, `kmers`, `locify`, `msga`, `recalibrate`, `sift`, `sort`, `srpe`, `translate`.
 * The following subcommands have been deleted: `bugs`, `crash`.
 * Crash reports now direct users directly to the new issue URL
-* `rocksdb is no longer a dependency.
+* `rocksdb` is no longer a dependency.
 * `vg index` no longer will produce RocksDB indexes of GAMs or graphs.
 * `vg find` can no longer be used to query from RocksDB indexes.
 * `vg genotyp`e no longer accepts RocksDB GAM indexes, and instead accepts only GAMs.
