@@ -19,6 +19,7 @@ These are the things we hope to achieve on several planning horizons:
             - [ ] Smart job scheduling to keep in a RAM budget
 - [ ] GFA compatibility improvement push
     - [ ] Settle how to handle long nodes
+        - [ ] Chopping overlay (Jordan)
     - [ ] Refer people to [GetBlunted](https://github.com/vgteam/GetBlunted) for non-blunt GFA import.
     - [ ] Accept non-numeric ids in GFA import (bonus points for preserving minigraph `s<ID>` as `<ID>` internally). (Jordan)
     - [ ] Check if text GFA is feasible at HPRC scale (Glenn)
