@@ -54,6 +54,7 @@ Temporary files use the following naming schemes:
 
 * `vg-<random>/vg-kmers-tmp-<random>`: Kmer files used as input to GCSA construction.
 * `gcsa_<hostname>_<pid>_<counter>`: Temporary graphs created in GCSA construction.
+* `parse_<hostname>_<pid>_<counter>`: Reference and variant paths used in GBWT construction.
 * `phasing_<hostname>_<pid>_<counter>`: Phasing information used in GBWT construction.
 * `gbwt-<counter>-<random>`: Temporary GBWT indexes created by `vg gbwt`.
 * `xg-<random>/xg-<random>*`: Temporary files used for XG construction.
@@ -82,6 +83,7 @@ rm -f $TMPDIR/gcsa_*
 The same is true for GBWT and XG construction:
 
 ```
+rm -f $TMPDIR/parse_*
 rm -f $TMPDIR/phasing_*
 rm -f $TMPDIR/gbwt-*
 rm -rf $TMPDIR/xg-*
