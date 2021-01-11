@@ -22,6 +22,7 @@ These are the things we hope to achieve on several planning horizons:
         - [ ] Chopping overlay (Jordan)
     - [ ] Refer people to [GetBlunted](https://github.com/vgteam/GetBlunted) for non-blunt GFA import.
     - [ ] Accept non-numeric ids in GFA import (bonus points for preserving minigraph `s<ID>` as `<ID>` internally). (Jordan)
+        - [ ] Use original `s` names in GAF
     - [ ] Check if text GFA is feasible at HPRC scale (Glenn)
     - [ ] Paths and haplotypes from GFA (Adam, Glenn)
         - [ ] Convert rGFA tags (SN SO SR...) into paths, for at least rank-0 (the primary reference)
