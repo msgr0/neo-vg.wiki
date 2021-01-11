@@ -48,7 +48,7 @@ GBWT construction uses temporary files to store run-length encoded phasing infor
 
 GBWT construction for a multi-chromosome graph using `vg gbwt` creates temporary GBWT indexes for individual chromosomes. These files require similar space to the final GBWT index.
 
-XG construction also uses temporary files. These files typically take similar space to the final XG index.
+XG construction also uses temporary files. These files typically take similar space to the final XG index. Note that the `vg prune` subcommand creates a temporary XG index and hence uses temporary files in the "with haplotypes" and "with many paths" approaches.
 
 Temporary files use the following naming schemes:
 
@@ -318,7 +318,7 @@ vg index -x all.xg $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; d
 
 We must prune the complex regions of the graph before building a GCSA index.
 
-Pruning a graph requires enumerating all 24 bp paths in the graph. If the graph is too complex, this may take a very long time. In such cases, it is possible to speed up the pruning by first removing all high-degree nodes. This can be achieved with option `-M 32`, which removes nodes with degree over 32. 
+Pruning a graph requires enumerating all 24 bp paths in the graph. If the graph is too complex, this may take a very long time. In such cases, it is possible to speed up the pruning by first removing all high-degree nodes. This can be achieved with option `-M 32`, which removes nodes with degree over 32.
 
 ### Simple graph
 
@@ -358,6 +358,8 @@ done
 Note that because all indexing jobs update the same node mapping, they must be run sequentially. Pruning the 1000GP graphs takes 3-4 hours.
 
 The GBWT indexes for individual chromosomes (`chr*.gbwt`) are no longer necessary. They can be safely deleted. On the other hand, it may be useful to keep them if we want to prune the graph again with different parameters.
+
+Starting from VG **version 1.30.0**, `vg prune` also works with a whole-genome GBWT index. Apart from slightly higher memory usage and startup time, there are no drawbacks to using it in place of single-chromosome indexes.
 
 ### Complex graph with many paths
 
