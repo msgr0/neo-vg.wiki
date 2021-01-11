@@ -29,6 +29,7 @@ These are the things we hope to achieve on several planning horizons:
         - [ ] Accept GFA-style paths that contain sample and haplotype ids instead of names for haplotype import.
         - [ ] Accept extended GFA haplotypes
             - [ ] Basic subpath support in vg
+        - [ ] Invent paths for a GFA that lacks them (Melissa)
 - [ ] Translations (Jouni to start)
     - [ ] Define and emit translation from chopped graph back to input GFA coordinates, for manual import
     - [ ] Saving, loading, and using coordinate translations to/from node-coalesced, string-ID'd input GFA space
