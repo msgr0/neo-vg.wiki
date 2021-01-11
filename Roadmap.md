@@ -32,6 +32,7 @@ These are the things we hope to achieve on several planning horizons:
 - [ ] Translations (Jouni to start)
     - [ ] Define and emit translation from chopped graph back to input GFA coordinates, for manual import
     - [ ] Saving, loading, and using coordinate translations to/from node-coalesced, string-ID'd input GFA space
+        - [ ] HG interface and implementation in libbdsg graphs?
     - [ ] Implicit node chopping on GFA input
     - Keep an eye on rGFA
     
