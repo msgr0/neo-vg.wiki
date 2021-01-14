@@ -24,6 +24,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg compare` has been removed.
 * `vg locify` has been removed.
 * The following subcommands are now deprecated: `concat`, `explode`, `join`, `kmers`, `msga`, `recalibrate`, `sift`, `sort`, `srpe`, `translate`.
+* `vg prune` is now more memory efficient.
 
 # New and Updated Submodules
 
