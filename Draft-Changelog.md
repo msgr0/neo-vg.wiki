@@ -6,9 +6,9 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+* Large variants are now always handled as flat, and not aligned to themselves, in `vg construct`.
 
 # New and Updated Submodules
-
 
 # Removed submodules
 
