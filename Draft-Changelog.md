@@ -26,6 +26,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * The following subcommands are now deprecated: `concat`, `explode`, `join`, `kmers`, `msga`, `recalibrate`, `sift`, `sort`, `srpe`, `translate`.
 * `vg prune` is now more memory efficient.
 * Giraffe mapping quality cap is now more numerically stable and fails assertions less
+* The roc plot script now runs
 
 # New and Updated Submodules
 
