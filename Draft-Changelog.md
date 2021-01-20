@@ -8,6 +8,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * Large variants are now always handled as flat, and not aligned to themselves, in `vg construct`.
 * rGFA files (such as those output by minigraph) can now be imported into vg with `vg convert -g`
+* Cigar overlaps replaced with *'s and trailing tabs removed to make GFA output more compliant with 1.0 spec.
 
 # New and Updated Submodules
 
