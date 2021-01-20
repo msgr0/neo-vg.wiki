@@ -7,13 +7,14 @@ The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexe
 * [[GBWT|https://github.com/jltsiren/gbwt]] is an FM-index that can store a large number of similar threads (paths over node identifiers) space-efficiently. The default extensions is `.gbwt`.
 * R-index is an optional structure that augments the GBWT for faster `locate()` queries. It is not currently used in the VG toolkit. The default extension is `.ri`.
 * [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `HandleGraph` implementation based of the graph induced by the threads stored in a GBWT index. It provides fast access to node sequences and an option to restrict graph traversals to paths supported by the indexed threads. The default extension is `.gg`.
+* GBWT construction from GFA format may produce a segment to node translation table if GFA segments are too long or the segments have string identifiers. As of version 1.31.0, the translation table format has not been finalized.
 
 ## Pipeline
 
 There are several steps in the pipeline. Most steps require either one input GBWT or multiple input GBWTs. The input GBWTs are either loaded from the files specified in the input args or built in earlier steps. Option `-p` / `--progress` enables printing progress information to stderr.
 
-1. Build GBWT indexes from phased VCF files, paths embedded in the graph, or alignments in GAF/GAM files. Requires **VG version 1.29.0** or later.
-2. Merge multiple GBWT indexes. Parallel algorithm requires **VG version 1.29.0** or later.
+1. Build GBWT indexes from phased VCF files, paths embedded in the graph, or alignments in GAF/GAM files. Construction from GFA input requires **VG version 1.31.0** or later.
+2. Merge multiple GBWT indexes.
 3. Remove a sample from the GBWT index.
 4. Build, augment, or replace the GBWT index with a greedy path cover algorithm.
 5. Build a GBWTGraph.
@@ -49,9 +50,11 @@ Parallel GBWT merging (`-b` / `--parallel`) and r-index construction (`-r` / `--
 
 # GBWT construction (step 1)
 
-Construction requires an input graph (`-x` / `--xg-name`) and an output GBWT (`-o` / `--output`).
+Construction requires an output GBWT (`-o` / `--output`).
 
 ## Construction from phased VCF files
+
+Construction from VCF input requires an input graph (`-x` / `--xg-name`).
 
 **Example:** 1000GP GBWT construction.
 ```
@@ -102,6 +105,8 @@ Each construction job uses two parallel threads, but one of the threads is usual
 
 ## Construction from embedded paths
 
+Construction from embedded paths requires an input graph (`-x` / `--xg-name`).
+
 **Example:**
 ```
 # Build a GBWT of the embedded (reference) paths with each path as a contig in
@@ -112,6 +117,8 @@ vg gbwt -x graph.xg -o ref-paths.gbwt -E
 The embedded paths in a graph can be indexed as GBWT threads with option `-E` / `--index-paths`. This construction option does not use input args. By default, the paths are assumed to be reference paths. GBWT metadata will store path names as contig names and use an artificial sample name `ref` for all threads. This can be reversed with option `--paths-as-samples`: path names become sample names and all threads will be over an artificial contig with name `0`.
 
 ## Construction from GAF/GAM files
+
+Construction from GAF/GAM input requires an input graph (`-x` / `--xg-name`).
 
 **Example:**
 
@@ -260,9 +267,15 @@ vg gbwt -x graph.xg -g graph.gg haplotypes.gbwt
 vg gbwt -x graph.xg -o sampled.gbwt -g sampled.gg -l haplotypes.gbwt
 ```
 
+**Example:** GBWTGraph construction from GFA input.
+```
+# Build GBWT and GBWTGraph from GFA input.
+vg gbwt -o graph.gbwt -g graph.gg -G graph.gfa
+```
+
 We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. The graph requires the final GBWT. It does not work without it or with other GBWT indexes.
 
-GBWTGraph construction requires one input GBWT and an input graph (`-x` / `--xg-name`).
+GBWTGraph construction requires either one input GBWT and an input graph (`-x` / `--xg-name`) or GFA input (`-G` / `--gfa-input`).
 
 ## R-index construction (step 6)
 
