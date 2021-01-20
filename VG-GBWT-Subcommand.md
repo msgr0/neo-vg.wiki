@@ -103,6 +103,48 @@ The construction will automatically create one or more jobs for each VCF file, e
 
 Each construction job uses two parallel threads, but one of the threads is usually idle. By default, `vg gbwt` runs `N`/2 construction jobs in parallel, where `N` is the number of logical CPU cores. This can be changed with option `--num-jobs N` (e.g. if there are memory constraints).
 
+## Construction from GFA format
+
+**Example:** GBWT of W-lines.
+```
+# Build a GBWT of the walks in the GFA file.
+vg gbwt -o walks.gbwt -G walks.gfa
+```
+
+**Example:** GBWT of P-lines.
+```
+# Build a GBWT of the paths in the GFA file.
+# Parse metadata from path names of the form <sample>_<contig>_<haplotype>.
+vg gbwt -o paths.gbwt --path-regex "(.*)_(.*)_(.*)" --path-fields _SCH -G paths.gfa
+```
+
+A GFA file can be converted into a GBWT index (and optionally a GBWTGraph; see step 5) with option `-G` / `--gfa-input`. This construction option requires one input arg. The construction will convert W-lines or P-lines into GBWT threads. If both line types are present, only W-lines will be indexed.
+
+GFA parsing will automatically select an appropriate buffer size for GBWT construction. This can be overridden by setting `--buffer-size` manually.
+
+### GFA parsing options
+
+* `--max-node N`: Chop segments longer than `N` bp (default 1024, use 0 to disable).
+* `--path-regex X`: Parse metadata from path names using regex `X` (default `.*`).
+* `--path-fields X`: Map regex submatches to these fields (default `S`).
+* `--translation FILE`: Write the segment to node translation table to `FILE`. A translation table if generated if the segments have string identifiers or if they have to be chopped.
+
+### Parsing metadata from path names
+
+When indexing P-lines, GBWT metadata is parsed from path names using the regular expression specified by option `--path-regex`. The path name is recursively split into submatches corresponding to parts of the regex enclosed by parentheses. The tree of submatches, with the entire path name as the root, is traversed in preorder. The submatches are assigned to GBWT metadata fields according to the string specified by option `--path-fields`. 
+
+Metadata fields (case insensitive):
+* `S`: Sample name (string).
+* `C`: Contig name (string).
+* `H`: Haplotype / phase identifier (integer).
+* `F`: Fragment identifier / running count (integer).
+* Other: Ignore this field.
+
+In the above example, path names of the form `<sample>_<contig>_<haplotype>` are parsed using options
+`--path-regex "(.*)_(.*)_(.*)"` and `--path-fields _SCH`.
+
+Each GBWT thread must have a unique name based on the metadata fields. If the fragment indentifier field `F` is left unspecified, threads with otherwise identical metadata will be disambiguated by automatically assigned fragment identifiers.
+
 ## Construction from embedded paths
 
 Construction from embedded paths requires an input graph (`-x` / `--xg-name`).
