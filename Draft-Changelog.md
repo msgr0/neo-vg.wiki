@@ -12,10 +12,12 @@ When you do a release, copy the changelog from this page and clear it out.
 * GBWT and GBWTGraph construction from GFA input.
 * `vg convert` can convert GBWTGraph to other graph formats.
 * Fixed typo in the `IntegratedSnarlFinder` test case description
+* XG indexes now take somewhat less space (especially those with many paths).
 
 # New and Updated Submodules
 
-* GBWT and GBWTGraph have been updated.
+* xg, mmmultimap, GBWT and GBWTGraph have been updated.
+* mio and atomic_queue have been added.
 
 # Removed submodules
 
