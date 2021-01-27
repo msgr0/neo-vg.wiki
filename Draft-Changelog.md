@@ -13,6 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg convert` can convert GBWTGraph to other graph formats.
 * Fixed typo in the `IntegratedSnarlFinder` test case description
 * XG indexes now take somewhat less space (especially those with many paths).
+* Build should fail less on GCC 10.2.1-1.
 
 # New and Updated Submodules
 
