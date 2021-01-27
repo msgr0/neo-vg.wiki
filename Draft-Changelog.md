@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Cigar overlaps replaced with *'s and trailing tabs removed to make GFA output more compliant with 1.0 spec.
 * GBWT and GBWTGraph construction from GFA input.
 * `vg convert` can convert GBWTGraph to other graph formats.
+* Fixed typo in the `IntegratedSnarlFinder` test case description
 
 # New and Updated Submodules
 
