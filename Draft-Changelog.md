@@ -14,10 +14,12 @@ When you do a release, copy the changelog from this page and clear it out.
 * Fixed typo in the `IntegratedSnarlFinder` test case description
 * XG indexes now take somewhat less space (especially those with many paths).
 * Build should fail less on GCC 10.2.1-1.
+* `vg convert` can now accept rGFA (ex. minigraph output)
+* `vg convert` can now output GFA, with selected reference paths written to "rank 0" rGFA tags
 
 # New and Updated Submodules
 
-* xg, mmmultimap, GBWT and GBWTGraph have been updated.
+* xg, mmmultimap, libbdsg, GBWT and GBWTGraph have been updated.
 * mio and atomic_queue have been added.
 
 # Removed submodules
