@@ -16,10 +16,11 @@ When you do a release, copy the changelog from this page and clear it out.
 * Build should fail less on GCC 10.2.1-1.
 * `vg convert` can now output GFA, with selected reference paths written to "rank 0" rGFA tags
 * `vg combine` no longer loads graphs as, and writes graph to, protobuf. Also fixed to join id spaces if necessary.
+* VG now uses the vgteam fork of SDSL.
 
 # New and Updated Submodules
 
-* xg, mmmultimap, libbdsg, GBWT and GBWTGraph have been updated.
+* sdsl-lite, xg, mmmultimap, libbdsg, GBWT, GBWTGraph, and GCSA2 have been updated.
 * mio and atomic_queue have been added.
 
 # Removed submodules
