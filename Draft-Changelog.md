@@ -17,6 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg convert` can now output GFA, with selected reference paths written to "rank 0" rGFA tags
 * `vg combine` no longer loads graphs as, and writes graph to, protobuf. Also fixed to join id spaces if necessary.
 * VG now uses the vgteam fork of SDSL.
+* CI now moved to Gitlab and Github Actions
 
 # New and Updated Submodules
 
