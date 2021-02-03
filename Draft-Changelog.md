@@ -20,6 +20,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * CI now moved to Gitlab and Github Actions.
 * `vg autoindex` can now simplify plans with joint recipes
 * `IndexRegistry` uses per-instance temp directories
+* VG Docker build is now optimized for layer caching
 
 # New and Updated Submodules
 
