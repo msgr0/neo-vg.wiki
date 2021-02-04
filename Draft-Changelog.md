@@ -25,7 +25,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # New and Updated Submodules
 
-* sdsl-lite, xg, mmmultimap, libbdsg, GBWT, GBWTGraph, and GCSA2 have been updated.
+* fermi-lite, GBWT, GBWTGraph, GCSA2, gssw, libbdsg, mmmultimap, sdsl-lite, ssw, and xg have been updated.
 * mio and atomic_queue have been added.
 
 # Removed submodules
