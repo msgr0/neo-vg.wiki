@@ -16,11 +16,12 @@ When you do a release, copy the changelog from this page and clear it out.
 * Build should fail less on GCC 10.2.1-1.
 * `vg convert` can now output GFA, with selected reference paths written to "rank 0" rGFA tags
 * `vg combine` no longer loads graphs as, and writes graph to, protobuf. Also fixed to join id spaces if necessary.
-* VG now uses the vgteam fork of SDSL.
+* vg now uses the vgteam fork of SDSL.
 * CI now moved to Gitlab and Github Actions.
 * `vg autoindex` can now simplify plans with joint recipes
 * `IndexRegistry` uses per-instance temp directories
-* VG Docker build is now optimized for layer caching
+* vg Docker build is now optimized for layer caching
+* vg can now build on the `arm64` architecture and pass unit (but not CLI) tests
 
 # New and Updated Submodules
 
