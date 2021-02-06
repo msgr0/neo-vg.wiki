@@ -22,10 +22,11 @@ When you do a release, copy the changelog from this page and clear it out.
 * `IndexRegistry` uses per-instance temp directories
 * vg Docker build is now optimized for layer caching
 * vg can now build on the `arm64` architecture and pass unit (but not CLI) tests
+* Updated to latest vgteam version of the DYNAMIC library
 
 # New and Updated Submodules
 
-* fermi-lite, GBWT, GBWTGraph, GCSA2, gssw, libbdsg, mmmultimap, sdsl-lite, ssw, and xg have been updated.
+* DYNAMIC, fermi-lite, GBWT, GBWTGraph, GCSA2, gssw, libbdsg, mmmultimap, sdsl-lite, ssw, and xg have been updated.
 * mio and atomic_queue have been added.
 
 # Removed submodules
