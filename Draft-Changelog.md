@@ -23,6 +23,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg Docker build is now optimized for layer caching
 * vg can now build on the `arm64` architecture and pass unit (but not CLI) tests
 * Updated to latest vgteam version of the DYNAMIC library
+* Converting GFA with P-lines and W-lines into GBWTGraph stores the P-lines under sample name `_gbwt_ref`.
+* `vg convert` from GBWTGraph to another graph type stores the threads for a specified sample (default `_gbwt_ref`) as paths.
 
 # New and Updated Submodules
 
