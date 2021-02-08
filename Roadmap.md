@@ -21,14 +21,14 @@ These are the things we hope to achieve on several planning horizons:
     - [ ] Settle how to handle long nodes
         - [ ] Chopping overlay (Jordan)
     - [ ] Refer people to [GetBlunted](https://github.com/vgteam/GetBlunted) for non-blunt GFA import.
-    - [ ] Accept non-numeric ids in GFA import (bonus points for preserving minigraph `s<ID>` as `<ID>` internally). (Jordan)
-        - [ ] Use original `s` names in GAF
+    - [X] Accept non-numeric ids in GFA import (bonus points for preserving minigraph `s<ID>` as `<ID>` internally). (Jordan)
+        - [X] Use original `s` names in GAF
     - [ ] Check if text GFA is feasible at HPRC scale (Glenn)
     - [ ] Paths and haplotypes from GFA (Adam, Glenn)
-        - [ ] Convert rGFA tags (SN SO SR...) into paths, for at least rank-0 (the primary reference)
-        - [ ] Accept GFA-style paths that contain sample and haplotype ids instead of names for haplotype import.
-        - [ ] Accept extended GFA haplotypes
-            - [ ] Basic subpath support in vg
+        - [X] Convert rGFA tags (SN SO SR...) into paths, for at least rank-0 (the primary reference)
+        - [X] Accept GFA-style paths that contain sample and haplotype ids instead of names for haplotype import.
+        - [X] Accept extended GFA haplotypes
+            - [X] Basic subpath support in vg
         - [ ] Invent paths for a GFA that lacks them (Melissa)
 - [ ] Translations (Jouni to start)
     - [x] Define and emit translation from chopped graph back to input GFA coordinates, for manual import
