@@ -118,7 +118,7 @@ vg gbwt -o walks.gbwt -G walks.gfa
 vg gbwt -o paths.gbwt --path-regex "(.*)_(.*)_(.*)" --path-fields _SCH -G paths.gfa
 ```
 
-A GFA file can be converted into a GBWT index (and optionally a GBWTGraph; see step 5) with option `-G` / `--gfa-input`. This construction option requires one input arg. The construction will convert W-lines or P-lines into GBWT threads. If both line types are present, only W-lines will be indexed.
+A GFA file can be converted into a GBWT index (and optionally a GBWTGraph; see step 5) with option `-G` / `--gfa-input`. This construction option requires one input arg. The construction will convert W-lines or P-lines into GBWT threads. If both line types are present, the P-lines will be interpreted as reference paths. The reference paths will be stored with sample name `_gbwt_ref` and using the path name as contig name. When a GBWTGraph is converted into another graph type with `vg convert`, threads with sample name `_gbwt_ref` will be stored as paths.
 
 GFA parsing will automatically select an appropriate buffer size for GBWT construction. This can be overridden by setting `--buffer-size` manually.
 
@@ -131,7 +131,7 @@ GFA parsing will automatically select an appropriate buffer size for GBWT constr
 
 ### Parsing metadata from path names
 
-When indexing P-lines, GBWT metadata is parsed from path names using the regular expression specified by option `--path-regex`. The path name is recursively split into submatches corresponding to parts of the regex enclosed by parentheses. The tree of submatches, with the entire path name as the root, is traversed in preorder. The submatches are assigned to GBWT metadata fields according to the string specified by option `--path-fields`. 
+When indexing P-lines (with no W-lines in the file), GBWT metadata is parsed from path names using the regular expression specified by option `--path-regex`. The path name is recursively split into submatches corresponding to parts of the regex enclosed by parentheses. The tree of submatches, with the entire path name as the root, is traversed in preorder. The submatches are assigned to GBWT metadata fields according to the string specified by option `--path-fields`. 
 
 Metadata fields (case insensitive):
 * `S`: Sample name (string).
