@@ -13,6 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg convert` can convert GBWTGraph to other graph formats.
 * Fixed typo in the `IntegratedSnarlFinder` test case description
 * XG indexes now take somewhat less space (especially those with many paths).
+* `vg convert` can output vg paths (that adhere to certain naming conventions) to GFA W-lines with the `-w` option.
 * Build should fail less on GCC 10.2.1-1.
 * `vg convert` can now output GFA, with selected reference paths written to "rank 0" rGFA tags
 * `vg combine` no longer loads graphs as, and writes graph to, protobuf. Also fixed to join id spaces if necessary.
