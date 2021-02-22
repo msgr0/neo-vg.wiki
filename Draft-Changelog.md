@@ -8,6 +8,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * Large variants are now always handled as flat, and not aligned to themselves, in `vg construct`.
 * rGFA files (such as those output by minigraph) can now be imported into vg with `vg convert -g`
+* `vg autoindex` can now construct indexes for the `vg mpmap`/`rpvg` transcriptomic pipeline
 * Cigar overlaps replaced with *'s and trailing tabs removed to make GFA output more compliant with 1.0 spec.
 * GBWT and GBWTGraph construction from GFA input.
 * `vg convert` can convert GBWTGraph to other graph formats.
