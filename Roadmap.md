@@ -45,6 +45,9 @@ Research topics: accurate long read Giraffe scaling at Q20: How???
 - [ ] Full subpath support in vg (Adam, Jordan)
     - [ ] HG API support (see old Github issue on handlegraph)
     - [ ] Plugging in to tools
+- [ ] Improved rGFA support
+    - [ ] Input and Output "stable" coordinates in GAF
+    - [ ] Output rGFA-style cover of vg graph, using prioritization of existing paths as option, inventing paths if necessary
 - [ ] Implement Distance Index 2, which also works as a snarl manager (Xian)
 - [ ] Drop pinchesAndCacti and sonlib
     - [ ] Drop Cactus-library-based snarl finder (Adam)
