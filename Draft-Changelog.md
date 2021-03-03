@@ -7,7 +7,8 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * CI now tests with `sequenceTubeMap`
-
+* `vg map` and `vg mpmap` now annotate properly-paired read mappings
+* `vg stats -a` reports proper pairing statistics
 
 # New and Updated Submodules
 
