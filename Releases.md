@@ -79,7 +79,8 @@ To cut a new release:
 8. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
 9. [ ] Check [the Quay build log](https://quay.io/repository/vgteam/vg?tab=builds) to make sure that the Docker build succeeded.
 10. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
-11. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
+11. [ ] Contact Alexis Morgan at UCSC (amorgan1) by e-mail to promote the release. Send a couple sentences about the milestones reached in the release, and the [vg logo](https://github.com/vgteam/vg/blob/master/doc/figures/vg_logo.png) or any more relevant image available.
+12. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
 
 
 ### References
