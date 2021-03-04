@@ -9,6 +9,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * CI now tests with `sequenceTubeMap`
 * `vg map` and `vg mpmap` now annotate properly-paired read mappings
 * `vg stats -a` reports proper pairing statistics
+* Faster graph to GFA conversion with `vg convert`.
 
 # New and Updated Submodules
 
