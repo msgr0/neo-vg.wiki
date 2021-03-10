@@ -10,6 +10,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg map` and `vg mpmap` now annotate properly-paired read mappings
 * `vg stats -a` reports proper pairing statistics
 * Faster graph to GFA conversion with `vg convert`.
+* GBWT index can now be used to find alt alleles in `vg deconstruct` with `-g`
 
 # New and Updated Submodules
 
