@@ -12,6 +12,10 @@ When you do a release, copy the changelog from this page and clear it out.
 * Faster graph to GFA conversion with `vg convert`.
 * `vg surject` now gives a helpful warning if you try to use an unsurjectable GAF, rather than just crashing
 * GBWT index can now be used to find alt alleles in `vg deconstruct` with `-g`
+* Single nodes at the end of bridge paths in the Cactus graph won't show up twice in the snarl decomposition
+* Giraffe self-profiling is improved and a standardized speed test script is included
+* `vg construct` can accept multiple `--region` arguments for different contigs
+
 
 # New and Updated Submodules
 
