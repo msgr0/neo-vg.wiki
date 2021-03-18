@@ -15,11 +15,12 @@ When you do a release, copy the changelog from this page and clear it out.
 * Single nodes at the end of bridge paths in the Cactus graph won't show up twice in the snarl decomposition
 * Giraffe self-profiling is improved and a standardized speed test script is included
 * `vg construct` can accept multiple `--region` arguments for different contigs
+* Convert GBWTGraph to GFA with `vg convert`.
 
 
 # New and Updated Submodules
 
-
+* SDSL, GCSA2, GBWT, and GBWTGraph have been updated.
 
 # Removed submodules
 
