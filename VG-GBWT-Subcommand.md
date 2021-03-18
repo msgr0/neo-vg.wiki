@@ -1,13 +1,21 @@
 # Overview
 
-The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBWTGraphs.
+The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBWTGraphs. This wiki page assumes VG **version 1.31.0** unless otherwise noted.
 
 ## File types
 
 * [[GBWT|https://github.com/jltsiren/gbwt]] is an FM-index that can store a large number of similar threads (paths over node identifiers) space-efficiently. The default extensions is `.gbwt`.
 * R-index is an optional structure that augments the GBWT for faster `locate()` queries. It is not currently used in the VG toolkit. The default extension is `.ri`.
 * [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `HandleGraph` implementation based of the graph induced by the threads stored in a GBWT index. It provides fast access to node sequences and an option to restrict graph traversals to paths supported by the indexed threads. The default extension is `.gg`.
-* GBWT construction from GFA format may produce a segment to node translation table if GFA segments are too long or the segments have string names. As of version 1.31.0, the translation table format has not been finalized.
+* GBWT construction from GFA format may produce a segment-to-node translation table if GFA segments are too long or the segments have string names. Starting from **version 1.32.0** the translation is also stored in the GBWTGraph.
+
+**Translation example:**
+```
+T	s1	1,2,3
+T	s2	4
+T	s3	5
+T	s4	6,7
+```
 
 ## Pipeline
 
@@ -127,7 +135,7 @@ GFA parsing will automatically select an appropriate buffer size for GBWT constr
 * `--max-node N`: Chop segments longer than `N` bp (default 1024, use 0 to disable).
 * `--path-regex X`: Parse metadata from path names using regex `X` (default `.*`).
 * `--path-fields X`: Map regex submatches to these fields (default `S`).
-* `--translation FILE`: Write the segment to node translation table to `FILE`. A translation table if generated if the segments have string names or if they have to be chopped.
+* `--translation FILE`: Write the segment to node translation table to `FILE`. A translation table is generated if the segments have string names or if they have to be chopped into multiple nodes.
 
 ### Parsing metadata from path names
 
