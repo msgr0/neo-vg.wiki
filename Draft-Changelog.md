@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Giraffe self-profiling is improved and a standardized speed test script is included
 * `vg construct` can accept multiple `--region` arguments for different contigs
 * Convert GBWTGraph to GFA with `vg convert`.
+* VCF files with `*` alleles are now accepted by `vg construct`, and only the particular variant records with `*` alleles are rejected and warned about
 
 
 # New and Updated Submodules
