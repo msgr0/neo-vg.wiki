@@ -22,6 +22,7 @@ When you do a release, copy the changelog from this page and clear it out.
 # New and Updated Submodules
 
 * SDSL, GCSA2, GBWT, and GBWTGraph have been updated.
+* fermi-lite has been updated.
 
 # Removed submodules
 
