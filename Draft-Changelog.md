@@ -17,7 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg construct` can accept multiple `--region` arguments for different contigs
 * Convert GBWTGraph to GFA with `vg convert`.
 * VCF files with `*` alleles are now accepted by `vg construct`, and only the particular variant records with `*` alleles are rejected and warned about
-* Uncompressed GFA files can now be directly input (or streamed via stdin) as graphs into vg commands. (previously vg convert -g was required beforehand)
+* Uncompressed GFA files can now be directly input (or streamed via stdin) as graphs into vg commands. (previously `vg convert -g` was required beforehand)
 
 
 # New and Updated Submodules
