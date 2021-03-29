@@ -20,7 +20,7 @@ To add testable examples to a file:
     1. Save your changes online.
     2. Go to `doc/wiki` in your checkout of the vg repo.
     3. Run `git fetch` to download changes from the live wiki.
-    4. Inspect the changes with `git diff origin/master` to make sure that nobody has been adding malicious test cases to our wiki.
+    4. Inspect the changes with `git diff HEAD..origin/master` to make sure that nobody has been adding malicious test cases to our wiki.
     5. Pull the changes into the submodule with `git merge origin/master`.
     
     If editing locally in `doc/wiki`:
