@@ -1,3 +1,4 @@
+<!-- !test program bash -eo pipefail -->
 ## Overview
 
 The vg build system is able to test examples in the Github wiki, and in the vg README. This is accomplished by adding the git version of the Github wiki as a submodule in `/doc/wiki` in the vg repo, and using the `txm` tool to execute test cases in the wiki Markdown files that are annotated with special comments
@@ -33,7 +34,7 @@ To add testable examples to a file:
     2. Run `git push upstream mybranch:master` from **within** the `doc/wiki` submodule.
     3. If Github rejects your push and you need to merge, follow the steps above for editing online to pull in changes from the online copy of the wiki.
 5. Go back to the root of the vg repo.
-6. Test your changes by running the script at `doc/test-docs.sh`. You can also test a single file, from the `test` directory, by running `txm --jobs 1 "../doc/wiki/whatever.md"` with the path to the page you are working on.
+6. Test your changes by running the script at `doc/test-docs.sh`. You can also test a single file, from the `test` directory, by running something like `txm --jobs 1 ../doc/wiki/Testable-Documentation.md`.
 7. When you have it working, add your changes with and `git add doc/wiki`, and commit your changes with `git commit`.
 8. Make a pull request to get your new test example merged.
 
