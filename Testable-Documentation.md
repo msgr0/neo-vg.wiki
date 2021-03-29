@@ -23,7 +23,10 @@ To add testable examples to a file:
     4. Inspect the changes with `git diff origin/master` to make sure that nobody has been adding malicious test cases to our wiki.
     5. Pull the changes into the submodule with `git merge origin/master`.
     
-    If editing locally in `doc/wiki`, commit your changes and `git push origin master` from **within** the `doc/wiki` submodule. If Github rejects your push and you need to merge, follow the steps above for pulling in changes from the online copy of the wiki.
+    If editing locally in `doc/wiki`:
+    1. commit your changes.
+    2. Run `git push origin master` from **within** the `doc/wiki` submodule.
+    3. If Github rejects your push and you need to merge, follow the steps above for pulling in changes from the online copy of the wiki.
 5. Go back to the root of the vg repo.
 6. Test your changes by running the script at `doc/test-docs.sh`. You can also test a single file, from the `test` directory, by running `txm --jobs 1 "../doc/wiki/whatever.md"` with the path to the page you are working on.
 7. When you have it working, add your changes with and `git add doc/wiki`, and commit your changes with `git commit`.
