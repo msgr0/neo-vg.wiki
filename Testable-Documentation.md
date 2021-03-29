@@ -24,7 +24,7 @@ To add testable examples to a file:
     5. Pull the changes into the submodule with `git merge origin/master`.
     
     If editing locally in `doc/wiki`:
-    1. commit your changes.
+    1. Commit your changes.
     2. Run `git push origin master` from **within** the `doc/wiki` submodule.
     3. If Github rejects your push and you need to merge, follow the steps above for pulling in changes from the online copy of the wiki.
 5. Go back to the root of the vg repo.
