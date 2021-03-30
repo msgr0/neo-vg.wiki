@@ -51,6 +51,7 @@ Research topics: accurate long read Giraffe scaling at Q20: How???
     - [ ] mpGAF (Jordan, Jonas)
     - [ ] Also [pgvf](https://github.com/pangenome/pgvf-spec) (Graph to graph)
     - [ ] Calls and snarls in one of these?
+- [ ] Get rid of GFAKluge!
 
 ### Next 6 Months
 
@@ -67,7 +68,6 @@ Research topics: accurate long read Giraffe scaling at Q20: How???
 - [ ] Long read Giraffe (Xian)
 - [ ] Algorithms in `libbdsg`, available from Python
     - [ ] Write and test bindings
-- [ ] Get rid of GFAKluge!
 
 ### Next Year
 
