@@ -67,6 +67,7 @@ Research topics: accurate long read Giraffe scaling at Q20: How???
 - [ ] Long read Giraffe (Xian)
 - [ ] Algorithms in `libbdsg`, available from Python
     - [ ] Write and test bindings
+- [ ] Get rid of GFAKluge!
 
 ### Next Year
 
