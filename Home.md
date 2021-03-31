@@ -24,7 +24,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 ## VG tools in detail
 * [[Visualization]]
 * [[Working with a whole genome variation graph]]
-* [[Automatic indexing for read mapping and downstream inference]]
+* [[Automatic index construction|Automatic indexing for read mapping and downstream inference]]
 * [[Manual index construction|Index Construction]]
   * [[Building and manipulating GBWTs with vg gbwt|VG GBWT Subcommand]]
   * [[Dealing with huge datasets|Indexing Huge Datasets]]
