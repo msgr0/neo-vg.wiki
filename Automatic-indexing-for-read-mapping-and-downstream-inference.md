@@ -23,6 +23,7 @@ vg autoindex --workflow map --prefix /path/to/output --ref-fasta reference.fasta
 ### Indexing for `vg mpmap` and downstream inference using [`rpvg`](https://github.com/jonassibbesen/rpvg)
 
 ```
-vg autoindex --workflow mpmap --prefix /path/to/output --ref-fasta reference.fasta --vcf variants.vcf.gz --tx-gff transcripts.gff
+vg autoindex --workflow mpmap --prefix /path/to/output --ref-fasta reference.fasta --vcf variants.vcf.gz \
+       --tx-gff transcripts.gff
 ```
 
