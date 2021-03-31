@@ -1,4 +1,4 @@
-# Preamble
+## Preamble
 
 The VG toolkit consists of many different tools, but one of the tasks it is most known for is read mapping. Indeed, VG contains three separate mapping algorithms.
 
@@ -10,20 +10,37 @@ Each of these mapping tools depends on a sizeable body of specialized research i
 
 The `vg autoindex` subcommand is designed to alleviate the pain involved in this process. Rather than having an interface based on which index you want to produce, it has an interface based on which mapping tool you want to run. The inputs are all common interchange formats like FASTA, VCF, and GFA. Internally, `vg autoindex` has the logic of our best practice indexing pipelines built in. Power users might still find need for the individual indexing subcommands, but our goal is to produce indexes for all common use cases in a single command.
 
-# Examples
+## Examples
 
 Most invocations for `vg autoindex` require very little configuration. The primary arguments are the `--workflow`, which indicates which mapper you want to run, and a set of interchange data formats.
 
-### Indexing for `vg map`
+#### Indexing for `vg map`
 
 ```
+# starting from a FASTA and VCF
 vg autoindex --workflow map --prefix /path/to/output --ref-fasta reference.fasta --vcf variants.vcf.gz
+
+# starting from a GFA
+vg autoindex --workflow map --prefix /path/to/output --gfa graph.gfa
 ```
 
-### Indexing for `vg mpmap` and downstream inference using [`rpvg`](https://github.com/jonassibbesen/rpvg)
+#### Indexing for `vg mpmap` and downstream inference using `rpvg`
+
+This invocation creates the indexes required for mapping with `vg mpmap` as well as indexes that are used for transcript inference using [`rpvg`](https://github.com/jonassibbesen/rpvg).
 
 ```
 vg autoindex --workflow mpmap --prefix /path/to/output --ref-fasta reference.fasta --vcf variants.vcf.gz \
        --tx-gff transcripts.gff
 ```
 
+#### Indexing for `vg giraffe`
+
+`vg giraffe` is haplotype-based and performs best with phased variants, but indexes can still be constructed with an unphased VCF. 
+
+```
+vg autoindex --workflow giraffe --prefix /path/to/output --ref-fasta reference.fasta --vcf variants.vcf.gz
+```
+
+## Configuration and additional considerations
+
+Most computational parameters used in `vg autoindex` are determined automatically, but users may need to manually adjust a few of them. The `autoindex` subcommand was designed to be run in a moderately large compute server. As a part of that design, it assumes that a large amount of disk space will be available. It is reasonable to expect the indexing for a eukaryotic pangenome to require 100s of GB of temporary storage (directed with the `--tmp-dir` argument) and 10s-100s of GB of permanent storage. This size job will also be inconveniently slow with less than 8 compute threads (`--threads`). Finally, `vg autoindex` provides an interface to restrict memory usage by setting a target maximum memory occupancy (`--target-mem`). This target should be interpreted as an approximate limit (in general, it is hard to predict memory usage), but it can be decreased to encourage greater memory thrift at the expense of reduced thread usage.
