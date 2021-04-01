@@ -40,7 +40,7 @@ Research topics: accurate long read Giraffe scaling at Q20: How???
     - [ ] Back-translate mappings
     - [ ] Implicit node chopping on GFA input
     - Keep an eye on rGFA
-- [ ] Refer people to [GetBlunted](https://github.com/vgteam/GetBlunted) for non-blunt GFA import. (Jordan)
+- [X] Refer people to [GetBlunted](https://github.com/vgteam/GetBlunted) for non-blunt GFA import. (Jordan)
 - [ ] Invent paths for a GFA that lacks them (Melissa)
 - [ ] Implement Distance Index 2, which also works as a snarl manager (Xian)
 - [ ] Adapt all snarl usage to go through new handle-based API (Adam, Jordan)
