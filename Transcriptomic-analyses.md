@@ -43,7 +43,7 @@ with the hereunder additional inputs and options available. For easy constructio
 In a similar manner to the spliced pangenome graph we can also combine transcripts and haplotypes to construct a pantranscriptome. A pantranscriptome is a population-level transcriptomic reference consisting of a collection of haplotype-specific (HS) transcripts, which can be represented as paths in a spliced pangenome graph.
 
 <p align="center">
-<img src="https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/pantranscriptome.png" width="700">
+<img src="https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/pantranscriptome.png" width="600">
 </p>
 
 ### Construction
