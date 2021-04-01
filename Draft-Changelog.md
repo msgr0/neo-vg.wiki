@@ -20,7 +20,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Uncompressed GFA files can now be directly input (or streamed via stdin) as graphs into vg commands. (previously `vg convert -g` was required beforehand)
 * Karger-stein min cut alogirtm and alt proposal distribution added to `vg mcmc` genotyper. Scripts for performance analysis are in scripts/MCMC_makefile.sh, scripts/mcmc_dist.sh.
 * Count the number of nodes with self-loops with `vg stats`.
-
+* `vg srpe` has been removed
+* `vg mod` options `--kill-labels` and `--strong-connect` have been removed.
 
 # New and Updated Submodules
 
