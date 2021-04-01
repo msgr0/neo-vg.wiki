@@ -13,7 +13,7 @@ Here nodes and edges correspond to exons and splice-junctions, respectively. Wit
 The spliced reference graph can be combined with a pangenome graph to produce a spliced pangenome graph containing both transcriptomic splicing information and genomic variant information. 
 
 <p align="center">
-<img src="https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/spliced_variation_graph.png" width="750">
+<img src="https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/spliced_pangenome_graph.png" width="700">
 </p>
 
 Paths through this graph can still represent haplotypes and transcripts, but also now haplotype-specific (HS) transcripts (see *Pantranscriptomes* section).  
@@ -43,7 +43,7 @@ with the hereunder additional inputs and options available. For easy constructio
 In a similar manner to the spliced pangenome graph we can also combine transcripts and haplotypes to construct a pantranscriptome. A pantranscriptome is a population-level transcriptomic reference consisting of a collection of haplotype-specific (HS) transcripts, which can be represented as paths in a spliced pangenome graph.
 
 <p align="center">
-<img src="https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/haplotype_transcript_paths.png" width="750">
+<img src="https://github.com/jonassibbesen/bioinformatics-diagrams/blob/master/pantranscriptome.png" width="700">
 </p>
 
 ### Construction
