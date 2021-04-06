@@ -22,6 +22,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * Count the number of nodes with self-loops with `vg stats`.
 * `vg srpe` has been removed
 * `vg mod` options `--kill-labels` and `--strong-connect` have been removed.
+* `vg stats -L` counts self-loops.
+* `vg stats -e` lists nondeterministic edge sets.
+* `vg find` option `--mapping` enables finding nodes that map to the selected ids.
 
 # New and Updated Submodules
 
