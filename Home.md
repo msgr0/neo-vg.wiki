@@ -30,7 +30,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
   * [[Dealing with huge datasets|Indexing Huge Datasets]]
 * [[Construction]]
 * [[Alignment]]
-* [[Whole-genome calling and genoyping]]
+* [[Whole-genome calling and genotyping]]
 * [[Long read assemblies using vg msga]]
 * [[SV genotyping with vg]]
 * [[Simulating reads with vg sim]]
