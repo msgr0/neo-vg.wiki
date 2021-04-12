@@ -25,6 +25,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg stats -L` counts self-loops.
 * `vg stats -e` lists nondeterministic edge sets.
 * `vg find` option `--mapping` enables finding nodes that map to the selected ids.
+* vg is now able to build bundled htslib on Autoconf 2.70+
 
 # New and Updated Submodules
 
