@@ -8,13 +8,18 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * `vg call -a` fixed to not include redundant base at beginning of alleles
 * "path end" field corrected in GAF output
+* VG now supports ARM Macs.
+* `vg recalibrate` has been removed (deprecated since 1.30.0).
+
 
 # New and Updated Submodules
 
 * libvgio
+* GBWT, GBWTGraph, GCSA2, DYNAMIC, and vcflib have been updated.
+* HTSlib and tabixpp have been added as direct submodules (used to be under vcflib).
 
 # Removed submodules
 
-
+* Vowpal Wabbit has been removed.
 
 
