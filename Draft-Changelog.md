@@ -10,7 +10,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * "path end" field corrected in GAF output
 * VG now supports ARM Macs.
 * `vg recalibrate` has been removed (deprecated since 1.30.0).
-
+* `vg find` kmer output also lists samples/phases for the matching haplotypes.
 
 # New and Updated Submodules
 
