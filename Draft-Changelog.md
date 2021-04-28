@@ -11,7 +11,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * VG now supports ARM Macs.
 * `vg recalibrate` has been removed (deprecated since 1.30.0).
 * `vg find` kmer output also lists samples/phases for the matching haplotypes.
-* `vg`'s GAF parser now reads `cg` cigar strings when no `cs` cigars found so, for example, `vg pack` can now properly load a GAF from `GraphAligner`. 
+* `vg`'s GAF parser now reads `cg` cigar strings when no `cs` cigars found so, for example, `vg pack` can now properly load a GAF from `GraphAligner`.
+* `vg gbwt -R` now removes multiple samples correctly.
 
 # New and Updated Submodules
 
