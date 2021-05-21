@@ -13,7 +13,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg find` kmer output also lists samples/phases for the matching haplotypes.
 * `vg`'s GAF parser now reads `cg` cigar strings when no `cs` cigars found so, for example, `vg pack` can now properly load a GAF from `GraphAligner`.
 * `vg gbwt -R` now removes multiple samples correctly.
- * `vg deconstruct` can more easily use reference paths (or subpaths) from the GBWT
+* `vg deconstruct` can more easily use reference paths (or subpaths) from the GBWT
+* `vg mcmc` now accepts non-`vg::VG` graphs as input
 
 # New and Updated Submodules
 
