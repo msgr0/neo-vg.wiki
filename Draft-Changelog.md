@@ -15,6 +15,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg gbwt -R` now removes multiple samples correctly.
 * `vg deconstruct` can more easily use reference paths (or subpaths) from the GBWT
 * `vg mcmc` now accepts non-`vg::VG` graphs as input
+* `vg deconstruct` fixed to not write sites with no alt alleles when genotyping with a gbwt
 
 # New and Updated Submodules
 
