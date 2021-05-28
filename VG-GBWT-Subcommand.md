@@ -323,7 +323,15 @@ vg gbwt -x graph.xg -o sampled.gbwt -g sampled.gg -l haplotypes.gbwt
 vg gbwt -o graph.gbwt -g graph.gg -G graph.gfa
 ```
 
+**Example:** GBZ construction from GFA input.
+```
+# Build GBZ (GBWT + GBWTGraph) from GFA input.
+vg gbwt -g graph.gbz --gbz-format -G graph.gfa
+```
+
 We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. The graph requires the final GBWT. It does not work without it or with other GBWT indexes.
+
+The GBWTGraph can be serialized serialized in the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) with option `--gbz-format`. As this format also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary. GBZ format requires **version 1.34.0**. 
 
 GBWTGraph construction requires either one input GBWT and an input graph (`-x` / `--xg-name`) or GFA input (`-G` / `--gfa-input`).
 
