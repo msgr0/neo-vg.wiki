@@ -30,6 +30,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
   * [[Dealing with huge datasets|Indexing Huge Datasets]]
 * [[Construction]]
 * [[Alignment]]
+* [[Mapping short reads with Giraffe]]
 * [[Whole-genome calling and genotyping]]
 * [[Long read assemblies using vg msga]]
 * [[SV genotyping with vg]]
