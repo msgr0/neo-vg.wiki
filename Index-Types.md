@@ -48,9 +48,19 @@ The usual extension for a GBWT index is `.gbwt`.
 
 ### Distance index
 
-A distance index 
+A distance index stores a hierarchical snarl decomposition of the graph and uses it for computing shortest distances between positions in the graph.
+
+Building a distance index first requires finding the snarls with `vg snarls -T`. The index is then built with `vg index -j`.
+
+The typical extension for a distance index is `.dist`.
 
 ### Minimizer index
+
+A minimizer index stores a subset of kmers from the haplotypes and the corresponding graph positions in a hash table. The positions may also be annotated with distance information for faster distance index queries.
+
+Minimizer indexes are built with `vg minimizer`. The construction requires a GBWT index with haplotypes and the original graph or the corresponding GBWTGraph.
+
+The usual extension for a minimizer index is `.min`.
 
 ## Workflows
 
@@ -65,7 +75,7 @@ Giraffe requires the following indexes:
 * GBWT index with haplotypes.
 * The corresponding GBWTGraph.
 * A distance index for the original graph or the GBWTGraph.
-* A minimizer index for the GBWTGraph.
+* A minimizer index for the GBWTGraph, annotated with information from the distance index.
 
 The original graph (usually in XG format) must also be provided for output in SAM / BAM / CRAM format. If the original graph is provided, the GBWTGraph may be omitted, as it can be built quickly from the graph.
 
