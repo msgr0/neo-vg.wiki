@@ -13,10 +13,10 @@ See also:
 
 ## Multithreading
 
-* XG construction is sequential.
 * GBWT construction uses two parallel threads for each construction job. `vg index` uses one construction job, while `vg gbwt` may create multiple jobs with option `--num-jobs`.
 * Parts of GCSA construction are multithreaded using OpenMP. The number of threads defaults to the number of cores, but it can be changed with command line option `-t` or with environment variable `OMP_NUM_THREADS`.
 * Parts of `vg prune` are also multithreaded using OpenMP.
+* Minimizer index construction is multithreaded using OpenMP.
 
 ## Helper files
 
@@ -353,7 +353,6 @@ vg index -g all.gcsa $(for i in $(seq 22; echo X; echo Y); do echo chr${i}.prune
 
 The pruned graphs (`chr*.pruned.vg`) are no longer necessary and can be safely deleted. On the other hand, we may want to keep them around if we need to rebuild the GCSA index.
 
-
 ### Complex graph with haplotypes or with many paths
 
 We use the node mapping from `vg prune` to map the duplicate nodes to the corresponding originals:
@@ -365,3 +364,9 @@ vg index -g all.gcsa -f mapping $(for i in $(seq 22; echo X; echo Y); do echo ch
 GCSA construction takes around 30 hours for the 1000GP graphs.
 
 The pruned graphs (`chr*.pruned.vg`) and the node mapping `mapping` are no longer necessary and can be safely deleted. On the other hand, we may want to keep them around if we need to rebuild the GCSA index.
+
+# Other indexes
+
+## Distance index
+
+## Minimizer index
