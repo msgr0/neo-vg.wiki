@@ -13,7 +13,7 @@ See also:
 
 ## Multithreading
 
-* GBWT construction uses two parallel threads for each construction job. `vg index` uses one construction job, while `vg gbwt` may create multiple jobs with option `--num-jobs`.
+* GBWT construction uses two parallel threads for each construction job. `vg gbwt` may create multiple parallel jobs, which can be limited with option `--num-jobs`.
 * Parts of GCSA construction are multithreaded using OpenMP. The number of threads defaults to the number of cores, but it can be changed with command line option `-t` or with environment variable `OMP_NUM_THREADS`.
 * Parts of `vg prune` are also multithreaded using OpenMP.
 * Minimizer index construction is multithreaded using OpenMP.
