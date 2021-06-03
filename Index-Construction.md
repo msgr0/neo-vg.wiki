@@ -421,3 +421,27 @@ vg gbwt -x graph.xg -g graph.gbz --gbz-format graph.gbwt
 ```
 
 ## Minimizer index
+
+Minimizer index construction requires a GBWT with haplotypes and a graph. If the graph is not a GBWTGraph, a temporary GBWTGraph will be constructed:
+
+```
+vg minimizer -g graph.gbwt -o graph.min graph.xg
+```
+
+If the graph is a GBWTGraph, this must be specified with option `-G`:
+
+```
+vg minimizer -g graph.gbwt -o graph.min -G graph.gg
+```
+
+In **version 1.34.0**, we can also use the GBZ format with option `-Z`:
+
+```
+vg minimizer -o graph.min -Z graph.gbz
+```
+
+If we are building the minimizer index for Giraffe, we should also annotate with distance information for faster mapping:
+
+```
+vg minimizer -g graph.gbwt -d graph.dist -o graph.min -G graph.gg
+```
