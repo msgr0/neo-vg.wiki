@@ -1,20 +1,15 @@
 # General
 
-This page gives an overview of index construction with `vg index`. It assumes VG **version 1.20.0** or later, unless mentioned otherwise. 
+This page gives an overview of manual index construction. It assumes VG **version 1.31.0** or later, unless mentioned otherwise. 
 
-Starting with VG **version 1.31.0**, many users may want to consider [[automatic indexing|Automatic indexing for read mapping and downstream inference]] with `vg autoindex` as an alternative to `vg index`. `vg autoindex` provides a simplified interface based on the downstream mapping tool you want to run rather than the index you want to create. Internally, `vg autoindex` uses the best practices developed in the VG team's own work.
+Many users may want to consider [[automatic indexing|Automatic indexing for read mapping and downstream inference]] with `vg autoindex` as an alternative to `vg index`. `vg autoindex` provides a simplified interface based on the downstream mapping tool you want to run rather than the index you want to create. Internally, `vg autoindex` uses the best practices developed in the VG team's own work.
 
-There are some [[example scripts|Construction Examples]] for building the indexes for a 1000GP graph.
+See also:
 
-VG **version 1.29.0** includes a new GBWT construction interface in the [[vg gbwt subcommand|VG GBWT Subcommand]]. It simplifies the GBWT construction for large graphs.
-
-There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
-
-## Index types
-
-* XG is a space-efficient representation of the graph. It is used in operations that do not change the graph.
-* GBWT is a haplotype index. It can store a large number of similar threads (paths over node identifiers; not paths over sequences) space-efficiently.
-* GCSA is a kmer index used for e.g. read mapping.
+* [[Index types|Index Types]].
+* [[Example scripts|Construction Examples]] for building the indexes for a 1000GP graph.
+* [[vg gbwt|VG GBWT Subcommand]] pipeline.
+* [[Indexing huge datasets|Indexing Huge Datasets]] (e.g. tens of thousands of human samples).
 
 ## Multithreading
 
@@ -22,16 +17,6 @@ There is a separate page for [[indexing huge datasets|Indexing Huge Datasets]] (
 * GBWT construction uses two parallel threads for each construction job. `vg index` uses one construction job, while `vg gbwt` may create multiple jobs with option `--num-jobs`.
 * Parts of GCSA construction are multithreaded using OpenMP. The number of threads defaults to the number of cores, but it can be changed with command line option `-t` or with environment variable `OMP_NUM_THREADS`.
 * Parts of `vg prune` are also multithreaded using OpenMP.
-
-## Graph/index files
-
-These files are used by various VG subcommands. They remain valid in the long term.
-
-* `graph.vg`: The graph itself.
-* `graph.xg`: XG index.
-* `graph.gbwt`: GBWT index.
-* `graph.gcsa`: GCSA index.
-* `graph.gcsa.lcp`: LCP array used to augment the GCSA index in some tasks.
 
 ## Helper files
 
