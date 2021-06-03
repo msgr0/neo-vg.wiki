@@ -316,15 +316,11 @@ We start with an empty node mapping and update it with `-a -m`:
 ```
 cp mapping.backup mapping
 for i in $(seq 1 22; echo X; echo Y); do
-  vg prune -u -g chr${i}.gbwt -a -m mapping chr${i}.vg > chr${i}.pruned.vg
+  vg prune -u -g all.gbwt -a -m mapping chr${i}.vg > chr${i}.pruned.vg
 done
 ```
 
 Note that because all indexing jobs update the same node mapping, they must be run sequentially. Pruning the 1000GP graphs takes 3-4 hours.
-
-The GBWT indexes for individual chromosomes (`chr*.gbwt`) are no longer necessary. They can be safely deleted. On the other hand, it may be useful to keep them if we want to prune the graph again with different parameters.
-
-Starting from VG **version 1.30.0**, `vg prune` also works with a whole-genome GBWT index. Apart from slightly higher memory usage and startup time, there are no drawbacks to using it in place of single-chromosome indexes.
 
 ### Complex graph with many paths
 
@@ -366,6 +362,6 @@ We use the node mapping from `vg prune` to map the duplicate nodes to the corres
 vg index -g all.gcsa -f mapping $(for i in $(seq 22; echo X; echo Y); do echo chr${i}.pruned.vg; done)
 ```
 
-GCSA construction takes around 35 hours for the 1000GP graphs.
+GCSA construction takes around 30 hours for the 1000GP graphs.
 
 The pruned graphs (`chr*.pruned.vg`) and the node mapping `mapping` are no longer necessary and can be safely deleted. On the other hand, we may want to keep them around if we need to rebuild the GCSA index.
