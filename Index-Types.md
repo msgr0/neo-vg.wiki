@@ -1,3 +1,7 @@
+# Index types
+
+This assumes vg **version 1.33.0** unless otherwise noted.
+
 ## Graphs
 
 ### XG
@@ -14,7 +18,7 @@ The usual extension for XG files is `.xg`.
 
 GBWTGraph is an immutable graph induced by the threads (lightweight paths) stored in an GBWT index. It uses the GBWT for graph topology and stores the sequences in the graph itself. Nodes and edges of the original graph not used on any GBWT thread are not included in the GBWTGraph. Any changes to the GBWT index make the GBWTGraph invalid.
 
-GBZ is a wrapper that stores a GBWT index and the corresponding GBWTGraph. While the GBWTGraph file format corresponds closely to the in-memory representation of the data, GBZ compresses the sequences and is much more space-efficient.
+GBZ is a wrapper that stores a GBWT index and the corresponding GBWTGraph. While the GBWTGraph file format corresponds closely to the in-memory representation of the data, GBZ compresses the sequences and is much more space-efficient. The GBZ format requires vg **version 1.34.0** or later.
 
 GBWTGraphs can be built with `vg gbwt -g` (step 5 of the pipeline). Option `--gbz-format` stores the graph in GBZ format.
 
@@ -24,11 +28,27 @@ The usual extensions are `.gg` for GBWTGraph and `.gbz` for GBZ.
 
 ### GCSA
 
-GCSA (sometimes called GCSA2) is an FM-index of a pruned de Bruijn graph that approximates the original graph.
+GCSA (sometimes called GCSA2) is an FM-index of a pruned de Bruijn graph that approximates the original graph. Queries up to a certain length (typically 256 bp) map perfectly to the original graph (or its subgraph if the graph was complex and had to be pruned). Longer queries may yield false positives.
+
+In most applications, GCSA also needs the LCP array for additional functionality.
+
+A GCSA index can be built with `vg index -g`. The inputs are typically pruned single-chromosome graphs.
+
+The usual extensions are `.gcsa` for GCSA and `.gcsa.lcp` for the LCP array.
 
 ### GBWT
 
+The GBWT is an FM-index that stores similar threads (lightweight paths) space-efficiently. In most applications, it is used for storing (real or synthetic) haplotypes.
+
+A GBWT index may also contain metadata with structured (sample, contig, haplotype, fragment) names for each thread. Threads with sample name `_gbwt_ref` are often interpreted as reference paths.
+
+Steps 1-2 of the `vg gbwt` pipeline builds a GBWT index from several input types, including phased VCF (`-v`), GFA (`-G`), GBZ (`-Z`), embedded paths in a graph (`-E`), and GAM/GAF (`-A` / `-A --gam-format`).
+
+The usual extension for a GBWT index is `.gbwt`. 
+
 ### Distance index
+
+A distance index 
 
 ### Minimizer index
 
@@ -49,5 +69,5 @@ Giraffe requires the following indexes:
 
 The original graph (usually in XG format) must also be provided for output in SAM / BAM / CRAM format. If the original graph is provided, the GBWTGraph may be omitted, as it can be built quickly from the graph.
 
-The minimizer index may also be omitted. Building a new index is often faster than loading existing one from a slow disk (such as many network drives).
+The minimizer index may also be omitted, as it can be built quickly.
 
