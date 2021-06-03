@@ -7,6 +7,7 @@ The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexe
 * [[GBWT|https://github.com/jltsiren/gbwt]] is an FM-index that can store a large number of similar threads (paths over node identifiers) space-efficiently. The default extensions is `.gbwt`.
 * R-index is an optional structure that augments the GBWT for faster `locate()` queries. It is not currently used in the VG toolkit. The default extension is `.ri`.
 * [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `HandleGraph` implementation based of the graph induced by the threads stored in a GBWT index. It provides fast access to node sequences and an option to restrict graph traversals to paths supported by the indexed threads. The default extension is `.gg`.
+* [[GBZ|https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md]] is a wrapper for GBWT and GBWTGraph. It requires **version 1.34.0** or later. The file format is more space-efficient than `.gg`. The default extension is `.gbz`.
 * GBWT construction from GFA format may produce a segment-to-node translation table if GFA segments are too long or the segments have string names. Starting from **version 1.32.0** the translation is also stored in the GBWTGraph.
 
 **Translation example:**
@@ -21,7 +22,7 @@ T	s4	6,7
 
 There are several steps in the pipeline. Most steps require either one input GBWT or multiple input GBWTs. The input GBWTs are either loaded from the files specified in the input args or built in earlier steps. Option `-p` / `--progress` enables printing progress information to stderr.
 
-1. Build GBWT indexes from phased VCF files, paths embedded in the graph, or alignments in GAF/GAM files.
+1. Build GBWT indexes from an input source.
 2. Merge multiple GBWT indexes.
 3. Remove a sample from the GBWT index.
 4. Build, augment, or replace the GBWT index with a greedy path cover algorithm.
@@ -29,6 +30,10 @@ There are several steps in the pipeline. Most steps require either one input GBW
 6. Build an r-index.
 7. Print GBWT metadata.
 8. Extract threads from a GBWT index.
+
+The possible input types for step 1 are: VCF, GFA, GBZ, embedded paths, and alignments in GAM/GAF format.
+
+An input graph for GBWTGraph construction can be provided as a graph (option `-x` / `--xg-name`) or by using GFA or GBZ as the input type. These options are mutually exclusive.
 
 If the pipeline produces an output GBWT, it will be written after step 4.
 
@@ -152,6 +157,16 @@ In the above example, path names of the form `<sample>_<contig>_<haplotype>` are
 `--path-regex "(.*)_(.*)_(.*)"` and `--path-fields _SCH`.
 
 Each GBWT thread must have a unique name based on the metadata fields. If the fragment indentifier field `F` is left unspecified, threads with otherwise identical metadata will be disambiguated by automatically assigned fragment identifiers.
+
+## Extraction from a GBZ file
+
+**Example:**
+```
+# Extract the GBWT index from a GBZ file.
+vg gbwt -o graph.gbwt -Z graph.gbz
+```
+
+The GBWT index in a GBZ file can be extracted with option `-Z` / `--gbz-input`. This construction option requires one input arg. See step 5 for extracting the GBWTGraph as well.
 
 ## Construction from embedded paths
 
@@ -329,11 +344,17 @@ vg gbwt -o graph.gbwt -g graph.gg -G graph.gfa
 vg gbwt -g graph.gbz --gbz-format -G graph.gfa
 ```
 
+**Example:** GBWT and GBWTGraph extraction from a GBZ file.
+```
+# Extract GBWT and GBWTGraph from GBZ input.
+vg gbwt -o graph.gbwt -g graph.gg -Z graph.gbz
+```
+
 We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. The graph requires the final GBWT. It does not work without it or with other GBWT indexes.
 
 The GBWTGraph can be serialized serialized in the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) with option `--gbz-format`. As this format also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary. GBZ format requires **version 1.34.0**. 
 
-GBWTGraph construction requires either one input GBWT and an input graph (`-x` / `--xg-name`) or GFA input (`-G` / `--gfa-input`).
+GBWTGraph construction requires one input GBWT and a graph, (`-x` / `--xg-name`), GFA input (`-G` / `--gfa-input`), or GBZ input (`-Z` / `--gbz-input`).
 
 ## R-index construction (step 6)
 
