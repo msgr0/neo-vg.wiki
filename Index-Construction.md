@@ -90,7 +90,7 @@ If options `--discard-overlaps` and `--force-phasing` are both used, VG will typ
 
 The size of the GBWT construction buffers can be changed to `N` million nodes with option `--buffer-size N` (default 100). The size should be increased for large chromosomes with a large number or variants and when generating chromosome-length haplotypes. The buffers typically use 6`N` to 8`N` megabytes. For best performance, buffer size should be tens of times larger than most paths (e.g. `--buffer-size 500` or `--buffer-size 1000` if typical path length is 20 million nodes).
 
-# Indexing a small graph
+# Indexes for `vg map` with a small graph
 
 Small graphs (e.g. individual chromosomes or genomes smaller than 100 Mbp) are usually stored in a single `.vg` file. Indexing them is straightforward.
 
@@ -186,7 +186,7 @@ vg index -g graph.gcsa -f node_mapping graph.pruned.vg
 rm -f graph.pruned.vg node_mapping
 ```
 
-# Indexing a large graph
+# Indexes for `vg map` with a large graph
 
 Large graphs should be stored in multiple `.vg` files, e.g. in one file per chromosome. This saves memory, and many operations can also be parallelized to save time. On the other hand, working with the graph is often more complicated.
 
