@@ -1,6 +1,6 @@
 # General
 
-This page gives an overview of manual index construction. It assumes VG **version 1.31.0** or later, unless mentioned otherwise. 
+This page gives an overview of manual index construction for graphs based on VCF files. It assumes VG **version 1.31.0** or later, unless mentioned otherwise. 
 
 Many users may want to consider [[automatic indexing|Automatic indexing for read mapping and downstream inference]] with `vg autoindex` as an alternative to `vg index`. `vg autoindex` provides a simplified interface based on the downstream mapping tool you want to run rather than the index you want to create. Internally, `vg autoindex` uses the best practices developed in the VG team's own work.
 
