@@ -25,6 +25,7 @@ These files are used internally in various workflows. They can be safely deleted
 
 * Node mappings: Created by `vg ids`, updated by `vg prune -u`, used in GCSA construction. When `vg prune -u` simplifies the graph, it creates duplicates of original nodes. The node mapping is used to create a GCSA index that maps kmers to the original nodes.
 * Kmer files: Created by `vg kmers` or as temporary files in GCSA construction (see below). In the former case, the typical extension is `.graph`.
+* Snarls: Created by `vg snarls`, used for distance index construction with `vg index -j`. The typical extension is `.snarls`.
 
 ## Temporary files
 
@@ -369,5 +370,54 @@ The pruned graphs (`chr*.pruned.vg`) and the node mapping `mapping` are no longe
 # Other indexes
 
 ## Distance index
+
+Building a distance index requires finding all snarls, including trivial ones.
+
+### Small graph
+
+We first find all snarls with `vg snarls` and use option `-T` to include trivial ones:
+
+```
+vg snarls -T graph.xg > graph.snarls
+```
+
+We can also use `graph.vg` instead of `graph.xg`. With the snarls, we can now build the distance index:
+
+```
+vg index -s graph.snarls -j graph.dist -x graph.xg.
+```
+
+### Large graph
+
+Snarl finding is quite memory-hungry, and it is often better to find them separately for each chromosome. We can simply concatenate the results into a single combined file:
+
+```
+rm -f all.snarls
+for i in $(seq 1 22; echo X; echo Y); do
+  vg snarls -T chr${i}.vg >> all.snarls
+done
+```
+
+Afterwards, we build the distance index as before:
+
+```
+vg index -s all.snarls -j all.dist -x all.xg.
+```
+
+## GBWTGraph
+
+We can quickly build a GBWTGraph for any GBWT index:
+
+```
+vg gbwt -x graph.xg -g graph.gg graph.gbwt
+```
+
+This makes most sense for a GBWT with haplotypes. If the GBWT is changed in any way, the GBWTGraph will most likely become invalid.
+
+In **version 1.34.0**, we can also store the GBWT and the GBWTGraph in the GBZ format:
+
+```
+vg gbwt -x graph.xg -g graph.gbz --gbz-format graph.gbwt
+```
 
 ## Minimizer index
