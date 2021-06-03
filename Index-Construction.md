@@ -17,6 +17,7 @@ See also:
 * Parts of GCSA construction are multithreaded using OpenMP. The number of threads defaults to the number of cores, but it can be changed with command line option `-t` or with environment variable `OMP_NUM_THREADS`.
 * Parts of `vg prune` are also multithreaded using OpenMP.
 * Minimizer index construction is multithreaded using OpenMP.
+* Snarl finding before distance index construction is multithreaded using OpenMP.
 
 ## Helper files
 
