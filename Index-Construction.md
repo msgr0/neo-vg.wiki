@@ -80,15 +80,15 @@ The above assumes that the temporary directory has been set using environment va
 
 ## Haplotype paths
 
-GBWT construction (`vg index -G`) transforms a phased VCF file into a collection of haplotype paths in the graph. Every time there is a phase break, the construction starts a new path. There are three major causes of phase breaks:
+GBWT construction (`vg gbwt -v`) transforms a phased VCF file into a collection of haplotype paths in the graph. Every time there is a phase break, the construction starts a new path. There are three major causes of phase breaks:
 
-* If a haplotype has alternate alleles at overlapping sites and the construction cannot resolve the overlap, there will be a phase break between the sites. **This is particularly common with the 1000GP VCF files.** With option `-o`, the construction replaces the alternate allele at the second site with a reference allele if the overlap cannot be resolved.
-* Unphased genotypes cause two phase breaks: one before the site and another after the site. Unphased genotypes can be replaced with randomly phased ones by using option `-P`.
-* Some VCF files list homozygous variants as unphased. By default, GBWT construction interprets them as phased. Option `-z` can be used to consider such variants unphased.
+* If a haplotype has alternate alleles at overlapping sites and the construction cannot resolve the overlap, there will be a phase break between the sites. **This is particularly common with the 1000GP VCF files.** With option `--discard-overlaps`, the construction replaces the alternate allele at the second site with a reference allele if the overlap cannot be resolved.
+* Unphased genotypes cause two phase breaks: one before the site and another after the site. Unphased genotypes can be replaced with randomly phased ones by using option `--force-phasing`.
+* Some VCF files list homozygous variants as unphased. By default, GBWT construction interprets them as phased. Option `--actual-phasing` can be used to consider such variants unphased.
 
-If options `-o` and `-P` are both used, VG will typically generate chromosome-length haplotypes.
+If options `--discard-overlaps` and `--force-phasing` are both used, VG will typically generate chromosome-length haplotypes.
 
-The size of the GBWT construction buffers can be changed to `N` million nodes with option `-u N` (default 100). The size should be increased for large chromosomes with a large number or variants and when generating chromosome-length haplotypes. The buffers typically use 6`N` to 8`N` megabytes. For best performance, buffer size should be tens of times larger than most paths (e.g. `-N 500` or `-N 1000` if typical path length is 20 million nodes).
+The size of the GBWT construction buffers can be changed to `N` million nodes with option `--buffer-size N` (default 100). The size should be increased for large chromosomes with a large number or variants and when generating chromosome-length haplotypes. The buffers typically use 6`N` to 8`N` megabytes. For best performance, buffer size should be tens of times larger than most paths (e.g. `--buffer-size 500` or `--buffer-size 1000` if typical path length is 20 million nodes).
 
 # Indexing a small graph
 
@@ -114,10 +114,11 @@ At the moment, we can only build the GBWT index from a VCF file with phased geno
 vg construct -r reference.fa -v variants.vcf.gz -a > graph.vg
 ```
 
-Once we have the graph, we can build all three indexes with a single command:
+Once we have the graph, we can build all three indexes with the following commands:
 
 ```
-vg index -x graph.xg -G graph.gbwt -v variants.vcf.gz -g graph.gcsa graph.vg
+vg index -x graph.xg -g graph.gcsa graph.vg
+vg gbwt -x graph.vg -o graph.gbwt -v variants.vcf.gz
 ```
 
 ## Complex graph
@@ -165,7 +166,8 @@ vg construct -r reference.fa -v variants.vcf.gz -a > graph.vg
 We first build the XG index and the GBWT index. Then we prune and unfold the graph using the GBWT index. This produces a node mapping, which tells how to map the duplicated nodes on the unfolded paths to the corresponding original nodes. With the node mapping and the pruned graph, we can then build a GCSA index of the original graph.
 
 ```
-vg index -x graph.xg -G graph.gbwt -v variants.vcf.gz graph.vg
+vg index -x graph.xg graph.vg
+vg gbwt -x graph.vg -o graph.gbwt -v variants.vcf.gz
 vg prune -u -g graph.gbwt -m node_mapping graph.vg > graph.pruned.vg
 vg index -g graph.gcsa -f node_mapping graph.pruned.vg
 rm -f graph.pruned.vg node_mapping
@@ -252,32 +254,6 @@ We do not need a GBWT index if we do not have haplotypes.
 
 ### With haplotypes
 
-If we have haplotypes, the first index we need to build is the GBWT index:
-
-```
-for i in $(seq 1 22; echo X; echo Y); do
-    vg index -G chr${i}.gbwt -v chr${i}.vcf.gz chr${i}.vg
-done
-```
-
-GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in the graph. Every indexing job uses two threads. If we have sufficient memory and CPU cores, we can run multiple jobs in parallel. For example, a system with 32 cores and 244 GB of memory can build the 1000GP GBWT using 14 jobs:
-
-```
-(echo X; seq 1 22; echo Y) | parallel -j 14 "vg index -G chr{}.gbwt -v chr{}.vcf.gz chr{}.vg"
-```
-
-Each job takes time proportional to the size of the chromosome. We start the job for chrX first, as we want to start long jobs early. The total time is 10-15 hours for the 1000GP graphs.
-
-Finally we merge the GBWT indexes for individual chromosomes into a single file `all.gbwt`:
-
-```
-vg gbwt -f -o all.gbwt $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.gbwt; done)
-```
-
-This takes around 10 minutes with the 1000GP graphs.
-
-### With haplotypes, using vg gbwt
-
 First we need to collect all graphs into a single file. In this case, we use a temporary XG index that also stores the variant paths:
 
 ```
@@ -291,7 +267,9 @@ vg gbwt -x graph-with-alts.xg -o all.gbwt --num-jobs 14 -v \
     $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vcf.gz; done)
 ```
 
-Time and memory usage are similar to the `vg index` alternative.
+GBWT construction uses around 100 MB of memory for every 1 Mbp of sequence in the graph. Every indexing job uses two threads. If we have sufficient memory and CPU cores, we can run multiple jobs in parallel. For example, a system with 32 cores and 244 GB of memory can build the 1000GP GBWT using 14 jobs.
+
+The total time is around 15 hours for the 1000GP graphs.
 
 ## 4. XG construction
 
@@ -391,4 +369,3 @@ vg index -g all.gcsa -f mapping $(for i in $(seq 22; echo X; echo Y); do echo ch
 GCSA construction takes around 35 hours for the 1000GP graphs.
 
 The pruned graphs (`chr*.pruned.vg`) and the node mapping `mapping` are no longer necessary and can be safely deleted. On the other hand, we may want to keep them around if we need to rebuild the GCSA index.
-
