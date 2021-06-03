@@ -38,7 +38,7 @@ The usual extensions are `.gcsa` for GCSA and `.gcsa.lcp` for the LCP array.
 
 ### GBWT
 
-The GBWT is an FM-index that stores similar threads (lightweight paths) space-efficiently. In most applications, it is used for storing (real or synthetic) haplotypes.
+The GBWT is an FM-index that stores similar threads (lightweight paths) space-efficiently. In most applications, it is used for storing (real or artificial) haplotypes.
 
 A GBWT index may also contain metadata with structured (sample, contig, haplotype, fragment) names for each thread. Threads with sample name `_gbwt_ref` are often interpreted as reference paths.
 
@@ -72,7 +72,7 @@ The `vg map` workflow requires a graph (usually XG index) and a GCSA index with 
 
 Giraffe requires the following indexes:
 
-* GBWT index with haplotypes.
+* GBWT index with haplotypes. The GBWT should be augmented with artificial haplotypes for decoys etc (`vg gbwt -a`). If the number of haplotypes is large (hundreds or more), it is usually better to downsample them (`vg gbwt -l`; also augments the result).
 * The corresponding GBWTGraph.
 * A distance index for the original graph or the GBWTGraph.
 * A minimizer index for the GBWTGraph, annotated with information from the distance index.
