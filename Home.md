@@ -26,6 +26,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Working with a whole genome variation graph]]
 * [[Automatic index construction|Automatic indexing for read mapping and downstream inference]]
 * [[Manual index construction|Index Construction]]
+  * [[Index types|Index Types]]
   * [[Building and manipulating GBWTs with vg gbwt|VG GBWT Subcommand]]
   * [[Dealing with huge datasets|Indexing Huge Datasets]]
 * [[Construction]]
