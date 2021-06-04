@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` now uses `IndexRegistry` instead of `IndexManager` and demands that passed file names already exist
 * Wiki now includes a tutorial under test for Giraffe
 * `vg benchmark` evaluates the minimum distance index
+* Improved build out of the box on M1 Macs with Homebrew
 
 # New and Updated Submodules
 
