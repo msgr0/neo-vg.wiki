@@ -12,6 +12,10 @@ When you do a release, copy the changelog from this page and clear it out.
   * `vg minimizer`: As an alternative to GBWT + graph
 * `vg convert` outputs HashGraph instead of VG by default.
 * GBWT / GBWTGraph / GCSA2 structures are serialized as bare files for better compatibility with external tools.
+* Docker base images are now pulled through Google's cache
+* `vg giraffe` now uses `IndexRegistry` instead of `IndexManager` and demands that passed file names already exist
+* Wiki now includes a tutorial under test for Giraffe
+* `vg benchmark` evaluates the minimum distance index
 
 # New and Updated Submodules
 
