@@ -21,7 +21,14 @@ vg autoindex --workflow giraffe -r hs37d5.fa "${VCF_ARGS[@]}" -p hs37d5-pangenom
 rm *.fa *.fa.fai *.vcf.gz *.vcf.gz.tbi
 ```
 
-This will build all the files needed for Giraffe to run: a GBWT haplotype index subsampled to a reasonable number of local haplotypes in the `.giraffe.gbwt` file, a GBWTGraph that provides node sequences in the `.gg` file, a minimizer index for seed finding in the `.min` file, and a minimum distance index in the `.dist` file.
+This will build all the files needed for Giraffe to run:
+
+* GBWT haplotype index, augmented with a path cover of graph components without haplotypes and/or subsampled to a reasonable number of local haplotypes, in the `.giraffe.gbwt` file.
+* GBWTGraph that provides node sequences in the `.gg` file.
+* Minimizer index for seed finding in the `.min` file.
+* Minimum distance index in the `.dist` file.
+
+Starting from **version 1.34.0**, the first two are combined in a single `.giraffe.gbz` file.
 
 ### Alternative inputs
 
@@ -35,10 +42,18 @@ If you have trouble building indexes, you may need more memory. You can control 
 
 Once your indexes are built, you can then map reads using `vg giraffe`. For example, to map single-end reads into vg's GAM alignment format, you can do:
 
-<!-- !test check Map to autoindexed graph with Giraffe -->
+**Version 1.33.0**
 ```sh
 cp ./wiki-data/mock-hs37d5/data/sim.fq .
 vg giraffe -H hs37d5-pangenome.giraffe.gbwt -g hs37d5-pangenome.gg -m hs37d5-pangenome.min -d hs37d5-pangenome.dist -f sim.fq >mapped.gam
+rm sim.fq
+```
+
+**Version 1.34.0 and later**
+<!-- !test check Map to autoindexed graph with Giraffe -->
+```sh
+cp ./wiki-data/mock-hs37d5/data/sim.fq .
+vg giraffe -Z hs37d5-pangenome.giraffe.gbz -m hs37d5-pangenome.min -d hs37d5-pangenome.dist -f sim.fq >mapped.gam
 rm sim.fq
 ```
 
