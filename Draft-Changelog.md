@@ -6,7 +6,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-* Support for the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md):
+* Support for the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) (GBWT + GBWTGraph):
   * `vg autoindex`: `--workflow giraffe` outputs GBZ instead of GBWT and GBWTGraph.
   * `vg convert`: GBZ -> other graph types.
   * `vg gbwt`: GBWT + GBWTGraph <-> GBZ.
