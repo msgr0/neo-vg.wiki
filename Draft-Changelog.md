@@ -11,7 +11,9 @@ When you do a release, copy the changelog from this page and clear it out.
   * `vg convert`: GBZ -> other graph types.
   * `vg gbwt`: GBWT + GBWTGraph <-> GBZ.
   * `vg giraffe`: GBZ as the default input format for GBWT + GBWTGraph.
+  * `vg index`: Graph format for distance index construction.
   * `vg minimizer`: An alternative to GBWT + graph.
+  * `vg snarls`: Graph format with options that do not need embedded paths.
 * `vg convert` outputs HashGraph instead of VG by default.
 * GBWT / GBWTGraph / GCSA2 structures are serialized as bare files for better compatibility with external tools.
 * Docker base images are now pulled through Google's cache
