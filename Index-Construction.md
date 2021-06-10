@@ -369,6 +369,22 @@ The pruned graphs (`chr*.pruned.vg`) and the node mapping `mapping` are no longe
 
 # Other indexes
 
+## GBWTGraph
+
+We can quickly build a GBWTGraph for any GBWT index:
+
+```
+vg gbwt -x graph.xg -g graph.gg graph.gbwt
+```
+
+This makes most sense for a GBWT with haplotypes. If the GBWT is changed in any way, the GBWTGraph will most likely become invalid.
+
+In **version 1.34.0**, we can also store the GBWT and the GBWTGraph in the GBZ format:
+
+```
+vg gbwt -x graph.xg -g graph.gbz --gbz-format graph.gbwt
+```
+
 ## Distance index
 
 Building a distance index requires finding all snarls, including trivial ones.
@@ -384,7 +400,13 @@ vg snarls -T graph.xg > graph.snarls
 We can also use `graph.vg` instead of `graph.xg`. With the snarls, we can now build the distance index:
 
 ```
-vg index -s graph.snarls -j graph.dist -x graph.xg.
+vg index -s graph.snarls -j graph.dist graph.xg.
+```
+
+Starting from **version 1.34.0**, we can also use GBZ graphs:
+```
+vg snarls -T -Z graph.gbz > graph.snarls
+vg index -s graph.snarls -j graph.dist --gbz-format graph.gbz
 ```
 
 ### Large graph
@@ -402,22 +424,6 @@ Afterwards, we build the distance index as before:
 
 ```
 vg index -s all.snarls -j all.dist -x all.xg.
-```
-
-## GBWTGraph
-
-We can quickly build a GBWTGraph for any GBWT index:
-
-```
-vg gbwt -x graph.xg -g graph.gg graph.gbwt
-```
-
-This makes most sense for a GBWT with haplotypes. If the GBWT is changed in any way, the GBWTGraph will most likely become invalid.
-
-In **version 1.34.0**, we can also store the GBWT and the GBWTGraph in the GBZ format:
-
-```
-vg gbwt -x graph.xg -g graph.gbz --gbz-format graph.gbwt
 ```
 
 ## Minimizer index
