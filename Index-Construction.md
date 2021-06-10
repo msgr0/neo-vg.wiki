@@ -400,7 +400,7 @@ vg snarls -T graph.xg > graph.snarls
 We can also use `graph.vg` instead of `graph.xg`. With the snarls, we can now build the distance index:
 
 ```
-vg index -s graph.snarls -j graph.dist graph.xg.
+vg index -s graph.snarls -j graph.dist graph.xg
 ```
 
 Starting from **version 1.34.0**, we can also use GBZ graphs:
@@ -423,7 +423,7 @@ done
 Afterwards, we build the distance index as before:
 
 ```
-vg index -s all.snarls -j all.dist -x all.xg.
+vg index -s all.snarls -j all.dist -x all.xg
 ```
 
 ## Minimizer index
