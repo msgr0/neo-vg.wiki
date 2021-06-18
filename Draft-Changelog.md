@@ -22,6 +22,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg benchmark` evaluates the minimum distance index
 * Improved build out of the box on M1 Macs with Homebrew
 * `vg deconstruct` now writes "Allele Traversals" (AT field in INFO) for each site. The traversals map the alleles to paths in the graph.
+* `IntegratedSnarlFinder` properly generates single-node chains for bridge edges in the Cactus graph.
 
 # New and Updated Submodules
 
