@@ -382,7 +382,7 @@ This makes most sense for a GBWT with haplotypes. If the GBWT is changed in any 
 In **version 1.34.0**, we can also store the GBWT and the GBWTGraph in the GBZ format:
 
 ```
-vg gbwt -x graph.xg -g graph.gbz --gbz-format graph.gbwt
+vg gbwt -x graph.xg -g graph.gbz graph.gbwt
 ```
 
 ## Distance index
