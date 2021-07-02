@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
   * `vg snarls`: Graph format with options that do not need embedded paths.
 * `vg convert` outputs HashGraph instead of VG by default.
 * GBWT / GBWTGraph / GCSA2 structures are serialized as bare files for better compatibility with external tools.
+* `vg convert -w` can now handle separator tokens in contig names
 * Docker base images are now pulled through Google's cache
 * `vg giraffe` now uses `IndexRegistry` instead of `IndexManager` and demands that passed file names already exist
 * Wiki now includes a tutorial under test for Giraffe
