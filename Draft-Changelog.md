@@ -25,10 +25,11 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg deconstruct` now writes "Allele Traversals" (AT field in INFO) for each site. The traversals map the alleles to paths in the graph.
 * `IntegratedSnarlFinder` properly generates single-node chains for bridge edges in the Cactus graph.
 * Allow seeding path traversals from XG path set even when we are using GBWT input for `vg deconstruct`.
+* `vg index`, `vg minimizer`, and `vg snarls` can load GBZ without a distinguishing option
 
 # New and Updated Submodules
 
-* gbwt, gbwtgraph, and sdsl-lite have been updated.
+* gbwt, gbwtgraph, libvgio, and sdsl-lite have been updated.
 
 # Removed submodules
 
