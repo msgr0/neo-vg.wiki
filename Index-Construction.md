@@ -405,7 +405,7 @@ vg index -s graph.snarls -j graph.dist graph.xg
 
 Starting from **version 1.34.0**, we can also use GBZ graphs:
 ```
-vg snarls -T -Z graph.gbz > graph.snarls
+vg snarls -T graph.gbz > graph.snarls
 vg index -s graph.snarls -j graph.dist --gbz-format graph.gbz
 ```
 
@@ -440,13 +440,13 @@ If the graph is a GBWTGraph, this must be specified with option `-G`:
 vg minimizer -g graph.gbwt -o graph.min -G graph.gg
 ```
 
-In **version 1.34.0**, we can also use the GBZ format with option `-Z`:
+In **version 1.34.0**, we can also use the GBZ format:
 
 ```
-vg minimizer -o graph.min -Z graph.gbz
+vg minimizer -o graph.min graph.gbz
 ```
 
-If we are building the minimizer index for Giraffe, we should also annotate with distance information for faster mapping:
+If we are building the minimizer index for Giraffe, we should also annotate with distance information (option `-d`) for faster mapping:
 
 ```
 vg minimizer -g graph.gbwt -d graph.dist -o graph.min -G graph.gg
