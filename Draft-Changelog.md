@@ -26,6 +26,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `IntegratedSnarlFinder` properly generates single-node chains for bridge edges in the Cactus graph.
 * Allow seeding path traversals from XG path set even when we are using GBWT input for `vg deconstruct`.
 * `vg index`, `vg minimizer`, and `vg snarls` can load GBZ without a distinguishing option
+* `vg mpmap` now uses the RNA mapping preset (`--nt-type rna`) by default instead of DNA (`--nt-type dna`)
 
 # New and Updated Submodules
 
