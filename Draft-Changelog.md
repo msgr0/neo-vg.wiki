@@ -27,10 +27,11 @@ When you do a release, copy the changelog from this page and clear it out.
 * Allow seeding path traversals from XG path set even when we are using GBWT input for `vg deconstruct`.
 * `vg index`, `vg minimizer`, and `vg snarls` can load GBZ without a distinguishing option
 * `vg mpmap` now uses the RNA mapping preset (`--nt-type rna`) by default instead of DNA (`--nt-type dna`)
+* Fixed a bug that sometimes caused incomplete multipath alignments from `vg mpmap`
 
 # New and Updated Submodules
 
-* gbwt, gbwtgraph, libvgio, and sdsl-lite have been updated.
+* gbwt, gbwtgraph, libvgio, gssw, and sdsl-lite have been updated.
 
 # Removed submodules
 
