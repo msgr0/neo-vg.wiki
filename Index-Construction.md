@@ -406,7 +406,7 @@ vg index -s graph.snarls -j graph.dist graph.xg
 Starting from **version 1.34.0**, we can also use GBZ graphs:
 ```
 vg snarls -T graph.gbz > graph.snarls
-vg index -s graph.snarls -j graph.dist --gbz-format graph.gbz
+vg index -s graph.snarls -j graph.dist graph.gbz
 ```
 
 ### Large graph
