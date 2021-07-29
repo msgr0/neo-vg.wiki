@@ -28,6 +28,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg index`, `vg minimizer`, and `vg snarls` can load GBZ without a distinguishing option
 * `vg mpmap` now uses the RNA mapping preset (`--nt-type rna`) by default instead of DNA (`--nt-type dna`)
 * Fixed a bug that sometimes caused incomplete multipath alignments from `vg mpmap`
+* `IntegratedSnarlFinder` properly tracks whether cycles and bridge edge paths have been reached regardless of orientation
+* Minimizer indexes no longer incorrectly cache distances for looping chains, fixing a duplicate-alignment, low-MAPQ bug in Giraffe
 
 # New and Updated Submodules
 
