@@ -37,7 +37,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # New and Updated Submodules
 
-* DYNAMIC, gbwt, gbwtgraph, libvgio, gssw, and sdsl-lite have been updated.
+* DYNAMIC, gbwt, gbwtgraph, libvgio, libbdsg, gssw, and sdsl-lite have been updated.
 
 # Removed submodules
 
