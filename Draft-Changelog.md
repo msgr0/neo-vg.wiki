@@ -31,6 +31,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `IntegratedSnarlFinder` properly tracks whether cycles and bridge edge paths have been reached regardless of orientation
 * Minimizer indexes no longer incorrectly cache distances for looping chains, fixing a duplicate-alignment, low-MAPQ bug in Giraffe
 * DYNAMIC now has hopscotch-map as a sub-submodule
+* `vg autoindex` can create GBZ files for `vg giraffe` using a GFA with W-lines as input
 * The speed of `vg mpmap` is more robust to low-quality RNA-seq reads
 
 # New and Updated Submodules
