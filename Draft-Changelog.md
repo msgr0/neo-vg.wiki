@@ -33,6 +33,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * DYNAMIC now has hopscotch-map as a sub-submodule
 * `vg autoindex` can create GBZ files for `vg giraffe` using a GFA with W-lines as input
 * The speed of `vg mpmap` is more robust to low-quality RNA-seq reads
+* Multipath alignments can be viewed in dot format with `vg view -Kd`
 
 # New and Updated Submodules
 
