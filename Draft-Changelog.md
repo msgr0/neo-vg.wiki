@@ -34,6 +34,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg autoindex` can create GBZ files for `vg giraffe` using a GFA with W-lines as input
 * The speed of `vg mpmap` is more robust to low-quality RNA-seq reads
 * Multipath alignments can be viewed in dot format with `vg view -Kd`
+* `vg clip` added to remove alt alleles in bed regions or low-path-depth alleles from the graph
 
 # New and Updated Submodules
 
