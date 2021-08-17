@@ -77,7 +77,25 @@ To cut a new release:
 7. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template [from the wiki](https://github.com/vgteam/vg/wiki/Releases).
     1. [ ] Assign it to the milestone.
 8. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
-9. [ ] Check [the Quay build log](https://quay.io/repository/vgteam/vg?tab=builds) to make sure that the Docker build succeeded.
+9. [ ] Check [the Quay build log](https://quay.io/repository/vgteam/vg?tab=builds) to make sure that the Docker build succeeded. If it did not succeed and cannot be made to succeed, you can build and push the container manually:
+    ```
+    VG_VERSION="vX.Y.Z"
+    
+    git clone --recursive https://github.com/vgteam/vg.git
+    cd vg
+    git checkout ${VG_VERSION}
+    git submodule sync
+    git submodule update --init --recursive
+    make include/vg_git_version.hpp
+    docker pull mirror.gcr.io/library/ubuntu:20.04
+    docker build --target run -t quay.io/vgteam/vg:${VG_VERSION} -f Dockerfile .
+    docker build --target test -f Dockerfile .
+    
+    docker logout quay.io
+    docker login quay.io
+    docker push quay.io/vgteam/vg:${VG_VERSION}
+    docker logout quay.io
+    ```
 10. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
 11. [ ] Contact Alexis Morgan at UCSC (amorgan1) by e-mail to promote the release. Send a couple sentences about the milestones reached in the release, and the [vg logo](https://github.com/vgteam/vg/blob/master/doc/figures/vg_logo.png) or any more relevant image available. Include these relevant Twitters: [@BenedictPaten](https://twitter.com/BenedictPaten) [@erikgarrison](https://twitter.com/erikgarrison) [@jeizenga](https://twitter.com/jeizenga) [@jltsiren](https://twitter.com/jltsiren) [@amnovak](https://twitter.com/amnovak) [@JMonlong](https://twitter.com/JMonlong) [@glenn_hickey](https://twitter.com/glenn_hickey) 
 12. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
