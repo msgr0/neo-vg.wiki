@@ -9,10 +9,14 @@ When you do a release, copy the changelog from this page and clear it out.
 * Multipath alignments from `vg mpmap` are more decomposable in tails near soft clip
 * Giraffe does not attempt rescue if it would be too slow.
 * `vg gamcompare` can use distances from a distance index instead of path position annotations.
+* Fix bug in `vg chunk -T` where input path ranges were incorrectly used to find subgraph size.
+* Fix GAF parsing bug that caused memory explosion for long paths.
+* Fix `vg augment -B` to not initialize packer object unnecessarily.
+ * `surject` joins `deconstruct` in supporting [vg subpath naming](https://github.com/vgteam/vg/blob/f8efd32416e973c9c8c8409499ce29e78138b267/src/path.hpp#L49-L57), but path lengths must come from `--ref-paths` in order to be valid in the output header.
 
 # New and Updated Submodules
 
-* `libbdsg` has been updated.
+* `libbdsg` and `libvgio` have been updated.
 
 # Removed submodules
 
