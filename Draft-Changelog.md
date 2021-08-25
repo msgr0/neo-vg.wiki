@@ -12,7 +12,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Fix bug in `vg chunk -T` where input path ranges were incorrectly used to find subgraph size.
 * Fix GAF parsing bug that caused memory explosion for long paths.
 * Fix `vg augment -B` to not initialize packer object unnecessarily.
- * `surject` joins `deconstruct` in supporting [vg subpath naming](https://github.com/vgteam/vg/blob/f8efd32416e973c9c8c8409499ce29e78138b267/src/path.hpp#L49-L57), but path lengths must come from `--ref-paths` in order to be valid in the output header.
+* `surject` joins `deconstruct` in supporting [vg subpath naming](https://github.com/vgteam/vg/blob/f8efd32416e973c9c8c8409499ce29e78138b267/src/path.hpp#L49-L57), but path lengths must come from `--ref-paths` in order to be valid in the output header.
+* `deconstruct` AT INFO field fixed to have `Number=R` instead of `A`
 
 # New and Updated Submodules
 
