@@ -18,6 +18,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject -S` no longer crashes if it decides that a deleted/spliced segment is too long to realign.
 * `vg autoindex` can handle VCFs that list contigs for which there are no variants
 * Giraffe now shuffles tied top read mapping candidates like mpmap and map, to avoid arbitrary biases
+* `vg sim` now produces more realistic RNA-seq fragment length distributions.
 
 # New and Updated Submodules
 
