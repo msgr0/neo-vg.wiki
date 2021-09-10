@@ -14,6 +14,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Fix `vg augment -B` to not initialize packer object unnecessarily.
 * `surject` joins `deconstruct` in supporting [vg subpath naming](https://github.com/vgteam/vg/blob/f8efd32416e973c9c8c8409499ce29e78138b267/src/path.hpp#L49-L57), but path lengths must come from `--ref-paths` in order to be valid in the output header.
 * `deconstruct` AT INFO field fixed to have `Number=R` instead of `A`
+* `vg mpmap` has improved sensitivity for detecting spliced alignments and ability to use genome-derived splicing statistics for non-humans
 
 # New and Updated Submodules
 
