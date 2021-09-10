@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `deconstruct` AT INFO field fixed to have `Number=R` instead of `A`
 * `vg mpmap` has improved sensitivity for detecting spliced alignments and ability to use genome-derived splicing statistics for non-humans
 * `vg surject -S` no longer crashes if it decides that a deleted/spliced segment is too long to realign.
+* `vg autoindex` can handle VCFs that list contigs for which there are no variants
 
 # New and Updated Submodules
 
