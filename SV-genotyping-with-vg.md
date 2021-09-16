@@ -24,9 +24,9 @@ svaha2 -r ref.fa -v vars.vcf > graph.gfa
 
 ## SV Genotyping with vg call
 
-The first step is to compute read supports with `vg pack`, filtering by MAPQ>=5:
+The first step is to compute read supports with `vg pack`, filtering by MAPQ>=5, ignoring first and last 5bp of each read:
 ```
-vg pack -x graph.vg -g mapped.gam -o graph.pack -Q 5
+vg pack -x graph.vg -g mapped.gam -o graph.pack -Q 5 -s 5
 ```
 Then the snarls should be precomputed (if this step is skipped, vg call will compute them on the fly)
 ```
