@@ -23,7 +23,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Tail alignments can no longer skip read sequence completely when alignment would be too large
 * Giraffe progress reports now include fragment length distribution information
 * Giraffe can now find `.giraffe.gbz` GBZ files automatically.
-
+* `vg pack` gets new `-s` option to ignore first and last N bases of reads. `-s 5` works well in practice for SV genotyping.
+* `vg call` default parameters re-tuned to work a bit better on complex graphs. An extra filter for completely unsupported breakpoints is added to increase precision.
 
 # New and Updated Submodules
 
