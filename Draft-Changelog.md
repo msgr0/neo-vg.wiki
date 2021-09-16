@@ -19,7 +19,11 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg autoindex` can handle VCFs that list contigs for which there are no variants
 * Giraffe now shuffles tied top read mapping candidates like mpmap and map, to avoid arbitrary biases
 * `vg sim` now produces more realistic RNA-seq fragment length distributions.
-* `libbdsg` dependency should no longer sometimes fail to build on a clean checkout due to missing `mio/mmap.hpp`
+* `libbdsg` dependency should no longer sometimes fail to build on a clean checkout due to missing `mio/mmap.hpp`\
+* Tail alignments can no longer skip read sequence completely when alignment would be too large
+* Giraffe progress reports now include fragment length distribution information
+* Giraffe can now find `.giraffe.gbz` GBZ files automatically.
+
 
 # New and Updated Submodules
 
