@@ -27,6 +27,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg call` default parameters re-tuned to work a bit better on complex graphs. An extra filter for completely unsupported breakpoints is added to increase precision.
 * `libvgio` now uses a simpler CMake build
 * `vg call -e` now works again
+* CI testing now uses Toil 5.4.0
 
 # New and Updated Submodules
 
