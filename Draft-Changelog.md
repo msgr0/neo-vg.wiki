@@ -7,6 +7,9 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * Builds again on Ubuntu 18.04
+* Giraffe records read and pair mapping wall clock times
+* Giraffe can no longer output fragment length annotations too large to convert from JSON to GAM
+
 
 
 # New and Updated Submodules
