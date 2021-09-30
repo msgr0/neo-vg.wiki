@@ -9,8 +9,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Builds again on Ubuntu 18.04
 * Giraffe records read and pair mapping wall clock times
 * Giraffe can no longer output fragment length annotations too large to convert from JSON to GAM
-
-
+* Giraffe no longer uses duplicate minimizers as often for seeds, potentially increasing mapping speed.
 
 # New and Updated Submodules
 
