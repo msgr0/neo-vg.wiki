@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Giraffe can no longer output fragment length annotations too large to convert from JSON to GAM
 * Giraffe no longer uses duplicate minimizers as often for seeds, potentially increasing mapping speed.
 * Giraffe `--track-provenance` will no longer crash when considering improperly paired mappings
+* Surjection can now prune back low-complexity or short anchors to give more-optimal alignments against the target paths (`--prune-low-cplx`)
 
 # New and Updated Submodules
 
