@@ -13,6 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Giraffe `--track-provenance` will no longer crash when considering improperly paired mappings
 * Surjection can now prune back low-complexity or short anchors to give more-optimal alignments against the target paths (`--prune-low-cplx`)
 * GFA file input is now checked by the parser and not just trusted to match the spec
+* Mac CI Homebrew package installation is more robust
 
 # New and Updated Submodules
 
