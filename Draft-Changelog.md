@@ -14,6 +14,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Surjection can now prune back low-complexity or short anchors to give more-optimal alignments against the target paths (`--prune-low-cplx`)
 * GFA file input is now checked by the parser and not just trusted to match the spec
 * Mac CI Homebrew package installation is more robust
+* Better handling of reversing reference paths in `vg call`
+* Multiple `-P` allowed in `vg clip` 
 
 # New and Updated Submodules
 
