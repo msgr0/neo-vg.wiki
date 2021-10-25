@@ -18,6 +18,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Multiple `-P` allowed in `vg clip` 
 * `vg paths` messaging cleaned up to acknowledge that `vg paths -E -g` does indeed need a graph.
 * `vg giraffe` and `vg mpmap` no longer crash when reads are in lowercase
+* `vg map -h` should now print help again
 
 
 # New and Updated Submodules
