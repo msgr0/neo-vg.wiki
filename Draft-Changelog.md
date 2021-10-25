@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Mac CI Homebrew package installation is more robust
 * Better handling of reversing reference paths in `vg call`
 * Multiple `-P` allowed in `vg clip` 
+* `vg paths` messaging cleaned up to acknowledge that `vg paths -E -g` does indeed need a graph.
 * `vg giraffe` and `vg mpmap` no longer crash when reads are in lowercase
 
 
