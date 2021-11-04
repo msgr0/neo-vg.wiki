@@ -20,7 +20,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` and `vg mpmap` no longer crash when reads are in lowercase
 * `vg map -h` should now print help again
 * CI now supports secure Docker Hub mirrors
-
+* `vg call` joins `deconstruct` and `surject` in transparently supporting reference subpaths
+* `vg deconstruct` changed to write `LV` and `PS` tags wrt sites in the VCF (and will not longer reference un-exported sites from the graph)
+* `vg clip` gets `-D` option for clipping out big deletion edges
 
 # New and Updated Submodules
 
