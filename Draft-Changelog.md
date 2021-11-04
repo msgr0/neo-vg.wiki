@@ -19,6 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg paths` messaging cleaned up to acknowledge that `vg paths -E -g` does indeed need a graph.
 * `vg giraffe` and `vg mpmap` no longer crash when reads are in lowercase
 * `vg map -h` should now print help again
+* CI now supports secure Docker Hub mirrors
 
 
 # New and Updated Submodules
