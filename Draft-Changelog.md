@@ -23,6 +23,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg call` joins `deconstruct` and `surject` in transparently supporting reference subpaths
 * `vg deconstruct` changed to write `LV` and `PS` tags wrt sites in the VCF (and will not longer reference un-exported sites from the graph)
 * `vg clip` gets `-D` option for clipping out big deletion edges
+* Specified `--align-out` parameter in `vg sim` as GAM-format output
 
 # New and Updated Submodules
 
