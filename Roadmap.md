@@ -16,6 +16,7 @@ These are the things we hope to achieve on several planning horizons:
     - [ ] Autoindex understanding of differences in node chopping (XG and GBZ made in parallel are currently completely different graphs when built from rGFA) (Maybe drop XG and use GBZ instead?)
     - [ ] Functional surject pipeline when coming from GBZ first; need something to surject onto.
     - [ ] Surjection option as a preset to build indexes for (so you can get an XG)
+- [ ] Normalize a whole-genome graph and see if it improves mapping/calling (Robin)
 
 ### Next 6 Months (3/22)
 - [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
