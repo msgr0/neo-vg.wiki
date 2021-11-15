@@ -5,16 +5,27 @@ This document sets out the high-level tasks which the `vg` development team hope
 These are the things we hope to achieve on several planning horizons:
 
 ### End of Year (12/21)
-- [ ] Very Simple Giraffe [#3126](https://github.com/vgteam/vg/issues/3126)
-- [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
-    - [ ] Include getting alignments out in input GFA coordinates
+- [ ] Publish `vg mpmap`: revisions (Jordan, Jonas)
+- [ ] HPRC transcriptomics with `vg mpmap` and `rpvg` (Jordan) 
 - [ ] Fast HPRC Giraffe (Xian)
-- [X] Implement Distance Index 2, which also works as a snarl manager (Xian)
+    - [X] Implement Distance Index 2, which also works as a snarl manager (Xian)
+- [ ] vg deconstruct and Beagle to impute genotypes into partially-mapped and called data, as a PanGenie alternative (Erik, Andrea)
+- [ ] Pipeline plan for long read Giraffe (Stephen)
+- [ ] Functional surject pipeline
+    - [ ] GBZ Paths (Adam)
+    - [ ] Autoindex understanding of differences in node chopping (XG and GBZ made in parallel are currently completely different graphs when built from rGFA) (Maybe drop XG and use GBZ instead?)
+    - [ ] Functional surject pipeline when coming from GBZ first; need something to surject onto.
+    - [ ] Surjection option as a preset to build indexes for (so you can get an XG)
 
 ### Next 6 Months (3/22)
+- [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
+    - [ ] Include getting alignments out in input GFA coordinates
 - [ ] Long read Giraffe (Stephen)
 - [ ] Less cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
 - [ ] Idiomatic Giraffe on long-node rGFA
+    - [ ] Input and Output "stable" coordinates in GAF
+    - [ ] Output rGFA-style cover of vg graph, using prioritization of existing paths as option, inventing paths if necessary
+    - [ ] Node auto-chopping from rGFA is the last missing piece of [#3126](https://github.com/vgteam/vg/issues/3126)
     - [ ] Chopping overlay (Jordan)
     - [ ] Saving, loading, and using coordinate translations to/from node-coalesced, string-ID'd input GFA space
         - [ ] HG interface and implementation in libbdsg graphs?
@@ -33,14 +44,10 @@ These are the things we hope to achieve on several planning horizons:
 - [ ] Full subpath support in vg (Adam, Jordan)
     - [ ] HG API support (see old Github issue on handlegraph)
     - [ ] Plugging in to tools
-- [ ] Improved rGFA support
-    - [ ] Input and Output "stable" coordinates in GAF
-    - [ ] Output rGFA-style cover of vg graph, using prioritization of existing paths as option, inventing paths if necessary
 - [ ] Drop pinchesAndCacti and sonlib
     - [ ] Drop Cactus-library-based snarl finder (Adam)
-- [ ] Long read Giraffe (Xian)
-- [ ] Algorithms in `libbdsg`, available from Python
-    - [ ] Write and test bindings
+- [ ] Python bindings for `libhandlegraph` algorithms
+    - [ ] Are they the right algorithms?
 
 
 ### Next Year (9/22)
