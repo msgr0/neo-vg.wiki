@@ -4,46 +4,24 @@ This document sets out the high-level tasks which the `vg` development team hope
 
 These are the things we hope to achieve on several planning horizons:
 
-### Next 3 Months (3/21)
+### End of Year (12/21)
+- [ ] Very Simple Giraffe [#3126](https://github.com/vgteam/vg/issues/3126)
+- [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
+    - [ ] Include getting alignments out in input GFA coordinates
+- [ ] Fast HPRC Giraffe (Xian)
+- [X] Implement Distance Index 2, which also works as a snarl manager (Xian)
 
-- [ ] Easy Giraffe [#3126](https://github.com/vgteam/vg/issues/3126)
-    - [X] Unified Indexing [#3144](https://github.com/vgteam/vg/issues/3144)
-        - [X] `vg index --giraffe` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
-        - [X] `vg index --mpmap` (Adam, Jordan)
-        - [X] `vg index --map` (Adam, Jordan)
-    - [ ] Document this in a way that is under test [#3145](https://github.com/vgteam/vg/issues/3145) (Jordan)
-        - [ ] Include getting alignments out in input GFA coordinates
-    - [X] Low-memory construction of indexes (100 genomes, 100m variants) for Giraffe from extended GFA text (with translation saving) (Jouni)
-        - [X] Get working in 200 GB memory (scales with graph node count) for easy/current GBWT build implementation
-            - [ ] Split by contig and merge?
-            - [ ] Smart job scheduling to keep in a RAM budget
-- [X] GFA compatibility improvement push
-    - [X] Accept non-numeric ids in GFA import (bonus points for preserving minigraph `s<ID>` as `<ID>` internally). (Jordan)
-        - [X] Use original `s` names in GAF
-    - [X] Check if text GFA is feasible at HPRC scale (Glenn)
-    - [X] Paths and haplotypes from GFA (Glenn)
-        - [X] Convert rGFA tags (SN SO SR...) into paths, for at least rank-0 (the primary reference)
-        - [X] Accept GFA-style paths that contain sample and haplotype ids instead of names for haplotype import.
-        - [X] Accept extended GFA haplotypes
-            - [X] Basic subpath support in vg
-    
-Research topics: accurate long read Giraffe scaling at Q20: How??? 
-
-### 6/21
-
+### Next 6 Months (3/22)
+- [ ] Long read Giraffe (Stephen)
 - [ ] Less cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
-- [ ] Settle how to handle long nodes
+- [ ] Idiomatic Giraffe on long-node rGFA
     - [ ] Chopping overlay (Jordan)
-    - [x] Define and emit translation from chopped graph back to input GFA coordinates, for manual import
     - [ ] Saving, loading, and using coordinate translations to/from node-coalesced, string-ID'd input GFA space
         - [ ] HG interface and implementation in libbdsg graphs?
     - [ ] Back-translate mappings
     - [ ] Implicit node chopping on GFA input
-    - Keep an eye on rGFA
-- [X] Refer people to [GetBlunted](https://github.com/vgteam/GetBlunted) for non-blunt GFA import. (Jordan)
-- [ ] Invent paths for a GFA that lacks them (Melissa)
-- [ ] Implement Distance Index 2, which also works as a snarl manager (Xian)
-- [ ] Adapt all snarl usage to go through new handle-based API (Adam, Jordan)
+- [ ] DI2 snarl manager with new API in libsnarls
+- [ ] Adapt all snarl usage to go through libsnarls (Adam, Jordan)
     - [ ] Shim `Snarl*` as a non-Protobuf adapter type?
 - [ ] Eliminate `vg::VG` (Jordan)
     - [ ] Steal all the things only it can do away from it
@@ -52,9 +30,6 @@ Research topics: accurate long read Giraffe scaling at Q20: How???
     - [ ] Also [pgvf](https://github.com/pangenome/pgvf-spec) (Graph to graph)
     - [ ] Calls and snarls in one of these?
 - [ ] Get rid of GFAKluge!
-
-### Next 6 Months
-
 - [ ] Full subpath support in vg (Adam, Jordan)
     - [ ] HG API support (see old Github issue on handlegraph)
     - [ ] Plugging in to tools
@@ -63,18 +38,16 @@ Research topics: accurate long read Giraffe scaling at Q20: How???
     - [ ] Output rGFA-style cover of vg graph, using prioritization of existing paths as option, inventing paths if necessary
 - [ ] Drop pinchesAndCacti and sonlib
     - [ ] Drop Cactus-library-based snarl finder (Adam)
-- [X] Transparently load GFA into `HashGraph` for any tool that reads a handle graph. (Glenn, Adam)
-    - Probably better than a mapped GFA file backed graph
 - [ ] Long read Giraffe (Xian)
 - [ ] Algorithms in `libbdsg`, available from Python
     - [ ] Write and test bindings
 
-### Next Year
 
-- [ ] Instant load/memory mapping
+### Next Year (9/22)
+- [ ] Giraffe on really complex graphs: Non-minimum distance index? Linear layout distance index? Inject from GBWT path set mappings?
+- [ ] Use memory-mapped graphs
     - [ ] For tube map, to enable interactive whole-genome use (Future data vis enthusiast)
     - [ ] For Giraffe
-    - [ ] For graph access from Python via `libbdsg`
 - [ ] Get GBWT build working in under 200 GB memory on 100m variants with fancy disk-backed in-progress GBWT implementation (need 300m random access vectors that grow independently)
 - [ ] Support Erik's multi-level graph format when mature
 - [ ] Redesign and reorganize little tools (Where should each manipulation live? Should some just be scripts you write?)
