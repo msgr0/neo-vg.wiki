@@ -22,6 +22,9 @@ These are the things we hope to achieve on several planning horizons:
 - [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
     - [ ] Include getting alignments out in input GFA coordinates
 - [ ] Long read Giraffe (Stephen)
+- [ ] Adapt all snarl usage to go through libsnarls (Adam, Jordan)
+    - [ ] Shim `Snarl*` as a non-Protobuf adapter type?
+    - [ ] DI2 snarl manager with new API in libsnarls
 - [ ] Less cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
 - [ ] Idiomatic Giraffe on long-node rGFA
     - [ ] Input and Output "stable" coordinates in GAF
@@ -32,9 +35,11 @@ These are the things we hope to achieve on several planning horizons:
         - [ ] HG interface and implementation in libbdsg graphs?
     - [ ] Back-translate mappings
     - [ ] Implicit node chopping on GFA input
-- [ ] DI2 snarl manager with new API in libsnarls
-- [ ] Adapt all snarl usage to go through libsnarls (Adam, Jordan)
-    - [ ] Shim `Snarl*` as a non-Protobuf adapter type?
+- [ ] RNA project
+  - [ ] dbGAP access
+  - [ ] Better splice junction identification/graph distance (Jordan)
+
+
 - [ ] Eliminate `vg::VG` (Jordan)
     - [ ] Steal all the things only it can do away from it
 - [ ] Default everything to GAF instead of GAM
