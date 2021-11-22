@@ -40,6 +40,7 @@ These are the things we hope to achieve on several planning horizons:
   - [ ] Better splice junction identification/graph distance (Jordan)
 - [ ] HPRC tooling
   - [ ] Let surject generate supplementary alignments for e.g. mappings over inversions
+    - [ ] Eliminate intermediate `Alignment`, go graph `Alignment` -> BAM record(s)
 
 Also:
 
