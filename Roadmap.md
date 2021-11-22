@@ -39,6 +39,7 @@ These are the things we hope to achieve on several planning horizons:
   - [ ] dbGAP access
   - [ ] Better splice junction identification/graph distance (Jordan)
 
+Also:
 
 - [ ] Eliminate `vg::VG` (Jordan)
     - [ ] Steal all the things only it can do away from it
