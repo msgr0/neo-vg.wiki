@@ -168,7 +168,7 @@ vg gbwt -o graph.gbwt -Z graph.gbz
 
 The GBWT index in a GBZ file can be extracted with option `-Z` / `--gbz-input`. This construction option requires one input arg. See step 5 for extracting the GBWTGraph as well.
 
-Starting from **version 1.37**, the segment to node translation table can also be extracted with option `--translation FILE`.
+Starting from **version 1.37.0**, the segment to node translation table can also be extracted with option `--translation FILE`.
 
 ## Construction from embedded paths
 
