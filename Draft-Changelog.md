@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Options `-c` and `-C` added to `vg call` to restrict snarl calling to sites within specified size range
 * `vg construct -a` no longer generates, and other vg tools no longer expect to see, empty paths for some variants
 * The segment translation table can be extracted from a GBZ file with `vg gbwt`.
+* `vg autoindex` no longer calls out-of-scope lambdas captured by reference
 
 # New and Updated Submodules
 
