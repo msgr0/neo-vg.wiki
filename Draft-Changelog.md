@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg call` GAF output (`-T/-G`) more informative, with positional information stored in the names and  (individual) read support for each allele with the `AD` optional tag
 * `.gbz` files can now be used anywhere a graph with embedded paths is expected.
 * `vg autoindex` will embed graph paths into Giraffe GBZ files.
+* `vg giraffe` can now use the GBZ file for output on a linear reference and no longer needs an xg.
 
 # New and Updated Submodules
 
