@@ -14,6 +14,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg autoindex` no longer calls out-of-scope lambdas captured by reference
 * `vg call` VCF output now more consistent with `vg deconstruct`: `LV` and `PS` tags are added (with `-A`), snarl names in variant IDs are written the same, and the `AT` tag is added. `-N` option added (equivalent to `-T` in deconstruct) to apply a node translation table.
 * `vg call` GAF output (`-T/-G`) more informative, with positional information stored in the names and  (individual) read support for each allele with the `AD` optional tag
+* `.gbz` files can now be used anywhere a graph with embedded paths is expected.
+* `vg autoindex` will embed graph paths into Giraffe GBZ files.
 
 # New and Updated Submodules
 
