@@ -17,6 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `.gbz` files can now be used anywhere a graph with embedded paths is expected.
 * `vg autoindex` will embed graph paths into Giraffe GBWT and GBZ files.
 * `vg giraffe` will now use the GBZ file for output on a linear reference and no longer needs an xg.
+* `vg giraffe` will prefer to use named paths from an XG, if available, over those in a GBZ.
 
 # New and Updated Submodules
 
