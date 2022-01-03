@@ -7,7 +7,6 @@ These are the things we hope to achieve on several planning horizons:
 ### End of Year (12/21)
 - [X] Publish `vg mpmap`: revisions (Jordan, Jonas)
 - [X] Implement Distance Index 2, which also works as a snarl manager (Xian)
-- [ ] vg deconstruct and Beagle to impute genotypes into partially-mapped and called data, as a PanGenie alternative (Erik, Andrea)
 - [X] Functional surject pipeline
     - [X] GBZ Paths (Adam)
     - [X] Functional surject pipeline when coming from GBZ first; need something to surject onto.
@@ -16,6 +15,8 @@ These are the things we hope to achieve on several planning horizons:
 - [ ] HPRC transcriptomics with `vg mpmap` and `rpvg` (Jordan)
 - [ ] Fast HPRC Giraffe (Xian)
 - [ ] Normalize a whole-genome graph and see if it improves mapping/calling (Robin)
+- [ ] vg deconstruct and Beagle to impute genotypes into partially-mapped and called data, as a PanGenie alternative (Erik, Andrea)
+- [ ] vg deconstruct PanGenie tag generation (Erik)
 
 - [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
     - [ ] Include getting alignments out in input GFA coordinates
