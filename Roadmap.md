@@ -5,20 +5,18 @@ This document sets out the high-level tasks which the `vg` development team hope
 These are the things we hope to achieve on several planning horizons:
 
 ### End of Year (12/21)
-- [ ] Publish `vg mpmap`: revisions (Jordan, Jonas)
-- [ ] HPRC transcriptomics with `vg mpmap` and `rpvg` (Jordan) 
-- [ ] Fast HPRC Giraffe (Xian)
-    - [X] Implement Distance Index 2, which also works as a snarl manager (Xian)
+- [X] Publish `vg mpmap`: revisions (Jordan, Jonas)
+- [X] Implement Distance Index 2, which also works as a snarl manager (Xian)
 - [ ] vg deconstruct and Beagle to impute genotypes into partially-mapped and called data, as a PanGenie alternative (Erik, Andrea)
-- [ ] Pipeline plan for long read Giraffe (Stephen)
-- [ ] Functional surject pipeline
-    - [ ] GBZ Paths (Adam)
-    - [ ] Autoindex understanding of differences in node chopping (XG and GBZ made in parallel are currently completely different graphs when built from rGFA) (Maybe drop XG and use GBZ instead?)
-    - [ ] Functional surject pipeline when coming from GBZ first; need something to surject onto.
-    - [ ] Surjection option as a preset to build indexes for (so you can get an XG)
+- [X] Functional surject pipeline
+    - [X] GBZ Paths (Adam)
+    - [X] Functional surject pipeline when coming from GBZ first; need something to surject onto.
+
+### Next 3 Months (3/22)
+- [ ] HPRC transcriptomics with `vg mpmap` and `rpvg` (Jordan)
+- [ ] Fast HPRC Giraffe (Xian)
 - [ ] Normalize a whole-genome graph and see if it improves mapping/calling (Robin)
 
-### Next 6 Months (3/22)
 - [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
     - [ ] Include getting alignments out in input GFA coordinates
 - [ ] Long read Giraffe (Stephen)
@@ -61,6 +59,10 @@ Also:
 
 
 ### Next Year (9/22)
+- [ ] Pipeline plan for long read Giraffe (Stephen)
+    - [ ] Chain minimizers (Xian)
+    - [ ] Generalize DP
+    - [ ] Replace gapless extension with gapped WFA
 - [ ] Giraffe on really complex graphs: Non-minimum distance index? Linear layout distance index? Inject from GBWT path set mappings?
 - [ ] Use memory-mapped graphs
     - [ ] For tube map, to enable interactive whole-genome use (Future data vis enthusiast)
