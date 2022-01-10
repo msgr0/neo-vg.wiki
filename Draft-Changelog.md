@@ -8,6 +8,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
  * JSON GAM quality string representation of base64-encoded PHRED+0 is now under test
  * `vg deconstruct` now uses OMP tasks instead of nested parallel sections, which caused problems keeping threads caches straight. 
+ * `vg giraffe --output-basename` is respected again
 
 # Updated Submodules
 
