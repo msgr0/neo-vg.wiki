@@ -55,7 +55,11 @@ New GBWT indexes are built in steps 1 and 4. The construction uses the following
 * `--buffer-size N`: Use a buffer of `N` million nodes for each construction job (default 100). The buffers typically require 8`N` MiB for each construction job. For best performance, buffer size should be at least an order of magnitude larger than the length of the threads.
 * `--id-interval N`: Sample thread is at one out of `N` nodes (default 1024). This is a time-space trade-off. The samples use space proportional to 1/`N`, while `locate()` takes time proportional to `N`. The default is intended for 1000GP indexes, where the samples take similar space to the GBWT itself.
 
-## Search parameters
+## Multithreading
+
+GBWT construction from VCF input (`-v` / `--vcf-input`) and GFA input (`-G` / `--gfa-input`; from **version 1.38.0**) is based on multiple non-overlapping construction jobs. Each job uses two threads, but one thread is usually idle most of the time.
+
+* `--num-jobs N`: Run `N` parallel construction jobs. The default is half of the number of logical CPU cores.
 
 Parallel GBWT merging (`-b` / `--parallel`) and r-index construction (`-r` / `--r-index`) extract all paths from a GBWT index using multiple parallel search threads.
 
@@ -114,8 +118,6 @@ The following presets are currently available:
 
 The construction will automatically create one or more jobs for each VCF file, each of them corresponding to one or more contigs (non-alt paths in the input graph). The size of a job is the total length of the paths in it (in nodes), and the maximum size of a job is the length of the longest path in the graph. By default, contigs are assigned to jobs using a first-fit heuristic in decreasing order by length. This can be overridden with option `--inputs-as-jobs`, which creates one job for each VCF file.
 
-Each construction job uses two parallel threads, but one of the threads is usually idle. By default, `vg gbwt` runs `N`/2 construction jobs in parallel, where `N` is the number of logical CPU cores. This can be changed with option `--num-jobs N` (e.g. if there are memory constraints).
-
 ## Construction from GFA format
 
 **Example:** GBWT of W-lines.
@@ -157,6 +159,10 @@ In the above example, path names of the form `<sample>_<contig>_<haplotype>` are
 `--path-regex "(.*)_(.*)_(.*)"` and `--path-fields _SCH`.
 
 Each GBWT thread must have a unique name based on the metadata fields. If the fragment indentifier field `F` is left unspecified, threads with otherwise identical metadata will be disambiguated by automatically assigned fragment identifiers.
+
+### Construcion jobs
+
+Starting from **version 1.38.0**, GBWT construction from GFA starts by partitioning the graph into weakly connected components. The components are sorted by minimum node ids. Large components become separate jobs, while consecutive small components are combined into larger jobs. The jobs are started from the largest to the smallest (by the number of nodes), and the resulting GBWTs are automatically merged in the original order using the fast algorithm (see step 2).
 
 ## Extraction from a GBZ file
 
