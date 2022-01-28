@@ -13,6 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Multithreaded GBZ / GBWTGraph to GFA conversion in `vg convert`.
 * `make clean` now works on submodules that lack top-level Makefiles
 * vg now builds with GCC 11
+* `vg giraffe --named-coordinates` can produce GAM output with positions in the space of the input GFA, for indexes produced from a GFA with `vg autoindex`.
 
 # Updated Submodules
 
