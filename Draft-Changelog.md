@@ -12,6 +12,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Multithreaded GBWT / GBZ construction from GFA in `vg gbwt`.
 * Multithreaded GBZ / GBWTGraph to GFA conversion in `vg convert`.
 * `make clean` now works on submodules that lack top-level Makefiles
+* vg now builds with GCC 11
 
 # Updated Submodules
 
