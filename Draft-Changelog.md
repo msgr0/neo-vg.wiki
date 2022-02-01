@@ -9,6 +9,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * CI now uses Toil compatible with Pip 22.
 * `FlatFileBackTranslation` should no longer mistake nonzero offsets for the reverse strand
 * GSSW regressions have been fixed
+* Fixed a rare bug in `vg mpmap`'s spliced alignment routine.
 
 
 # Updated Submodules
