@@ -11,6 +11,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * GSSW regressions have been fixed
 * Fixed a rare bug in `vg mpmap`'s spliced alignment routine.
 * `vg giraffe` can now produce GAF using GFA segment name coordinates.
+* Ambiguous soft-clipping edge case better handled by gam/gaf conversion and parsing
+* Clean up some nonsense "error" messages in `vg clip`
+
 
 
 # Updated Submodules
