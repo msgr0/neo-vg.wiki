@@ -13,6 +13,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` can now produce GAF using GFA segment name coordinates.
 * Ambiguous soft-clipping edge case better handled by gam/gaf conversion and parsing
 * Clean up some nonsense "error" messages in `vg clip`
+* `vg sim` no longer annotates reads with positions along synthesized haplotype paths
+* `vg sim` supports the `--multi-position` option of `vg annotate`, for annotating simulated reads with path positions per node.
 
 
 
