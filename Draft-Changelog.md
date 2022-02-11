@@ -15,7 +15,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Clean up some nonsense "error" messages in `vg clip`
 * `vg sim` no longer annotates reads with positions along synthesized haplotype paths
 * `vg sim` supports the `--multi-position` option of `vg annotate`, for annotating simulated reads with path positions per node.
-
+* `vg autoindex` now doesn't throw out graph paths when subsampling a GBWT
+* `vg gbwt` has a `--pass-paths` option to use paths from a passed-in graph when computing a path cover or local haplotype cover GBWT.
 
 
 # Updated Submodules
