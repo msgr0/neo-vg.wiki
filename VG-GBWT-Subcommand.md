@@ -261,6 +261,7 @@ Path cover generation requires an input graph (`-x` / `--xg-name`), an output GB
 * `-P` / `--path-cover`: Create a greedy path cover of all components.
 * `-n N` / `--num-paths N`: Generate `N` threads for each component (default 16 for most options).
 * `-k K` / `--context-length K`: Use subpaths of length `K` for determining the priority of extensions.
+* `--pass-paths`: Add named paths (e.g. reference paths) from the graph to the path cover. Requires **version 1.39.0** or later.
 
 ## Greedy path cover
 
