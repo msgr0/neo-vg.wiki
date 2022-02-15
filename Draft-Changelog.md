@@ -17,6 +17,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg sim` supports the `--multi-position` option of `vg annotate`, for annotating simulated reads with path positions per node.
 * `vg autoindex` now doesn't throw out graph paths when subsampling a GBWT
 * `vg gbwt` has a `--pass-paths` option to use paths from a passed-in graph when computing a path cover or local haplotype cover GBWT.
+* `vg sim` can now simulate from a set of HSTs in a pantranscriptome from `vg rna`
+* Fixed intermittent crashes in the `autoindex` pipeline for `mpmap`
+* Fixed a rare bug in `vg mpmap`'s spliced alignment routine
 
 
 # Updated Submodules
