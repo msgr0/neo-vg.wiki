@@ -20,6 +20,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg sim` can now simulate from a set of HSTs in a pantranscriptome from `vg rna`
 * Fixed intermittent crashes in the `autoindex` pipeline for `mpmap`
 * Fixed a rare bug in `vg mpmap`'s spliced alignment routine
+* GAM-space back translation with cycles is now under test
+* `vg giraffe` can now annotate reads with coverage by minimizers that gave rise to correct seeds.
 
 
 # Updated Submodules
