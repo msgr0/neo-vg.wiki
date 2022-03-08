@@ -51,7 +51,6 @@ To cut a new release:
     rm -Rf "vg-${LATEST_TAG}"
     ```         
 3. [ ] Build and upload a static Linux binary (/bin/vg file) for the release  (Mac OS X can't build static binaries.)
-**Important Note:** Since v1.38.0, binaries built on Ubuntu 20.04 [are incompatible with Arch Linux](https://github.com/vgteam/vg/issues/3595) so it's best to build on a different system (ex Ubuntu 18.04 or 20.04). 
     ```
     cd vg
     git remote add upstream https://github.com/vgteam/vg.git || true
