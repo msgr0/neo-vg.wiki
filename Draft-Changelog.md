@@ -22,6 +22,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Fixed a rare bug in `vg mpmap`'s spliced alignment routine
 * GAM-space back translation with cycles is now under test
 * `vg giraffe` can now annotate reads with coverage by minimizers that gave rise to correct seeds.
+* `vg giraffe` correctness-tracking position comparison now has acceptable algorithmics
 
 
 # Updated Submodules
