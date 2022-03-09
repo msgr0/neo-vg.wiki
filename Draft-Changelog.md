@@ -23,6 +23,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * GAM-space back translation with cycles is now under test
 * `vg giraffe` can now annotate reads with coverage by minimizers that gave rise to correct seeds.
 * `vg giraffe` correctness-tracking position comparison now has acceptable algorithmics
+* vg no longer drops the ends of some SAM record lines when producing large SAM files
 
 
 # Updated Submodules
