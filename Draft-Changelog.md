@@ -25,6 +25,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` correctness-tracking position comparison now has acceptable algorithmics
 * vg no longer drops the ends of some SAM record lines when producing large SAM files
 * Position-indexed overlays used when loading graphs like GBZ should now build faster, in parallel
+* Static builds no longer attempt to load libdebuginfod dynamic library (and thus no longer can crash at startup when doing so)
 
 
 # Updated Submodules
