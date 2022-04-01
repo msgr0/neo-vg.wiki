@@ -6,7 +6,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-
+* Add system dependency on `libzstd` for faster compression
 
 
 # Updated Submodules
