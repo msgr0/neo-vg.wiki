@@ -89,3 +89,10 @@ sample2#0#chr1#0
 ```
 
 Converting the resulting graph back to GBZ format, for use with `vg giraffe`, is not yet implemented. However, the modified graph can be used with alignments against the original graph, since the node IDs are all the same.
+
+To clean up:
+
+<!-- !test check Clean up -->
+```
+rm demo.gbz demo-promoted.vg demo-removed.vg
+```
