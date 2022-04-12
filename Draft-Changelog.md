@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add system dependency on `libzstd` for faster compression
 * README now explains how to migrate to ARM Macs
 * `vg chunk -m` no longer bothers parsing `Alignment`s
+* Building path position overlays on multiple threads should no longer produce undefined behavior
 
 
 # Updated Submodules
