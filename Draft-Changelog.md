@@ -12,6 +12,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * README now explains how to migrate to ARM Macs
 * `vg chunk -m` no longer bothers parsing `Alignment`s
 * Building path position overlays on multiple threads should no longer produce undefined behavior
+* `vg sim` will not spin forever trying to avoid Ns, but will stop if there are too many Ns in the source graph
 
 
 # Updated Submodules
