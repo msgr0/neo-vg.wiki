@@ -35,9 +35,9 @@ The result will be:
 <!-- !test out Dump path metadata -->
 ```
 #NAME	SENSE	SAMPLE	HAPLOTYPE	LOCUS	PHASE_BLOCK	SUBRANGE
-chr1	SENSE_GENERIC	NO_SAMPLE_NAME	NO_HAPLOTYPE	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
-sample1#0#chr1#0	SENSE_HAPLOTYPE	sample1	0	chr1	0	NO_SUBRANGE
-sample2#0#chr1#0	SENSE_HAPLOTYPE	sample2	0	chr1	0	NO_SUBRANGE
+chr1	GENERIC	NO_SAMPLE_NAME	NO_HAPLOTYPE	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
+sample1#0#chr1#0	HAPLOTYPE	sample1	0	chr1	0	NO_SUBRANGE
+sample2#0#chr1#0	HAPLOTYPE	sample2	0	chr1	0	NO_SUBRANGE
 ```
 
 Tools like `vg surject` won't operate on haplotype paths by default. If we want to change the graph to make a haplotype path into a reference path, we can apply a transformation when converting formats to promote haplotypes for a sample:
@@ -59,9 +59,9 @@ The result will be:
 <!-- !test out Dump path metadata a second time -->
 ```
 #NAME	SENSE	SAMPLE	HAPLOTYPE	LOCUS	PHASE_BLOCK	SUBRANGE
-chr1	SENSE_GENERIC	NO_SAMPLE_NAME	NO_HAPLOTYPE	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
-sample1#chr1	SENSE_REFERENCE	sample1	NO_HAPLOTYPE	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
-sample2#0#chr1#0	SENSE_HAPLOTYPE	sample2	0	chr1	0	NO_SUBRANGE
+chr1	GENERIC	NO_SAMPLE_NAME	NO_HAPLOTYPE	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
+sample1#chr1	REFERENCE	sample1	NO_HAPLOTYPE	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
+sample2#0#chr1#0	HAPLOTYPE	sample2	0	chr1	0	NO_SUBRANGE
 ```
 
 Note that the sense of the path for sample `sample1` has changed to reference, and that its haplotype and phase block information have been removed. (It is safe to remove the haplotype because it is `0`, the value used for a haploid haplotype. If we were using a diploid sample, `1` and `2` would have been used for the haplotypes, and they would have been preserved.)
