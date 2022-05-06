@@ -88,11 +88,75 @@ sample1#chr1
 sample2#0#chr1#0
 ```
 
-Converting the resulting graph back to GBZ format, for use with `vg giraffe`, is not yet implemented. However, the modified graph can be used with alignments against the original graph, since the node IDs are all the same.
+Converting the resulting graph back to GBZ format, for use with `vg giraffe`, can be done like this:
+
+<!-- !test check Rebuild gbwt -->
+```sh
+vg gbwt -x demo-removed.vg --index-paths -g demo-reindexed.gbz --gbz-format 
+```
+
+Then we can look for generic paths:
+
+<!-- !test in Count generic paths after reindexing -->
+```sh
+vg paths -L -G -x demo-reindexed.gbz | wc -l
+```
+
+And we will see that there aren't any:
+
+<!-- !test out Count generic paths after reindexing -->
+```
+0
+```
+
+## Large GBZ and GBWT files with Many Haplotypes
+
+When there are a lot of haplotypes stored in a GBWT or GBZ, it can be infeasible to convert to `.vg` format and back to manipulate the references. In this case, you can edit the GBWT or GBZ file to adjust how the stored paths are interpreted.
+
+In a GBWT or GBZ, some samples have reference paths, and other samples have haplotype paths. The samples which have reference paths are stored in a `reference_samples` tag in the GBWT tags section, analogous to the `RS` GFA tag that vg supports. This tag contains a space-separated list of reference sample names.
+
+If we look at this tag in the GBZ file with a reference that we just prepared:
+
+<!-- !test in Dump tags -->
+```sh
+vg gbwt -Z --tags demo-reindexed.gbz | grep "^reference_samples"
+```
+
+The result will be:
+
+<!-- !test out Dump tags -->
+```
+reference_samples	sample1
+```
+
+We can adjust the tag and write a modified GBZ file:
+
+<!-- !test check Change tags -->
+```sh
+vg gbwt -Z --set-tag "reference_samples=sample2" --gbz-format -g demo-retagged.gbz demo-reindexed.gbz
+```
+
+After that, if we inspect the path metadata:
+
+<!-- !test in Dump retagged path metadata -->
+```sh
+vg paths -M -x demo-retagged.gbz
+```
+
+The result will be:
+
+<!-- !test out Dump retagged path metadata -->
+```
+#NAME	SENSE	SAMPLE	HAPLOTYPE	LOCUS	PHASE_BLOCK	SUBRANGE
+sample1#0#chr1#0	HAPLOTYPE	sample1	0	chr1	0	NO_SUBRANGE
+sample2#0#chr1	REFERENCE	sample2	0	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
+```
+
+## Cleanup
 
 To clean up:
 
 <!-- !test check Clean up -->
 ```
-rm demo.gbz demo-promoted.vg demo-removed.vg
+rm demo.gbz demo-promoted.vg demo-removed.vg demo-reindexed.gbz demo-retagged.gbz
 ```
