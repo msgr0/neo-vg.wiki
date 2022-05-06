@@ -8,6 +8,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg inject` will report an error when paths don't exist in the graph, instead of doing undefined behavior.
 
 # Updated Submodules
+* The `dozeu` submodule URL was changed. You will need to `git submodule sync`.
 
 # New Submodules
 
