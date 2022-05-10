@@ -24,7 +24,7 @@ There are several steps in the pipeline. Most steps require either one input GBW
 
 1. Build GBWT indexes from an input source.
 2. Merge multiple GBWT indexes.
-3. Remove a sample from the GBWT index.
+3. Alter the GBWT index.
 4. Build, augment, or replace the GBWT index with a greedy path cover algorithm.
 5. Build a GBWTGraph.
 6. Build an r-index.
@@ -315,7 +315,9 @@ Augmentation requires one input GBWT.
 
 # Other steps
 
-## Removing samples (step 3)
+## Altering the GBWT (step 3)
+
+### Removing a sample
 
 **Example:**
 ```
@@ -323,9 +325,24 @@ Augmentation requires one input GBWT.
 vg gbwt -o removed.gbwt -R NA12878 1000gp.gbwt
 ```
 
-Option `-R` / `--remove-sample` removes all threads corresponding to the sample with name `X` from the input GBWT (may repeat).
+Option `-R X` / `--remove-sample X` removes all threads corresponding to sample name `X` from the input GBWT (may repeat).
 
 Removing samples requires one input GBWT and an output GBWT (`-o` / `--output`).
+
+### Setting tags
+
+**Example:**
+```
+# Use CHM13 as the reference in a GBWT index
+vg gbwt --set-tag "reference_samples=CHM13" -o output.gbwt graph.gbwt
+
+# Use CHM13 as the reference in a GBZ graph
+vg gbwt -Z --set-tag "reference_samples=CHM13" --gbz-format -g output.gbz graph.gbz
+```
+
+Option `--set-tags K=V` sets the value of GBWT tag `K` to `V` (may repeat). It is available starting from **version 1.41.0**. 
+
+Setting tags requires one input GBWT and an output GBWT (`-o` / `--output`).
 
 ## GBWTGraph construction (step 5)
 
@@ -387,6 +404,7 @@ There are several options for printing metadata from the input GBWT to stdout.
 * `S` / `--samples`: Print the total number of samples.
 * `L` / `--list-names`: When used with `-C` or `-S`, prints the names of the contigs or the samples instead of the total.
 * `T` / `--thread-names`: Print the names of all threads.
+* `--tags`: Print all GBWT tags. Requires **version 1.41.0**.
 
 Metadata output requires one input GBWT.
 
