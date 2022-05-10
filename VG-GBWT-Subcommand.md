@@ -160,7 +160,7 @@ In the above example, path names of the form `<sample>_<contig>_<haplotype>` are
 
 Each GBWT thread must have a unique name based on the metadata fields. If the fragment indentifier field `F` is left unspecified, threads with otherwise identical metadata will be disambiguated by automatically assigned fragment identifiers.
 
-### Construcion jobs
+### Construction jobs
 
 Starting from **version 1.38.0**, GBWT construction from GFA starts by partitioning the graph into weakly connected components. The components are sorted by minimum node ids. Large components become separate jobs, while consecutive small components are combined into larger jobs. The jobs are started from the largest to the smallest (by the number of nodes), and the resulting GBWTs are automatically merged in the original order using the fast algorithm (see step 2).
 
