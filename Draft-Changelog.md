@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg will interpret string-type `RS` tags in GFA headers as space-separated lists of samples whose paths are references, not haplotypes.
 * vg will generate GFA files using W lines for reference and haplotype paths, and containing `RS` header tags to distinguish them.
 * `vg surject` preserves group MAPQ annotations from `vg mpmap` as "GM" tag.
+* `vg mpmap`'s secondary alignment annotations are preserved by `vg surject`
 
 
 # Updated Submodules
