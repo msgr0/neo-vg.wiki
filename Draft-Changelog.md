@@ -17,6 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg will generate GFA files using W lines for reference and haplotype paths, and containing `RS` header tags to distinguish them.
 * `vg surject` preserves group MAPQ annotations from `vg mpmap` as "GM" tag.
 * `vg mpmap`'s secondary alignment annotations are preserved by `vg surject`
+* `vg gbwt` can now manipulate GBWT tags and change reference samples in a GBWT or GBZ, as [documented on the wiki](https://github.com/vgteam/vg/wiki/Changing-References#large-gbz-and-gbwt-files-with-many-haplotypes).
 
 
 # Updated Submodules
