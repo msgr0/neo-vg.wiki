@@ -273,6 +273,8 @@ vg gbwt -x graph.xg -o greedy-cover.gbwt -P
 
 The basic greedy path cover algorithm (option `-P` / `--path-cover`) assumes that each path in the graph is equally likely. High-priority nodes and subpaths are those with the lowest coverage in the generated threads so far.
 
+Reference paths and most generic paths are used in the path cover, but alt allele paths created by `vg construct`, and any haplotypes stored as paths in the graph (possible starting at **version 1.41.0**), are ignored.
+
 Greedy path cover does not use input GBWTs.
 
 ## Sampling local haplotypes
