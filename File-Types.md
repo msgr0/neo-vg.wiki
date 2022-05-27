@@ -8,24 +8,26 @@ Some of these are described in more detail at [[Index Types]].
 
 These formats store genome references that define spaces in which genomics can be done.
 
-Name | Description | Extension | Purpose | Status | Notes
---- | --- | --- | --- | --- | ---
-VG Protobuf
-GFA
-HashGraph
-PackedGraph
-Memory-Mapped PackedGraph
-ODGI (vg flavor)
-VG JSON
-Indexed VG Protobuf
-FASTA
+Name | Description | Extension | Status | Notes
+--- | --- | --- | --- | ---
+VG Protobuf | The original vg graph format | `.vg` | Conditionally useful | Can also be used to store paths without the nodes and edges they belong to. Default output format of `vg construct` in vg v1.40.0, since it can be generated incrementally. Can be concatenated with `cat`. Usually block-GZIP compressed, but some old files aren't.
+GBZ | "GBZ" graph, a compressed format storing a graph as traversed by sample haplotypes | `.gbz` | Recommended | Stores not only the graph but also large numbers of haplotypes, so you don't need an additional GBWT file. Internally, stores a GBWT and a GBWTGraph. Can't store edges that are not followed.
+GFA | [Graphical Fragment Assembly](https://gfa-spec.github.io/GFA-spec/GFA1.html): a text-based format for storing graphs and their embedded paths. | `.gfa` | Recommended for interchange | vg uses GFA 1.x and doesn't really support GFA 2.
+HashGraph | Graph format based on a hashtable, from [libbdsg](https://github.com/vgteam/libbdsg). | `.hg`, `.vg` | Recommended | Default output format of many vg subcommands as of v1.40.0.
+PackedGraph | Graph format based on succinct data structures, from [libbdsg](https://github.com/vgteam/libbdsg). | `.pg`, `.vg` | Recommended for large graphs | This format can store graphs in less space than HashGraph, but is also slower and more complicated.
+Memory-Mapped PackedGraph | A version of PackedGraph that can be incrementally read from disk | `.mpg`? | Experimental | Might not actually be adopted; GBZ solves a different but often more important problem
+ODGI (vg flavor) | "Optimized Dynamic Genome/Graph Implementation" format. | `.odgi` | Not recommended | vg uses the version implemented in [libbdsg](https://github.com/vgteam/libbdsg), which is **NOT** wire-compatible with the version implemented in [the odgi project](https://github.com/pangenome/odgi).
+GBWTGraph | Supplemental information to turn a GBWT into a graph. | `.gg` | Contitionally useful | Stores node sequences only; defines a graph when used together with a GBWT file of haplotypes.
+VG JSON | This is the VG Protobuf format, with the Protobuf `Graph` objects represented as JSON. | `.json` | Conditionally useful | Useful for exporting small graphs for analysis with `jq`, or importing graphs from tools that can't use `libbdsg` or `libvgio`. Generally GFA should be used instead.
+Indexed VG Protobuf | This is the VG Protobuf format, stored in a sorted order with an auxilliary index file for random access. | `.sorted.vg` | Deprecated | Was never very popular, and Memory-Mapped PackedGraph is intended as a replacement.
+FASTA | "FASTA" format for storing DNA sequences | `.fa`, `.fasta`, `.fna` | Recommended for linear references | This is a linear genome reference format that `vg construct` can consume.
 
 ## Read and Alignment Formats
 
 These formats store short or long reads from DNA sequencing machines, and can describe how they fit into references.
 
-Name | Description | Extension | Purpose | Status | Notes
---- | --- | --- | --- | --- | ---
+Name | Description | Extension | Status | Notes
+--- | --- | --- | --- | ---
 GAM Protobuf
 GAF
 Indexed GAM
@@ -40,8 +42,8 @@ FASTQ
 
 These formats can describe individual people or other organisms and how their genomes fit into or differ from references.
 
-Name | Description | Extension | Purpose | Status | Notes
---- | --- | --- | --- | --- | ---
+Name | Description | Extension | Status | Notes
+--- | --- | --- | --- | ---
 GBWT
 GBZ
 VCF
@@ -55,8 +57,8 @@ Locus JSON
 
 These formats store other kinds of information, or are precomputed indexes to speed up operations on other data.
 
-Name | Description | Extension | Purpose | Status | Notes
---- | --- | --- | --- | --- | ---
+Name | Description | Extension | Status | Notes
+--- | --- | --- | --- | ---
 Distance Index (v1)
 Distance Index (v2)
 GCSA
