@@ -10,7 +10,7 @@ These formats store genome references that define spaces in which genomics can b
 
 Name | Description | Extension | Status | Notes
 --- | --- | --- | --- | ---
-VG Protobuf | The original vg graph format | `.vg` | Conditionally useful | Can also be used to store paths without the nodes and edges they belong to. Default output format of `vg construct` in vg v1.40.0, since it can be generated incrementally. Can be concatenated with `cat`. Usually block-GZIP compressed, but some old files aren't.
+VG Protobuf | The original vg graph format | `.vg` | Conditionally useful | Can also be used to store paths without the nodes and edges they belong to. Default output format of `vg construct` in vg v1.40.0, since it can be generated incrementally. Can be concatenated with `cat`. Usually block-GZIP compressed, but some old files aren't. Consists of count-prefixed groups of length-prefixed Protobuf messages, where a string type tag takes the place of the first message in each group.
 GBZ | "GBZ" graph, a compressed format storing a graph as traversed by sample haplotypes | `.gbz` | Recommended | Stores not only the graph but also large numbers of haplotypes, so you don't need an additional GBWT file. Internally, stores a GBWT and a GBWTGraph. Can't store edges that are not followed.
 GFA | [Graphical Fragment Assembly](https://gfa-spec.github.io/GFA-spec/GFA1.html): a text-based format for storing graphs and their embedded paths. | `.gfa` | Recommended for interchange | vg uses GFA 1.x and doesn't really support GFA 2.
 HashGraph | Graph format based on a hashtable, from [libbdsg](https://github.com/vgteam/libbdsg). | `.hg`, `.vg` | Recommended | Default output format of many vg subcommands as of v1.40.0.
