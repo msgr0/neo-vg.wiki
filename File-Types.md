@@ -28,15 +28,15 @@ These formats store short or long reads from DNA sequencing machines, and can de
 
 Name | Description | Extension | Status | Notes
 --- | --- | --- | --- | ---
-GAM Protobuf
-GAF
-Indexed GAM
-GAM JSON
-GAMP Protobuf
-GAMP JSON
-BAM
-SAM
-FASTQ
+GAM Protobuf | Graph Alignment/Map, vg's main format for aligned reads | `.gam` | Recommended | 
+GAF | [Graph Alignment Format](https://github.com/lh3/gfatools/blob/master/doc/rGFA.md#the-graph-alignment-format-gaf), a text-based format for aligned reads | `.gfa` | Recommended for interchange |
+Sorted GAM | GAM file with reads sorted by graph node ID. Useful for random access with an index. | `.sorted.gam` | Recommended |
+GAM JSON | JSON version of the Protobuf GAM format. | `.json` | Conditionally useful | Used for analyzing reads with `jq`.
+GAMP Protobuf | Multi-path alignment version of GAM | `.gamp` | Recommended |
+GAMP JSON | JSON version of GAMP format | `.json` | Conditionally useful |
+BAM | Binary Alignment/Map format for alignments against a linear reference | `.bam` | Recommended | 
+SAM | Sequence/Alignment Map format, a text-based version of BAM | `.sam` | Recommended |
+FASTQ | Version of FASTA with per-base quality scores. Used for unaligned reads. | `.fq`, `.fastq` | Recommended |
 
 ## Sample Information Formats
 
