@@ -59,21 +59,21 @@ These formats store other kinds of information, or are precomputed indexes to sp
 
 Name | Description | Extension | Status | Notes
 --- | --- | --- | --- | ---
-Distance Index (v1)
-Distance Index (v2)
-GCSA
-Minimizer Index
-BED
-Snarl Protobuf
-Snarl JSON
-SnarlTraversal Protobuf
-SnarlTraversal JSON
-Node ID Translation
-VG Protobuf Index
-GAM Index
-FASTA Index
-BAM Index
-Tabix VCF Index
+Distance Index (v1) | Index for computing distances between points in a graph | `.dist` | Recommended | Used in `vg giraffe`
+Distance Index (v2) | Index for computing distances between points in a graph | `.dist` | Experimental |
+GCSA | [Generalized Compressed Suffix Array](https://github.com/jltsiren/gcsa2), version 2, for finding substrings in a graph | `.gcsa` | Recommended | Used in `vg map` and `vg mpmap`
+Minimizer Index | Used to find "minimizer" substrings in a graph | `.min` | Recommended | Used in `vg giraffe`
+BED | [Browser Extensible Data](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) format, used for defining regions | `.bed` | Recommended | 
+Snarl Protobuf | Hierarchical decomposition of a graph into variable sites, called "snarls" | `.snarls` | Recommended |
+Snarl JSON | JSON representation of Protobuf snarl data | `.json` | Conditionally useful |
+SnarlTraversal Protobuf | Binary representation of possible paths through snarls | `.trav`? | Conditionally useful |
+SnarlTraversal JSON | Text representation of possible paths through snarls | `.json` | Conditionally useful |
+Node ID Translation | Recorded information about changes made to nodes while modifying a graph | `.trans` | Conditionally useful |
+VG Protobuf Index | Index over a sorted VG Protobuf file | `.vgi` | Experimental | 
+GAM Index | Index over a sorted GAM Protobuf file | `.gai` | Recommended | Useful for `vg chunk` to fetch out reads for a particular region
+FASTA Index | Index over a FASTA file for random access | `.fai` | Recommended | 
+BAM Index | Index over a sorted BAM file for random access | `.bai` | Recommended |
+Tabix VCF Index | Index over a sorted, compressed VCF file for random access | `.tbi` | Recommended |
 
 
 
