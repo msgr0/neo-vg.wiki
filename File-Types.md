@@ -44,14 +44,14 @@ These formats can describe individual people or other organisms and how their ge
 
 Name | Description | Extension | Status | Notes
 --- | --- | --- | --- | ---
-GBWT
-GBZ
-VCF
-Pack File
-Pileup Protobuf
-Pileup JSON
-Locus Protobuf
-Locus JSON
+GBWT | [Graph Burrows-Wheeler Transform](https://github.com/jltsiren/gbwt/) file, storing haplotypes for samples | `.gbwt` | Conditionally useful | It sometimes makes more sense to use a GBZ.
+GBZ | See above under [Reference Formats](#Reference-Formats)
+VCF | [Variant Call Format](https://samtools.github.io/hts-specs/VCFv4.2.pdf) file, storing sample genotypes and haplotypes against a linear reference | `.vcf`, `.vcf.gz` | Recommended | Not all VCF 4.3 features are supported by vg
+Pack File | Stores read information as counts of visited graph elements | `.cx` | Recommended | 
+Pileup Protobuf | Stores read information as counts of visited graph elements | `.pileup`? | Deprecated | 
+Pileup JSON | JSON version of the Pileup Protobuf format | `.json` | Deprecated | 
+Locus Protobuf | Stores genotypes against a graph reference | `.loci` | Experimental | 
+Locus JSON | JSON version of the Locus Protobuf format | `.json` | Deprecated | 
 
 ## Miscellaneous Formats
 
