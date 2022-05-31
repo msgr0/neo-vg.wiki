@@ -1,7 +1,9 @@
 Formats
 --------
 
-vg has a variety of formats, some unique to the world of graphs and others directly analogous to familiar legacy formats. We present them here in a pseudo-glossary to make working with them understandable.
+vg has a variety of formats, some unique to the world of graphs and others directly analogous to familiar legacy formats. We explain some of them here.
+
+**If you are looking for a more comprehensive list of different file types, see [[File Types]].**
 
 ## A note on Protobuf quirks
 Protocol Buffers are used by many of the vg file formats. There are a few things that frustrate first-time viewers that we'll address here. First, protobuf is binary, so you can't just use `less` to view it; use `vg view` and the relevant flags.
