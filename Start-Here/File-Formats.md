@@ -10,7 +10,15 @@ Protocol Buffers are used by many of the vg file formats. There are a few things
 
 **In addition, when a protobuf field has a value of 0 or is unset, it won't show up in the output. This can make parsing a bit of a pain if you aren't aware.**
 
-## .vg (ProtoBuf graph format)
+## vg's Protobuf framing format
+
+Protobuf specifies only the encoding of a single _message_ or object at a time, of a limited maximum size. This is usually 64 megabytes, and although vg raises this limit, it cannot be made arbitrarily large. Consequently, VG's Protobuf-based formats, such as `.vg` for graphs and `.gam` for read alignments, need to hold multiple messages per file. For graphs, each message is a partial [Graph](https://github.com/vgteam/libvgio/blob/eb1fe76878aff8f26f0a2f38a1c133ec2f353e57/deps/vg.proto#L7-L17), and for reads, each message is an [Alignment](https://github.com/vgteam/libvgio/blob/eb1fe76878aff8f26f0a2f38a1c133ec2f353e57/deps/vg.proto#L109-L151).
+
+These messages are strung together using a framing format, implemented in `libvgio`. A file consists of a series of _groups_. Each group starts with a count, serialized as a Protobuf varint64, and then has that many messages, with each message being prefixed with its length as a varint64. The first (and sometimes only) message in a group, instead of actually being a message, can instead be a _type tag_: a string describing the type of the objects in the group (usually the name of the Protobuf type). This is intended to prevent one Protobuf-based file type from accidentally being decoded as another. This is a real concern: Protobuf serialized data consists entirely of filed numbers and field values, with no type information, and people often insert the wrong file into vg tools.
+
+The whole stream of groups can be optionally [block-GZIP compressed](https://www.htslib.org/doc/bgzip.html).
+
+## .vg (Protobuf graph format)
 The backing structures of vg are [Protobuf](https://developers.google.com/protocol-buffers/) messages. Protobuf is a schema language that allows us to easily develop our data model, create C++ source code for it, and serialize/deserialize it to and from disk. It is binary data (and often compressed), so don't bother trying to look at it with `less` - we suggest using the `vg view` command to check out a graph in GFA or even as a pdf using `graphviz`.
 
 The `.vg` format is the actual graph object, just stored in a file. We use the graph for things like `vg view`, and we can modify it with `vg mod`. We often operate on graph indices though for the sake of efficiency.
