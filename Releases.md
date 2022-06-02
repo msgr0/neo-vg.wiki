@@ -77,7 +77,7 @@ To cut a new release:
 7. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template [from the wiki](https://github.com/vgteam/vg/wiki/Releases).
     1. [ ] Assign it to the milestone.
 8. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
-9. [ ] Check [the Quay build log](https://quay.io/repository/vgteam/vg?tab=builds) to make sure that the Docker build succeeded. If it did not succeed and cannot be made to succeed, you can build and push the container manually:
+9. [ ] After [this PR](https://github.com/vgteam/vg/pull/3681) is in, Gitlab should be responsible for building multi-arch (ARM and x86) Docker releases. Make sure that the `production-build-job` on Gitlab succeeded. If something went wrong, you can build and push the container manually **for your current architecture only**:
     ```
     VG_VERSION="vX.Y.Z"
     
@@ -96,6 +96,7 @@ To cut a new release:
     docker push quay.io/vgteam/vg:${VG_VERSION}
     docker logout quay.io
     ```
+    See also [this issue](https://github.com/vgteam/vg/issues/3644) for building multi-arch Docker images manually.
 10. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
 11. [ ] Contact Rose Miyatsu at UCSC by e-mail to promote the release. Send a couple sentences about the milestones reached in the release, a link to the release on Github, and the [vg logo](https://github.com/vgteam/vg/blob/master/doc/figures/vg_logo.png) or any more relevant image available. Include these relevant Twitters: [@BenedictPaten](https://twitter.com/BenedictPaten) [@erikgarrison](https://twitter.com/erikgarrison) [@jeizenga](https://twitter.com/jeizenga) [@jltsiren](https://twitter.com/jltsiren) [@amnovak](https://twitter.com/amnovak) [@JMonlong](https://twitter.com/JMonlong) [@glenn_hickey](https://twitter.com/glenn_hickey) 
 12. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
