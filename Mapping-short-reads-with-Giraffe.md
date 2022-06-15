@@ -60,7 +60,7 @@ vg giraffe -Z hs37d5-pangenome.giraffe.gbz -m hs37d5-pangenome.min -d hs37d5-pan
 rm sim.fq
 ```
 
-If you would prefer GAF-format output, add `-o gaf` to the command line. It is also possible to project the alignments to a linear reference and output them in SAM/GAM/CRAM format. **Before version 1.37.0**, that required giving a separate graph with reference paths using `-x`. Starting from 1.37.0, reference paths are also stored in GBWTGraphs and GBZ graphs.
+If you would prefer GAF-format output, add `-o gaf` to the command line. It is also possible to project the alignments to a linear reference and output them in SAM/BAM/CRAM format. **Before version 1.37.0**, that required giving a separate graph with reference paths using `-x`. Starting from 1.37.0, reference paths are also stored in GBWTGraphs and GBZ graphs.
 
 If you have paired-end reads, add `-i` if they are interleaved, or add a second FASTQ file with another `-f` option.
 
