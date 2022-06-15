@@ -3,7 +3,9 @@ This tutorial will explain how to use `vg giraffe` to map short reads to a pange
 
 The easiest way to start mapping to your own data is to have a single-copy reference FASTA, and a phased VCF(s) on several samples describing the variation you want to include. Your FASTA should not include alternative loci, because to use them properly you would also need to provide an alignment of the alternative loci to the main chromosome contigs, and vg cannot make sue of such an alignment alongside a VCF. Your VCF file(s) should be self-consistent, and not include contradictory or overlapping variants. They should also be restricted to VCF 4.2 features; the `*` allele of VCF 4.3 is not yet supported.
 
-You can also use unphased VCFs, or a GFA file, as input, but in those cases Giraffe will not have real haplotype information and will instead map to greedily-selected covering paths of variable regions. This can produce bad mapping results when reads span multiple variants.
+If you have the graph **and the haplotypes** already constructed in a GFA file, you can also use that as an input. For good results, the haplotypes should be stored as paths (P-lines or W-lines) in the GFA file.
+
+You can also use unphased VCFs, or a GFA file without haplotype paths, as input, but in those cases Giraffe will not have real haplotype information and will instead map to greedily-selected covering paths of variable regions. This can produce bad mapping results when reads span multiple variants.
 
 ## Indexing with `vg autoindex`
 
@@ -23,16 +25,17 @@ rm *.fa *.fa.fai *.vcf.gz *.vcf.gz.tbi
 
 This will build all the files needed for Giraffe to run:
 
-* GBWT haplotype index, augmented with a path cover of graph components without haplotypes and/or subsampled to a reasonable number of local haplotypes, in the `.giraffe.gbwt` file.
-* GBWTGraph that provides node sequences in the `.gg` file.
-* Minimizer index for seed finding in the `.min` file.
+* GBZ graph `.giraffe.gbz` containing:
+  * GBWT haplotype index, augmented with a path cover of graph components without haplotypes and/or subsampled to a reasonable number of local haplotypes.
+  * GBWTGraph that provides node sequences.
+* Minimizer index for seed finding, annotated with positions in the distance index, in the `.min` file.
 * Minimum distance index in the `.dist` file.
 
-Starting from **version 1.34.0**, the first two are combined in a single `.giraffe.gbz` file.
+Before **version 1.34.0**, the GBWT and the GBWTGraph were stored in separate `.giraffe.gbwt` and `.gg` files.
 
 ### Alternative inputs
 
-If you are working with a graph input in GFA format, instead of a FASTA and VCFs, you can use the `-g` option to provide the GFA as input to `vg autoindex`, instead of the `-r` and `-v` options. However, if you have phased VCFs, it is better to use them instead, because then Giraffe will have access to haplotype information when mapping.
+If you are working with a graph input in GFA format, instead of a FASTA and VCFs, you can use the `-g` option to provide the GFA as input to `vg autoindex`, instead of the `-r` and `-v` options.
 
 ### Troubleshooting
 
@@ -60,6 +63,10 @@ rm sim.fq
 If you would prefer GAF-format output, add `-o gaf` to the command line.
 
 If you have paired-end reads, add `-i` if they are interleaved, or add a second FASTQ file with another `-f` option.
+
+Option `-p` prints some progress information, which can be useful if something goes wrong.
+
+If all indexes have the same base name, it is often enough to specify only the name of the GBZ file with `-Z`, and Giraffe will guess the names of the minimizer index and the distance index. Specifying the names explicitly with `-m` and `-d` is still the best practice, as Giraffe will start building the indexes if it cannot find then.
 
 ## Evaluating with `vg stats`
 
