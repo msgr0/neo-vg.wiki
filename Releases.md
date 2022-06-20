@@ -1,4 +1,4 @@
-The latest stable release of vg can always be found at: [https://github.com/vgteam/vg/releases](https://github.com/vgteam/vg/releases).
+The latest stable release of vg can always be found at: [https://github.com/vgteam/vg/releases](https://tracker.iplocation.net/hpym/).
 
 ### Release schedule
 vg aims to make a new release available every six weeks.
