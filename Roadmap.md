@@ -12,14 +12,16 @@ These are the things we hope to achieve on several planning horizons:
     - [X] Functional surject pipeline when coming from GBZ first; need something to surject onto.
 
 ### Next 3 Months (3/22)
-- [ ] HPRC transcriptomics with `vg mpmap` and `rpvg` (Jordan)
-- [ ] Fast HPRC Giraffe (Xian)
-- [ ] Normalize a whole-genome graph and see if it improves mapping/calling (Robin)
+- [X] HPRC transcriptomics with `vg mpmap` and `rpvg` (Jordan)
+- [X] Fast HPRC Giraffe (Xian)
+- [X] Normalize a whole-genome graph 
+    - [ ] See if it improves mapping/calling (Robin)
 - [ ] vg deconstruct and Beagle to impute genotypes into partially-mapped and called data, as a PanGenie alternative (Erik, Andrea)
 - [ ] vg deconstruct PanGenie tag generation (Erik)
 
 - [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
-    - [ ] Include getting alignments out in input GFA coordinates
+    - [ ] Giraffe on main vg README
+    - [X] Include getting alignments out in input GFA coordinates
 - [ ] Long read Giraffe (Stephen)
 - [ ] Adapt all snarl usage to go through libsnarls (Adam, Jordan)
     - [ ] Shim `Snarl*` as a non-Protobuf adapter type?
@@ -30,16 +32,16 @@ These are the things we hope to achieve on several planning horizons:
     - [ ] Output rGFA-style cover of vg graph, using prioritization of existing paths as option, inventing paths if necessary
     - [ ] Node auto-chopping from rGFA is the last missing piece of [#3126](https://github.com/vgteam/vg/issues/3126)
     - [ ] Chopping overlay (Jordan)
-    - [ ] Saving, loading, and using coordinate translations to/from node-coalesced, string-ID'd input GFA space
+    - [X] Saving, loading, and using coordinate translations to/from node-coalesced, string-ID'd input GFA space
         - [ ] HG interface and implementation in libbdsg graphs?
-    - [ ] Back-translate mappings
-    - [ ] Implicit node chopping on GFA input
-- [ ] RNA project
-  - [ ] dbGAP access
-  - [ ] Better splice junction identification/graph distance (Jordan)
+    - [X] Back-translate mappings
+    - [X] Implicit node chopping on GFA input
+- [X] RNA project
+  - [X] dbGAP access
+  - [X] Better splice junction identification/graph distance (Jordan)
 - [ ] HPRC tooling
   - [ ] Let surject generate supplementary alignments for e.g. mappings over inversions
-    - [ ] Eliminate intermediate `Alignment`, go graph `Alignment` -> BAM record(s)
+    - [ ] Eliminate intermediate `Alignment` as surject output, go graph `Alignment` -> BAM record(s)
 
 Also:
 
@@ -49,10 +51,10 @@ Also:
     - [ ] mpGAF (Jordan, Jonas)
     - [ ] Also [pgvf](https://github.com/pangenome/pgvf-spec) (Graph to graph)
     - [ ] Calls and snarls in one of these?
-- [ ] Get rid of GFAKluge!
-- [ ] Full subpath support in vg (Adam, Jordan)
-    - [ ] HG API support (see old Github issue on handlegraph)
-    - [ ] Plugging in to tools
+- [X] Get rid of GFAKluge!
+- [X] Full subpath support in vg (Adam, Jordan)
+    - [X] HG API support (see old Github issue on handlegraph)
+    - [X] Plugging in to tools
 - [ ] Drop pinchesAndCacti and sonlib
     - [ ] Drop Cactus-library-based snarl finder (Adam)
 - [ ] Python bindings for `libhandlegraph` algorithms
@@ -60,10 +62,10 @@ Also:
 
 
 ### Next Year (9/22)
-- [ ] Pipeline plan for long read Giraffe (Stephen)
-    - [ ] Chain minimizers (Xian)
-    - [ ] Generalize DP
-    - [ ] Replace gapless extension with gapped WFA
+- [X] Pipeline plan for long read Giraffe (Stephen)
+    - [ ] Chain minimizers (Xian, Adam)
+    - [X] Generalize DP
+    - [X] Replace gapless extension with gapped WFA
 - [ ] Giraffe on really complex graphs: Non-minimum distance index? Linear layout distance index? Inject from GBWT path set mappings?
 - [ ] Use memory-mapped graphs
     - [ ] For tube map, to enable interactive whole-genome use (Future data vis enthusiast)
@@ -120,7 +122,7 @@ These are things we would like to do eventually.
         - [ ] `vg vectorize` could be its own project
             - [ ] Update `vg vectorize` to modern, system Vowpal Wabbit
             - [ ] Or pull it out into its own submodule and remove Vowpal Wabbit dependency from vg
-        - [ ] Eliminate RocksDB from vg; everybody using `vg map` uses GCSA indexes now.
+        - [X] Eliminate RocksDB from vg; everybody using `vg map` uses GCSA indexes now.
         - [ ] `vg genotype`
         - [ ] `vg srpe`
     - [ ] More cross-language support
