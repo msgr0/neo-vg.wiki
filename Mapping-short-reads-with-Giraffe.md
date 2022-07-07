@@ -43,16 +43,8 @@ If you have trouble building indexes, you may need more memory. You can control 
 
 ## Mapping with `vg giraffe`
 
-Once your indexes are built, you can then map reads using `vg giraffe`. For example, to map single-end reads into vg's GAM alignment format, you can do:
+Once your indexes are built, you can then map reads using `vg giraffe`. For example, to map single-end reads into vg's GAM alignment format with vg 1.34.0 or later, you can do:
 
-**Version 1.33.0**
-```sh
-cp ./wiki-data/mock-hs37d5/data/sim.fq .
-vg giraffe -H hs37d5-pangenome.giraffe.gbwt -g hs37d5-pangenome.gg -m hs37d5-pangenome.min -d hs37d5-pangenome.dist -f sim.fq >mapped.gam
-rm sim.fq
-```
-
-**Version 1.34.0 and later**
 <!-- !test check Map to autoindexed graph with Giraffe -->
 ```sh
 cp ./wiki-data/mock-hs37d5/data/sim.fq .
