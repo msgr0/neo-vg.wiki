@@ -9,6 +9,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * vg releases should now have their Docker containers built by our CI.
 * vg releases should now have ARM/amd64 multiarch Docker tags.
+* README now documents using Giraffe.
 
 
 # Updated Submodules
