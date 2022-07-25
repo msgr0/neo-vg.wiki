@@ -10,6 +10,10 @@ These are the things we hope to achieve on several planning horizons:
 
 ### Next Summer (6/23)
 
+### To Assign
+* [ ] Releases for vg libraries (libhandlegraph, libbdsg, libvgio, libsnarls?)
+* [ ] Stability guarantees for vg libraries
+
 # Previous Roadmap
 
 ### End of Year (12/21)
