@@ -5,14 +5,23 @@ This document sets out the high-level tasks which the `vg` development team hope
 These are the things we hope to achieve on several planning horizons:
 
 ### End of Summer (9/22)
+* [ ] Releases for vg libraries (libhandlegraph, libbdsg, libvgio)
+    * [ ] Enhanced release acceptance testing so a release means production quality, like we would do for a paper. Proven to be able to run some number of genomes. (Tag paper-validated hashes as release?)
+* [ ] Actual tutorials and examples for using libvgio/libbdsg for DV use cases (see pysam's progressively increasing examples)
 
 ### End of Year (12/22)
+* [ ] Better developer documentation (model: pysam docs) for vg library, 
+    * [ ] Links from libvgio Doxygen section to Protobuf-derived doc pages
+* [ ] Stability guarantees for vg libraries (like htslib, 1-2 releases per year requiring a code change)
+* [ ] Support DV use cases in vg libraries (libhandlegraph/libvgio)
+    * [ ] Query the graph (for nodes/edges)
+    * [ ] GRCh38 location -> retrieve aligned reads near there
+    * [ ] Get read attributes and know what they mean
 
 ### Next Summer (6/23)
+* [ ] Libraries free of cryptic error messages when the user or inputs are wrong
 
 ### To Assign
-* [ ] Releases for vg libraries (libhandlegraph, libbdsg, libvgio, libsnarls?)
-* [ ] Stability guarantees for vg libraries
 
 # Previous Roadmap
 
