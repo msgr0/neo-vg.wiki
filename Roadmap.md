@@ -4,6 +4,14 @@ This document sets out the high-level tasks which the `vg` development team hope
 
 These are the things we hope to achieve on several planning horizons:
 
+### End of Summer (9/22)
+
+### End of Year (12/22)
+
+### Next Summer (6/23)
+
+# Previous Roadmap
+
 ### End of Year (12/21)
 - [X] Publish `vg mpmap`: revisions (Jordan, Jonas)
 - [X] Implement Distance Index 2, which also works as a snarl manager (Xian)
