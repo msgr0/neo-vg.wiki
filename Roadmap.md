@@ -8,6 +8,11 @@ These are the things we hope to achieve on several planning horizons:
 * [ ] Releases for vg libraries (libhandlegraph, libbdsg, libvgio)
     * [ ] Enhanced release acceptance testing so a release means production quality, like we would do for a paper. Proven to be able to run some number of genomes. (Tag paper-validated hashes as release?)
 * [ ] Actual tutorials and examples for using libvgio/libbdsg for DV use cases (see pysam's progressively increasing examples)
+* [ ] See if snarl normalization improves mapping/calling (Robin)
+* [ ] Giraffe chain seed fill-in for long reads (Adam)
+* [ ] Good understanding of/models for how many/which minimizers to use for long reads in Giraffe, for nanopore and PacBio (Stephen)
+* [ ] Stop speeding up DI2 (Xian)
+* [ ] Delete at least one index each from `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
 
 ### End of Year (12/22)
 * [ ] Better developer documentation (model: pysam docs) for vg library, 
@@ -17,37 +22,23 @@ These are the things we hope to achieve on several planning horizons:
     * [ ] Query the graph (for nodes/edges)
     * [ ] GRCh38 location -> retrieve aligned reads near there
     * [ ] Get read attributes and know what they mean
+* [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
+* [ ] Delete old snarl manager (except as a backward-compatible load?) and use snarl-only DI2 everywhere
+* [ ] Figure out if we need a `libsnarls` actually (Adam, Xian, Jordan)
+* [ ] No cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
+    * [ ] Just front-end the autoindex system with a sensible CLI for single indexes?
 
 ### Next Summer (6/23)
 * [ ] Libraries free of cryptic error messages when the user or inputs are wrong
+* [ ] Giraffe actually competitive on long reads
+
 
 ### To Assign
 
 # Previous Roadmap
 
-### End of Year (12/21)
-- [X] Publish `vg mpmap`: revisions (Jordan, Jonas)
-- [X] Implement Distance Index 2, which also works as a snarl manager (Xian)
-- [X] Functional surject pipeline
-    - [X] GBZ Paths (Adam)
-    - [X] Functional surject pipeline when coming from GBZ first; need something to surject onto.
-
 ### Next 3 Months (3/22)
-- [X] HPRC transcriptomics with `vg mpmap` and `rpvg` (Jordan)
-- [X] Fast HPRC Giraffe (Xian)
-- [X] Normalize a whole-genome graph 
-    - [ ] See if it improves mapping/calling (Robin)
-- [ ] vg deconstruct and Beagle to impute genotypes into partially-mapped and called data, as a PanGenie alternative (Erik, Andrea)
-- [ ] vg deconstruct PanGenie tag generation (Erik)
 
-- [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
-    - [ ] Giraffe on main vg README
-    - [X] Include getting alignments out in input GFA coordinates
-- [ ] Long read Giraffe (Stephen)
-- [ ] Adapt all snarl usage to go through libsnarls (Adam, Jordan)
-    - [ ] Shim `Snarl*` as a non-Protobuf adapter type?
-    - [ ] DI2 snarl manager with new API in libsnarls
-- [ ] Less cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
 - [ ] Idiomatic Giraffe on long-node rGFA
     - [ ] Input and Output "stable" coordinates in GAF
     - [ ] Output rGFA-style cover of vg graph, using prioritization of existing paths as option, inventing paths if necessary
@@ -109,6 +100,8 @@ These are things we are working on, with no particular delivery date goal.
 ## Wishlist
 
 These are things we would like to do eventually.
+
+- [ ] vg deconstruct and Beagle to impute genotypes into partially-mapped and called data, as a PanGenie alternative (Erik, Andrea)
 
 - Alignment
     - [ ] Adoption of the multipath alignment paradigm as the default
