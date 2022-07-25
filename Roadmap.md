@@ -13,6 +13,8 @@ These are the things we hope to achieve on several planning horizons:
 * [ ] Good understanding of/models for how many/which minimizers to use for long reads in Giraffe, for nanopore and PacBio (Stephen)
 * [ ] Stop speeding up DI2 (Xian)
 * [ ] Delete at least one index each from `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
+* [ ] Eliminate intermediate `Alignment` as surject output, go graph `Alignment` -> BAM record(s) to make supplementary alignments work (Jordan)
+
 
 ### End of Year (12/22)
 * [ ] Better developer documentation (model: pysam docs) for vg library, 
@@ -26,11 +28,17 @@ These are the things we hope to achieve on several planning horizons:
 * [ ] Delete old snarl manager (except as a backward-compatible load?) and use snarl-only DI2 everywhere
 * [ ] Figure out if we need a `libsnarls` actually (Adam, Xian, Jordan)
 * [ ] No cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
-    * [ ] Just front-end the autoindex system with a sensible CLI for single indexes?
+* [ ] Example tutorial under test for idiomatic Giraffe on long-node rGFA on long reads with auto-chopping (autoindex already does the work probably) and close [#3126](https://github.com/vgteam/vg/issues/3126)
+    * [ ] Queries (`vg find`) in rGFA space
+* [ ] Generalize spliced alignment code to let `vg surject` handle long deletions vs. target path (and generate `30000D` CIGARs)
+
 
 ### Next Summer (6/23)
 * [ ] Libraries free of cryptic error messages when the user or inputs are wrong
 * [ ] Giraffe actually competitive on long reads
+* [ ] Just front-end the autoindex system with a sensible CLI for single indexes in `vg index`. How do we deprecate things? 3 levels of command? Clear input vs. output distinction.
+* [ ] Let surject generate supplementary alignments for e.g. mappings over inversions
+
 
 
 ### To Assign
@@ -39,21 +47,8 @@ These are the things we hope to achieve on several planning horizons:
 
 ### Next 3 Months (3/22)
 
-- [ ] Idiomatic Giraffe on long-node rGFA
-    - [ ] Input and Output "stable" coordinates in GAF
-    - [ ] Output rGFA-style cover of vg graph, using prioritization of existing paths as option, inventing paths if necessary
-    - [ ] Node auto-chopping from rGFA is the last missing piece of [#3126](https://github.com/vgteam/vg/issues/3126)
-    - [ ] Chopping overlay (Jordan)
-    - [X] Saving, loading, and using coordinate translations to/from node-coalesced, string-ID'd input GFA space
-        - [ ] HG interface and implementation in libbdsg graphs?
-    - [X] Back-translate mappings
-    - [X] Implicit node chopping on GFA input
-- [X] RNA project
-  - [X] dbGAP access
-  - [X] Better splice junction identification/graph distance (Jordan)
-- [ ] HPRC tooling
-  - [ ] Let surject generate supplementary alignments for e.g. mappings over inversions
-    - [ ] Eliminate intermediate `Alignment` as surject output, go graph `Alignment` -> BAM record(s)
+
+
 
 Also:
 
