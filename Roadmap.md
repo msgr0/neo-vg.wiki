@@ -14,7 +14,8 @@ These are the things we hope to achieve on several planning horizons:
 * [ ] Stop speeding up DI2 (Xian)
 * [ ] Delete at least one index each from `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
 * [ ] Eliminate intermediate `Alignment` as surject output, go graph `Alignment` -> BAM record(s) to make supplementary alignments work (Jordan)
-
+* [ ] Drop pinchesAndCacti and sonlib
+    * [ ] Drop Cactus-library-based snarl finder (Adam)
 
 ### End of Year (12/22)
 * [ ] Better developer documentation (model: pysam docs) for vg library, 
@@ -38,17 +39,14 @@ These are the things we hope to achieve on several planning horizons:
 * [ ] Giraffe actually competitive on long reads
 * [ ] Just front-end the autoindex system with a sensible CLI for single indexes in `vg index`. How do we deprecate things? 3 levels of command? Clear input vs. output distinction.
 * [ ] Let surject generate supplementary alignments for e.g. mappings over inversions
-
+* [ ] Use memory-mapped graphs (Adam)
+    * [ ] For tube map, to enable interactive whole-genome use (Future data vis enthusiast)
+    * [ ] For Giraffe
 
 
 ### To Assign
 
 # Previous Roadmap
-
-### Next 3 Months (3/22)
-
-
-
 
 Also:
 
@@ -62,8 +60,7 @@ Also:
 - [X] Full subpath support in vg (Adam, Jordan)
     - [X] HG API support (see old Github issue on handlegraph)
     - [X] Plugging in to tools
-- [ ] Drop pinchesAndCacti and sonlib
-    - [ ] Drop Cactus-library-based snarl finder (Adam)
+
 - [ ] Python bindings for `libhandlegraph` algorithms
     - [ ] Are they the right algorithms?
 
@@ -74,9 +71,7 @@ Also:
     - [X] Generalize DP
     - [X] Replace gapless extension with gapped WFA
 - [ ] Giraffe on really complex graphs: Non-minimum distance index? Linear layout distance index? Inject from GBWT path set mappings?
-- [ ] Use memory-mapped graphs
-    - [ ] For tube map, to enable interactive whole-genome use (Future data vis enthusiast)
-    - [ ] For Giraffe
+
 - [ ] Get GBWT build working in under 200 GB memory on 100m variants with fancy disk-backed in-progress GBWT implementation (need 300m random access vectors that grow independently)
 - [ ] Support Erik's multi-level graph format when mature
 - [ ] Redesign and reorganize little tools (Where should each manipulation live? Should some just be scripts you write?)
