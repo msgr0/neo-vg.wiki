@@ -5,6 +5,8 @@ When you merge a PR, add a bullet point to this page.
 When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
+ * Mac CI now runs on MacOS 12
+ * `uniform_int_distribution` unit tests no longer hang on MacOS 12
 
 # Updated Submodules
 
