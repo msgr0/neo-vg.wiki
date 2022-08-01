@@ -17,6 +17,8 @@ These are the things we hope to achieve on several planning horizons:
 * [ ] Eliminate intermediate `Alignment` as surject output, go graph `Alignment` -> BAM record(s) to make supplementary alignments work (Jordan)
 * [ ] Drop pinchesAndCacti and sonlib
     * [ ] Drop Cactus-library-based snarl finder (Adam)
+* [ ] Subset HPRC graphs with PanGenie using kmers and map against that, as an alternative to frequency filtering.
+* [ ] Speed up snarl normalizer (Robin)
 
 ### End of Year (12/22)
 * [ ] Giraffe pretty good on long reads
@@ -50,11 +52,9 @@ These are the things we hope to achieve on several planning horizons:
     * [ ] Will need to involve non-independent read mapping
     * [ ] Solve CNVs with EM (Jordan)
 
-### To Assign
+## Wishlist
 
-# Previous Roadmap
-
-Also:
+These are things we would like to do eventually.
 
 - [ ] Eliminate `vg::VG` (Jordan)
     - [ ] Steal all the things only it can do away from it
@@ -62,40 +62,9 @@ Also:
     - [ ] mpGAF (Jordan, Jonas)
     - [ ] Also [pgvf](https://github.com/pangenome/pgvf-spec) (Graph to graph)
     - [ ] Calls and snarls in one of these?
-- [X] Get rid of GFAKluge!
-- [X] Full subpath support in vg (Adam, Jordan)
-    - [X] HG API support (see old Github issue on handlegraph)
-    - [X] Plugging in to tools
-
 - [ ] Python bindings for `libhandlegraph` algorithms
     - [ ] Are they the right algorithms?
-
-
-### Next Year (9/22)
-- [X] Pipeline plan for long read Giraffe (Stephen)
-    - [ ] Chain minimizers (Xian, Adam)
-    - [X] Generalize DP
-    - [X] Replace gapless extension with gapped WFA
-- [ ] Giraffe on really complex graphs: Non-minimum distance index? Linear layout distance index? Inject from GBWT path set mappings?
-
-- [ ] Get GBWT build working in under 200 GB memory on 100m variants with fancy disk-backed in-progress GBWT implementation (need 300m random access vectors that grow independently)
-- [ ] Support Erik's multi-level graph format when mature
-- [ ] Redesign and reorganize little tools (Where should each manipulation live? Should some just be scripts you write?)
-    - [ ] `vg mod`
-    - [ ] `vg chunk`
-    - [ ] `vg circularize`
-    - [ ] `vg view`
-    - [ ] `vg paths`
-
-## Running Projects
-
-These are things we are working on, with no particular delivery date goal.
-
 - [ ] Use of MCMC techniques in the genotyper with multipath alignments 
-
-## Wishlist
-
-These are things we would like to do eventually.
 
 - [ ] vg deconstruct and Beagle to impute genotypes into partially-mapped and called data, as a PanGenie alternative (Erik, Andrea)
 
