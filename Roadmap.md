@@ -44,9 +44,11 @@ These are the things we hope to achieve on several planning horizons:
     * [ ] For Giraffe
 * [ ] Giraffe optimizations/presets for Ultima single-end short reads (A student)
 * [ ] Giraffe actually competitive on long reads
-* [ ] Variant calling against rGFA references, allowing new variants all over
+* [ ] Completely new paradigm for pangenome variant calling so we don't need population-specific reference hacks
+    * [ ] Variant calling against rGFA references, allowing new variants all over
     * [ ] Think about PanGenie fitting in here
-* [ ] Solve CNVs with EM (Jordan)
+    * [ ] Will need to involve non-independent read mapping
+    * [ ] Solve CNVs with EM (Jordan)
 
 ### To Assign
 
