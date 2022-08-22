@@ -4,7 +4,7 @@ You can use the graph data structures used by `vg` in your own programs. Differe
 
 ## Starting a `libbdsg` project
 
-The most useful vg-ecosystem library is [libbdsg](), which privides the basic **b**i-**d**irected **s**equence **g**raph implementations that `vg` uses to store and manipulate graphs.
+The most useful vg-ecosystem library is [libbdsg](https://github.com/vgteam/libbdsg), which provides the basic **b**i-**d**irected **s**equence **g**raph implementations that `vg` uses to store and manipulate graphs.
 
 To use this library in a C++ project, you can add it as a Git submodule, and use it from your project's CMake-based build system with `add_subdirectory`:
 
