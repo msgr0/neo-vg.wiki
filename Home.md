@@ -38,6 +38,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Simulating reads with vg sim]]
 * [[Multipath alignments and vg mpmap]]
 * [[Transcriptomic analyses]]
+* [[Changing references]]
 
 ## VG RDF
 

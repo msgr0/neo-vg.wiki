@@ -6,7 +6,7 @@ The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexe
 
 * [[GBWT|https://github.com/jltsiren/gbwt]] is an FM-index that can store a large number of similar threads (paths over node identifiers) space-efficiently. The default extensions is `.gbwt`.
 * R-index is an optional structure that augments the GBWT for faster `locate()` queries. It is not currently used in the VG toolkit. The default extension is `.ri`.
-* [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `HandleGraph` implementation based of the graph induced by the threads stored in a GBWT index. It provides fast access to node sequences and an option to restrict graph traversals to paths supported by the indexed threads. The default extension is `.gg`.
+* [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `HandleGraph` (`PathHandleGraph` starting from **version 1.37.0**) implementation based of the graph induced by the threads stored in a GBWT index. It provides fast access to node sequences and an option to restrict graph traversals to paths supported by the indexed threads. The default extension is `.gg`.
 * [[GBZ|https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md]] is a wrapper for GBWT and GBWTGraph. It requires **version 1.34.0** or later. The file format is more space-efficient than `.gg`. The default extension is `.gbz`.
 * GBWT construction from GFA format may produce a segment-to-node translation table if GFA segments are too long or the segments have string names. Starting from **version 1.32.0** the translation is also stored in the GBWTGraph.
 
@@ -24,7 +24,7 @@ There are several steps in the pipeline. Most steps require either one input GBW
 
 1. Build GBWT indexes from an input source.
 2. Merge multiple GBWT indexes.
-3. Remove a sample from the GBWT index.
+3. Alter the GBWT index.
 4. Build, augment, or replace the GBWT index with a greedy path cover algorithm.
 5. Build a GBWTGraph.
 6. Build an r-index.
@@ -160,7 +160,7 @@ In the above example, path names of the form `<sample>_<contig>_<haplotype>` are
 
 Each GBWT thread must have a unique name based on the metadata fields. If the fragment indentifier field `F` is left unspecified, threads with otherwise identical metadata will be disambiguated by automatically assigned fragment identifiers.
 
-### Construcion jobs
+### Construction jobs
 
 Starting from **version 1.38.0**, GBWT construction from GFA starts by partitioning the graph into weakly connected components. The components are sorted by minimum node ids. Large components become separate jobs, while consecutive small components are combined into larger jobs. The jobs are started from the largest to the smallest (by the number of nodes), and the resulting GBWTs are automatically merged in the original order using the fast algorithm (see step 2).
 
@@ -273,6 +273,8 @@ vg gbwt -x graph.xg -o greedy-cover.gbwt -P
 
 The basic greedy path cover algorithm (option `-P` / `--path-cover`) assumes that each path in the graph is equally likely. High-priority nodes and subpaths are those with the lowest coverage in the generated threads so far.
 
+Reference paths and most generic paths are used in the path cover, but alt allele paths created by `vg construct`, and any haplotypes stored as paths in the graph (possible starting at **version 1.41.0**), are ignored.
+
 Greedy path cover does not use input GBWTs.
 
 ## Sampling local haplotypes
@@ -315,7 +317,9 @@ Augmentation requires one input GBWT.
 
 # Other steps
 
-## Removing samples (step 3)
+## Altering the GBWT (step 3)
+
+### Removing a sample
 
 **Example:**
 ```
@@ -323,9 +327,24 @@ Augmentation requires one input GBWT.
 vg gbwt -o removed.gbwt -R NA12878 1000gp.gbwt
 ```
 
-Option `-R` / `--remove-sample` removes all threads corresponding to the sample with name `X` from the input GBWT (may repeat).
+Option `-R X` / `--remove-sample X` removes all threads corresponding to sample name `X` from the input GBWT (may repeat).
 
 Removing samples requires one input GBWT and an output GBWT (`-o` / `--output`).
+
+### Setting tags
+
+**Example:**
+```
+# Use CHM13 as the reference in a GBWT index
+vg gbwt --set-tag "reference_samples=CHM13" -o output.gbwt graph.gbwt
+
+# Use CHM13 as the reference in a GBZ graph
+vg gbwt -Z --set-tag "reference_samples=CHM13" --gbz-format -g output.gbz graph.gbz
+```
+
+Option `--set-tags K=V` sets the value of GBWT tag `K` to `V` (may repeat). It is available starting from **version 1.41.0**. 
+
+Setting tags requires one input GBWT and an output GBWT (`-o` / `--output`).
 
 ## GBWTGraph construction (step 5)
 
@@ -387,6 +406,7 @@ There are several options for printing metadata from the input GBWT to stdout.
 * `S` / `--samples`: Print the total number of samples.
 * `L` / `--list-names`: When used with `-C` or `-S`, prints the names of the contigs or the samples instead of the total.
 * `T` / `--thread-names`: Print the names of all threads.
+* `--tags`: Print all GBWT tags. Requires **version 1.41.0**.
 
 Metadata output requires one input GBWT.
 

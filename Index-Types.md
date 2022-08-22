@@ -2,6 +2,8 @@
 
 This assumes vg **version 1.33.0** unless otherwise noted.
 
+Some file types not listed here are described at [[File Types]].
+
 ## Graphs
 
 ### XG
