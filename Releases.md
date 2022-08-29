@@ -68,13 +68,14 @@ To cut a new release:
     ```
 4. [ ] In the new release:
     1. [ ] Copy-paste the description of the previous release.
+    2. [ ] Edit the links and Docker container names in the description to point to the new release 
     2. [ ] Insert changes from the [draft changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog)
     3. [ ] List any new dependencies
     4. [ ] List any updated, moved, new, or removed submodules
     It may help to consult the log of commits since the last release.
 5. [ ] Clear the [draft changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog) for the next release
 6. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
-7. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template [from the wiki](https://github.com/vgteam/vg/wiki/Releases).
+7. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template under the `Release process` heading [on this wiki page](https://github.com/vgteam/vg/wiki/Releases).
     1. [ ] Assign it to the milestone.
 8. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
 9. [ ] After [this PR](https://github.com/vgteam/vg/pull/3681) is in, Gitlab should be responsible for building multi-arch (ARM and x86) Docker releases. Make sure that the `production-build-job` on Gitlab succeeded. If something went wrong, you can build and push the container manually **for your current architecture only**:
