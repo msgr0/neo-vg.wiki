@@ -8,6 +8,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * GAF output fixed to 1) no longer have consecutive deletions in the CIGAR and 2) be valid for split mappings within the same node (which can happen when mapping long reads with `vg map`)
 * Add the flag `--num-bp-per-min` to Giraffe to adjust the number of selected minimizers based on the read length.
+* vg main GFA loader can now handle HPRC-style GFAs where the same path exists as rGFA tags and P lines.
 
 ## Updated Submodules
 
