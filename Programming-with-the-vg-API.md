@@ -18,7 +18,7 @@ mkdir deps
 cd deps
 git submodule add https://github.com/vgteam/libbdsg.git
 cd libbdsg
-git checkout 53918890fe8c66c2295404c438fddb01d1b8d42a
+git checkout 06ab14bbc7fcfd40745885cd85c301e4bf1cf0cd
 git submodule update --init --recursive
 cd ../..
 
@@ -29,7 +29,7 @@ project(myproject VERSION 0.0.1)
 
 set(CMAKE_CXX_STANDARD 14)
 
-# We will not need libbdsg's Pythin bindings
+# We will not need libbdsg's Python bindings
 set(BUILD_PYTHON_BINDINGS OFF CACHE INTERNAL "" FORCE)
 # We also will not need its Doxygen docs
 set(RUN_DOXYGEN OFF CACHE INTERNAL "" FORCE)
@@ -154,6 +154,143 @@ Coming soon! See also the [Python tutorial](https://bdsg.readthedocs.io/en/maste
 ### Method Documentation
 
 A `bdsg::HashGraph` implements [`handlegraph::MutablePathDeletableHandleGraph`](https://vgteam.github.io/vg/classhandlegraph_1_1MutablePathDeletableHandleGraph.html), a full-featured interface for a graph that stores embedded paths, and supports modification and deletion of graph elements.
+
+## Working with Reference Release Formats
+
+References for vg often include haplotype information, which tracks how individual genomes are embedded in the graph, and what paths they take. This often comes in the form of a GBZ file (see [[File Types]]), which includes both the base graph nodes and edges, and the haplotype information, in a single file. To work with real-world data, you might need to be able to load and access a GBZ file.
+
+### Adding GBZ support
+
+First, we need to get a GBZ file. The `vg` binary knows how to make one.
+
+<!-- !test check make a GBZ -->
+```
+vg gbwt -G cactus-BRCA2.gfa --gbz-format -g cactus-BRCA2.gbz
+```
+
+The GBZ file format is implemented in [the GBWTGraph library](https://github.com/jltsiren/gbwtgraph). So, the first step is to add that library and its dependencies to our project.
+
+<!-- !test check Add GBWTGraph to project -->
+```
+cd myproject
+cd deps
+
+# Install GBWT library
+git submodule add https://github.com/jltsiren/gbwt.git
+cd gbwt
+git checkout 180e041a029af05f1d74e57058e3c16974c85362
+cd ..
+
+# Install gbwtgraph library
+git submodule add https://github.com/jltsiren/gbwtgraph.git
+cd gbwtgraph
+git checkout 3cb45d5f0c9950d2db4493b2445acb60c8f24199
+cd ..
+
+cd ..
+
+# Attach to CMake
+cat >>CMakeLists.txt <<'EOF'
+
+# SDSL library ("sdsl" target) already exists from libbdsg
+
+# GBWT and GBWTGraph don't have CMake yet so we need to explain how to build them.
+
+# GBWT
+foreach (gbwt_source IN ITEMS algorithms.cpp bwtmerge.cpp cached_gbwt.cpp dynamic_gbwt.cpp fast_locate.cpp files.cpp gbwt.cpp internal.cpp metadata.cpp support.cpp test.cpp utils.cpp variants.cpp)
+    list(APPEND gbwt_libFiles "deps/gbwt/src/${gbwt_source}")
+endforeach()
+if(MSVC)
+    file(GLOB gbwt_headerFiles RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}  "${CMAKE_CURRENT_SOURCE_DIR}/deps/gbwt/include/gbwt/*.h")
+endif()
+set( gbwt_SRCS ${gbwt_libFiles} ${gbwt_headerFiles})
+add_library( gbwt ${gbwt_SRCS} )
+target_include_directories( gbwt PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/deps/gbwt/include")
+find_package( OpenMP REQUIRED )
+target_link_libraries( gbwt PUBLIC sdsl OpenMP::OpenMP_CXX )
+install(TARGETS gbwt
+        LIBRARY DESTINATION lib
+        ARCHIVE DESTINATION lib
+        PUBLIC_HEADER DESTINATION include)
+ 
+# GBWTGraph
+foreach (gbwtgraph_source IN ITEMS algorithms.cpp cached_gbwtgraph.cpp gbwtgraph.cpp gbz.cpp gfa.cpp internal.cpp minimizer.cpp path_cover.cpp utils.cpp)
+    list(APPEND gbwtgraph_libFiles "deps/gbwtgraph/src/${gbwtgraph_source}")
+endforeach()
+if(MSVC)
+    file(GLOB gbwtgraph_headerFiles RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}  "${CMAKE_CURRENT_SOURCE_DIR}/deps/gbwtgraph/include/gbwt/*.h")
+endif()
+set( gbwtgraph_SRCS ${gbwtgraph_libFiles} ${gbwtgraph_headerFiles})
+add_library( gbwtgraph ${gbwtgraph_SRCS} )
+target_include_directories( gbwtgraph PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/deps/gbwtgraph/include")
+target_link_libraries( gbwtgraph PUBLIC gbwt handlegraph_shared )
+install(TARGETS gbwtgraph
+        LIBRARY DESTINATION lib
+        ARCHIVE DESTINATION lib
+        PUBLIC_HEADER DESTINATION include)
+        
+# Link gbwtgraph into our executable.
+# Other libraries will come along
+target_link_libraries(myproject gbwtgraph)
+        
+EOF
+
+# Configure the build
+(cd build && cmake ..)
+```
+
+Once that's done, we can load a GBZ file and interact with it using the normal `handlegraph::HandleGraph` interface.
+
+<!-- !test check Add code to load a GBZ and report node count -->
+```
+cd myproject
+cat >src/main.cpp <<'EOF'
+
+#include <gbwtgraph/gbz.h>
+#include <iostream>
+#include <fstream>
+
+int main(int argc, char** argv) {
+    // Make an empty GBZ object, which handles deserialization.
+    gbwtgraph::GBZ gbz;
+    
+    // Open a stream to read the GBZ from
+    std::ifstream gbz_file("cactus-BRCA2.gbz");
+    
+    // Load from the stream
+    gbz.simple_sds_load(gbz_file);
+    
+    // The GBZ object now owns a HandleGraph subclass (GBWTGraph) that we can use
+    gbwtgraph::GBWTGraph& graph = gbz.graph;
+    
+    // Report the number of nodes in the graph
+    std::cout << "Graph has " << graph.get_node_count() << " nodes." << std::endl;
+    return 0;
+}
+EOF
+
+# Build the program
+(cd build && make -j $(nproc))
+```
+
+A GBZ file's graph only contains the nodes and edges that are visited by paths in the graph, so the node and edge counts may be different than those in the original graph used to generate the GBZ.
+
+When you run the program:
+
+<!-- !test in Report node count from GBZ -->
+```
+cd myproject
+./build/myproject
+```
+
+You should get the right node count:
+
+<!-- !test out Report node count from GBZ -->
+```
+Graph has 1134 nodes.
+```
+
+To recognize a GBZ file, you can use its leading [magic number tag](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md#gbz-header), `0x205A4247` little-endian, or `GBZ `.
 
 ## Using predefined algorithms
 
