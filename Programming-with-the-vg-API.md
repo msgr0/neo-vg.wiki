@@ -165,6 +165,7 @@ First, we need to get a GBZ file. The `vg` binary knows how to make one.
 
 <!-- !test check make a GBZ -->
 ```
+cd myproject
 vg gbwt -G cactus-BRCA2.gfa --gbz-format -g cactus-BRCA2.gbz
 ```
 
