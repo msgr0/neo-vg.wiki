@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg main GFA loader can now handle HPRC-style GFAs where the same path exists as rGFA tags and P lines.
 * L-lines in GFA output changed back to have `0M` cigars (reverting switch to `*` in v1.31.0) 
 * `vg surject` can annotate SAM/BAM records by all of the sequences it attempted to realign to
+* `vg surject` has improved stability on cyclic graphs
 
 ## Updated Submodules
 
