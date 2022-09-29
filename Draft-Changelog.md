@@ -12,6 +12,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * L-lines in GFA output changed back to have `0M` cigars (reverting switch to `*` in v1.31.0) 
 * `vg surject` can annotate SAM/BAM records by all of the sequences it attempted to realign to
 * `vg surject` has improved stability on cyclic graphs
+* Handle GBWTGraphs and GBZ graphs that do not contain a translation correctly when a translation is needed.
 
 ## Updated Submodules
 
