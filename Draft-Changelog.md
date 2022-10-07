@@ -13,6 +13,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject` can annotate SAM/BAM records by all of the sequences it attempted to realign to
 * `vg surject` has improved stability on cyclic graphs
 * Handle GBWTGraphs and GBZ graphs that do not contain a translation correctly when a translation is needed.
+* `vg construct` will no longer fail with an assertion error about `last_edit_end != -1` and will instead report the variants that confused it.
+* `vg construct` will skip over and warn about variants that do not actually change anything.
 
 ## Updated Submodules
 
