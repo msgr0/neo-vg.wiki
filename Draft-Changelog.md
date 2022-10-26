@@ -15,6 +15,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * Handle GBWTGraphs and GBZ graphs that do not contain a translation correctly when a translation is needed.
 * `vg construct` will no longer fail with an assertion error about `last_edit_end != -1` and will instead report the variants that confused it.
 * `vg construct` will skip over and warn about variants that do not actually change anything.
+* vg should now only link one copy of Protobuf into the non-static build
+* vg should now build against newer libomp from Homebrew which is keg-only
+
 
 ## Updated Submodules
 
