@@ -17,6 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg construct` will skip over and warn about variants that do not actually change anything.
 * vg should now only link one copy of Protobuf into the non-static build
 * vg should now build against newer libomp from Homebrew which is keg-only
+* `vg rna` now support reference transcript paths where exon boundaries are on opposite strands
 
 
 ## Updated Submodules
