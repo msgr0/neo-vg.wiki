@@ -18,6 +18,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg should now only link one copy of Protobuf into the non-static build
 * vg should now build against newer libomp from Homebrew which is keg-only
 * `vg rna` now support reference transcript paths where exon boundaries are on opposite strands
+* `vg convert --drop-haplotypes` will drop haplotype paths from the output graph.
 
 
 ## Updated Submodules
