@@ -7,6 +7,7 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * GAF output fixed to 1) no longer have consecutive deletions in the CIGAR and 2) be valid for split mappings within the same node (which can happen when mapping long reads with `vg map`)
+* `vg autoindex` can auto-tune some key indexing parameters for increased robustness.
 * Add the flag `--num-bp-per-min` to Giraffe to adjust the number of selected minimizers based on the read length.
 * vg main GFA loader can now handle HPRC-style GFAs where the same path exists as rGFA tags and P lines.
 * L-lines in GFA output changed back to have `0M` cigars (reverting switch to `*` in v1.31.0) 
@@ -22,6 +23,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 
 ## Updated Submodules
+
+`xg`, `gbwt`, and `gcsa2`.
 
 ## New Submodules
 
