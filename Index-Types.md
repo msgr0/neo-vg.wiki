@@ -18,11 +18,13 @@ The usual extension for XG files is `.xg`.
 
 ### GBWTGraph / GBZ
 
-GBWTGraph is an immutable graph induced by the threads (lightweight paths) stored in an GBWT index. It uses the GBWT for graph topology and stores the sequences in the graph itself. Nodes and edges of the original graph not used on any GBWT thread are not included in the GBWTGraph. Any changes to the GBWT index make the GBWTGraph invalid.
+GBWTGraph is an immutable graph induced by the paths stored in an GBWT index. It uses the GBWT for graph topology and stores the sequences in the graph itself. Nodes and edges of the original graph not used on any GBWT thread are not included in the GBWTGraph. Any changes to the GBWT index make the GBWTGraph invalid.
 
 GBZ is a wrapper that stores a GBWT index and the corresponding GBWTGraph. While the GBWTGraph file format corresponds closely to the in-memory representation of the data, GBZ compresses the sequences and is much more space-efficient. The GBZ format requires vg **version 1.34.0** or later.
 
 GBWTGraphs can be built with `vg gbwt -g` (step 5 of the pipeline). Option `--gbz-format` stores the graph in GBZ format.
+
+A GBWTGraph often contains many haplotypes. Since the introduction of path senses in **version 1.41.0**, `vg convert` will include the haplotypes when converting a GBWTGraph / GBZ graph to other graph types. This can make the resulting graph excessively large. To avoid including the haplotypes, use `vg convert` with option `-H` / `--drop-haplotypes`.
 
 The usual extensions are `.gg` for GBWTGraph and `.gbz` for GBZ.
 
