@@ -20,7 +20,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg should now build against newer libomp from Homebrew which is keg-only
 * `vg rna` now support reference transcript paths where exon boundaries are on opposite strands
 * `vg convert --drop-haplotypes` will drop haplotype paths from the output graph.
-
+* preliminary GBZ input support in `vg deconstruct` and `vg call`
 
 ## Updated Submodules
 
