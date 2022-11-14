@@ -22,6 +22,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg rna` now support reference transcript paths where exon boundaries are on opposite strands
 * `vg convert --drop-haplotypes` will drop haplotype paths from the output graph.
 * preliminary GBZ input support in `vg deconstruct` and `vg call`
+* `vg surject`, `vg giraffe`, `vg mpmap`, `vg filter`, and `vg deconstruct` now accelerate paths-on-node queries with an overlay, so working from a GBZ will no longer be quite as slow relative to working from an XG
+* libbdsg `PackedReferencePathOverlay` should no longer crash for short paths
 
 ## Updated Submodules
 
