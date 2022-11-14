@@ -24,6 +24,11 @@ When you do a release, copy the changelog from this page and clear it out.
 * preliminary GBZ input support in `vg deconstruct` and `vg call`
 * `vg surject`, `vg giraffe`, `vg mpmap`, `vg filter`, and `vg deconstruct` now accelerate paths-on-node queries with an overlay, so working from a GBZ will no longer be quite as slow relative to working from an XG
 * libbdsg `PackedReferencePathOverlay` should no longer crash for short paths
+* Update distance index 2 to be more efficient and make clustering faster
+* Minimizers now have a payload with two ints
+* The index registry now defaults to building a new distance index for giraffe, but it will still work with the old version and it will still make minimizers for the old version if it's given an old distance index
+* DI2 files will need to be rebuilt as well as minimizers that use the old distance index because the payload is bigger
+
 
 ## Updated Submodules
 
