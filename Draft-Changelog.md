@@ -28,7 +28,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Minimizers now have a payload with two ints
 * The index registry now defaults to building a new distance index for giraffe, but it will still work with the old version and it will still make minimizers for the old version if it's given an old distance index
 * DI2 files will need to be rebuilt as well as minimizers that use the old distance index because the payload is bigger
-* New `vg chunk` option `-S` can be used to extract every snarl that is fully contained in the the given path region (ie specified with `-p`).  This can be used instead of context steps `-c`.  The advantage is that `-S` will return everything inside the region and nothing outside the region (barring the start and end nodes), which helps with the problem of pulling out massive amounts of neighbouring regions when jacking up `-c` for complex subgraphs.  The disadvantage is that if the region specified contains only parts of snarls, the results will be a misleadingly simple graph.  
+* New `vg chunk` option `-S` can be used to extract every snarl that is fully contained in the the given path region (ie specified with `-p`).  This can be used instead of context steps `-c`.  The advantage is that `-S` will return everything inside the region and nothing outside the region (barring the start and end nodes), which helps with the problem of pulling out massive amounts of neighbouring regions when jacking up `-c` for complex subgraphs.  The disadvantage is that if the region specified contains only parts of snarls, the results will be a misleadingly simple graph.
+* vg viz no longer silently fails when asked to draw a PNG that is too big for Cairo
 
 
 ## Updated Submodules
