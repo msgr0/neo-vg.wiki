@@ -72,7 +72,7 @@ To cut a new release:
     2. [ ] Insert changes from the [draft changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog)
     3. [ ] List any new dependencies
     4. [ ] List any updated, moved, new, or removed submodules
-    It may help to consult the log of commits since the last release.
+    It may help to consult the log of commits since the last release, or to use a command like `git diff v1.43.0..v1.44.0 deps/`.
 5. [ ] Clear the [draft changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog) for the next release
 6. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
 7. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template under the `Release process` heading [on this wiki page](https://github.com/vgteam/vg/wiki/Releases).
