@@ -9,6 +9,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg clip -d` now removes *edges* not meeting the depth threshold, in addition to nodes
  * `vg paths -C` reports both undirected (visit any node twice) and directed (visit any node twice in same orientation) cyclicity
  * Macports-based installation instructions have been simplified
+ * vg Mac build now works even if `g++ --version` doesn't actually have the version string on the first line
 
 ## Updated Submodules
 
