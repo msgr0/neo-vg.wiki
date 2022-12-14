@@ -15,6 +15,9 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg giraffe --align-from-chains` invokes a separate (still experimental) long-read-optimized codepath.
  * `vg giraffe` option parsing uses a new setup that makes it easier to add and report on options.
  * Giraffe funnel explanations can track correctness and placed-ness along the length of a read. 
+ * `vg mpmap` has increased sensitivity for detecting splice junctions
+ * `vg autoindex` can produce graphs (included spliced graphs) from FASTAs without requiring VCFs
+ * `vg autoindex` now splits the indexing for `vg mpmap` from the indexing for `rpvg`. The previous behavior can be recapitulated by indicating both workflows: `--workflow mpmap --workflow rpvg`
 
 ## Updated Submodules
 
