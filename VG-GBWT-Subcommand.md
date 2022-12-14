@@ -384,6 +384,25 @@ The GBWTGraph can be serialized serialized in the [GBZ format](https://github.co
 
 GBWTGraph construction requires one input GBWT and a graph, (`-x` / `--xg-name`), GFA input (`-G` / `--gfa-input`), or GBZ input (`-Z` / `--gbz-input`).
 
+### Building a Useful GBZ
+
+Many times, you will want a single do-everything GBZ file, which contains haplotypes from a set of samples, as well as the generic or reference paths from a base graph. In order to accomplish this, you need to make two separate GBWT files, one for the haplotypes and one for the graph's paths, and then combine them together before building the GBZ.
+
+**Example:**
+```
+# Prepare a graph
+vg construct -m 1000 -r test/small/x.fa -v test/small/x.vcf.gz -a >x.vg
+# Prepare the GBWT of haplotypes
+vg gbwt -x x.vg -v test/small/x.vcf.gz -o x.gbwt
+
+# Prepare an additional GBWT of the graph's embedded paths
+vg gbwt -x x.vg -E -o x.paths.gbwt
+# Combine into one GBWT
+vg gbwt -m x.gbwt x.paths.gbwt -o x.combined.gbwt
+# Produce a GBZ which contains both haplotypes *and* the original graph's embedded paths.
+vg gbwt -x x.vg x.combined.gbwt --gbz-format -g x.gbz
+```
+    
 ## R-index construction (step 6)
 
 **Example:**
