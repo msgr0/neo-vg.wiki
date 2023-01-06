@@ -64,14 +64,12 @@ If all indexes have the same base name, it is often enough to specify only the n
 
 To inspect the alignments for quality control, you can use:
 
-<!-- !test in Analyze alignments -->
+<!-- !test check Analyze alignments -->
 ```sh
 vg stats -a mapped.gam
 ```
 
-For this test data (simulated directly from the base FASTA with no variants), this will produce:
-
-<!-- !test out Analyze alignments -->
+For this test data (simulated directly from the base FASTA with no variants), this will produce something like:
 ```
 Total alignments: 20000
 Total primary: 20000
@@ -85,6 +83,8 @@ Insertions: 0 bp in 0 read events
 Deletions: 0 bp in 0 read events
 Substitutions: 0 bp in 0 read events
 Softclips: 0 bp in 0 read events
+Total time: 0.912064 seconds
+Speed: 21928.3 reads/second
 ```
 
 In real data, you should expect `Insertions`, `Deletions`, `Substitutions`, and `Softclips` all to be nonzero, and if your reads are paired you would want to see almost all your reads under `Total properly paired`
