@@ -18,7 +18,7 @@ mkdir deps
 cd deps
 git submodule add https://github.com/vgteam/libbdsg.git
 cd libbdsg
-git checkout 06ab14bbc7fcfd40745885cd85c301e4bf1cf0cd
+git checkout 9f5197b50d939ee719a07d4a00a671924456ff86
 git submodule update --init --recursive
 cd ../..
 
@@ -102,7 +102,7 @@ Since we want to load the graph with a `bdsg::HashGraph`, make sure this says:
 format: HashGraph
 ```
 
-If you have a graph that isn't a HashGraph, you would need to either use a different libbdsg class (`bdsg::PackedGraph` or `bdsg::ODGI`), or else convert to a supported libbdsg format with `vg`, like we do above.
+If you have a graph that isn't a HashGraph, you would need to either use a different libbdsg class (`bdsg::PackedGraph`), or else convert to a supported libbdsg format with `vg`, like we do above.
 
 ### Loading a HashGraph
 
