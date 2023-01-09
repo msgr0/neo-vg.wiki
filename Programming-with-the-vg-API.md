@@ -83,7 +83,7 @@ First, we need to get a graph in the correct format. Since libbdsg can't yet rea
 <!-- !test check Download and convert graph format -->
 ```
 cd myproject
-wget -q https://raw.githubusercontent.com/vgteam/vg/ffd491375f7e6d97c63598e35fefc653c9aea286/test/graphs/cactus-BRCA2.gfa
+curl -O https://raw.githubusercontent.com/vgteam/vg/ffd491375f7e6d97c63598e35fefc653c9aea286/test/graphs/cactus-BRCA2.gfa
 vg convert --hash-out cactus-BRCA2.gfa >cactus-BRCA2.vg
 ```
 
