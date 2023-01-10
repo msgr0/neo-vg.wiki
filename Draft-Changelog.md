@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * More knobs have been added to long read Giraffe to tweak what inter-pre-cluster connections are sent to reseeding, and what chains are actually made into alignments
  * `vg stats` now reports on time-usage information in GAM files if available
  * Wiki tutorial on programming with `libbdsg` and `gbwtgraph` is now under CI test.
+ * Rescue alignment in `vg giraffe` paired-end mode should no longer decide it rescued off of the wrong alignments 
 
 ## Updated Submodules
 
