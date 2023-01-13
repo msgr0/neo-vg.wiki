@@ -12,6 +12,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg stats` now reports on time-usage information in GAM files if available
  * Wiki tutorial on programming with `libbdsg` and `gbwtgraph` is now under CI test.
  * Rescue alignment in `vg giraffe` paired-end mode should no longer decide it rescued off of the wrong alignments 
+ * GAMP files no longer lose the "secondary" annotation when converted to GAM
 
 ## Updated Submodules
 
