@@ -16,6 +16,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 ## Updated Submodules
 
+`libbdsg`
+
 ## New Submodules
 
 ## Removed submodules
