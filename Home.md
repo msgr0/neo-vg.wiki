@@ -15,6 +15,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Basic Operations]]
 * [[Considerations for Batch Processing]]
 * [[Programming with the vg API]]
+* [[Path Metadata Model]]
 
 ## VG Project Management
 * [[Releases]]
