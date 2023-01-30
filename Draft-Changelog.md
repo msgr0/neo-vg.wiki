@@ -13,6 +13,12 @@ When you do a release, copy the changelog from this page and clear it out.
  * Wiki tutorial on programming with `libbdsg` and `gbwtgraph` is now under CI test.
  * Rescue alignment in `vg giraffe` paired-end mode should no longer decide it rescued off of the wrong alignments 
  * GAMP files no longer lose the "secondary" annotation when converted to GAM
+ * New benchmarking and read-simulating scripts for testing long-read Giraffe
+ * Fixed a crash in Giraffe correctness tracking in the long-read codepath due to out-of-bounds accesses into previous stages in the funnel
+ * Reading SAM/BAM/CRAM files into a graph (i,e, `vg inject`) will now bail out and complain if they are against haplotypes and not reference or generic paths (because positional lookup is likely to be too slow to be practical)
+ * `vg inject` now defaults to the normal default number of threads
+ * `vg gamcompare` now has a `-n`/`--rename` options for comparing GAM files annotated with position on the same contigs but with different names.
+ * `vg annotate` now uses a ReferencePathOverlayHelper to make sure it has fast access to the positions of graph nodes along paths.
 
 ## Updated Submodules
 
