@@ -19,6 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg inject` now defaults to the normal default number of threads
  * `vg gamcompare` now has a `-n`/`--rename` options for comparing GAM files annotated with position on the same contigs but with different names.
  * `vg annotate` now uses a ReferencePathOverlayHelper to make sure it has fast access to the positions of graph nodes along paths.
+ * vg CI now tests against sequenceTubeMap using its recommended Node version
 
 ## Updated Submodules
 
