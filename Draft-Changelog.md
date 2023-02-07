@@ -22,6 +22,10 @@ When you do a release, copy the changelog from this page and clear it out.
  * vg CI now tests against sequenceTubeMap using its recommended Node version
  * `vg rna` will no longer in certain cases skip the first line when the annotation input has a header
  * `vg rna` no longer crashes when adding splice-junction from a BED file with introns
+ * `scripts/make_pbsim_reads.sh` now works with local graph files in addition to S3 URLs
+ * `scripts/lr_benchmark.sh` now downloads and uses CHM13 graphs
+ * Chaining lookback now stops at 15 total items max
+ * Tail alignment with GSSW now refuses to fill more than 16 mibi-cells
 
 ## Updated Submodules
 
