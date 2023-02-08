@@ -27,6 +27,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * Chaining lookback now stops at 15 total items max
  * Tail alignment with GSSW now refuses to fill more than 16 mibi-cells
  * Fix off-by-1 array size bug in `vg clip`edge clipping
+ * Faster `vg chunk` on GBZ input
 
 
 ## Updated Submodules
