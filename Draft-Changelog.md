@@ -26,6 +26,8 @@ When you do a release, copy the changelog from this page and clear it out.
  * `scripts/lr_benchmark.sh` now downloads and uses CHM13 graphs
  * Chaining lookback now stops at 15 total items max
  * Tail alignment with GSSW now refuses to fill more than 16 mibi-cells
+ * Fix off-by-1 array size bug in `vg clip`edge clipping
+
 
 ## Updated Submodules
 
