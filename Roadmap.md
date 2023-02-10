@@ -4,15 +4,23 @@ This document sets out the high-level tasks which the `vg` development team hope
 
 These are the things we hope to achieve on several planning horizons:
 
+### End of Winter (3/23)
+
+### End of Spring (6/23)
+
+### End of Fall (12/23)
+
+## Old
+
 ### End of Summer (9/22)
-* [ ] LR Giraffe prototype (Adam, Xian, Stephen)
-    * [ ] Giraffe chain seed fill-in for long reads (Adam)
-    * [ ] Stop speeding up DI2 (Xian)
-    * [ ] Good understanding of/models for how many/which minimizers to use for long reads in Giraffe, for nanopore and PacBio (Stephen)
+* [X] LR Giraffe prototype (Adam, Xian, Stephen)
+    * [X] Giraffe chain seed fill-in for long reads (Adam)
+    * [X] Stop speeding up DI2 (Xian)
+    * [X] Good understanding of/models for how many/which minimizers to use for long reads in Giraffe, for nanopore and PacBio (Stephen)
 * [ ] Releases for vg libraries (libhandlegraph, libbdsg, libvgio)
     * [ ] Enhanced release acceptance testing so a release means production quality, like we would do for a paper. Proven to be able to run some number of genomes. (Tag paper-validated hashes as release?)
 * [ ] Actual tutorials and examples for using libvgio/libbdsg for DV use cases (see pysam's progressively increasing examples)
-* [ ] See if snarl normalization improves mapping/calling (Robin)
+* [X] See if snarl normalization improves mapping/calling (Robin)
 * [ ] Delete at least one index each from `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
 * [ ] Eliminate intermediate `Alignment` as surject output, go graph `Alignment` -> BAM record(s) to make supplementary alignments work (Jordan)
 * [ ] Drop pinchesAndCacti and sonlib
