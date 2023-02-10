@@ -28,13 +28,16 @@ When you do a release, copy the changelog from this page and clear it out.
  * Tail alignment with GSSW now refuses to fill more than 16 mibi-cells
  * Fix off-by-1 array size bug in `vg clip`edge clipping
  * Faster `vg chunk` on GBZ input
+ * Highly experimental `vg haplotypes` subcommand for sampling haplotypes based on kmer counts.
 
 
 ## Updated Submodules
 
-`libbdsg`
+`libbdsg`, `gbwtgraph`
 
 ## New Submodules
+
+`kff-cpp-api`
 
 ## Removed submodules
 
