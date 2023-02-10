@@ -29,6 +29,8 @@ When you do a release, copy the changelog from this page and clear it out.
  * Fix off-by-1 array size bug in `vg clip`edge clipping
  * Faster `vg chunk` on GBZ input
  * Highly experimental `vg haplotypes` subcommand for sampling haplotypes based on kmer counts.
+ * `vg giraffe` now preloads the distance index into memory before mapping any reads
+ * Makefile should deal better with `protoc` not being installed
 
 
 ## Updated Submodules
