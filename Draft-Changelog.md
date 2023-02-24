@@ -6,8 +6,10 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-* `vg sim` and `vg stats -a` sped up for GBZ input
-* Giraffe now uses the watchdog to detect slow reads
+ * `vg sim` and `vg stats -a` sped up for GBZ input
+ * Giraffe now uses the watchdog to detect slow reads
+ * `vg construct` should no longer fail assertions and will instead report errors.
+ * `vg construct` now handles IUPAC codes in the reference as Ns even if they are covered by symbolic structural variants
 
 ## Updated Submodules
 
