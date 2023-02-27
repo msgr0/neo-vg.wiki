@@ -5,57 +5,44 @@ This document sets out the high-level tasks which the `vg` development team hope
 These are the things we hope to achieve on several planning horizons:
 
 ### End of Spring (6/23)
-* [ ] Actual tutorials and examples for using libvgio/libbdsg for DV use cases (see pysam's progressively increasing examples) (~2 weeks good, ~1/day bad)
+* [ ] Actual tutorials and examples for using libvgio/libbdsg for DV use cases (see pysam's progressively increasing examples) (~2 weeks good, ~1/day bad) (Adam)
+    * [ ] Better developer documentation (model: pysam docs) for vg library, 
+    * [ ] Links from libvgio Doxygen section to Protobuf-derived doc pages
+* [X] Support DV use cases in vg libraries (libhandlegraph/libvgio) (Adam)
+    * [ ] Query the graph (for nodes/edges)
+    * [ ] GRCh38 location -> retrieve aligned reads near there
+    * [ ] Get read attributes and know what they mean
 * [ ] Drop pinchesAndCacti and sonlib
     * [ ] Drop Cactus-library-based snarl finder (Adam)
+* [ ] Figure out if we need a `libsnarls` actually (Adam, Xian, Jordan)
+* [ ] Giraffe optimizations/presets for Ultima single-end short reads (A student)
 ### End of Summer (6/23)
 * [ ] Giraffe pretty good on long reads
 * [ ] Delete at least one index each from `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
     * GCSA to its own command
 * [ ] Eliminate intermediate `Alignment` as surject output, go graph `Alignment` -> BAM record(s) to make supplementary alignments work (Jordan, Aleksis)
-* [ ] Haplotype sampling good (Jouni)
+    * [ ] Generalize spliced alignment code to let `vg surject` handle long deletions vs. target path (and generate `30000D` CIGARs)
+    * [ ] Let surject generate supplementary alignments for e.g. mappings over inversions
+* [ ] Haplotype sampling to modified GBZ based on k-mers should be good (Jouni)
+* [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
+* [ ] Delete old snarl manager (except as a backward-compatible load?) and use snarl-only DI2 everywhere
+* [ ] No cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
+
 ### End of Fall (12/23)
 * [ ] Releases for vg libraries (libhandlegraph, libbdsg, libvgio)
     * [ ] Enhanced release acceptance testing so a release means production quality, like we would do for a paper. Proven to be able to run some number of genomes. (Tag paper-validated hashes as release?)
-* [ ] Just front-end the autoindex system with a sensible CLI for single indexes in `vg index`. How do we deprecate things? 3 levels of command? Clear input vs. output distinction.
-
-
-## Old
-
-### End of Summer (9/22)
-* [X] LR Giraffe prototype (Adam, Xian, Stephen)
-    * [X] Giraffe chain seed fill-in for long reads (Adam)
-    * [X] Stop speeding up DI2 (Xian)
-    * [X] Good understanding of/models for how many/which minimizers to use for long reads in Giraffe, for nanopore and PacBio (Stephen)
-* [X] See if snarl normalization improves mapping/calling (Robin)
-* [X] Speed up snarl normalizer (Robin)
-
-### End of Year (12/22)
-
-* [ ] Better developer documentation (model: pysam docs) for vg library, 
-    * [ ] Links from libvgio Doxygen section to Protobuf-derived doc pages
-* [ ] Stability guarantees for vg libraries (like htslib, 1-2 releases per year requiring a code change)
-* [ ] Support DV use cases in vg libraries (libhandlegraph/libvgio)
-    * [ ] Query the graph (for nodes/edges)
-    * [ ] GRCh38 location -> retrieve aligned reads near there
-    * [ ] Get read attributes and know what they mean
-* [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
-* [ ] Delete old snarl manager (except as a backward-compatible load?) and use snarl-only DI2 everywhere
-* [ ] Figure out if we need a `libsnarls` actually (Adam, Xian, Jordan)
-* [ ] No cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
-* [ ] Example tutorial under test for idiomatic Giraffe on long-node rGFA on long reads with auto-chopping (autoindex already does the work probably) and close [#3126](https://github.com/vgteam/vg/issues/3126)
-    * [ ] Queries (`vg find`) in rGFA space
-* [ ] Generalize spliced alignment code to let `vg surject` handle long deletions vs. target path (and generate `30000D` CIGARs)
-
-### Next Summer (6/23)
+    * [ ] Stability guarantees for vg libraries (like htslib, 1-2 releases per year requiring a code change)
 * [ ] Libraries free of cryptic error messages when the user or inputs are wrong
-
-* [ ] Let surject generate supplementary alignments for e.g. mappings over inversions
+* [ ] Just front-end the autoindex system with a sensible CLI for single indexes in `vg index`. How do we deprecate things? 3 levels of command? Clear input vs. output distinction.
+* [ ] Diplotyping related to haplotype sampling, compare/collaborate with Erik's version
 * [ ] Use memory-mapped graphs (Adam)
     * [ ] For tube map, to enable interactive whole-genome use (Future data vis enthusiast)
     * [ ] For Giraffe
-* [ ] Giraffe optimizations/presets for Ultima single-end short reads (A student)
 * [ ] Giraffe actually competitive on long reads
+
+## Later
+* [ ] Example tutorial under test for idiomatic Giraffe on long-node rGFA on long reads with auto-chopping (autoindex already does the work probably) and close [#3126](https://github.com/vgteam/vg/issues/3126)
+    * [ ] Queries (`vg find`) in rGFA space
 * [ ] Completely new paradigm for pangenome variant calling so we don't need population-specific reference hacks
     * [ ] Variant calling against rGFA references, allowing new variants all over
     * [ ] Think about PanGenie fitting in here
