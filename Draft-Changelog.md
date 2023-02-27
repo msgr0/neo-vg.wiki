@@ -12,6 +12,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg construct` now handles IUPAC codes in the reference as Ns even if they are covered by symbolic structural variants
  * Faster haplotype sampling with `vg haplotypes`.
  * `vg stats -a` also outputs statistics on alignment scores and mapping quality.
+ * `vg giraffe` should no longer crash if the distance index is read-only.
 
 
 ## Updated Submodules
