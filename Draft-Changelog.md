@@ -13,6 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * Faster haplotype sampling with `vg haplotypes`.
  * `vg stats -a` also outputs statistics on alignment scores and mapping quality.
  * `vg giraffe` should no longer crash if the distance index is read-only.
+ * `vg rna` now supports the GBZ format for the input graph and haplotypes (new option `--gbz-format`).
 
 
 ## Updated Submodules
