@@ -14,6 +14,8 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg stats -a` also outputs statistics on alignment scores and mapping quality.
  * `vg giraffe` should no longer crash if the distance index is read-only.
  * `vg rna` now supports the GBZ format for the input graph and haplotypes (new option `--gbz-format`).
+ * `vg convert` now defaults to PackedGraph instead of HashGraph if no output format selected.
+ * New option `vg clip -s` to remove stubs (dangling nodes not on ref path) 
 
 
 ## Updated Submodules
