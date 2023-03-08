@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg rna` now supports the GBZ format for the input graph and haplotypes (new option `--gbz-format`).
  * `vg convert` now defaults to PackedGraph instead of HashGraph if no output format selected.
  * New option `vg clip -s` to remove stubs (dangling nodes not on ref path) 
+ * `vg call` and `vg deconstruct` now only apply node ID translation from GBZ inputs if new `-O` is used.  
 
 
 ## Updated Submodules
