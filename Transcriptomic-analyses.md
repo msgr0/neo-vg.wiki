@@ -17,7 +17,7 @@ Paths through this graph can still represent haplotypes and transcripts, but als
 `vg rna` can be used to create a spliced pangenome graph by adding splice-junctions to an existing pangenome graph:
 
 ```
-vg rna --progress --threads <threads> --transcripts annotation.[gtf|gff3] graph.pg > spliced_graph.pg
+vg rna -p --threads <threads> --transcripts annotation.[gtf|gff3] graph.pg > spliced_graph.pg
 ```
 
 Another approach to create a spliced pangenome graph is to use `vg autoindex`. `vg autoindex` will create a spliced pangenome graph and indexes needed for mapping using a best-practice pipeline:
@@ -31,14 +31,21 @@ See the [Automatic indexing for read mapping and downstream inference](https://g
 By default, all reference contigs in the annotation (column 1) must be part of the graph as embedded reference paths. It is also possible to use haplotypes in a [Graph Burrows-Wheeler Transform (GBWT)](https://github.com/jltsiren/gbwt) index as reference paths: 
 
 ```
-vg rna --progress --threads <threads> --transcripts annotation.[gtf|gff3] --use-hap-ref --haplotypes haplotypes.gbwt graph.pg > spliced_graph.pg
+vg rna -p --threads <threads> --transcripts annotation.[gtf|gff3] --use-hap-ref --haplotypes haplotypes.gbwt graph.pg > spliced_graph.pg
 ```
 
 For more information on how to construct a GBWT index of haplotypes see the [VG GBWT Subcommand](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand) wiki describing `vg gbwt`.
 
+A pangenome graph in [GFA format](https://github.com/GFA-spec/GFA-spec/blob/master/GFA1.md) constructed using for example the [Minigraph-Cactus pipeline](https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md) should first be converted to [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) before running `vg rna`:
+
+```
+vg gbwt -p --gbz-format --graph-name graph.gbz --gfa-input graph.gfa
+vg rna -p --threads <threads> --transcripts annotation.[gtf|gff3] --use-hap-ref --gbz-format graph.gbz > spliced_graph.pg
+```
+
 #### Construction options
 
-**Graph format:** `vg rna` supports any of the handle graph implementations and will use the same format for the graph output as the input. It is, however, recommended that the PackedGraph format is used as it strikes a good balance between memory usage and graph edit speed. A graph can be converted to the PackedGraph format using `vg convert -p`. If the graph and haplotype input is in GBZ format use `--gbz-format`. When using GBZ the output graph will be in PackedGraph format.
+**Graph format:** `vg rna` supports any of the handle graph implementations and will use the same format for the graph output as the input (except for GBZ). It is, however, recommended that the PackedGraph format is used as it strikes a good balance between memory usage and graph edit speed. A graph can be converted to the PackedGraph format using `vg convert -p`. If the graph and haplotype input is in GBZ format use `--gbz-format`. When using GBZ the output graph will be in PackedGraph format.
 
 **Transcript annotation:** `vg rna` supports both the GTF and GFF3 transcript annotation format. By default only lines with the *exon* feature (column 4) will be parsed. This can be changed using `--feature-type`. The attribute tag (column 9) that will be used as the transcript id/name can be changed using `--transcript-tag` (default: *transcript_id*).
 
@@ -61,7 +68,7 @@ In a similar manner to the spliced pangenome graph we can also combine transcrip
 In addition to constructing spliced pangenome graphs, `vg rna` can also be used to create pantranscriptomes. One way to create a pantranscriptome is to project (lift-over) reference transcript paths onto haplotypes in a GBWT index. This can be done using the following command:
 
 ```
-vg rna --progress --threads <threads> --transcripts annotation.[gtf|gff3] --haplotypes haplotypes.gbwt --write-gbwt pantranscriptome.gbwt --write-info pantranscriptome.txt graph.pg > spliced_graph.pg
+vg rna -p --threads <threads> --transcripts annotation.[gtf|gff3] --haplotypes haplotypes.gbwt --write-gbwt pantranscriptome.gbwt --write-info pantranscriptome.txt graph.pg > spliced_graph.pg
 ```
 
 The resulting pantranscriptome which consists of projected haplotype-specific transcript paths is written to a GBWT index using `--write-gbwt`. Information on the transcript and haplotype origins of each transcript path in the pantranscriptome is written to a TSV file using `--write-info`. Both files are needed for downstream analyses using rpvg (see *Downstream analyses* section). 
@@ -77,7 +84,13 @@ vg autoindex --threads <threads> --workflow mpmap --workflow rpvg --prefix <outp
 It is also possible to create a pantranscriptome containing only reference haplotype-specific transcript paths:
 
 ```
-vg rna --progress --threads <threads> --transcripts annotation.[gtf|gff3] --use-hap-ref --haplotypes haplotypes.gbwt --write-gbwt pantranscriptome.gbwt --write-info pantranscriptome.txt graph.pg > spliced_graph.pg
+vg rna -p --threads <threads> --transcripts annotation.[gtf|gff3] --use-hap-ref --haplotypes haplotypes.gbwt --write-gbwt pantranscriptome.gbwt --write-info pantranscriptome.txt graph.pg > spliced_graph.pg
+```
+
+Example using a graph and haplotypes in GBZ format as input:
+
+```
+vg rna -p --threads <threads> --transcripts annotation.[gtf|gff3] --use-hap-ref --gbz-format --write-gbwt pantranscriptome.gbwt --write-info pantranscriptome.txt graph.gbz > spliced_graph.pg
 ```
 
 #### Construction options
