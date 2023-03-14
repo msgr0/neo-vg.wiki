@@ -36,10 +36,15 @@ vg rna -p --threads <threads> --transcripts annotation.[gtf|gff3] --use-hap-ref 
 
 For more information on how to construct a GBWT index of haplotypes see the [VG GBWT Subcommand](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand) wiki describing `vg gbwt`.
 
-A pangenome graph in [GFA format](https://github.com/GFA-spec/GFA-spec/blob/master/GFA1.md) constructed using for example the [Minigraph-Cactus pipeline](https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md) should first be converted to [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) before running `vg rna`:
+A pangenome graph in [GFA format](https://github.com/GFA-spec/GFA-spec/blob/master/GFA1.md) constructed using for example the [Minigraph-Cactus pipeline](https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md) version < v.2.3.0 should first be converted to [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) before running `vg rna`:
 
 ```
 vg gbwt -p --gbz-format --graph-name graph.gbz --gfa-input graph.gfa
+```
+The above step is not necessary with Minigraph-Cactus versions >= v2.3.0 as they can produce GBZ output directly with the `--gbz` option. 
+
+In both cases, the GBZ graph can then be annotated with splicing information as follows:
+```
 vg rna -p --threads <threads> --transcripts annotation.[gtf|gff3] --use-hap-ref --gbz-format graph.gbz > spliced_graph.pg
 ```
 
