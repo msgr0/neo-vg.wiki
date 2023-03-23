@@ -64,7 +64,13 @@ DOT is a standard format used by graphtools, a package for graph visualization d
 
 GFA is sort of human readable; check out the docs for a proper schema description.
 
+### vg extensions to GFA
 
+The vg tool can understand plain GFA and rGFA. It also supports some conventions not specified in the GFA standard.
+
+One of these is an `RS` tag on the GFA header, which vg interprets as a space-separated list of "reference samples". GFA paths and walks associated with these samples will be interpreted by `vg` as reference-sense paths, and will, for example, be used as default targets for "surjection" to output aligned reads in linear-reference formats. For example, a GFA header of `H	VN:Z:1.1	RS:Z:GRCh37 GRCh38` would specify that the `GRCh37` and `GRCh38` samples should be interpreted as embedded linear references, while any other samples should be interpreted as observed haplotypes.
+
+Another convention is support for a PanSN-style format for `P` line path names. A path named `GRCh38#0#chr1` will be interpreted as belonging to sample `GRCh38`, phase/haplotype 0, and contig `chr1`. This allows P and W lines to be used more interchangeably, and allows P lines to be associated with samples (which may in turn appear in an `RS` tag).
 
 ## `vectorize` output (vectors and vowpal_wabbit formats for input to machine learning algorithms)
 There is a lot of information contained in reads mapped to a graph. We can use mappings to a graph as the basis
