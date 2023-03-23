@@ -378,6 +378,12 @@ vg gbwt -g graph.gbz --gbz-format -G graph.gfa
 vg gbwt -o graph.gbwt -g graph.gg -Z graph.gbz
 ```
 
+**Example:** Combining a GBWT and GBWTGraph into a GBZ file (the reverse of the above extraction). This feature is not released yet as of this writing, but is expected in **version 1.47.0**.
+```
+# Combine GBWT and GBWTGraph into GBZ.
+vg gbwt --gbz-format -g graph.gbz -I graph.gg graph.gbwt
+```
+
 We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. The graph requires the final GBWT. It does not work without it or with other GBWT indexes.
 
 The GBWTGraph can be serialized serialized in the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) with option `--gbz-format`. As this format also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary. GBZ format requires **version 1.34.0**. 
