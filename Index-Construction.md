@@ -387,43 +387,10 @@ vg gbwt -x graph.xg -g graph.gbz graph.gbwt
 
 ## Distance index
 
-Building a distance index requires finding all snarls, including trivial ones.
-
-### Small graph
-
-We first find all snarls with `vg snarls` and use option `-T` to include trivial ones:
+The distance index can be built directly from the graph. (graph.pg, xg, vg, ...). The command to build a distance index is as follows:
 
 ```
-vg snarls -T graph.xg > graph.snarls
-```
-
-We can also use `graph.vg` instead of `graph.xg`. With the snarls, we can now build the distance index:
-
-```
-vg index -s graph.snarls -j graph.dist graph.xg
-```
-
-Starting from **version 1.34.0**, we can also use GBZ graphs:
-```
-vg snarls -T graph.gbz > graph.snarls
-vg index -s graph.snarls -j graph.dist graph.gbz
-```
-
-### Large graph
-
-Snarl finding is quite memory-hungry, and it is often better to find them separately for each chromosome. We can simply concatenate the results into a single combined file:
-
-```
-rm -f all.snarls
-for i in $(seq 1 22; echo X; echo Y); do
-  vg snarls -T chr${i}.vg >> all.snarls
-done
-```
-
-Afterwards, we build the distance index as before:
-
-```
-vg index -s all.snarls -j all.dist -x all.xg
+vg index -j graph.dist graph.xg
 ```
 
 ## Minimizer index
