@@ -17,7 +17,6 @@ See also:
 * Parts of GCSA construction are multithreaded using OpenMP. The number of threads defaults to the number of cores, but it can be changed with command line option `-t` or with environment variable `OMP_NUM_THREADS`.
 * Parts of `vg prune` are also multithreaded using OpenMP.
 * Minimizer index construction is multithreaded using OpenMP.
-* Snarl finding before distance index construction is multithreaded using OpenMP.
 
 ## Helper files
 
@@ -25,7 +24,6 @@ These files are used internally in various workflows. They can be safely deleted
 
 * Node mappings: Created by `vg ids`, updated by `vg prune -u`, used in GCSA construction. When `vg prune -u` simplifies the graph, it creates duplicates of original nodes. The node mapping is used to create a GCSA index that maps kmers to the original nodes.
 * Kmer files: Created by `vg kmers` or as temporary files in GCSA construction (see below). In the former case, the typical extension is `.graph`.
-* Snarls: Created by `vg snarls`, used for distance index construction with `vg index -j`. The typical extension is `.snarls`.
 
 ## Temporary files
 
