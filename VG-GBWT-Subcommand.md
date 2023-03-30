@@ -346,6 +346,8 @@ Option `--set-tags K=V` sets the value of GBWT tag `K` to `V` (may repeat). It i
 
 Setting tags requires one input GBWT and an output GBWT (`-o` / `--output`).
 
+See [[Changing references]] for more information on the `reference_samples` tag and why the `#` character is reserved and cannot be used here.
+
 ## GBWTGraph construction (step 5)
 
 **Example:** Simple GBWTGraph construction.
