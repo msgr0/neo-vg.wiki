@@ -6,8 +6,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-
-
+* `vg chunk` will now report an error if asked to chunk reads that do not go with the graph
 
 ## Updated Submodules
 
