@@ -8,6 +8,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * `vg chunk` will now report an error if asked to chunk reads that do not go with the graph
 * `vg autoindex` can construct linear reference indexes from a FASTA file 
+* `vg gbwt` will now refuse to add reference sample names with `#` in them, and will try and advise on what the tags are supposed to be like
+* `vg surject` can project to paths that intersect themselves in the reverse orientation
 
 ## Updated Submodules
 
