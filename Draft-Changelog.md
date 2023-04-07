@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg gbwt` will now refuse to add reference sample names with `#` in them, and will try and advise on what the tags are supposed to be like
 * `vg surject` can project to paths that intersect themselves in the reverse orientation
 * `vg surject` will now print warning messages when processing a read or pair takes a suspiciously long amount of time.
+ * `vg giraffe` should no longer try to put hypothetical sequencing errors in empty intervals, and should report errors in MAPQ cap computation in a more debuggable way.
 
 ## Updated Submodules
 
