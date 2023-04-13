@@ -41,6 +41,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Multipath alignments and vg mpmap]]
 * [[Transcriptomic analyses]]
 * [[Changing references]]
+* [[Extracting a FASTA from a Graph]]
 
 ## VG RDF
 
