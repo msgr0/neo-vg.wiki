@@ -22,3 +22,5 @@ GGGGTACA
 In most cases, the sequence names in the FASTA will be in PanSN format (see [[Path Metadata Model]]); these will match the names used by `vg surject`, and so a FASTA extracted like this is easy to use with a BAM file produced by `vg surject`.
 
 To save it to a file, you can redirect the output with `>`.
+
+If you are interested in extracting haplotype paths from a `.gbwt` file, you can pass the `.gbwt` file with the `-g` option to `vg paths`, and the corresponding `.gg` file or any matching graph with `-x`.
