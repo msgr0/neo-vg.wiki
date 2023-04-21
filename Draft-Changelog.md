@@ -16,6 +16,8 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg surject` and `vg giraffe` should now include relevant read name hints when crashing in many cases.
  * Added `crash_unless()` as an alternative to `assert()` that reports these hints. We eventually want to use it everywhere.
  * Crash reports now have cool hyperlinks. 
+ * `vg surject` will limit itself to 200 anchors per target path segment by default; use the new `-a/--max-anchors` option to control this limit. Surjection against PGGB graphs may require `--max-anchors 20` to complete.
+ * `vg surject` may be able to limit itself to considering only high-scoring surjections in some cases.
 
 ## Updated Submodules
 
