@@ -18,6 +18,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * Crash reports now have cool hyperlinks. 
  * `vg surject` will limit itself to 200 anchors per target path segment by default; use the new `-a/--max-anchors` option to control this limit. Surjection against PGGB graphs may require `--max-anchors 20` to complete.
  * `vg surject` may be able to limit itself to considering only high-scoring surjections in some cases.
+ * `vg construct` now properly handles the case where it is looking for the end of an inversion from 1 base before it
 
 ## Updated Submodules
 
