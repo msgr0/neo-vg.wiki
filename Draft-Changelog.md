@@ -21,6 +21,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg construct` now properly handles the case where it is looking for the end of an inversion from 1 base before it
  * `vg construct` will no longer try and coalesce nodes at construction chunk boundaries when those nodes have alt paths that visit them or edges to their outside endpoints. This should fix some crashes and incorrect placement of structural variant breakpoints in the graph.
  * Update vcflib to current version plus build and parser fixes
+ * `vg construct` should now be faster when variants are extremely long and overlap each other
 
 ## Updated Submodules
  * htslib
