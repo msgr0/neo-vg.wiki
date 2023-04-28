@@ -22,6 +22,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg construct` will no longer try and coalesce nodes at construction chunk boundaries when those nodes have alt paths that visit them or edges to their outside endpoints. This should fix some crashes and incorrect placement of structural variant breakpoints in the graph.
  * Update vcflib to current version plus build and parser fixes
  * `vg construct` should now be faster when variants are extremely long and overlap each other
+ * `vg chunk` now outputs PackedGraph instead of Protobuf by default (unless `-T` is used).  Also, output files now get the `.vg` file extension for any non-GFA format (use `vg stats -F` to check the underlying format of any graph). 
 
 ## Updated Submodules
  * htslib
