@@ -23,6 +23,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * Update vcflib to current version plus build and parser fixes
  * `vg construct` should now be faster when variants are extremely long and overlap each other
  * `vg chunk` now outputs PackedGraph instead of Protobuf by default (unless `-T` is used).  Also, output files now get the `.vg` file extension for any non-GFA format (use `vg stats -F` to check the underlying format of any graph). 
+ * Snarl clipping bug in `vg clip` fixed so that when there are multiple different reference traversals in a snarl (common in PGGB output), then none of them are chopped.
 
 ## Updated Submodules
  * htslib
