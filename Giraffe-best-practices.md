@@ -10,7 +10,7 @@ Giraffe uses a GBZ graph that combines the graph with haplotype information. The
 
 In addition to the graph, Giraffe also needs a distance index and a minimizer index. These can be specified with options `-d` / `--dist-name` and `-m` / `--minimizer-name`. Specifying the index files explicitly is recommended in scripts and especially in production use.
 
-If the indexes are not specified and the graph is named `graph.gbz` or `graph.giraffe.gbz`, Giraffe will guess that the indexes are in files `graph.dist` and `graph.min`. If these files do not exist, Giraffe will try to rebuild the indexes. This can cause issues when running multiple Giraffe jobs using the same indexes.
+If the indexes are not specified and the graph is named `graph.gbz` or `graph.giraffe.gbz`, Giraffe will guess that the indexes are in files `graph.dist` and `graph.min`. If these files do not exist, Giraffe will try to build the indexes. This can cause issues when running multiple Giraffe jobs using the same indexes.
 
 The distance index is a memory-mapped file. **As of vg version 1.48.0**, the file will be opened in read+write mode by default. This can cause issues in HPC clusters and other distributed environments, where multiple computers try to access the same distance index file. To avoid this, make the file read-only.
 
@@ -34,7 +34,7 @@ GAF is a text-based format supported by other pangenomics tools. A compressed GA
 
 ## Status messages
 
-Giraffe prints status messages to stderr. Additional progress information can be printed using option `-p` / `--progress`. This is recommended when troubleshooting or reported issues.
+Giraffe prints status messages to stderr. Additional progress information can be printed using option `-p` / `--progress`. This is recommended when troubleshooting or reporting issues.
 
 Some environments offer an option to combine stdout and stderr into a single output stream. Such options must not be used with Giraffe.
 
@@ -46,3 +46,13 @@ You can convert a GBZ graph into XG format using:
 ```
 vg convert -x --drop-haplotypes graph.gbz > graph.xg
 ```
+
+# Performance
+
+## Multithreading
+
+By default, Giraffe uses a single output thread and one mapping thread for every CPU core visible to OpenMP. The number of mapping threads can be adjusted using option `-t` / `--threads` or by environment variable `OMP_NUM_THREADS`.
+
+## Expected performance
+
+Mapping a 30x human sample using 32 mapping threads should take 1-10 hours, depending on the computer and the graph. This corresponds roughly to 500-5000 reads per second per thread. After the first few minutes, the size of the output file should grow at a steady pace. If you see substantially lower performance, something is likely wrong.
