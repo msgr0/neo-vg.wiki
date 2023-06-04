@@ -25,11 +25,10 @@ vg haplotypes -v 2 -t 16 -H graph.hapl graph.gbz
 
 ```
 export TMPDIR=/scratch/tmp
-kmc -k29 -m128 -okff -t16 -hp reads.fq.gz reads $TMPDIR
+kmc -k29 -m128 -okff -t16 -hp reads.fq.gz ${TMPDIR}/reads $TMPDIR
 vg haplotypes -v 2 -t 16 --include-reference \
-    -i graph.hapl -k reads.kff -g sampled.gbz graph.gbz
-vg index -j sampled.dist sampled.gbz
-vg minimizer -p -t 16 -o sampled.min -d sampled.dist sampled.gbz
+    -i graph.hapl -k ${TMPDIR}/reads.kff -g ${TMPDIR}/sampled.gbz graph.gbz
+vg giraffe -p -t 16 -Z ${TMPDIR}/sampled.gbz -i -f reads.fq.gz > reads.gam
 ```
 
 ...
@@ -40,5 +39,9 @@ vg minimizer -p -t 16 -o sampled.min -d sampled.dist sampled.gbz
 
 ## Index construction
 
-(or just using Giraffe with the GBZ)
+(Let Giraffe build them or use the following)
 
+```
+vg index -j sampled.dist sampled.gbz
+vg minimizer -p -t 16 -o sampled.min -d sampled.dist sampled.gbz
+```
