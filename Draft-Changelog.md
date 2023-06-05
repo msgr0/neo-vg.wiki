@@ -9,7 +9,8 @@ When you do a release, copy the changelog from this page and clear it out.
  * Giraffe can now use weighted minimizers, which try to avoid selecting frequent kmers as minimizes.
  * `vg inject` can read BAM files with unmapped reads
  * `vg giraffe` now has `--match`, `--mismatch`, `--gap-open`, `--gap-extend`, and `--full-l-bonus` options to control alignment scoring.
-* Fix crash due to failed assertion in `vg deconstruct` that was introduced in v1.48.0
+ * Fix crash due to failed assertion in `vg deconstruct` that was introduced in v1.48.0
+ * `:` character now allowed in path name during `contig:start-end` range extraction from command line options (ie in `vg chunk`). 
 
 ## Updated Submodules
 
