@@ -15,11 +15,33 @@ vg gbwt -p --num-threads 16 -r graph.ri -Z graph.gbz
 vg haplotypes -v 2 -t 16 -H graph.hapl graph.gbz
 ```
 
-...
+We assume that the graph is based on multiple sequence alignment and has a fairly linear high-level structure. Such graphs can be built using the [[Minigraph-Cactus pipeline|https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md]]. The graph and the haplotypes must be in GBZ format.
+
+The preprocessing step is done once per graph. It transforms each chromosome into a sequence of subchains (blocks) of target length 10 kbp. The idea is that we can choose the most relevant haplotypes independently in each subchain and concatenate them to form synthetic haplotypes. For each subchain, se select some kmers that are specific to the subchain and represent each haplotype by their presence / absence. At the moment, the kmers are minimizers with a single hit in the graph.
 
 ## Required indexes
 
+Preprocessing needs three indexes in addition to the GBZ graph: a distance index, an r-index, and a minimizer index.
+
+The distance index can be built using the `vg index` [[subcommand|Index Construction]].
+
+The r-index can be built using the `vg gbwt` [[subcommand|VG GBWT Subcommand]]. Option `-p` / `--progress` prints progress information to stderr, while option `--num-threads` specifies the number of threads used in index construction.
+
+We build a new minimizer index instead of loading a prebuilt one from disk. Because we do not need the distance index annotations used by `vg giraffe`, we can save memory by building a smaller index without them.
+
 ## Generating haplotype information
+
+We generate the haplotype information using the `vg haplotypes` subcommand. There are two required arguments: the input graph that will be preprocessed, and the output file for the haplotype information, specified with option `-H` / `--haplotype-output`.
+
+The following options can be used:
+
+* `-d` / `--distance-index`: Distance index file. Default: `graph.dist` if the input graph is `graph.gbz`.
+* `-r` / `--r-index`: R-index file. Default: `graph.ri` if the input graph is `graph.gbz`.
+* `--kmer-length`: Kmer length used to be used in the haplotype information (up to 31). Default: 29.
+* `--window-length`: Window length used for building the minimizer index. Default: 11.
+* `--subchain-length`: Target length (in bp) for subchains. Default: 10000.
+* `-v` / `--verbosity`: Verbosity level (0 = silent, 1 = basic, 2 = detailed). Default: 0.
+* `-t` / `--threads`: Approximate number of threads to be used. Default: depends on the system.
 
 # Haplotype sampling
 
