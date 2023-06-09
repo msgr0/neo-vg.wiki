@@ -11,7 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg giraffe` now has `--match`, `--mismatch`, `--gap-open`, `--gap-extend`, and `--full-l-bonus` options to control alignment scoring.
  * Fix crash during assertion in `vg deconstruct` on PGGB graph that was introduced in v1.48.0
  * `:` character now allowed in path name during `contig:start-end` range extraction from command line options (ie in `vg chunk`). 
- * vg now builds with C++17 on Mac, as required byu the version of Protobuf packaged in Homebrew
+ * vg now builds with C++17 on Mac, as required by the version of Protobuf packaged in Homebrew
  * vg now deduplicates arguments from pkg-config, to limit command line length with Protobuf's 30-odd Abseil dependencies.
 
 
