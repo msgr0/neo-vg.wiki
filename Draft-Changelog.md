@@ -13,6 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * `:` character now allowed in path name during `contig:start-end` range extraction from command line options (ie in `vg chunk`). 
  * vg now builds with C++17 on Mac, as required by the version of Protobuf packaged in Homebrew
  * vg now deduplicates arguments from pkg-config, to limit command line length with Protobuf's 30-odd Abseil dependencies.
+ * Better default parameters for haplotype sampling.
 
 
 ## Updated Submodules
