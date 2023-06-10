@@ -53,17 +53,40 @@ vg haplotypes -v 2 -t 16 --include-reference \
 vg giraffe -p -t 16 -Z ${TMPDIR}/sampled.gbz -i -f reads.fq.gz > reads.gam
 ```
 
-...
+Haplotype sampling is based on kmer counts in the reads. Using the counts, the algorithm classifies each kmer used in the haplotype information as absent, heterozygous, present, or frequent in the sequenced sample. It then selects a small number of most relevant haplotypes in each subchain and concatenates them to form synthetic haplotypes.
 
 ## Kmer counting
 
+We assume that the kmer counts are in the [KFF format](https://github.com/Kmer-File-Format/kff-reference). Any kmer counter supporting the format should work, though we have used only [KMC](https://github.com/refresh-bio/KMC) so far. Kmers with a single occurrence in the reads can be safely ignored, and the counts for a kmer and its reverse complement can be combined or separate.
+
+It is important to use the same kmer length in kmer counting as in the haplotype information (default: 29).
+
 ## Sampling the haplotypes
 
-## Index construction
+TODO: `vg haplotypes` command
 
-(Let Giraffe build them or use the following)
+TODO: Scoring model
+
+The following options can be used:
+
+* `--coverage`: Kmer coverage in the reads. Default: estimate from kmer counts.
+* `--num-haplotypes`: Number of generated synthetic haplotypes. Default: 4.
+* `--present-discount`: Multiplicative factor for discounting scores for present kmers. Default: 0.9.
+* `--het-adjustment`: Additive term for adjusting scores for heterozygous kmers. Default: 0.05.
+* `--absent-score`: Score for absent kmers. Default: 0.8.
+* `--include-reference`: Include reference paths and generic paths from the full graph in the sampled graph.
+* `-v` / `--verbosity`: Verbosity level (0 = silent, 1 = basic, 2 = detailed). Default: 0.
+* `-t` / `--threads`: Approximate number of threads to be used. Default: depends on the system.
+
+Option `--include-reference` is necessary if the sampled graph is intended for a workflow based on a linear reference genome. That includes mapping reads in the BAM format and calling variants relative to a linear reference genome.
+
+## Index construction and read mapping
+
+TODO: Let Giraffe build them or use the following. See [[Giraffe best practices]].
 
 ```
 vg index -j sampled.dist sampled.gbz
 vg minimizer -p -t 16 -o sampled.min -d sampled.dist sampled.gbz
 ```
+
+TODO: Alignments to sampled graph are alignments to full graph.
