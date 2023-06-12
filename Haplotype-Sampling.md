@@ -53,7 +53,7 @@ vg haplotypes -v 2 -t 16 --include-reference \
 vg giraffe -p -t 16 -Z ${TMPDIR}/sampled.gbz -i -f reads.fq.gz > reads.gam
 ```
 
-Haplotype sampling is based on kmer counts in the reads. Using the counts, the algorithm classifies each kmer used in the haplotype information as absent, heterozygous, present, or frequent in the sequenced sample. It then selects a small number of most relevant haplotypes in each subchain and concatenates them to form synthetic haplotypes.
+Haplotype sampling is based on kmer counts in the reads. It assumes a diploid sample. Using the counts, the algorithm classifies each kmer used in the haplotype information as absent, heterozygous, present, or frequent in the sequenced sample. It then selects a small number of most relevant haplotypes in each subchain and concatenates them to form synthetic haplotypes.
 
 ## Kmer counting
 
@@ -63,11 +63,13 @@ It is important to use the same kmer length in kmer counting as in the haplotype
 
 ## Sampling the haplotypes
 
-TODO: `vg haplotypes` command
+We use the `vg haplotypes` for sampling the haplotypes. In addition to the input graph, we need the haplotype information and the kmer counts we generated earlier. These can be specified using options `-i` / `--haplotype-input` and `-k` / `--kmer-input`, respectively. The output is a sampled GBZ graph, which will be written to a file specified by option `-g` / `--gbz-output`.
 
-TODO: Scoring model
+The current algorithm selects the most relevant haplotypes independently in each subchain. It scores each haplotype in the subchain as a sum of kmer scores. A haplotype that gets a present kmer (in the sequenced sample) right/wrong initially gets +1.0/-1.0. The initial scores for absent kmers are +0.8/-0.8. For heterozygous kmers, the initial scores are +0.0/-0.0 if the kmer is present/absent in the haplotype.
 
-The following options can be used:
+The first selected haplotype should be the best approximation for the consensus sequence of the selected sample. After selecting a haplotype, the algorithm adjusts the scores for the remaining haplotypes. If the selected haplotype contained a present kmer, the score for that kmer will be discounted by multiplicative factor 0.9. The scores for heterozygous kmers will be adjusted by additive term -0.05/+0.05 if the kmer was present in the selected haplotype, and by +0.05/-0.05 if not. The scores for absent kmers do not change.
+
+The following options can be used with the `vg haplotypes` command:
 
 * `--coverage`: Kmer coverage in the reads. Default: estimate from kmer counts.
 * `--num-haplotypes`: Number of generated synthetic haplotypes. Default: 4.
