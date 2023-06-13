@@ -93,9 +93,9 @@ The `--restart always` registers the container in the Docker daemon to be starte
 
 If this is very broken, you can run the registry under your terminal instead:
 ```
-docker run --rm -ti -e REGISTRY_PROXY_REMOTEURL=https://registry-1.docker.io -p 5000:5000 --name registry registry:2
+docker run --rm -ti -e REGISTRY_PROXY_REMOTEURL=https://registry-1.docker.io -p 5000:5000 -p 80:5000 --name registry registry:2
 ```
 
-Make sure to set `DOCKER_HUB_MIRROR` for the vg CI jobs to `http://server-public-ip:5000` so the proxy will be used.
+Make sure to set `DOCKER_HUB_MIRROR` for the vg CI jobs to `http://server-public-ip` so the proxy will be used.
 
 
