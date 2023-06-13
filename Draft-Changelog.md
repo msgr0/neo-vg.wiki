@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * Better default parameters for haplotype sampling.
  * `vg clip` crash on PackedGraphs fixed.
  * Mac CI now collects Homebrew debug info
+ * vg's CI can now run on local Gitlab runners
 
 
 ## Updated Submodules
