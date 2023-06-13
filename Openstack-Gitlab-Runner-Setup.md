@@ -1,7 +1,6 @@
 We're now setting up a set of Gitlab runners for vg on the GI's Openstack local cloud.
 
-To make a new runner:
-
+# Runner setup
 
 - Make sure you have an SSH key set up in Openstack
 - Get Openstack YAML file from http://gicloud.prism/dashboard/project/api_access/
@@ -76,3 +75,27 @@ sudo gitlab-runner register --non-interactive --url https://ucsc-ci.com --token 
 sudo sed -i 's/concurrent = 1/concurrent = 4/g' /etc/gitlab-runner/config.toml
 sudo gitlab-runner restart
 ```
+
+# Registry proxy setup
+
+On a runner server with free resources, start a persistent Docker registry proxy:
+
+```
+docker run -d -e REGISTRY_PROXY_REMOTEURL=https://registry-1.docker.io -p 5000:5000 --restart always --name registry registry:2
+```
+
+You can view the logs with:
+```
+docker logs registry
+```
+
+The `--restart always` registers the container in the Docker daemon to be started when the daemon starts.
+
+If this is very broken, you can run the registry under your terminal instead:
+```
+docker run --rm -ti -e REGISTRY_PROXY_REMOTEURL=https://registry-1.docker.io -p 5000:5000 --name registry registry:2
+```
+
+Make sure to set `DOCKER_HUB_MIRROR` for the vg CI jobs to `http://server-public-ip:5000` so the proxy will be used.
+
+
