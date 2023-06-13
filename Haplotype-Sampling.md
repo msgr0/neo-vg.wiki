@@ -84,11 +84,12 @@ Option `--include-reference` is necessary if the sampled graph is intended for a
 
 ## Index construction and read mapping
 
-TODO: Let Giraffe build them or use the following. See [[Giraffe best practices]].
+The haplotype sampling pipeline is currently intended for short read mapping with `vg giraffe`. For that purpose, we need a distance index and a minimizer index. As discussed in [[Giraffe best practices]], if you give `vg giraffe` a GBZ graph without the indexes, it will build them automatically. While that can cause issues when multiple jobs are using the same graph simultaneously, the sampled graph is only intended for mapping a single set of reads. Hence we can use the automatic behavior safely.
 
+If you want to build the indexes manually, you can use the following commands:
 ```
 vg index -j sampled.dist sampled.gbz
 vg minimizer -p -t 16 -o sampled.min -d sampled.dist sampled.gbz
 ```
 
-TODO: Alignments to sampled graph are alignments to full graph.
+Note that the sampled graph is a subgraph of the input graph. Any alignments to the sampled graph are also valid alignments to the input graph.
