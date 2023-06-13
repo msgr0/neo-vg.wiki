@@ -34,7 +34,7 @@ ssh ubuntu@${INSTANCE_IP}
 ```
 sudo su -
 ```
-- Set up the machinery to keep Docker images and scratch space on the instance's ephemeral storage that mounts at /mnt:
+- Set up the machinery to keep Docker images and scratch space on the instance's ephemeral storage that mounts at /mnt (this code is taken form Toil and would be Apache licensed):
 ```
 cat >/usr/local/bin/ephemeral-setup.sh <<'EOF'
 #!/bin/bash
