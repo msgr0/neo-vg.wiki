@@ -14,7 +14,8 @@ When you do a release, copy the changelog from this page and clear it out.
  * vg now builds with C++17 on Mac, as required by the version of Protobuf packaged in Homebrew
  * vg now deduplicates arguments from pkg-config, to limit command line length with Protobuf's 30-odd Abseil dependencies.
  * Better default parameters for haplotype sampling.
- * `vg clip` crash on PackedGraphs fixed. 
+ * `vg clip` crash on PackedGraphs fixed.
+ * Mac CI now collects Homebrew debug info
 
 
 ## Updated Submodules
