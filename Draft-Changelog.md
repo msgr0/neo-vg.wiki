@@ -17,6 +17,8 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg clip` crash on PackedGraphs fixed.
  * Mac CI now collects Homebrew debug info
  * vg's CI can now run on local Gitlab runners
+ * CI no longer does extra Docker builds without proper caching
+ * `vg giraffe -b fast` preset now works again and is under test
 
 
 ## Updated Submodules
