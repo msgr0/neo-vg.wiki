@@ -19,11 +19,13 @@ When you do a release, copy the changelog from this page and clear it out.
  * vg's CI can now run on local Gitlab runners
  * CI no longer does extra Docker builds without proper caching
  * `vg giraffe -b fast` preset now works again and is under test
+* Serialized mutable graphs keep proper track of the number of edges they contain
 
 
 ## Updated Submodules
 
 * gbwtgraph
+* libbdsg
 
 ## New Submodules
 
