@@ -7,6 +7,7 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * CI test jobs now cache pulled Docker images
+* GAF output should now have more correct path end positions and block lengths
 
 ## Updated Submodules
 
