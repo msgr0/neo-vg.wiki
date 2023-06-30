@@ -76,7 +76,7 @@ VG Protobuf Index | Index over a sorted VG Protobuf file | `.vgi` | Experimental
 FASTA Index | Index over a FASTA file for random access | `.fai` | Recommended | 
 BAM Index | Index over a sorted BAM file for random access | `.bai` | Recommended |
 Tabix VCF Index | Index over a sorted, compressed VCF file for random access | `.tbi` | Recommended |
-
+Zipcodes | Store supplemental distance information for positions on a graph | '.zipcodes' | Experimental |
 
 
 
