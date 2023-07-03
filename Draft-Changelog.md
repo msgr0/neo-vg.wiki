@@ -8,6 +8,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * CI test jobs now cache pulled Docker images
 * GAF output should now have more correct path end positions and block lengths
+* Paths that look like PanSN but aren't, due to having a non-numeric haplotype number field, will no longer be parsed, and should thus no longer produce crashes due to parsing failures.
 
 ## Updated Submodules
 
