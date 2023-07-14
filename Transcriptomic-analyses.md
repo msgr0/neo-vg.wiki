@@ -1,5 +1,7 @@
 This wiki describes how to use `vg rna` and related tools for transcriptomic analyses. 
 
+**The full-name options in `vg rna` (e.g. `--transcripts`) do not work in vg v1.49.0 and older. For these versions please use instead the corresponding single letter options in `vg rna` (e.g. `-n`).**
+
 ## Spliced pangenome graphs
 
 The splicing structure of a gene can be represented as a graph, similar to how genomic variant information can be represented using a pangenome graph. Here nodes and edges correspond to exons and splice-junctions, respectively. With transcripts represented as paths through the graph. Without the introns and intergenic regions these are also known as splicing graphs.
