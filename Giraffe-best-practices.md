@@ -1,5 +1,25 @@
 **Use a recent version of vg.** Pangenome tools are more complex and less mature than the software tools you are likely used to. There is usually a new vg release in every 6 weeks that fixes issues people have identified.
 
+# Typical command lines
+
+Paired-end mapping from an interleaved FASTQ file to GAM format using 32 threads:
+```
+vg giraffe -p -t 32 -Z graph.gbz -d graph.dist -m graph.min \
+    -i -f reads.fq.gz > output.gam
+```
+
+Paired-end mapping from two FASTQ files to GAM format using 32 threads:
+```
+vg giraffe -p -t 32 -Z graph.gbz -d graph.dist -m graph.min \
+    -f reads.R1.fq.gz -f reads.R2.fq.gz > output.gam
+```
+
+Paired-end mapping from an interleaved FASTQ file to BAM format using 32 threads:
+```
+vg giraffe -p -t 32 -Z graph.gbz -d graph.dist -m graph.min -x graph.xg \
+    -i -f reads.fq.gz -o BAM > output.bam
+```
+
 # Inputs
 
 ## Graphs
@@ -44,12 +64,14 @@ Some environments offer an option to combine stdout and stderr into a single out
 
 ## SAM / BAM / CRAM output
 
-**As of vg version 1.48.0**, there are inconsistent reports of poor performance when writing the alignments in SAM / BAM / CRAM format. To avoid that, you can specify a second graph with `vg giraffe` option `-x` / `--xg-name`. The other graph must be compatible with the GBZ graph.
+**As of vg version 1.49.0**, there are inconsistent reports of poor performance when writing the alignments in SAM / BAM / CRAM format. To avoid that, you can specify a second graph with `vg giraffe` option `-x` / `--xg-name`. The other graph must be compatible with the GBZ graph.
 
 You can convert a GBZ graph into XG format using:
 ```
 vg convert -x --drop-haplotypes graph.gbz > graph.xg
 ```
+
+You may encounter the same issue when converting the alignments to SAM / BAM / CRAM format with `vg surject`. It may therefore be better to use an XG graph instead of a GBZ graph in `vg surject`.
 
 # Performance
 
