@@ -393,26 +393,20 @@ vg index -j graph.dist graph.xg
 
 ## Minimizer index
 
-Minimizer index construction requires a GBWT with haplotypes and a graph. If the graph is not a GBWTGraph, a temporary GBWTGraph will be constructed:
+Minimizer index construction requires a GBWT with haplotypes, a distance index, and a graph. If the graph is not a GBWTGraph, a temporary GBWTGraph will be constructed:
 
 ```
-vg minimizer -g graph.gbwt -o graph.min graph.xg
+vg minimizer -g graph.gbwt -d graph.dist -o graph.min graph.xg
 ```
 
 If the graph is a GBWTGraph, this must be specified with option `-G`:
 
 ```
-vg minimizer -g graph.gbwt -o graph.min -G graph.gg
+vg minimizer -g graph.gbwt -d graph.dist -o graph.min -G graph.gg
 ```
 
 In **version 1.34.0**, we can also use the GBZ format:
 
 ```
-vg minimizer -o graph.min graph.gbz
-```
-
-If we are building the minimizer index for Giraffe, we should also annotate with distance information (option `-d`) for faster mapping:
-
-```
-vg minimizer -g graph.gbwt -d graph.dist -o graph.min -G graph.gg
+vg minimizer -d graph.dist -o graph.min graph.gbz
 ```
