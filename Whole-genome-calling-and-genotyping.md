@@ -1,20 +1,62 @@
 ## Whole genome genotyping
 
-A graph created from `whole-genome-vars.vcf.gz` with `vg construct -a` (the `-a` is crucial) can be used to genotype variants of all sizes from a GAM file.  Chunking, as described below, can be used but is typically not necessary for this case. The procedure is as described in the [README](https://github.com/vgteam/vg/blob/master/README.md)
+While this pipeline will genotype all types of variation, it has been mostly tested on and used for [Structural Variation](https://doi.org/10.1186/s13059-020-1941-7).
 
-Note: we assume an XG index was created with `vg index -L -x` (the `-L` is crucial).
+### Genotyping directly from the graph
+
+The required input is 
+* a graph, ideally in `.gbz` format, but any vg-supported format such as `.vg`, `.gfa` or `.xg` will do.
+* a read alignment in either `.gaf.gz`, `.gaf` or `.gam` format. Tools to produce these include `vg giraffe`, `vg map`, `vg mpmap` and `GraphAligner`.
 
 ```
-# Compute the read support
-vg pack -x whole-genome.xg -a whole-genome.gam -o whole-genome.pack -Q 5
+# Compute the read support (use -g instead of -a for .gaf.gz input)
+vg pack -x whole-genome.gbz -a whole-genome.gam -o whole-genome.pack -Q 5
 
 # Compute the snarls (using fewer threads with `-t` can reduce memory at the cost of increased runtime)
-vg snarls whole-genome.xg > whole-genome.snarls
+vg snarls whole-genome.gbz > whole-genome.snarls
 
-# Genotype the VCF
-vg call whole-genome.xg -r whole-genome.snarls -k whole-genome.pack -s <sample> -v whole-genome-vars.vcf.gz > genotypes.vcf
+# Genotype the graph (add -a to genotype all sites including 0/0)
+# The -z option restricts possible alleles to haplotypes in the GBZ which is usually faster and more accurate but only applies to GBZ input
+vg call whole-genome.gbz -r whole-genome.snarls -k whole-genome.pack -s <sample> -z > genotypes.vcf
 ```
+### Genotyping a VCF using the graph
+
+If the input graph was created with `vg construct -a`, then it can be used to genotype the original VCF file (as opposed to the above approach which may shift around variants due to the round trip between the graph and VCF representations). 
+
+This only works if the graph was constructed with `vg construct -a -v whole-genome-vars.vcf.gz`. 
+
+```
+# create an XG index (-L option must be used)
+vg index whole-genome.vg -L -x whole-genome.xg 
+
+# Compute the read support (use -g instead of -a for .gaf.gz input)
+vg pack -x whole-genome.gbz -a whole-genome.gam -o whole-genome.pack -Q 5
+
+# Compute the snarls (using fewer threads with `-t` can reduce memory at the cost of increased runtime)
+vg snarls whole-genome.gbz > whole-genome.snarls
+
+# Genotype the graph 
+# the VCF passed passed in with -v must be the same as used to construct the graph!
+vg call whole-genome.gbz -r whole-genome.snarls -k whole-genome.pack -s <sample> -v whole-genome-vars.vcf.gz > genotypes.vcf
+```
+
+These commands only work when the graph is constructed with `vg construct -a` from the VCF in question. A graph made with `vg autoindex` will not work.  To use this pipeline with `giraffe`, you therefore need to index the graph yourself. In both cases it is crucial that the **INPUT VCF IS PHASED**:
+
+```
+vg construct -a -r ref.fasta -v test.vcf > test.vg
+vg index test.vg -L -x test.xg
+vg index test.vg -v test.vcf -G test.gbwt
+vg gbwt -x test.xg test.gbwt -g test.gbz --gbz-format
+vg index test.gbz -j test.dist
+vg minimizer test.gbz -d test.dist -o test.min
+```
+
+You can now use `test.gbz`, `test.dist` and `test.min` as input for `vg giraffe` and `test.xg` as input for `vg call`.
+
 ## Whole genome calling
+
+> **Warning**
+> de novo variant calling as described in this section does not work for SVs.  And even for small variants like SNPs and indels you will often get better performance by using `vg surject` to project your mappings into a BAM file, then using the BAM file with a linear caller such as DeepVariant or FreeBayes. 
 
 ### Calling the entire graph at once
 
