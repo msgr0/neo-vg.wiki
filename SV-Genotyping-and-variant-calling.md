@@ -2,6 +2,18 @@
 
 While this pipeline will genotype all types of variation, it has been mostly tested on and used for [Structural Variation](https://doi.org/10.1186/s13059-020-1941-7).
 
+### SVs in vg construct
+
+SVs can be encoded in a variation graph in the same manner as any other type of variant.  Large insertions and deletions can likewise be encoded in VCF in the same way as smaller variants, by specifying the relevant sequences in the REF and ALT fields.  The VCF format also contains support for "symbolic alleles" for SVs.  Of these, `vg construct` supports `<INS>, <DEL>` and `<INV>`.
+
+Graphs with symbolic alleles can be constructed with `vg construct -S`:  
+```
+vg construct -f -S -I insertions.fa -a -r ref.fasta -v vars.vcf.gz > graph.vg
+```
+`insertions.fa` is a FASTA file containing the sequences of insertions from the VCF (i.e. the allele fields in the VCF match the FASTA identifiers of the relevant sequence).
+
+*Symbolic SV support is very sensitive to a variety of VCF INFO fields and, in part due to the looseness of the specification, often doesn't work on a given VCF. It is therefore recommended to just convert symbolic VCFs to explicit VCFs before construction, when possible, to avoid these pitfalls.*
+
 ### Genotyping directly from the graph
 
 The required input is 
@@ -19,6 +31,9 @@ vg snarls whole-genome.gbz > whole-genome.snarls
 # The -z option restricts possible alleles to haplotypes in the GBZ which is usually faster and more accurate but only applies to GBZ input
 vg call whole-genome.gbz -r whole-genome.snarls -k whole-genome.pack -s <sample> -z > genotypes.vcf
 ```
+
+If an insertion fasta file was needed to `construct` with `-I`, it must be passed to `call` with `-i`.
+
 ### Genotyping a VCF using the graph
 
 If the input graph was created with `vg construct -a`, then it can be used to genotype the original VCF file (as opposed to the above approach which may shift around variants due to the round trip between the graph and VCF representations). 
@@ -39,6 +54,7 @@ vg snarls whole-genome.gbz > whole-genome.snarls
 # the VCF passed passed in with -v must be the same as used to construct the graph!
 vg call whole-genome.gbz -r whole-genome.snarls -k whole-genome.pack -s <sample> -v whole-genome-vars.vcf.gz > genotypes.vcf
 ```
+If an insertion fasta file was needed to `construct` with `-I`, it must be passed to `call` with `-i`.
 
 These commands only work when the graph is constructed with `vg construct -a` from the VCF in question. A graph made with `vg autoindex` will not work.  To use this pipeline with `giraffe`, you therefore need to index the graph yourself. In both cases it is crucial that the **INPUT VCF IS PHASED**:
 
