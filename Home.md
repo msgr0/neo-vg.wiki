@@ -39,9 +39,8 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 ## Other VG tools
 
 * [[Visualization]]
-* [[Whole-genome calling and genotyping]]
+* [[SV genotyping and variant calling]]
 * [[Long read assemblies using vg msga]]
-* [[SV genotyping with vg]]
 * [[Simulating reads with vg sim]]
 * [[Transcriptomic analyses]]
 * [[Changing references]]
