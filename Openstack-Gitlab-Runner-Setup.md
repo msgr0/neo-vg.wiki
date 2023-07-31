@@ -33,18 +33,11 @@ ssh ubuntu@${INSTANCE_IP}
 ```
 sudo su -
 ```
-- Set up the machinery to keep Docker images and scratch space on the instance's ephemeral storage that mounts at /mnt (this code is taken form Toil and would be Apache licensed):
+- Set up the machinery to keep Docker images and scratch space on the instance's ephemeral storage that mounts at /mnt (this code is adapted from Toil and might be Apache licensed):
 ```
-cat >/usr/local/bin/ephemeral-setup.sh <<'EOF'
-#!/bin/bash
-set -x
-directories=(lib/docker)
-for directory in "${directories[@]}"; do
-    mkdir -p /mnt/ephemeral/var/$directory
-    mkdir -p /var/$directory
-    mount --bind /mnt/ephemeral/var/$directory /var/$directory
-done
-EOF
+systemctl stop docker.service
+rm -Rf /var/lib/docker
+
 cat >/etc/systemd/system/ephemeral-setup.service <<'EOF'
 [Unit]
 Description=bind mounts ephemeral directories
@@ -52,14 +45,20 @@ Before=docker.service
 
 [Service]
 Type=oneshot
-Restart=no
-ExecStart=/usr/bin/bash /usr/local/bin/ephemeral-setup.sh
+RemainAfterExit=yes
+ExecStart=mkdir -p /mnt/ephemeral/var/lib/docker
+ExecStart=mkdir -p /var/lib/docker
+ExecStart=mount --bind /mnt/ephemeral/var/lib/docker /var/lib/docker
+ExecStop=umount /var/lib/docker
 
 [Install]
-WantedBy=multi-user.target
+RequiredBy=docker.service
 EOF
 
-systemctl start ephemeral-setup.service
+systemctl daemon-reload
+
+systemctl enable ephemeral-setup.service
+systemctl start docker.service
 ```
 - Go to https://ucsc-ci.com/groups/vgteam/-/runners/new and make a new runner that is paused and runs untagged jobs. Name it so you can match it up with the VM you made.
 - Set the runner token in your environment on the server:
