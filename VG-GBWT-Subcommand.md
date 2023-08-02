@@ -356,35 +356,35 @@ The GBWTGraph can be serialized serialized in the [GBZ format](https://github.co
 
 GBWTGraph construction requires one input GBWT and a graph, (`-x` / `--xg-name`), GFA input (`-G` / `--gfa-input`), or GBZ input (`-Z` / `--gbz-input`).
 
-### Simple GBWTGraph construction.
+### Simple GBWTGraph construction
 **Example:**
 ```
 # Build a GBWTGraph based on the input GBWT.
 vg gbwt -x graph.xg -g graph.gg haplotypes.gbwt
 ```
 
-### Haplotype sampling and GBWTGraph construction.
+### Haplotype sampling and GBWTGraph construction
 **Example:**
 ```
 # Sample the local haplotypes and build a GBWTGraph based on the sampled GBWT.
 vg gbwt -x graph.xg -o sampled.gbwt -g sampled.gg -l haplotypes.gbwt
 ```
 
-### GBWTGraph construction from GFA input.
+### GBWTGraph construction from GFA input
 **Example:**
 ```
 # Build GBWT and GBWTGraph from GFA input.
 vg gbwt -o graph.gbwt -g graph.gg -G graph.gfa
 ```
 
-### GBZ construction from GFA input.
+### GBZ construction from GFA input
 **Example:**
 ```
 # Build GBZ (GBWT + GBWTGraph) from GFA input.
 vg gbwt -g graph.gbz --gbz-format -G graph.gfa
 ```
 
-### GBWT and GBWTGraph extraction from a GBZ file.
+### GBWT and GBWTGraph extraction from a GBZ file
 **Example:**
 ```
 # Extract GBWT and GBWTGraph from GBZ input.
