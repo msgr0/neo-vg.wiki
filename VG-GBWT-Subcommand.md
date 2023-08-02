@@ -350,47 +350,55 @@ See [[Changing references]] for more information on the `reference_samples` tag 
 
 ## GBWTGraph construction (step 5)
 
-**Example:** Simple GBWTGraph construction.
-```
-# Build a GBWTGraph based on the input GBWT.
-vg gbwt -x graph.xg -g graph.gg haplotypes.gbwt
-```
-
-**Example:** Haplotype sampling and GBWTGraph construction.
-```
-# Sample the local haplotypes and build a GBWTGraph based on the sampled GBWT.
-vg gbwt -x graph.xg -o sampled.gbwt -g sampled.gg -l haplotypes.gbwt
-```
-
-**Example:** GBWTGraph construction from GFA input.
-```
-# Build GBWT and GBWTGraph from GFA input.
-vg gbwt -o graph.gbwt -g graph.gg -G graph.gfa
-```
-
-**Example:** GBZ construction from GFA input.
-```
-# Build GBZ (GBWT + GBWTGraph) from GFA input.
-vg gbwt -g graph.gbz --gbz-format -G graph.gfa
-```
-
-**Example:** GBWT and GBWTGraph extraction from a GBZ file.
-```
-# Extract GBWT and GBWTGraph from GBZ input.
-vg gbwt -o graph.gbwt -g graph.gg -Z graph.gbz
-```
-
-**Example:** Combining a GBWT and GBWTGraph into a GBZ file (the reverse of the above extraction). This feature is not released yet as of this writing, but is expected in **version 1.47.0**.
-```
-# Combine GBWT and GBWTGraph into GBZ.
-vg gbwt --gbz-format -g graph.gbz -I graph.gg graph.gbwt
-```
-
 We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. The graph requires the final GBWT. It does not work without it or with other GBWT indexes.
 
 The GBWTGraph can be serialized serialized in the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) with option `--gbz-format`. As this format also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary. GBZ format requires **version 1.34.0**. 
 
 GBWTGraph construction requires one input GBWT and a graph, (`-x` / `--xg-name`), GFA input (`-G` / `--gfa-input`), or GBZ input (`-Z` / `--gbz-input`).
+
+### Simple GBWTGraph construction.
+**Example:**
+```
+# Build a GBWTGraph based on the input GBWT.
+vg gbwt -x graph.xg -g graph.gg haplotypes.gbwt
+```
+
+### Haplotype sampling and GBWTGraph construction.
+**Example:**
+```
+# Sample the local haplotypes and build a GBWTGraph based on the sampled GBWT.
+vg gbwt -x graph.xg -o sampled.gbwt -g sampled.gg -l haplotypes.gbwt
+```
+
+### GBWTGraph construction from GFA input.
+**Example:**
+```
+# Build GBWT and GBWTGraph from GFA input.
+vg gbwt -o graph.gbwt -g graph.gg -G graph.gfa
+```
+
+### GBZ construction from GFA input.
+**Example:**
+```
+# Build GBZ (GBWT + GBWTGraph) from GFA input.
+vg gbwt -g graph.gbz --gbz-format -G graph.gfa
+```
+
+### GBWT and GBWTGraph extraction from a GBZ file.
+**Example:**
+```
+# Extract GBWT and GBWTGraph from GBZ input.
+vg gbwt -o graph.gbwt -g graph.gg -Z graph.gbz
+```
+
+### Combining a GBWT and GBWTGraph into a GBZ file
+This is the reverse of the above extraction, available since vg **version 1.47.0**.
+
+**Example:**
+```
+# Combine GBWT and GBWTGraph into GBZ.
+vg gbwt --gbz-format -g graph.gbz -I graph.gg graph.gbwt
+```
 
 ### Building a Useful GBZ
 
