@@ -45,7 +45,7 @@ The following options can be used:
 
 # Haplotype sampling
 
-Manual sampling, temporary graphs:
+Manual sampling, temporary graph:
 ```
 export TMPDIR=/scratch/tmp
 kmc -k29 -m128 -okff -t16 -hp sample.fq.gz ${TMPDIR}/sample $TMPDIR
@@ -90,6 +90,8 @@ The following options can be used with the `vg haplotypes` command:
 * `--include-reference`: Include reference paths and generic paths from the full graph in the sampled graph.
 * `-v` / `--verbosity`: Verbosity level (0 = silent, 1 = basic, 2 = detailed). Default: 0.
 * `-t` / `--threads`: Approximate number of threads to be used. Default: depends on the system.
+
+If the most common kmer count (excluding 1) in the KFF file is close to the true coverage, option `--coverage` is unnecessary. Otherwise it should be specified.
 
 Option `--include-reference` is necessary if the sampled graph is intended for a workflow based on a linear reference genome. That includes mapping reads in the BAM format and calling variants relative to a linear reference genome.
 
