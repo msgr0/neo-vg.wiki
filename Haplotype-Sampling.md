@@ -45,15 +45,26 @@ The following options can be used:
 
 # Haplotype sampling
 
+Manual sampling, temporary graphs:
 ```
 export TMPDIR=/scratch/tmp
-kmc -k29 -m128 -okff -t16 -hp reads.fq.gz ${TMPDIR}/reads $TMPDIR
+kmc -k29 -m128 -okff -t16 -hp sample.fq.gz ${TMPDIR}/sample $TMPDIR
 vg haplotypes -v 2 -t 16 --include-reference \
-    -i graph.hapl -k ${TMPDIR}/reads.kff -g ${TMPDIR}/sampled.gbz graph.gbz
-vg giraffe -p -t 16 -Z ${TMPDIR}/sampled.gbz -i -f reads.fq.gz > reads.gam
+    -i graph.hapl -k ${TMPDIR}/sample.kff -g ${TMPDIR}/sampled.gbz graph.gbz
+vg giraffe -p -t 16 -Z ${TMPDIR}/sampled.gbz -i -f sample.fq.gz > sample.gam
+```
+
+Giraffe integration (requires **vg version 1.51.0**):
+```
+export TMPDIR=/scratch/tmp
+kmc -k29 -m128 -okff -t16 -hp sample.fq.gz ${TMPDIR}/sample $TMPDIR
+vg giraffe -p -t 16 -Z graph.gbz --haplotype-name graph.hapl --kmer-name ${TMPDIR}/sample.kff \
+    -N sample -i -f sample.fq.gz > sample.gam
 ```
 
 Haplotype sampling is based on kmer counts in the reads. It assumes a diploid sample. Using the counts, the algorithm classifies each kmer used in the haplotype information as absent, heterozygous, present, or frequent in the sequenced sample. It then selects a small number of most relevant haplotypes in each subchain and concatenates them to form synthetic haplotypes.
+
+Note that read coverage should be sufficient to tell the difference between heterozygous and homozygous kmers.
 
 ## Kmer counting
 
@@ -93,3 +104,16 @@ vg minimizer -p -t 16 -o sampled.min -d sampled.dist sampled.gbz
 ```
 
 Note that the sampled graph is a subgraph of the input graph. Any alignments to the sampled graph are also valid alignments to the input graph.
+
+## Giraffe integration
+
+Starting with **vg version 1.51.0**, haplotype sampling is integrated into Giraffe. To use it, run `vg giraffe` with the following options:
+
+* `-Z` / `--gbz-name`: Full GBZ graph file. Do not provide distance / minimizer indexes.
+* `--haplotype-name`: Haplotype information file.
+* `--kff-name`: KFF file with kmer counts.
+* `-N` / `--sample`: Sample name. If this option is omitted, Giraffe will use the base name of the KFF file as sample name.
+
+This will run haplotype with default parameters and option `--include-reference`. If the name of the full graph is `graph.gbz` or `graph.giraffe.gbz`, the name of the sampled graph will be `graph.sample.gbz`, where `sample` is the sample name. Giraffe will then build indexes for the sampled graph and proceed with mapping the reads.
+
+Note that if you are using Giraffe with many samples, you may want to use manual haplotype sampling, as it gives you more control over the location of the sample-specific graph/index files.
