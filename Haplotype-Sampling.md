@@ -112,8 +112,9 @@ Starting with **vg version 1.51.0**, haplotype sampling is integrated into Giraf
 * `-Z` / `--gbz-name`: Full GBZ graph file. Do not provide distance / minimizer indexes.
 * `--haplotype-name`: Haplotype information file.
 * `--kff-name`: KFF file with kmer counts.
-* `-N` / `--sample`: Sample name. If this option is omitted, Giraffe will use the base name of the KFF file as sample name.
+* `--index-basename`: Name prefix for the sample-specific graph/index files. If omitted, Giraffe will use the base name of the full graph as prefix.
+* `-N` / `--sample`: Sample name. If omitted, Giraffe will use the base name of the KFF file as sample name.
 
-This will run haplotype with default parameters and option `--include-reference`. If the name of the full graph is `graph.gbz` or `graph.giraffe.gbz`, the name of the sampled graph will be `graph.sample.gbz`, where `sample` is the sample name. Giraffe will then build indexes for the sampled graph and proceed with mapping the reads.
+This will run haplotype with default parameters and option `--include-reference`. The sample-specific graph/index files will have names of the form `prefix.sample.extension`. If the name of the full graph is `graph.gbz` or `graph.giraffe.gbz`, Giraffe will use `graph` as the prefix in the usual way. This can be overridden with option `--index-basename`.
 
-Note that if you are using Giraffe with many samples, you may want to use manual haplotype sampling, as it gives you more control over the location of the sample-specific graph/index files.
+Note that the sample-specific graph/index files will take tens of gigabytes for each human sample. If you are mapping multiple samples, you may want to use option `--index-basename` to have more control over the location of the files.
