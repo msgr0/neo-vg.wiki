@@ -64,7 +64,7 @@ vg giraffe -p -t 16 -Z graph.gbz --haplotype-name graph.hapl --kmer-name ${TMPDI
 
 Haplotype sampling is based on kmer counts in the reads. It assumes a diploid sample. Using the counts, the algorithm classifies each kmer used in the haplotype information as absent, heterozygous, present, or frequent in the sequenced sample. It then selects a small number of most relevant haplotypes in each subchain and concatenates them to form synthetic haplotypes.
 
-Note that read coverage should be sufficient to tell the difference between heterozygous and homozygous kmers.
+**Note:** Read coverage should be sufficient to tell the difference between heterozygous and homozygous kmers reliably.
 
 ## Kmer counting
 
@@ -91,9 +91,9 @@ The following options can be used with the `vg haplotypes` command:
 * `-v` / `--verbosity`: Verbosity level (0 = silent, 1 = basic, 2 = detailed). Default: 0.
 * `-t` / `--threads`: Approximate number of threads to be used. Default: depends on the system.
 
-If the most common kmer count (excluding 1) in the KFF file is close to the true coverage, option `--coverage` is unnecessary. Otherwise it should be specified.
+**Note:** If the most common kmer count (excluding 1) in the KFF file is close to the true coverage, option `--coverage` is unnecessary. Otherwise it should be specified.
 
-Option `--include-reference` is necessary if the sampled graph is intended for a workflow based on a linear reference genome. That includes mapping reads in the BAM format and calling variants relative to a linear reference genome.
+**Note:** Option `--include-reference` is necessary if the sampled graph is intended for a workflow based on a linear reference genome. That includes mapping reads in the BAM format and calling variants relative to a linear reference genome.
 
 ## Index construction and read mapping
 
@@ -105,7 +105,7 @@ vg index -j sampled.dist sampled.gbz
 vg minimizer -p -t 16 -o sampled.min -d sampled.dist sampled.gbz
 ```
 
-Note that the sampled graph is a subgraph of the input graph. Any alignments to the sampled graph are also valid alignments to the input graph.
+**Note:** The sampled graph is a subgraph of the input graph. Any alignments to the sampled graph are also valid alignments to the input graph.
 
 ## Giraffe integration
 
@@ -119,4 +119,6 @@ Starting with **vg version 1.51.0**, haplotype sampling is integrated into Giraf
 
 This will run haplotype with default parameters and option `--include-reference`. The sample-specific graph/index files will have names of the form `prefix.sample.extension`. If the name of the full graph is `graph.gbz` or `graph.giraffe.gbz`, Giraffe will use `graph` as the prefix in the usual way. This can be overridden with option `--index-basename`.
 
-Note that the sample-specific graph/index files will take tens of gigabytes for each human sample. If you are mapping multiple samples, you may want to use option `--index-basename` to have more control over the location of the files.
+**Note:** Sample-specific graph/index files will take tens of gigabytes for each human sample. If you are mapping multiple samples, you may want to use option `--index-basename` to have more control over the location of the files.
+
+**Note:** If the kmer coverage estimation heuristic does not work (e.g. if heterozygous kmers are more common than homozygous kmers), you should do haplotype sampling manually and provide the true coverage.
