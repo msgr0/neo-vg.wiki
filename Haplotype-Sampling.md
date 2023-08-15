@@ -91,7 +91,7 @@ The following options can be used with the `vg haplotypes` command:
 * `-v` / `--verbosity`: Verbosity level (0 = silent, 1 = basic, 2 = detailed). Default: 0.
 * `-t` / `--threads`: Approximate number of threads to be used. Default: depends on the system.
 
-**Note:** If the most common kmer count (excluding 1) in the KFF file is close to the true coverage, option `--coverage` is unnecessary. Otherwise it should be specified.
+**Note:** Coverage estimation heuristic assumes that the most common kmer count above 1 is close to either the coverage or coverage/2. There will be a warning if the heuristic considers the estimate unreliable.
 
 **Note:** Option `--include-reference` is necessary if the sampled graph is intended for a workflow based on a linear reference genome. That includes mapping reads in the BAM format and calling variants relative to a linear reference genome.
 
@@ -120,5 +120,3 @@ Starting with **vg version 1.51.0**, haplotype sampling is integrated into Giraf
 This will run haplotype with default parameters and option `--include-reference`. The sample-specific graph/index files will have names of the form `prefix.sample.extension`. If the name of the full graph is `graph.gbz` or `graph.giraffe.gbz`, Giraffe will use `graph` as the prefix in the usual way. This can be overridden with option `--index-basename`.
 
 **Note:** Sample-specific graph/index files will take tens of gigabytes for each human sample. If you are mapping multiple samples, you may want to use option `--index-basename` to have more control over the location of the files.
-
-**Note:** If the kmer coverage estimation heuristic does not work (e.g. if heterozygous kmers are more common than homozygous kmers), you should do haplotype sampling manually and provide the true coverage.
