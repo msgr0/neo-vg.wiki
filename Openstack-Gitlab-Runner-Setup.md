@@ -72,7 +72,7 @@ TASKS_PER_NODE=4
 bash -c "export DEBIAN_FRONTEND=noninteractive; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
 DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
 DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
-gitlab-runner register --non-interactive --url https://ucsc-ci.com --token $RUNNER_TOKEN --limit 4 --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-image docker:dind
+gitlab-runner register --non-interactive --url https://ucsc-ci.com --token "${RUNNER_TOKEN}" --limit "${TASKS_PER_NODE}" --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-image docker:dind
 sed -i "s/concurrent = 1/concurrent = ${TASKS_PER_NODE}/g" /etc/gitlab-runner/config.toml
 gitlab-runner restart
 ```
