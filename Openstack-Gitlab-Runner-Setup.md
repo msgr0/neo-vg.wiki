@@ -35,7 +35,7 @@ sudo su -
 ```
 - Set up the machinery to keep Docker images and scratch space on the instance's ephemeral storage that mounts at /mnt (this code is adapted from Toil and might be Apache licensed):
 ```
-systemctl stop docker.service
+systemctl stop docker.service || true
 rm -Rf /var/lib/docker
 
 cat >/etc/systemd/system/ephemeral-setup.service <<'EOF'
@@ -58,7 +58,7 @@ EOF
 systemctl daemon-reload
 
 systemctl enable ephemeral-setup.service
-systemctl start docker.service
+systemctl start docker.service || true
 ```
 - Go to https://ucsc-ci.com/groups/vgteam/-/runners/new and make a new runner that is paused and runs untagged jobs. Name it so you can match it up with the VM you made.
 - Set the runner token in your environment on the server:
@@ -67,12 +67,14 @@ RUNNER_TOKEN=!!!PASTE!TOKEN!HERE!!!
 ```
 - Set up the Gitlab runner on the server:
 ```
-sudo bash -c "export DEBIAN_FRONTEND=noninteractive; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
-sudo DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
-sudo DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
-sudo gitlab-runner register --non-interactive --url https://ucsc-ci.com --token $RUNNER_TOKEN --limit 4 --executor docker --docker-privileged --docker-memory 25G --docker-image docker:dind
-sudo sed -i 's/concurrent = 1/concurrent = 4/g' /etc/gitlab-runner/config.toml
-sudo gitlab-runner restart
+TASK_MEMORY=25G
+TASKS_PER_NODE=4
+bash -c "export DEBIAN_FRONTEND=noninteractive; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
+DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
+DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
+gitlab-runner register --non-interactive --url https://ucsc-ci.com --token $RUNNER_TOKEN --limit 4 --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-image docker:dind
+sed -i "s/concurrent = 1/concurrent = ${TASKS_PER_NODE}/g" /etc/gitlab-runner/config.toml
+gitlab-runner restart
 ```
 
 # Registry proxy setup
