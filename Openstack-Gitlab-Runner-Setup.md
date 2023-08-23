@@ -35,6 +35,7 @@ sudo su -
 ```
 - Set up the machinery to keep Docker images and scratch space on the instance's ephemeral storage that mounts at /mnt (this code is adapted from Toil and might be Apache licensed):
 ```
+systemctl stop docker.socket || true
 systemctl stop docker.service || true
 rm -Rf /var/lib/docker
 
@@ -60,6 +61,7 @@ EOF
 systemctl daemon-reload
 
 systemctl enable ephemeral-setup.service
+systemctl start docker.socket || true
 systemctl start docker.service || true
 ```
 - Go to https://ucsc-ci.com/groups/vgteam/-/runners/new and make a new runner that is paused and runs untagged jobs. Name it so you can match it up with the VM you made.
