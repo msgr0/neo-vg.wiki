@@ -42,6 +42,8 @@ cat >/etc/systemd/system/ephemeral-setup.service <<'EOF'
 [Unit]
 Description=bind mounts ephemeral directories
 Before=docker.service
+Requires=mnt.mount
+After=mnt.mount
 
 [Service]
 Type=oneshot
