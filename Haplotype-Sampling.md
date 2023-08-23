@@ -87,6 +87,7 @@ The following options can be used with the `vg haplotypes` command:
 * `--present-discount`: Multiplicative factor for discounting scores for present kmers. Default: 0.9.
 * `--het-adjustment`: Additive term for adjusting scores for heterozygous kmers. Default: 0.05.
 * `--absent-score`: Score for absent kmers. Default: 0.8.
+* `--diploid-sampling`: Enable diploid sampling mode (see below).
 * `--include-reference`: Include reference paths and generic paths from the full graph in the sampled graph.
 * `-v` / `--verbosity`: Verbosity level (0 = silent, 1 = basic, 2 = detailed). Default: 0.
 * `-t` / `--threads`: Approximate number of threads to be used. Default: depends on the system.
@@ -120,3 +121,13 @@ Starting with **vg version 1.51.0**, haplotype sampling is integrated into Giraf
 This will run haplotype with default parameters and option `--include-reference`. The sample-specific graph/index files will have names of the form `prefix.sample.extension`. If the name of the full graph is `graph.gbz` or `graph.giraffe.gbz`, Giraffe will use `graph` as the prefix in the usual way. This can be overridden with option `--index-basename`.
 
 **Note:** Sample-specific graph/index files will take tens of gigabytes for each human sample. If you are mapping multiple samples, you may want to use option `--index-basename` to have more control over the location of the files.
+
+## Diploid sampling
+
+Starting with **vg version 1.51.0**, there is an experimental diploid sampling mode. The mode is enabled by `vg haplotypes` option `--diploid-sampling`. In the diploid sampling mode, we first select the specified number of candidate haplotypes using the usual greedy algorithm. Then we consider all pairs of candidates and choose the highest-scoring pair according to a simple scoring scheme:
+
+* Present kmer: -1 / 0 / +1 for 0 / 1 / 2 copies in the haplotypes
+* Heterozygous kmer: 0 / +1 / 0
+* Absent kmer: +1 / 0 / -1
+
+As usual, this process is repeated independently in each subchain. The output graph will contain two synthetic haplotypes, plus the possible reference paths if option `--include-reference` is used.
