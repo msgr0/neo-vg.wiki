@@ -37,6 +37,7 @@ sudo su -
 ```
 systemctl stop docker.socket || true
 systemctl stop docker.service || true
+systemctl stop ephemeral-setup.service || true
 rm -Rf /var/lib/docker
 
 cat >/etc/systemd/system/ephemeral-setup.service <<'EOF'
