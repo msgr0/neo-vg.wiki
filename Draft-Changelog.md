@@ -9,6 +9,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Giraffe can do haplotype sampling automatically if sufficient inputs are provided.
 * Simplified `vg giraffe` command line help; full list of options is still available with `-h`.
 * Diploid mode for haplotype sampling: first select N haplotypes, then choose the best pair.
+* Add ref-path stubbification option -S to vg clip
 
 ## Updated Submodules
 
