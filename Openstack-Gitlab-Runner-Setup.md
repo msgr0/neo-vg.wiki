@@ -73,7 +73,7 @@ RUNNER_TOKEN=!!!PASTE!TOKEN!HERE!!!
 - Set up the Gitlab runner on the server:
 ```
 TASK_MEMORY=25G
-TASKS_PER_NODE=4
+TASKS_PER_NODE=3
 CPUS_PER_TASK=4
 bash -c "export DEBIAN_FRONTEND=noninteractive; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
 DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
