@@ -25,9 +25,9 @@ while true ; do
     openstack --os-cloud openstack server add floating ip ${SERVER_NAME} ${IP_ID} || continue
     break
 done
+sleep 60
 INSTANCE_IP="$(openstack --os-cloud openstack floating ip show ${IP_ID} --column floating_ip_address --format value)"
 ssh-keygen -R ${INSTANCE_IP}
-sleep 60
 ssh ubuntu@${INSTANCE_IP}
 ```
 - On the VM, become root:
