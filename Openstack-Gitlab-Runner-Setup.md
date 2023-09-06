@@ -16,15 +16,11 @@ SSH_KEY_NAME=anovak-swords
 SERVER_NAME=anovak-gitlab-runner-3
 
 openstack --os-cloud openstack server create --image ubuntu-22.04-LTS-x86_64 --flavor m1.huge --key-name ${SSH_KEY_NAME} --wait ${SERVER_NAME}
-while true ; do
-    IP_ID=$(openstack --os-cloud openstack floating ip list --long --status DOWN --network ext-net --format value --column ID | head -n1)
-    while [[ "${IP_ID}" == "" ]] ; do
-        openstack --os-cloud openstack floating ip create ext-net
-        IP_ID=$(openstack --os-cloud openstack floating ip list --long --status DOWN --network ext-net --format value --column ID | head -n1)
-    done
-    openstack --os-cloud openstack server add floating ip ${SERVER_NAME} ${IP_ID} || continue
-    break
-done
+# There is no way to find a free floating IP that already exists without fighting over it.
+# Assignment steals the IP if it was already assigned elsewhere.
+# See <https://stackoverflow.com/q/36497218>
+IP_ID=$(openstack --os-cloud openstack floating ip create ext-net --format value --column ID | head -n1)
+openstack --os-cloud openstack server add floating ip ${SERVER_NAME} ${IP_ID} || continue
 sleep 60
 INSTANCE_IP="$(openstack --os-cloud openstack floating ip show ${IP_ID} --column floating_ip_address --format value)"
 ssh-keygen -R ${INSTANCE_IP}
