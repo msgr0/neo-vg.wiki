@@ -26,6 +26,7 @@ while true ; do
     break
 done
 INSTANCE_IP="$(openstack --os-cloud openstack floating ip show ${IP_ID} --column floating_ip_address --format value)"
+ssh-keygen -R ${INSTANCE_IP}
 sleep 60
 ssh ubuntu@${INSTANCE_IP}
 ```
