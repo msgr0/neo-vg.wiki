@@ -85,7 +85,7 @@ gitlab-runner restart
 On a runner server with free resources, start a persistent Docker registry proxy:
 
 ```
-docker run -d -e REGISTRY_PROXY_REMOTEURL=https://registry-1.docker.io -p 5000:5000 --restart always --name registry registry:2
+docker run -d -e REGISTRY_PROXY_REMOTEURL=https://registry-1.docker.io -p 5000:5000 -p 80:5000 --restart always --name registry registry:2
 ```
 
 You can view the logs with:
