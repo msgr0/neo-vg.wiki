@@ -11,6 +11,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Diploid mode for haplotype sampling: first select N haplotypes, then choose the best pair.
 * Add ref-path stubbification option -S to vg clip
 * `vg validate` now complains about duplicate path names
+* vg CI expects only the allocated cores on the Gitlab runners
+* vg CI Buildkit docker builds use the local Docker Hub mirror
 
 ## Updated Submodules
 
