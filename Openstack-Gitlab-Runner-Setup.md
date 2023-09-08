@@ -13,7 +13,7 @@ pip install --user python-openstackclient
 - Deploy a runner VM and connect to it:
 ```
 SSH_KEY_NAME=anovak-swords
-SERVER_NAME=anovak-gitlab-runner-3
+SERVER_NAME=anovak-gitlab-runner-vgteam-1
 
 openstack --os-cloud openstack server create --image ubuntu-22.04-LTS-x86_64 --flavor m1.huge --key-name ${SSH_KEY_NAME} --wait ${SERVER_NAME}
 # There is no way to find a free floating IP that already exists without fighting over it.
@@ -70,8 +70,8 @@ RUNNER_TOKEN=!!!PASTE!TOKEN!HERE!!!
 - Set up the Gitlab runner on the server:
 ```
 TASK_MEMORY=25G
-TASKS_PER_NODE=3
-CPUS_PER_TASK=4
+TASKS_PER_NODE=1
+CPUS_PER_TASK=8
 bash -c "export DEBIAN_FRONTEND=noninteractive; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
 DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
 DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
