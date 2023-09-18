@@ -13,7 +13,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg validate` now complains about duplicate path names
 * vg CI expects only the allocated cores on the Gitlab runners
 * vg CI Buildkit docker builds use the local Docker Hub mirror
-* `vg convert` option `--no-translation` for converting GBWTGraph to GFA directly without using the node-to-segment translation.
+* `vg convert` option `--no-translation` for converting GBWTGraph to GFA directly without using the node-to-segment translation.\
+* `vg rna` will not crash when adding transcripts with an intron of length 0
 
 ## Updated Submodules
 
