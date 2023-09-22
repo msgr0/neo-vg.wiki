@@ -7,6 +7,7 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * `vg construct` now has a `-A, --alt-paths-plain` option for storing IDs from the VCF instead of hash-based IDs for alt allele paths.
+* `vg call` patched so that certain problem cases no longer take forever.
 
 ## Updated Submodules
 
