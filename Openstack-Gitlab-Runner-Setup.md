@@ -81,6 +81,7 @@ gitlab-runner register --non-interactive --url https://ucsc-ci.com --token "${RU
 sed -i "s/concurrent = 1/concurrent = ${TASKS_PER_NODE}/g" /etc/gitlab-runner/config.toml
 gitlab-runner restart
 ```
+- Unpause the runner in the web UI
 
 # Registry proxy setup
 
