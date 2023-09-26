@@ -63,6 +63,7 @@ systemctl enable ephemeral-setup.service
 systemctl start docker.socket || true
 systemctl start docker.service || true
 ```
+Note that some of these commands may complain; Docker probably isn't already installed and running.
 - Go to https://ucsc-ci.com/groups/vgteam/-/runners/new and make a new runner that is paused and runs untagged jobs. Name it so you can match it up with the VM you made.
 - Set the runner token in your environment on the server:
 ```
