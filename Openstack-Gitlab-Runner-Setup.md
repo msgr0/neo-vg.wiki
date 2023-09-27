@@ -79,6 +79,7 @@ DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive
 DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
 gitlab-runner register --non-interactive --url https://ucsc-ci.com --token "${RUNNER_TOKEN}" --limit "${TASKS_PER_NODE}" --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-cpus "${CPUS_PER_TASK}" --docker-image docker:dind
 sed -i "s/concurrent = 1/concurrent = ${TASKS_PER_NODE}/g" /etc/gitlab-runner/config.toml
+echo "  output_limit = 40960" >>/etc/gitlab-runner/config.toml
 gitlab-runner restart
 ```
 - Unpause the runner in the web UI
