@@ -31,6 +31,11 @@ ssh ubuntu@${INSTANCE_IP}
 ```
 sudo su -
 ```
+- Go to https://ucsc-ci.com/admin/runners/new and make a new runner that is paused and runs untagged jobs. Name it so you can match it up with the VM you made.
+- Set the runner token in your environment on the server:
+```
+RUNNER_TOKEN=!!!PASTE!TOKEN!HERE!!!
+```
 - Set up the machinery to keep Docker images and scratch space on the instance's ephemeral storage that mounts at /mnt (this code is adapted from Toil and might be Apache licensed):
 ```
 systemctl stop docker.socket || true
@@ -64,11 +69,6 @@ systemctl start docker.socket || true
 systemctl start docker.service || true
 ```
 Note that some of these commands may complain; Docker probably isn't already installed and running.
-- Go to https://ucsc-ci.com/admin/runners/new and make a new runner that is paused and runs untagged jobs. Name it so you can match it up with the VM you made.
-- Set the runner token in your environment on the server:
-```
-RUNNER_TOKEN=!!!PASTE!TOKEN!HERE!!!
-```
 - Set up the Gitlab runner on the server:
 ```
 TASK_MEMORY=25G
