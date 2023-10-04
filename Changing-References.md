@@ -60,7 +60,7 @@ The result will be:
 ```
 #NAME	SENSE	SAMPLE	HAPLOTYPE	LOCUS	PHASE_BLOCK	SUBRANGE
 chr1	GENERIC	NO_SAMPLE_NAME	NO_HAPLOTYPE	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
-sample1#chr1	REFERENCE	sample1	NO_HAPLOTYPE	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
+sample1#0#chr1	REFERENCE	sample1	0	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
 sample2#0#chr1#0	HAPLOTYPE	sample2	0	chr1	0	NO_SUBRANGE
 ```
 
@@ -84,7 +84,7 @@ And we will see that it is no longer there:
 
 <!-- !test out Dump path names -->
 ```
-sample1#chr1
+sample1#0#chr1
 sample2#0#chr1#0
 ```
 
