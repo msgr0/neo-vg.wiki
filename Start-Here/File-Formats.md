@@ -18,10 +18,13 @@ These messages are strung together using a framing format, implemented in `libvg
 
 The whole stream of groups can be optionally [block-GZIP compressed](https://www.htslib.org/doc/bgzip.html).
 
-## .vg (Protobuf graph format)
-The backing structures of vg are [Protobuf](https://developers.google.com/protocol-buffers/) messages. Protobuf is a schema language that allows us to easily develop our data model, create C++ source code for it, and serialize/deserialize it to and from disk. It is binary data (and often compressed), so don't bother trying to look at it with `less` - we suggest using the `vg view` command to check out a graph in GFA or even as a pdf using `graphviz`.
+## .vg (HashGraph, PackedGraph, or Protobuf graph format)
 
-The `.vg` format is the actual graph object, just stored in a file. We use the graph for things like `vg view`, and we can modify it with `vg mod`. We often operate on graph indices though for the sake of efficiency.
+The .vg file extension can store any of a few different graph formats, all of which vg can read transparently. Nowdays .vg files mostly contain HashGraph or PackedGraph data (see [[File formats]]), but this extension can also contain vg's original Protobuf-based graph format. We call this format the `vg::VG` format, after the class that implements it, or the "Protobuf" format, after the library it uses.
+
+The backing structures of the `vgt::VG` format are [Protobuf](https://developers.google.com/protocol-buffers/) messages. Protobuf is a schema language that allows us to easily develop our data model, create C++ source code for it, and serialize/deserialize it to and from disk. It is binary data (and often compressed), so don't bother trying to look at it with `less` - we suggest using the `vg view` command to check out a graph in GFA or even as a pdf using `graphviz`.
+
+This format is the actual graph object, just stored in a file. We use the graph for things like `vg view`, and we can modify it with `vg mod`. We often operate on graph indices though for the sake of efficiency.
 
 ## Special graphs terminology
 1. The 'reference graph' : We use the phrase reference graph to describe a graph containing a reference genome and variation to that reference (i.e. a FASTA and a VCF).
@@ -64,7 +67,17 @@ DOT is a standard format used by graphtools, a package for graph visualization d
 
 GFA is sort of human readable; check out the docs for a proper schema description.
 
+### vg extensions to GFA
 
+The vg tool can understand plain GFA and rGFA. It also supports some conventions not specified in the GFA standard.
+
+One of these is an `RS` tag on the GFA header, which vg interprets as a space-separated list of "reference samples". GFA paths and walks associated with these samples will be interpreted by `vg` as reference-sense paths, and will, for example, be used as default targets for "surjection" to output aligned reads in linear-reference formats. For example, a GFA header of:
+```
+H	VN:Z:1.1	RS:Z:GRCh37 GRCh38
+```
+would specify that the `GRCh37` and `GRCh38` samples should be interpreted as embedded linear references, while any other samples should be interpreted as observed haplotypes.
+
+Another convention is support for a PanSN-style format for `P` line path names. A path named `GRCh38#0#chr1` will be interpreted as belonging to sample `GRCh38`, phase/haplotype 0, and contig `chr1`. This allows P and W lines to be used more interchangeably, and allows P lines to be associated with samples (which may in turn appear in an `RS` tag).
 
 ## `vectorize` output (vectors and vowpal_wabbit formats for input to machine learning algorithms)
 There is a lot of information contained in reads mapped to a graph. We can use mappings to a graph as the basis

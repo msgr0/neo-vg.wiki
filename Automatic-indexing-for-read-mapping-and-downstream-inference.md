@@ -3,8 +3,8 @@
 The VG toolkit consists of many different tools, but one of the tasks it is most known for is read mapping. Indeed, VG contains three separate mapping algorithms.
 
 1. [`vg map`](https://www.nature.com/articles/nbt.4227): the original, highly accurate mapping algorithm
-2. [`vg giraffe`](https://www.biorxiv.org/content/10.1101/2020.12.04.412486v1): the much faster and still accurate haplotype-based mapping algorithm
-3. [`vg mpmap`](https://www.biorxiv.org/content/10.1101/2021.03.26.437240v1): the splice-aware RNA-seq mapping algorithm that can produce [[multipath alignments|Multipath alignments and vg mpmap]]
+2. [`vg giraffe`](https://www.science.org/doi/10.1126/science.abg8871): the much faster and still accurate haplotype-based mapping algorithm
+3. [`vg mpmap`](https://www.nature.com/articles/s41592-022-01731-9): the splice-aware RNA-seq mapping algorithm that can produce [[multipath alignments|Multipath alignments and vg mpmap]]
 
 Each of these mapping tools depends on a sizeable body of research in specialized data structures and algorithms. As a result, they each require a different set of indexes to be built before mapping. Historically, navigating the indexing process has been a pain point for our users. The indexing algorithms and their documentation are spread across several `vg` subcommands, and the steps need to be applied in a specific order to produce valid, usable results.
 

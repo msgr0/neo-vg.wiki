@@ -1,5 +1,5 @@
 <!-- !test program bash -eo pipefail -->
-This tutorial will explain how to use `vg giraffe` to map short reads to a pangenome graph.
+This tutorial will explain how to use `vg giraffe` to map short reads to a pangenome graph. See also [[Giraffe best practices]].
 
 The easiest way to start mapping to your own data is to have a single-copy reference FASTA, and a phased VCF(s) on several samples describing the variation you want to include. Your FASTA should not include alternative loci, because to use them properly you would also need to provide an alignment of the alternative loci to the main chromosome contigs, and vg cannot make sue of such an alignment alongside a VCF. Your VCF file(s) should be self-consistent, and not include contradictory or overlapping variants. They should also be restricted to VCF 4.2 features; the `*` allele of VCF 4.3 is not yet supported.
 
