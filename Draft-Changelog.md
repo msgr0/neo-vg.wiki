@@ -9,6 +9,10 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg construct` now has a `-A, --alt-paths-plain` option for storing IDs from the VCF instead of hash-based IDs for alt allele paths.
 * `vg call` patched so that certain problem cases no longer take forever.
 * Mac CI now actually installs Node
+* GBZ files can now hold reference paths like `GRCh38#chr1`, with no haplotype phase number.
+* vg is now compatible with jq 1.7.
+* Mac build should no longer fail with complaints about a missing atomic library.
+* Tests should no longer fail due to odd alignments from `diff`.
 
 ## Updated Submodules
 
