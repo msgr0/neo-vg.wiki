@@ -21,8 +21,8 @@ The required input is
 * a read alignment in either `.gaf.gz`, `.gaf` or `.gam` format. Tools to produce these include `vg giraffe`, `vg map`, `vg mpmap` and `GraphAligner`.
 
 ```
-# Compute the read support (use -g instead of -a for .gaf.gz input)
-vg pack -x whole-genome.gbz -a whole-genome.gam -o whole-genome.pack -Q 5
+# Compute the read support (use -a instead of -g for .gaf.gz input)
+vg pack -x whole-genome.gbz -g whole-genome.gam -o whole-genome.pack -Q 5
 
 # Compute the snarls (using fewer threads with `-t` can reduce memory at the cost of increased runtime)
 vg snarls whole-genome.gbz > whole-genome.snarls
@@ -44,8 +44,8 @@ This only works if the graph was constructed with `vg construct -a -v whole-geno
 # create an XG index (-L option must be used)
 vg index whole-genome.vg -L -x whole-genome.xg 
 
-# Compute the read support (use -g instead of -a for .gaf.gz input)
-vg pack -x whole-genome.gbz -a whole-genome.gam -o whole-genome.pack -Q 5
+# Compute the read support (use -a instead of -g for .gaf.gz input)
+vg pack -x whole-genome.gbz -g whole-genome.gam -o whole-genome.pack -Q 5
 
 # Compute the snarls (using fewer threads with `-t` can reduce memory at the cost of increased runtime)
 vg snarls whole-genome.gbz > whole-genome.snarls
@@ -120,7 +120,7 @@ vg augment chunk_1.pg whole-genome.gam -s -m 4 -q 5 -Q 5 -A chunk_1_aug.gam > ch
 vg snarls chunk_1_aug.pg > chunk_1_aug.snarls
 
 # compute the support
-vg pack -x chunk_1_aug.pg -g ahunk_1_aug.gam -o chunk_1_aug.pack
+vg pack -x chunk_1_aug.pg -g chunk_1_aug.gam -o chunk_1_aug.pack
 
 # call variants on the component
 vg call chunk_1_aug.pg -r chunk_1_aug.snarls -k chunk_1_aug.pack -s <sample> > 1.vcf 
