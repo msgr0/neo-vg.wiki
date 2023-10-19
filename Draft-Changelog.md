@@ -14,6 +14,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Mac build should no longer fail with complaints about a missing atomic library.
 * Tests should no longer fail due to odd alignments from `diff`.
 * Better error messages from `vg haplotypes`.
+* vg build process should now always use exactly one libhandlegraph
 
 ## Updated Submodules
 
