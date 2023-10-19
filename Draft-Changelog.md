@@ -13,8 +13,11 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg is now compatible with jq 1.7.
 * Mac build should no longer fail with complaints about a missing atomic library.
 * Tests should no longer fail due to odd alignments from `diff`.
+* Better error messages from `vg haplotypes`.
 
 ## Updated Submodules
+
+* kff-cpp-api
 
 ## New Submodules
 
