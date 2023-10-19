@@ -15,6 +15,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Tests should no longer fail due to odd alignments from `diff`.
 * Better error messages from `vg haplotypes`.
 * vg build process should now always use exactly one libhandlegraph
+* add missing `-O` help for `vg call`
+
 
 ## Updated Submodules
 
