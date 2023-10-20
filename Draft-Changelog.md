@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Better error messages from `vg haplotypes`.
 * vg build process should now always use exactly one libhandlegraph
 * add missing `-O` help for `vg call`
+* vg Makefile now can take a `CXX_STANDARD` variable in. You should be able to e.g. `make CXX_STANDARD=20` if you have a Protobuf/Abseil for C++20.
 
 
 ## Updated Submodules
