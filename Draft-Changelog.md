@@ -6,6 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+* `vg sim` no longer crashes on graphs with 1-node cycles
+
 ## Updated Submodules
 
 ## New Submodules
