@@ -348,6 +348,18 @@ Setting tags requires one input GBWT and an output GBWT (`-o` / `--output`).
 
 See [[Changing references]] for more information on the `reference_samples` tag and why the `#` character is reserved and cannot be used here.
 
+### Setting reference samples
+
+**Example:**
+```
+# Use samples GRCh38 and CHM13 as references in a GBZ graph
+vg gbwt --set-reference GRCh38 --set-reference CHM13 --gbz-format -g output.gbz -Z graph.gbz
+```
+
+Starting from **version 1.53.0**, reference samples can also be set using option `--set-reference sample`. The option clears any existing reference samples, and it can be repeated to set multiple references. Internally, option `--set-reference` uses the same mechanism as option `--set-tag`.
+
+Setting a reference sample requires one input GBWT and an output GBWT.
+
 ## GBWTGraph construction (step 5)
 
 We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. The graph requires the final GBWT. It does not work without it or with other GBWT indexes.
