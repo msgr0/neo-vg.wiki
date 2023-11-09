@@ -386,7 +386,7 @@ vg gbwt -x graph.xg --gbz-format -g graph.gbz haplotypes.gbwt
 **Example:**
 ```
 # Sample the local haplotypes proportionally and build a GBWTGraph based on the sampled GBWT.
-vg gbwt -x graph.xg -o sampled.gbwt --gbz-format -g sampled.gbz -l haplotypes.gbwt
+vg gbwt -x graph.xg --gbz-format -g sampled.gbz -l haplotypes.gbwt
 ```
 
 ### GBWTGraph construction from GFA input
