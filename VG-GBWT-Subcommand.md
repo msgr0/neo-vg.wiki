@@ -366,9 +366,11 @@ Setting a reference sample requires one input GBWT and an output GBWT.
 
 ## GBWTGraph construction (step 5)
 
-We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. The graph requires the final GBWT. It does not work without it or with other GBWT indexes.
+We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise.
 
 The GBWTGraph can be serialized serialized in the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) with option `--gbz-format`. As this format also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary.
+
+It is also possible to store the GBWTGraph in a separate file, but this practice is **deprecated**. Using the separate graph requires the final GBWT. It does not work without it or with other GBWT indexes.
 
 GBWTGraph construction requires one input GBWT and a graph, (`-x` / `--xg-name`), GFA input (`-G` / `--gfa-input`), or GBZ input (`-Z` / `--gbz-input`).
 
@@ -376,28 +378,22 @@ GBWTGraph construction requires one input GBWT and a graph, (`-x` / `--xg-name`)
 **Example:**
 ```
 # Build a GBWTGraph based on the input GBWT.
-vg gbwt -x graph.xg -g graph.gg haplotypes.gbwt
+vg gbwt -x graph.xg --gbz-format -g graph.gbz haplotypes.gbwt
 ```
 
-### Haplotype sampling and GBWTGraph construction
+### Proportional sampling and GBWTGraph construction
+
 **Example:**
 ```
-# Sample the local haplotypes and build a GBWTGraph based on the sampled GBWT.
-vg gbwt -x graph.xg -o sampled.gbwt -g sampled.gg -l haplotypes.gbwt
+# Sample the local haplotypes proportionally and build a GBWTGraph based on the sampled GBWT.
+vg gbwt -x graph.xg -o sampled.gbwt --gbz-format -g sampled.gbz -l haplotypes.gbwt
 ```
 
 ### GBWTGraph construction from GFA input
 **Example:**
 ```
-# Build GBWT and GBWTGraph from GFA input.
-vg gbwt -o graph.gbwt -g graph.gg -G graph.gfa
-```
-
-### GBZ construction from GFA input
-**Example:**
-```
-# Build GBZ (GBWT + GBWTGraph) from GFA input.
-vg gbwt -g graph.gbz --gbz-format -G graph.gfa
+# Build a GBZ graph from GFA input.
+vg gbwt --gbz-format -g graph.gbz -G graph.gfa
 ```
 
 ### GBWT and GBWTGraph extraction from a GBZ file
