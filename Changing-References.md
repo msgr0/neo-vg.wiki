@@ -136,6 +136,8 @@ We can adjust the tag and write a modified GBZ file:
 vg gbwt -Z --set-tag "reference_samples=sample2" --gbz-format -g demo-retagged.gbz demo-reindexed.gbz
 ```
 
+Starting from **version 1.53.0**, the `--set-tag "reference_samples=sample2` option can be replaced with `--set-reference sample2`.
+
 Note that **the sample name should not contain any `#` characters**; [these are used in PanSN sequence names](https://github.com/pangenome/PanSN-spec) to delimit sample, phase, and contig portions of the name, and additionally in vg to append a phase block number to haplotypes. (See [[Path Metadata Model]].) If your graph has a path `HG002#1#ctg1234#0` which you would like to make into a reference path, add the tag `reference_samples=HG002`. 
 
 After that, if we inspect the path metadata:
