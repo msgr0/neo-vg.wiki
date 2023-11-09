@@ -1,14 +1,14 @@
 # Overview
 
-The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBWTGraphs. This wiki page assumes VG **version 1.31.0** unless otherwise noted.
+The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBWTGraphs. This wiki page assumes VG **version 1.41.0** unless otherwise noted.
 
 ## File types
 
 * [[GBWT|https://github.com/jltsiren/gbwt]] is an FM-index that can store a large number of similar threads (paths over node identifiers) space-efficiently. The default extensions is `.gbwt`.
 * R-index is an optional structure that augments the GBWT for faster `locate()` queries. It is not currently used in the VG toolkit. The default extension is `.ri`.
-* [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `HandleGraph` (`PathHandleGraph` starting from **version 1.37.0**) implementation based of the graph induced by the threads stored in a GBWT index. It provides fast access to node sequences and an option to restrict graph traversals to paths supported by the indexed threads. The default extension is `.gg`.
-* [[GBZ|https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md]] is a wrapper for GBWT and GBWTGraph. It requires **version 1.34.0** or later. The file format is more space-efficient than `.gg`. The default extension is `.gbz`.
-* GBWT construction from GFA format may produce a segment-to-node translation table if GFA segments are too long or the segments have string names. Starting from **version 1.32.0** the translation is also stored in the GBWTGraph.
+* [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `PathHandleGraph` implementation based of the graph induced by the threads stored in a GBWT index. It provides fast access to node sequences and an option to restrict graph traversals to paths supported by the indexed threads. The default extension is `.gg`.
+* [[GBZ|https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md]] is a wrapper for GBWT and GBWTGraph. The file format is more space-efficient than `.gg`. The default extension is `.gbz`.
+* GBWT construction from GFA format may produce a segment-to-node translation table if GFA segments are too long or the segments have string names. The translation is also stored in the GBWTGraph.
 
 **Translation example:**
 ```
@@ -57,7 +57,7 @@ New GBWT indexes are built in steps 1 and 4. The construction uses the following
 
 ## Multithreading
 
-GBWT construction from VCF input (`-v` / `--vcf-input`) and GFA input (`-G` / `--gfa-input`; from **version 1.38.0**) is based on multiple non-overlapping construction jobs. Each job uses two threads, but one thread is usually idle most of the time.
+GBWT construction from VCF input (`-v` / `--vcf-input`) and GFA input (`-G` / `--gfa-input`) is based on multiple non-overlapping construction jobs. Each job uses two threads, but one thread is usually idle most of the time.
 
 * `--num-jobs N`: Run `N` parallel construction jobs. The default is half of the number of logical CPU cores.
 
@@ -162,7 +162,7 @@ Each GBWT thread must have a unique name based on the metadata fields. If the fr
 
 ### Construction jobs
 
-Starting from **version 1.38.0**, GBWT construction from GFA starts by partitioning the graph into weakly connected components. The components are sorted by minimum node ids. Large components become separate jobs, while consecutive small components are combined into larger jobs. The jobs are started from the largest to the smallest (by the number of nodes), and the resulting GBWTs are automatically merged in the original order using the fast algorithm (see step 2).
+GBWT construction from GFA starts by partitioning the graph into weakly connected components. The components are sorted by minimum node ids. Large components become separate jobs, while consecutive small components are combined into larger jobs. The jobs are started from the largest to the smallest (by the number of nodes), and the resulting GBWTs are automatically merged in the original order using the fast algorithm (see step 2).
 
 ## Extraction from a GBZ file
 
@@ -174,7 +174,7 @@ vg gbwt -o graph.gbwt -Z graph.gbz
 
 The GBWT index in a GBZ file can be extracted with option `-Z` / `--gbz-input`. This construction option requires one input arg. See step 5 for extracting the GBWTGraph as well.
 
-Starting from **version 1.37.0**, the segment to node translation table can also be extracted with option `--translation FILE`.
+The segment to node translation table can also be extracted with option `--translation FILE`.
 
 ## Construction from embedded paths
 
@@ -261,7 +261,7 @@ Path cover generation requires an input graph (`-x` / `--xg-name`), an output GB
 * `-P` / `--path-cover`: Create a greedy path cover of all components.
 * `-n N` / `--num-paths N`: Generate `N` threads for each component (default 16 for most options).
 * `-k K` / `--context-length K`: Use subpaths of length `K` for determining the priority of extensions.
-* `--pass-paths`: Add named paths (e.g. reference paths) from the graph to the path cover. Requires **version 1.39.0** or later.
+* `--pass-paths`: Add named paths (e.g. reference paths) from the graph to the path cover.
 
 ## Greedy path cover
 
@@ -273,7 +273,7 @@ vg gbwt -x graph.xg -o greedy-cover.gbwt -P
 
 The basic greedy path cover algorithm (option `-P` / `--path-cover`) assumes that each path in the graph is equally likely. High-priority nodes and subpaths are those with the lowest coverage in the generated threads so far.
 
-Reference paths and most generic paths are used in the path cover, but alt allele paths created by `vg construct`, and any haplotypes stored as paths in the graph (possible starting at **version 1.41.0**), are ignored.
+Reference paths and most generic paths are used in the path cover, but alt allele paths created by `vg construct`, and any haplotypes stored as paths in the graph, are ignored.
 
 Greedy path cover does not use input GBWTs.
 
@@ -342,7 +342,7 @@ vg gbwt --set-tag "reference_samples=CHM13" -o output.gbwt graph.gbwt
 vg gbwt -Z --set-tag "reference_samples=CHM13" --gbz-format -g output.gbz graph.gbz
 ```
 
-Option `--set-tags K=V` sets the value of GBWT tag `K` to `V` (may repeat). It is available starting from **version 1.41.0**. 
+Option `--set-tags K=V` sets the value of GBWT tag `K` to `V` (may repeat).
 
 Setting tags requires one input GBWT and an output GBWT (`-o` / `--output`).
 
@@ -364,7 +364,7 @@ Setting a reference sample requires one input GBWT and an output GBWT.
 
 We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. The graph requires the final GBWT. It does not work without it or with other GBWT indexes.
 
-The GBWTGraph can be serialized serialized in the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) with option `--gbz-format`. As this format also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary. GBZ format requires **version 1.34.0**. 
+The GBWTGraph can be serialized serialized in the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) with option `--gbz-format`. As this format also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary.
 
 GBWTGraph construction requires one input GBWT and a graph, (`-x` / `--xg-name`), GFA input (`-G` / `--gfa-input`), or GBZ input (`-Z` / `--gbz-input`).
 
@@ -453,7 +453,7 @@ There are several options for printing metadata from the input GBWT to stdout.
 * `S` / `--samples`: Print the total number of samples.
 * `L` / `--list-names`: When used with `-C` or `-S`, prints the names of the contigs or the samples instead of the total.
 * `T` / `--thread-names`: Print the names of all threads.
-* `--tags`: Print all GBWT tags. Requires **version 1.41.0**.
+* `--tags`: Print all GBWT tags.
 
 Metadata output requires one input GBWT.
 
