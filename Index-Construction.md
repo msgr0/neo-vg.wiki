@@ -1,6 +1,6 @@
 # General
 
-This page gives an overview of manual index construction for graphs based on VCF files. It assumes VG **version 1.31.0** or later, unless mentioned otherwise. 
+This page gives an overview of manual index construction for graphs based on VCF files. It assumes VG **version 1.34.0** or later, unless mentioned otherwise. 
 
 Many users may want to consider [[automatic indexing|Automatic indexing for read mapping and downstream inference]] with `vg autoindex` as an alternative to `vg index`. `vg autoindex` provides a simplified interface based on the downstream mapping tool you want to run rather than the index you want to create. Internally, `vg autoindex` uses the best practices developed in the VG team's own work.
 
@@ -367,21 +367,29 @@ The pruned graphs (`chr*.pruned.vg`) and the node mapping `mapping` are no longe
 
 # Other indexes
 
-## GBWTGraph
+## GBZ graph
 
-We can quickly build a GBWTGraph for any GBWT index:
+We can quickly build a GBZ graph from any GBWT index and the corresponding graph:
+
+```
+vg gbwt -x graph.xg --gbz-format -g graph.gbz graph.gbwt
+```
+
+A GFA file can also be converted into a GBZ graph:
+
+```
+vg gbwt --num-jobs 16 --gbz-format -g graph.gbz -G graph.gfa
+```
+
+The above command uses 16 parallel GBWT construction jobs. See [[VG GBWT Subcommand]] for further details.
+
+The GBWTGraph can also be stored in a separate file (instead of a GBZ file), but this practice is deprecated:
 
 ```
 vg gbwt -x graph.xg -g graph.gg graph.gbwt
 ```
 
-This makes most sense for a GBWT with haplotypes. If the GBWT is changed in any way, the GBWTGraph will most likely become invalid.
-
-In **version 1.34.0**, we can also store the GBWT and the GBWTGraph in the GBZ format:
-
-```
-vg gbwt -x graph.xg -g graph.gbz graph.gbwt
-```
+If the GBWT is changed in any way, the GBWTGraph will most likely become invalid.
 
 ## Distance index
 
@@ -393,20 +401,10 @@ vg index -j graph.dist graph.xg
 
 ## Minimizer index
 
-Minimizer index construction requires a GBWT with haplotypes, a distance index, and a graph. If the graph is not a GBWTGraph, a temporary GBWTGraph will be constructed:
+Minimizer index construction requires a GBZ graph and a distance index:
 
 ```
-vg minimizer -g graph.gbwt -d graph.dist -o graph.min graph.xg
+vg minimizer -t 16 -d graph.dist -o graph.min graph.gbz
 ```
 
-If the graph is a GBWTGraph, this must be specified with option `-G`:
-
-```
-vg minimizer -g graph.gbwt -d graph.dist -o graph.min -G graph.gg
-```
-
-In **version 1.34.0**, we can also use the GBZ format:
-
-```
-vg minimizer -d graph.dist -o graph.min graph.gbz
-```
+The above command uses 16 threads. It is also possible to build a minimizer index from a separate GBWT index and the corresponding graph, but that practice is deprecated.
