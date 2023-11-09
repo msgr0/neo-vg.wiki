@@ -1,6 +1,8 @@
 <!-- !test program bash -eo pipefail -->
 There is a [`PathMetadata` interface](https://vgteam.github.io/vg/classhandlegraph_1_1PathMetadata.html) which all `PathHandleGraph`s, and consequently all of the graph types and files used in vg, implement. This page explains the way in which we model path metadata, how that model is implemented in different graph implementations and formats, and how this affects end users of vg tools trying to do analyses.
 
+See also: [[Changing References]]
+
 # Data Model
 
 You can see an example of path metadata by running, from the repository's `test` directory:
