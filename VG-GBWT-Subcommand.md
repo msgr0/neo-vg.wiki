@@ -1,12 +1,14 @@
 # Overview
 
-The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBWTGraphs. This wiki page assumes VG **version 1.41.0** unless otherwise noted.
+The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBZ graphs. This wiki page assumes VG **version 1.41.0** unless otherwise noted.
+
+**2023-11-09:** Separate GBWTGraph files are now deprecated. You should use a GBZ graph instead.
 
 ## File types
 
-* [[GBWT|https://github.com/jltsiren/gbwt]] is an FM-index that can store a large number of similar threads (paths over node identifiers) space-efficiently. The default extensions is `.gbwt`.
+* [[GBWT|https://github.com/jltsiren/gbwt]] is an FM-index that can store a large number of similar paths space-efficiently. The default extensions is `.gbwt`.
 * R-index is an optional structure that augments the GBWT for faster `locate()` queries. It is not currently used in the VG toolkit. The default extension is `.ri`.
-* [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `PathHandleGraph` implementation based of the graph induced by the threads stored in a GBWT index. It provides fast access to node sequences and an option to restrict graph traversals to paths supported by the indexed threads. The default extension is `.gg`.
+* [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `PathHandleGraph` implementation based of the graph induced by the paths stored in a GBWT index. It provides fast access to node sequences and an option to restrict graph traversals to paths supported by the indexed paths. The default extension is `.gg`, but separate GBWTGraph files are now **deprecated**.
 * [[GBZ|https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md]] is a wrapper for GBWT and GBWTGraph. The file format is more space-efficient than `.gg`. The default extension is `.gbz`.
 * GBWT construction from GFA format may produce a segment-to-node translation table if GFA segments are too long or the segments have string names. The translation is also stored in the GBWTGraph.
 
@@ -29,7 +31,7 @@ There are several steps in the pipeline. Most steps require either one input GBW
 5. Build a GBWTGraph.
 6. Build an r-index.
 7. Print GBWT metadata.
-8. Extract threads from a GBWT index.
+8. Extract paths from a GBWT index.
 
 The possible input types for step 1 are: VCF, GFA, GBZ, embedded paths, and alignments in GAM/GAF format.
 
@@ -52,8 +54,8 @@ Temporary directory can be specified with option `-d` / `--temp-dir`. If the opt
 
 New GBWT indexes are built in steps 1 and 4. The construction uses the following computational parameters:
 
-* `--buffer-size N`: Use a buffer of `N` million nodes for each construction job (default 100). The buffers typically require 8`N` MiB for each construction job. For best performance, buffer size should be at least an order of magnitude larger than the length of the threads.
-* `--id-interval N`: Sample thread is at one out of `N` nodes (default 1024). This is a time-space trade-off. The samples use space proportional to 1/`N`, while `locate()` takes time proportional to `N`. The default is intended for 1000GP indexes, where the samples take similar space to the GBWT itself.
+* `--buffer-size N`: Use a buffer of `N` million nodes for each construction job (default 100). The buffers typically require 8`N` MiB for each construction job. For best performance, buffer size should be at least an order of magnitude larger than the length of the paths.
+* `--id-interval N`: Sample path at one out of `N` nodes (default 1024). This is a time-space trade-off. The samples use space proportional to 1/`N`, while `locate()` takes time proportional to `N`. The default is intended for 1000GP indexes, where the samples take similar space to the GBWT itself.
 
 ## Multithreading
 
@@ -91,10 +93,10 @@ If the construction creates multiple jobs (see below), the resulting temporary G
 ### VCF parsing options
 
 * `--ignore-missing`: Do not warn when variants encountered in the VCF file are missing from the input graph.
-* `--actual-phasing`: By default, GBWT construction treats unphased homozygous genotypes as phased. With this option, they will remain unphased and create phase breaks in the threads.
+* `--actual-phasing`: By default, GBWT construction treats unphased homozygous genotypes as phased. With this option, they will remain unphased and create phase breaks in the paths.
 * `--force-phasing`: Randomly phase unphased genotypes.
 * `--discard-overlaps`: If a haplotype contains overlapping alternate alleles and the overlap cannot be resolved, replace the second alternate allele with the reference allele instead of creating a phase break.
-* `--batch-size N`: Generate threads in batches of `N` samples (default 200). Each construction job will buffer the threads generated from the current batch until the haplotype is finished or a phase break occurs. If thread length is `M` nodes, buffering `N` diploid samples typically takes around 8`MN` bytes for that job.
+* `--batch-size N`: Generate paths in batches of `N` samples (default 200). Each construction job will buffer the paths generated from the current batch until the haplotype is finished or a phase break occurs. If path length is `M` nodes, buffering `N` diploid samples typically takes around 8`MN` bytes for that job.
 
 With options `--force-phasing` and `--discard-overlaps`, the generated haplotypes will generally be chromosome-length.
 
@@ -104,7 +106,7 @@ The following options are rarely necessary:
 * `--rename V=P`: VCF contig `V` is the same as reference path `P` in the input graph (may repeat). By default, contig names are assumed to match path names.
 * `--vcf-variants`: The names of alt paths in the input graph are based on VCF contig names instead of reference path names.
 * `--vcf-region C:X-Y`: Restrict the VCF contig with name `C` to region `X-Y` (inclusive, 1-based; may repeat). This only makes sense if the graph was built with a similar restriction.
-* `--exclude-sample X`: Do not index the sample with name `X` (may repeat). This is generally faster than removing the threads in step 3.
+* `--exclude-sample X`: Do not index the sample with name `X` (may repeat). This is generally faster than removing the paths in step 3.
 
 ### Presets
 
@@ -133,7 +135,9 @@ vg gbwt -o walks.gbwt -G walks.gfa
 vg gbwt -o paths.gbwt --path-regex "(.*)_(.*)_(.*)" --path-fields _SCH -G paths.gfa
 ```
 
-A GFA file can be converted into a GBWT index (and optionally a GBWTGraph; see step 5) with option `-G` / `--gfa-input`. This construction option requires one input arg. The construction will convert W-lines or P-lines into GBWT threads. If both line types are present, the P-lines will be interpreted as reference paths. The reference paths will be stored with sample name `_gbwt_ref` and using the path name as contig name. When a GBWTGraph is converted into another graph type with `vg convert`, threads with sample name `_gbwt_ref` will be stored as paths.
+A GFA file can be converted into a GBWT index (and optionally a GBWTGraph; see step 5) with option `-G` / `--gfa-input`. This construction option requires one input arg. The construction will convert W-lines or P-lines into GBWT paths. If both line types are present, the P-lines will be interpreted as generic paths. The reference paths will be stored with sample name `_gbwt_ref` and using the path name as contig name.
+
+When a GBWTGraph is converted into another graph type with `vg convert`, all paths are included by default. Haplotype paths can be excluded with option `--drop-haplotypes`.
 
 GFA parsing will automatically select an appropriate buffer size for GBWT construction. This can be overridden by setting `--buffer-size` manually.
 
@@ -158,7 +162,7 @@ Metadata fields (case insensitive):
 In the above example, path names of the form `<sample>_<contig>_<haplotype>` are parsed using options
 `--path-regex "(.*)_(.*)_(.*)"` and `--path-fields _SCH`.
 
-Each GBWT thread must have a unique name based on the metadata fields. If the fragment indentifier field `F` is left unspecified, threads with otherwise identical metadata will be disambiguated by automatically assigned fragment identifiers.
+Each GBWT path must have a unique name based on the metadata fields. If the fragment indentifier field `F` is left unspecified, paths with otherwise identical metadata will be disambiguated by automatically assigned fragment identifiers.
 
 ### Construction jobs
 
@@ -187,7 +191,7 @@ Construction from embedded paths requires an input graph (`-x` / `--xg-name`).
 vg gbwt -x graph.xg -o ref-paths.gbwt -E
 ```
 
-The embedded paths in a graph can be indexed as GBWT threads with option `-E` / `--index-paths`. This construction option does not use input args. Path metadata is respected. 
+The embedded paths in a graph can be indexed as GBWT paths with option `-E` / `--index-paths`. This construction option does not use input args. Path metadata is respected. 
 
 ## Construction from GAF/GAM files
 
@@ -200,7 +204,7 @@ Construction from GAF/GAM input requires an input graph (`-x` / `--xg-name`).
 vg gbwt -x graph.xg -o alignments.gbwt -A aln1.gaf aln2.gaf
 ```
 
-The paths corresponding to alignments can be converted to threads and stored in a GBWT index with option `-A`/ `--alignment-input`. Multiple alignment files can be given as input args, but they will be processed sequentially. The default input format is GAF. Alignment files in the GAM format used by older versions of VG can be indexed with option `--gam-format`.
+The paths corresponding to alignments can be converted to paths and stored in a GBWT index with option `-A`/ `--alignment-input`. Multiple alignment files can be given as input args, but they will be processed sequentially. The default input format is GAF. Alignment files in the GAM format used by older versions of VG can be indexed with option `--gam-format`.
 
 # Merging GBWT indexes (step 2)
 
@@ -216,7 +220,7 @@ Merging requires an output GBWT (`-o` / `--output`).
 vg gbwt -o merged.gbwt -m batch1.gbwt batch2.gbwt batch3.gbwt
 ```
 
-Multiple input GBWTs can be merged into a single index with option `-m` / `--merge`. The default (insertion) algorithm uses the first input as the base index. It then loads the subsequent inputs one by one, extracts the threads from them, and inserts them into the base index using the construction algorithm. This is somewhat slower than building the indexes in the first place. Hence the largest index should be used as the base index.
+Multiple input GBWTs can be merged into a single index with option `-m` / `--merge`. The default (insertion) algorithm uses the first input as the base index. It then loads the subsequent inputs one by one, extracts the paths from them, and inserts them into the base index using the construction algorithm. This is somewhat slower than building the indexes in the first place. Hence the largest index should be used as the base index.
 
 ## Fast merging of non-overlapping indexes
 
@@ -240,7 +244,7 @@ Parallel merging algorithm can be used with option `-b` / `--parallel`. It is pr
 
 ### Parallel merging options
 
-* `--chunk-size N`: Search in chunks of `N` sequences (default 1). Each thread is represented using two sequences. If the threads are short (e.g. alignments), larger chunk size may increase speed.
+* `--chunk-size N`: Search in chunks of `N` sequences (default 1). Each path is represented using two sequences. If the paths are short (e.g. alignments), larger chunk size may increase speed.
 * `--pos-buffer N`: Use `N` MiB position buffers for each search thread (default 64).
 * `--thread-buffer N`: Use `N` MiB thread buffers for each search thread (default 256). The compressed thread buffers should be several times larger than the uncompressed position buffers.
 * `--merge-buffers N`: Merge 2^`N` thread buffers into one file per merge job (default 6). Larger numbers increase memory usage and make the temporary files larger. Smaller numbers create more temporary files and may make the merge jobs slower.
@@ -248,18 +252,18 @@ Parallel merging algorithm can be used with option `-b` / `--parallel`. It is pr
 
 # Path cover GBWTs (step 4)
 
-This step builds a GBWT based on artificially generated paths (threads). The path generation algorithm is similar to the one used in the Pan-genome Seed Index (PSI). We generate `N` threads for each component in the graph, starting each from an arbitrary node with the highest priority. We extend the thread greedily, always choosing the extension with the highest priority. See the comments in the [header](https://github.com/jltsiren/gbwtgraph/blob/master/include/gbwtgraph/path_cover.h) for further details.
+This step builds a GBWT based on artificially generated paths. The path generation algorithm is similar to the one used in the Pan-genome Seed Index (PSI). We generate `N` paths for each component in the graph, starting each from an arbitrary node with the highest priority. We extend the path greedily, always choosing the extension with the highest priority. See the comments in the [header](https://github.com/jltsiren/gbwtgraph/blob/master/include/gbwtgraph/path_cover.h) for further details.
 
-Note that this is a greedy algorithm for a maximum coverage problem. We try to cover as many nodes as possible with the `N` threads while taking the priorities into account, but some nodes may not be covered.
+Note that this is a greedy algorithm for a maximum coverage problem. We try to cover as many nodes as possible with the `N` paths while taking the priorities into account, but some nodes may not be covered.
 
 ## Path cover options
 
 Path cover generation requires an input graph (`-x` / `--xg-name`), an output GBWT (`-o` / `--output`), and one algorithm.
 
-* `-a` / `--augment-gbwt`: Augment the input GBWT with a greedy path cover of components with no threads.
+* `-a` / `--augment-gbwt`: Augment the input GBWT with a greedy path cover of components with no paths.
 * `-l`/ `--local-haplotypes`: Create a path cover based on sampling local haplotypes in the same proportions as in the input GBWT.
 * `-P` / `--path-cover`: Create a greedy path cover of all components.
-* `-n N` / `--num-paths N`: Generate `N` threads for each component (default 16 for most options).
+* `-n N` / `--num-paths N`: Generate `N` paths for each component (default 16 for most options).
 * `-k K` / `--context-length K`: Use subpaths of length `K` for determining the priority of extensions.
 * `--pass-paths`: Add named paths (e.g. reference paths) from the graph to the path cover.
 
@@ -267,11 +271,11 @@ Path cover generation requires an input graph (`-x` / `--xg-name`), an output GB
 
 **Example:**
 ```
-# Generate a greedy cover with 16 threads per component.
+# Generate a greedy cover with 16 paths per component.
 vg gbwt -x graph.xg -o greedy-cover.gbwt -P
 ```
 
-The basic greedy path cover algorithm (option `-P` / `--path-cover`) assumes that each path in the graph is equally likely. High-priority nodes and subpaths are those with the lowest coverage in the generated threads so far.
+The basic greedy path cover algorithm (option `-P` / `--path-cover`) assumes that each path in the graph is equally likely. High-priority nodes and subpaths are those with the lowest coverage in the generated paths so far.
 
 Reference paths and most generic paths are used in the path cover, but alt allele paths created by `vg construct`, and any haplotypes stored as paths in the graph, are ignored.
 
@@ -281,17 +285,17 @@ Greedy path cover does not use input GBWTs.
 
 **Example:**
 ```
-# Generate 64 threads per component by sampling the local haplotypes proportionally.
+# Generate 64 paths per component by sampling the local haplotypes proportionally.
 vg gbwt -x graph.xg -o sampled.gbwt -l haplotypes.gbwt
 ```
 
-The sampling algorithm (option `-l` / `--local-haplotypes`) samples the local haplotypes proportionally. If the input GBWT contains threads for the current component, the highest priority is given to the nodes and subpaths with the highest ratio
+The sampling algorithm (option `-l` / `--local-haplotypes`) samples the local haplotypes proportionally. If the input GBWT contains paths for the current component, the highest priority is given to the nodes and subpaths with the highest ratio
 ```
   true_frequency / (sampled_frequency + 1)
 ```
-so far. If there are no threads, the algorithm generates a greedy path cover for the component.
+so far. If there are no paths, the algorithm generates a greedy path cover for the component.
 
-Sampling requires one input GBWT. The default number of generated threads is `N` = 64.
+Sampling requires one input GBWT. The default number of generated paths is `N` = 64.
 
 ## Path cover of missing components
 
@@ -311,7 +315,7 @@ vg gbwt -x graph-with-alts.xg -o 1000gp.gbwt --preset 1000gp --num-jobs 14 -v -a
     $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vcf.gz; done)
 ```
 
-The augmentation algorithm (option `-a` / `--augment-gbwt`) augments the input GBWT with a greedy path cover of graph components without threads.
+The augmentation algorithm (option `-a` / `--augment-gbwt`) augments the input GBWT with a greedy path cover of graph components without paths.
 
 Augmentation requires one input GBWT.
 
@@ -327,7 +331,7 @@ Augmentation requires one input GBWT.
 vg gbwt -o removed.gbwt -R NA12878 1000gp.gbwt
 ```
 
-Option `-R X` / `--remove-sample X` removes all threads corresponding to sample name `X` from the input GBWT (may repeat).
+Option `-R X` / `--remove-sample X` removes all paths corresponding to sample name `X` from the input GBWT (may repeat).
 
 Removing samples requires one input GBWT and an output GBWT (`-o` / `--output`).
 
@@ -452,16 +456,16 @@ There are several options for printing metadata from the input GBWT to stdout.
 * `H` / `--haplotypes`: Print the total number of haplotypes.
 * `S` / `--samples`: Print the total number of samples.
 * `L` / `--list-names`: When used with `-C` or `-S`, prints the names of the contigs or the samples instead of the total.
-* `T` / `--thread-names`: Print the names of all threads.
+* `T` / `--thread-names`: Print the names of all paths.
 * `--tags`: Print all GBWT tags.
 
 Metadata output requires one input GBWT.
 
-## Thread extraction (step 8)
+## Path extraction (step 8)
 
-These options extract threads from the input GBWT. They work even when the GBWT index has been built without metadata.
+These options extract paths from the input GBWT. They work even when the GBWT index has been built without metadata.
 
-* `-c` / `--count-threads`: Print the total number of threads to stdout.
-* `-e X` / `--extract X`: Extract the threads as `sdsl::int_vector_buffer<0>` to file `X`. This format can be used by the `build_gbwt` tool included in the GBWT repository.
+* `-c` / `--count-threads`: Print the total number of paths to stdout.
+* `-e X` / `--extract X`: Extract the paths as `sdsl::int_vector_buffer<0>` to file `X`. This format can be used by the `build_gbwt` tool included in the GBWT repository.
 
-Thread extraction requires one input GBWT.
+Path extraction requires one input GBWT.
