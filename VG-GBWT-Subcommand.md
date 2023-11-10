@@ -137,7 +137,7 @@ vg gbwt -o paths.gbwt --path-regex "(.*)_(.*)_(.*)" --path-fields _SCH -G paths.
 
 A GFA file can be converted into a GBWT index (and optionally a GBWTGraph; see step 5) with option `-G` / `--gfa-input`. This construction option requires one input arg. The construction will convert W-lines or P-lines into GBWT paths. If both line types are present, the P-lines will be interpreted as generic paths. Generic paths will be stored with sample name `_gbwt_ref` and using the path name as contig name.
 
-If GFA header contains an `RS` tag (e.g. `RS:Z:GRCh38 CHM13`), vg will consider the paths corresponding to the listed samples reference paths.
+If GFA header contains an `RS` tag (e.g. `RS:Z:GRCh38 CHM13`), vg will consider the paths corresponding to the listed samples reference paths. See [[File Formats]] for further information.
 
 When a GBWTGraph is converted into another graph type with `vg convert`, all paths are included by default. Haplotype paths can be excluded with option `--drop-haplotypes`.
 
