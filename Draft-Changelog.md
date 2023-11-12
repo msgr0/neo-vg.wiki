@@ -7,7 +7,9 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * `vg sim` no longer crashes on graphs with 1-node cycles
-* Set reference samples in GBWT or GBZ with `vg gbwt` option `--set-reference`.
+* Set reference samples in GBWT or GBZ with `vg gbwt` option `--set-reference`.]
+* `vg rna` no longer projects transcripts twice onto a reference given by `RS` tag in a GFA
+* `vg rna` assigns unique names to twice-projected transcripts on cyclic haplotypes
 
 ## Updated Submodules
 
