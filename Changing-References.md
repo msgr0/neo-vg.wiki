@@ -158,7 +158,7 @@ sample2#0#chr1	REFERENCE	sample2	0	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
 
 **Note that path name has changed** to reflect its new status as a reference. Haplotypes have a `#0` (or `#1`, `#2`, etc.) at the end to denote "phase block", in case the entire underlying contig is not phased together in the sample. Reference paths do not have this, but can instead have a trailing bracketed number to indicate that they represent only part of a full contig, starting at that offset (as would be found in an extracted subgraph or if part of the graph is removed). See [[Path Metadata Model]] for more information on how these names are generated for GBZ graphs from the GBZ's structured metadata.
 
-## Multiple references
+## Multiple References
 
 Instead of a single reference sample name, we can use a space-separated list of them:
 
