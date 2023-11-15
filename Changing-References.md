@@ -40,6 +40,8 @@ sample1#0#chr1#0	HAPLOTYPE	sample1	0	chr1	0	NO_SUBRANGE
 sample2#0#chr1#0	HAPLOTYPE	sample2	0	chr1	0	NO_SUBRANGE
 ```
 
+## Changing at GBZ Build Time
+
 Tools like `vg surject` won't operate on haplotype paths by default. If we want to change the graph to make a haplotype path into a reference path, we can apply a transformation when converting formats to promote haplotypes for a sample:
 
 <!-- !test check Convert to HashGraph while changing path sense -->
