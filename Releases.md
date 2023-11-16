@@ -100,7 +100,8 @@ To cut a new release:
     See also [this issue](https://github.com/vgteam/vg/issues/3644) for building multi-arch Docker images manually.
 10. [ ] Once the Docker build is complete, obtain the ARM64 static binary from the container, and upload it to the release.
     ```
-    IMAGE_ID=quay.io/vgteam/vg:v1.52.0
+    VG_VERSION="vX.Y.Z"
+    IMAGE_ID="quay.io/vgteam/vg:${VG_VERSION}"
     docker pull --platform linux/arm64 "${IMAGE_ID}"
     CONTAINER_ID="$(docker create --platform linux/arm64 "${IMAGE_ID}")"
     docker cp "${CONTAINER_ID}:vg/bin/vg" "./vg-arm64"
