@@ -12,6 +12,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg rna` assigns unique names to twice-projected transcripts on cyclic haplotypes
 * GBWT construction automatically increases buffer size if the paths are too long.
 * In `vg haplotypes`, the default number of candidates for diploid sampling is now 32.
+* `vg giraffe` now explains that `--named-coordinates` works for GAF output
 
 ## Updated Submodules
 
