@@ -3,7 +3,7 @@ This tutorial will explain how to use `vg giraffe` to map short reads to a pange
 
 The easiest way to start mapping to your own data is to have a single-copy reference FASTA, and a phased VCF(s) on several samples describing the variation you want to include. Your FASTA should not include alternative loci, because to use them properly you would also need to provide an alignment of the alternative loci to the main chromosome contigs, and vg cannot make sue of such an alignment alongside a VCF. Your VCF file(s) should be self-consistent, and not include contradictory or overlapping variants. They should also be restricted to VCF 4.2 features; the `*` allele of VCF 4.3 is not yet supported.
 
-If you have the graph **and the haplotypes** already constructed in a GFA file, you can also use that as an input. For good results, the haplotypes should be stored as W-lines in the GFA file.
+If you have the graph **and the haplotypes** already constructed in a GFA file, you can also use that as an input. With vg version 1.52.0 and earlier, the haplotypes should be stored as W-lines in the GFA file. Starting from **version 1.53.0**, P-lines work as well, as long as vg understands their names [as haplotypes](https://github.com/vgteam/vg/wiki/Path-Metadata-Model).
 
 You can also use unphased VCFs, or a GFA file without haplotype paths, as input, but in those cases Giraffe will not have real haplotype information and will instead map to greedily-selected covering paths of variable regions. This can produce bad mapping results when reads span multiple variants.
 
