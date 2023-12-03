@@ -26,7 +26,7 @@ vg giraffe -p -t 32 -Z graph.gbz -d graph.dist -m graph.min -x graph.xg \
 
 Giraffe uses a GBZ graph that combines the graph with haplotype information. The graph must be provided with option `-Z` / `--gbz-name`. Using other graph types with Giraffe is not recommended.
 
-If you start from a graph in GFA format, use W-lines for the haplotype paths. The heuristics vg uses with P-lines are fragile and can lead to incorrect results. In particular, in version 1.52.0 and earlier, `vg autoindex` does not understand P-lines properly. Starting from version 1.53.0, `vg autoindex` will recognize haplotypes stored as P-lines, as long as path names follow one of the [expected patterns](https://github.com/vgteam/vg/wiki/Path-Metadata-Model).
+If you start from a graph in GFA format, use W-lines for the haplotype paths. The heuristics vg uses with P-lines are fragile and can lead to incorrect results. In particular, in version 1.52.0 and earlier, `vg autoindex` does not understand P-lines properly. Starting from **version 1.53.0**, `vg autoindex` will recognize haplotypes stored as P-lines, as long as path names follow one of the [expected patterns](https://github.com/vgteam/vg/wiki/Path-Metadata-Model).
 
 **Graph construction is a hard problem.** A pangenome graph is effectively a multiple sequence alignment. While it is easy to build an alignment, finding a useful alignment may require trial and error. Giraffe prefers graphs that avoid complex structures at every level of detail, while simultaneously minimizing sequence duplication.
 
