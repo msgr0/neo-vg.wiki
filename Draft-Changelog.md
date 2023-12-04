@@ -15,6 +15,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * In `vg haplotypes`, the default number of candidates for diploid sampling is now 32.
 * `vg giraffe` now explains that `--named-coordinates` works for GAF output
 * `libvgio` now uses quoted includes internally
+* vg's README now [prominently lists some recommended papers to cite](https://github.com/vgteam/vg#citing-vg) when using parts of `vg` in your work
 
 ## Updated Submodules
 
