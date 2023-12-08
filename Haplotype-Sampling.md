@@ -66,7 +66,7 @@ vg giraffe -p -t 16 -Z graph.gbz --haplotype-name graph.hapl --kmer-name ${TMPDI
 
 Haplotype sampling is based on kmer counts in the reads. It assumes a diploid sample. Using the counts, the algorithm classifies each kmer used in the haplotype information as absent, heterozygous, present, or frequent in the sequenced sample. It then selects a small number of most relevant haplotypes in each subchain and concatenates them to form synthetic haplotypes.
 
-**Note:** Read coverage should be sufficient to tell the difference between heterozygous and homozygous kmers reliably.
+**Note:** Read coverage should be at least 20x to tell the difference between heterozygous and homozygous kmers reliably.
 
 ## Kmer counting
 
@@ -117,10 +117,10 @@ Starting with **vg version 1.51.0**, haplotype sampling is integrated into Giraf
 * `-Z` / `--gbz-name`: Full GBZ graph file. Do not provide distance / minimizer indexes.
 * `--haplotype-name`: Haplotype information file.
 * `--kff-name`: KFF file with kmer counts.
-* `--index-basename`: Name prefix for the sample-specific graph/index files. If omitted, Giraffe will use the base name of the full graph as prefix.
+* `--index-basename`: Name prefix for the sample-specific graph/index files. If omitted, Giraffe will use the path and the base name of the full graph as prefix.
 * `-N` / `--sample`: Sample name. If omitted, Giraffe will use the base name of the KFF file as sample name.
 
-This will run haplotype with default parameters and option `--include-reference`. The sample-specific graph/index files will have names of the form `prefix.sample.extension`. If the name of the full graph is `graph.gbz` or `graph.giraffe.gbz`, Giraffe will use `graph` as the prefix in the usual way. This can be overridden with option `--index-basename`.
+Starting from **vg version 1.54.0**, this will do diploid sampling (see below) from 32 candidates with default parameters and option `--include-reference`. Until **version 1.53.0**, it sampled 4 haplotypes instead. The sample-specific graph/index files will have names of the form `prefix.sample.extension`. If the name of the full graph is `graph.gbz` or `graph.giraffe.gbz`, Giraffe will use `graph` as the prefix in the usual way. This can be overridden with option `--index-basename`.
 
 **Note:** Sample-specific graph/index files will take tens of gigabytes for each human sample. If you are mapping multiple samples, you may want to use option `--index-basename` to have more control over the location of the files.
 
