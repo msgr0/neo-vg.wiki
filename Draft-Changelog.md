@@ -6,6 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+* Integrated haplotype sampling in `vg giraffe` now does diploid sampling.
+
 ## Updated Submodules
 
 ## New Submodules
