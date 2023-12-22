@@ -126,7 +126,7 @@ Starting from **vg version 1.54.0**, this will do diploid sampling (see below) f
 
 ## Diploid sampling
 
-Starting with **vg version 1.51.0**, there is an experimental diploid sampling mode. The mode is enabled by `vg haplotypes` option `--diploid-sampling`. In the diploid sampling mode, we first select the specified number of candidate haplotypes using the usual greedy algorithm. Then we consider all pairs of candidates and choose the highest-scoring pair according to a simple scoring scheme:
+Starting with **vg version 1.51.0**, there is an optional diploid sampling mode. The mode is enabled by `vg haplotypes` option `--diploid-sampling`. In the diploid sampling mode, we first select the specified number of candidate haplotypes using the usual greedy algorithm. Then we consider all pairs of candidates and choose the highest-scoring pair according to a simple scoring scheme:
 
 * Present kmer: -1 / 0 / +1 for 0 / 1 / 2 copies in the haplotypes
 * Heterozygous kmer: 0 / +1 / 0
