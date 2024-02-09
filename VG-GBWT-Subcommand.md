@@ -59,11 +59,18 @@ New GBWT indexes are built in steps 1 and 4. The construction uses the following
 
 ## Multithreading
 
-GBWT construction from VCF input (`-v` / `--vcf-input`) and GFA input (`-G` / `--gfa-input`) is based on multiple non-overlapping construction jobs. Each job uses two threads, but one thread is usually idle most of the time.
+Some GBWT construction options involve multiple non-overlapping construction jobs. These include:
+
+* VCF input (`-v` / `--vcf-input`)
+* GFA input (`-G` / `--gfa-input`)
+* Local haplotypes (`-l` / `--local-haplotypes`) from **version 1.55.0**
+* Greedy path cover (`-P` / `--path-cover`) from **version 1.55.0**
+
+Each job uses two threads, but one thread is usually idle most of the time. The number of parallel jobs can be set with the following option:
 
 * `--num-jobs N`: Run `N` parallel construction jobs. The default is half of the number of logical CPU cores.
 
-Parallel GBWT merging (`-b` / `--parallel`) and r-index construction (`-r` / `--r-index`) extract all paths from a GBWT index using multiple parallel search threads.
+Parallel GBWT merging (`-b` / `--parallel`) and r-index construction (`-r` / `--r-index`) extract all paths from a GBWT index using multiple parallel search threads. The following option sets the number of search threads:
 
 * `--num-threads N`: Use `N` parallel search threads. The default is the number of logical CPU cores.
 
@@ -260,7 +267,7 @@ Note that this is a greedy algorithm for a maximum coverage problem. We try to c
 
 ## Path cover options
 
-Path cover generation requires an input graph (`-x` / `--xg-name`), an output GBWT (`-o` / `--output`), and one algorithm.
+Path cover generation requires an input graph (`-x` / `--xg-name`), an output GBWT (`-o` / `--output`), and one algorithm. Starting from VG **version 1.55.0**, path cover options can use a GBZ graph (`-Z` / `--gbz-input`) instead of an input graph.
 
 * `-a` / `--augment-gbwt`: Augment the input GBWT with a greedy path cover of components with no paths.
 * `-l`/ `--local-haplotypes`: Create a path cover based on sampling local haplotypes in the same proportions as in the input GBWT.
@@ -285,10 +292,16 @@ Greedy path cover does not use input GBWTs.
 
 ## Sampling local haplotypes
 
-**Example:**
+**Example:** Basic usage.
 ```
 # Generate 64 paths per component by sampling the local haplotypes proportionally.
 vg gbwt -x graph.xg -o sampled.gbwt -l haplotypes.gbwt
+```
+
+**Example:** From GBZ to GBZ (from **version 1.55.0**).
+```
+# Generate 64 paths per component by sampling the local haplotypes proportionally.
+vg gbwt -g haplotypes.gbz --gbz-format -l -Z graph.gbz
 ```
 
 The sampling algorithm (option `-l` / `--local-haplotypes`) samples the local haplotypes proportionally. If the input GBWT contains paths for the current component, the highest priority is given to the nodes and subpaths with the highest ratio
