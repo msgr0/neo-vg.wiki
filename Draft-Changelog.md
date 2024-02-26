@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * Multithreaded path cover / local haplotypes GBWT construction.
  * CI should no longer fail due to truncated FTP download
  * GBZ paper citation link now points to the right place
+ * `vg surject` will left align relative to the forward strand most of the time.
 
 ## Updated Submodules
 
