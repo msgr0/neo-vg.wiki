@@ -10,6 +10,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * vg giraffe no longer produces alignments with deletions on one end
  * Multithreaded path cover / local haplotypes GBWT construction.
  * CI should no longer fail due to truncated FTP download
+ * GBZ paper citation link now points to the right place
 
 ## Updated Submodules
 
