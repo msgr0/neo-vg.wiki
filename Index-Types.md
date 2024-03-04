@@ -55,7 +55,7 @@ The usual extension for a GBWT index is `.gbwt`.
 
 A distance index stores a hierarchical snarl decomposition of the graph and uses it for computing shortest distances between positions in the graph.
 
-Building a distance index first requires finding the snarls with `vg snarls -T`. The index is then built with `vg index -j`.
+The index is built with `vg index -j`.
 
 The typical extension for a distance index is `.dist`.
 
