@@ -58,7 +58,7 @@ Manual sampling, temporary graph:
 ```
 export TMPDIR=/scratch/tmp
 kmc -k29 -m128 -okff -t16 -hp sample.fq.gz ${TMPDIR}/sample $TMPDIR
-vg haplotypes -v 2 -t 16 --include-reference \
+vg haplotypes -v 2 -t 16 --include-reference --diploid-sampling \
     -i graph.hapl -k ${TMPDIR}/sample.kff -g ${TMPDIR}/sampled.gbz graph.gbz
 vg giraffe -p -t 16 -Z ${TMPDIR}/sampled.gbz -i -f sample.fq.gz > sample.gam
 ```
@@ -92,7 +92,7 @@ The first selected haplotype should be the best approximation for the consensus 
 The following options can be used with the `vg haplotypes` command:
 
 * `--coverage`: Kmer coverage in the reads. Default: estimate from kmer counts.
-* `--num-haplotypes`: Number of generated synthetic haplotypes. Default: 4.
+* `--num-haplotypes`: Number of generated synthetic haplotypes. Default: 4; 32 with `--diploid-sampling`.
 * `--present-discount`: Multiplicative factor for discounting scores for present kmers. Default: 0.9.
 * `--het-adjustment`: Additive term for adjusting scores for heterozygous kmers. Default: 0.05.
 * `--absent-score`: Score for absent kmers. Default: 0.8.
