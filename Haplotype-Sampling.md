@@ -92,11 +92,11 @@ The first selected haplotype should be the best approximation for the consensus 
 The following options can be used with the `vg haplotypes` command:
 
 * `--coverage`: Kmer coverage in the reads. Default: estimate from kmer counts.
-* `--num-haplotypes`: Number of generated synthetic haplotypes. Default: 4; 32 with `--diploid-sampling`.
+* `--num-haplotypes`: Number of generated synthetic haplotypes, or the number of candidate haplotypes in the diploid sampling mode. Default: 4 generated haplotypes or 32 candidates.
 * `--present-discount`: Multiplicative factor for discounting scores for present kmers. Default: 0.9.
 * `--het-adjustment`: Additive term for adjusting scores for heterozygous kmers. Default: 0.05.
 * `--absent-score`: Score for absent kmers. Default: 0.8.
-* `--diploid-sampling`: Enable diploid sampling mode (see below).
+* `--diploid-sampling`: Enable the diploid sampling mode (see below).
 * `--include-reference`: Include reference paths and generic paths from the full graph in the sampled graph.
 * `-v` / `--verbosity`: Verbosity level (0 = silent, 1 = basic, 2 = detailed). Default: 0.
 * `-t` / `--threads`: Approximate number of threads to be used. Default: depends on the system.
