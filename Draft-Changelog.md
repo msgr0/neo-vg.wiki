@@ -6,6 +6,9 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+ *  `vg deconstruct` now does path-based (formerly `-e`) deconstruction by default.  Old default behaviour of exhaustively processing (tiny) sites is deprecated.  
+ * if `-a` is *not* used, `vg deconstruct` will recursive on child snarls of snarls it failed to process (like `vg call`) - functionality that was, I think, dropped a while back.    
+
 ## Updated Submodules
 
 ## New Submodules
