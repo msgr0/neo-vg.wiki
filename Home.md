@@ -45,6 +45,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Transcriptomic analyses]]
 * [[Changing references]]
 * [[Extracting a FASTA from a Graph]]
+* [[VCF export with vg deconstruct]]
 
 ## VG Project Management
 
