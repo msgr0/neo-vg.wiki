@@ -39,8 +39,9 @@ When `-L` is specified, and it is `<1`, then two additional `FORMAT` tags are wr
 `-n` is a new option for exporting nested sites that addresses some shortcomings with the `-a` option:
 
 * It has a simpler interface for nested *insertions*: off-reference paths do not be selected by the user, they will be chosen by the lexicographically first non-reference path through a given site.  Note: GBZ haplotype paths are not currently supported -- insertions will only work if all paths are `REFERENCE`-sense. 
-* It uses [star-alleles](https://gatk.broadinstitute.org/hc/en-us/articles/360035531912-Spanning-or-overlapping-deletions-allele#article-comments) to represent spanning deletions. So a haplotype that spans a parent site but is not present in a child site will be represented this way, as opposed to getting a `.` (missing) genotype. 
 * It uses a bunch of new VCF tags to link nested alleles together. These can help, for example, to simply query variants within nested insertions by where their "root" site lies on the reference. 
+* (with `-R`) It uses [star-alleles](https://gatk.broadinstitute.org/hc/en-us/articles/360035531912-Spanning-or-overlapping-deletions-allele#article-comments) to represent spanning deletions. So a haplotype that spans a parent site but is not present in a child site will be represented this way, as opposed to getting a `.` (missing) genotype. 
+
 
 The new `INFO` TAGs are (work in progress):
 
@@ -50,6 +51,7 @@ The new `INFO` TAGs are (work in progress):
 * `PR` : The length of the allele in the top-level reference site in which this site is nested
 * `RC` : The name of the reference contig (as found in the `CONTIG` field of the top-level site containing this site)
 * `RS` : The start position on the top-level reference (as found in the `POS` field of the top-level site containing this site)
+* `RD` : The end position on the top-level reference (as found in the `POS` field of the top-level site containing this site)
 
 ### Example 1: SNP inside deletion
 ![nested_snp_in_del](https://github.com/vgteam/vg/assets/901102/e6015214-9092-4b3d-8f86-2b86ca307338)
@@ -59,8 +61,8 @@ vg deconstruct test/nesting/nested_snp_in_del.gfa -p x -n | tail -4
 
 ##contig=<ID=x,length=5>
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	a
-x	1	>1>6	CATG	CAAG,C	60	.	AC=1,1;AF=0.5,0.5;AN=2;AT=>1>2>3>5>6,>1>2>4>5>6,>1>6;NS=1;PA=0;PL=4;PR=4;RC=x;RE=4;RL=4;RS=1;LV=0	GT	1|2
-x	3	>2>5	T	A,*	60	.	AC=1,1;AF=0.5,0.5;AN=2;AT=>2>3>5,>2>4>5,.;NS=1;PA=0;PL=4;PR=4;RC=x;RE=4;RL=4;RS=1;LV=1;PS=>1>6	GT	1|2
+x	1	>1>6	CATG	CAAG,C	60	.	AC=1,1;AF=0.5,0.5;AN=2;AT=>1>2>3>5>6,>1>2>4>5>6,>1>6;NS=1;PA=0;PL=4;PR=4;RC=x;RD=4;RL=4;RS=1;LV=0	GT	1|2
+x	3	>2>5	T	A,*	60	.	AC=1,1;AF=0.5,0.5;AN=2;AT=>2>3>5,>2>4>5,.;NS=1;PA=0;PL=4;PR=4;RC=x;RD=4;RL=4;RS=1;LV=1;PS=>1>6	GT	1|2
 ```
 
 ### Example 2: SNP inside insertion
@@ -72,8 +74,8 @@ vg deconstruct test/nesting/nested_snp_in_ins2.gfa -p x -n
 ##contig=<ID=a#1#y0,length=5>
 ##contig=<ID=x,length=2>
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	a	b
-a#1#y0	3	>2>5	A	T,*	60	.	AC=1,1;AF=0.25,0.25;AN=4;AT=>2>4>5,>2>3>5,.;NS=2;PA=1;PL=4;PR=1;RC=x;RE=1;RL=4;RS=1;LV=1;PS=>1>6	GT	0|1	0|2
-x	1	>1>6	C	CAAG,CATG	60	.	AC=2,1;AF=0.5,0.25;AN=4;AT=>1>6,>1>2>4>5>6,>1>2>3>5>6;NS=2;PA=0;PL=1;PR=1;RC=x;RE=1;RL=1;RS=1;LV=0	GT	1|2	1|0
+a#1#y0	3	>2>5	A	T,*	60	.	AC=1,1;AF=0.25,0.25;AN=4;AT=>2>4>5,>2>3>5,.;NS=2;PA=1;PL=4;PR=1;RC=x;RD=1;RL=4;RS=1;LV=1;PS=>1>6	GT	0|1	0|2
+x	1	>1>6	C	CAAG,CATG	60	.	AC=2,1;AF=0.5,0.25;AN=4;AT=>1>6,>1>2>4>5>6,>1>2>3>5>6;NS=2;PA=0;PL=1;PR=1;RC=x;RD=1;RL=1;RS=1;LV=0	GT	1|2	1|0
 ```
 
 
