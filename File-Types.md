@@ -30,7 +30,7 @@ These formats store short or long reads from DNA sequencing machines, and can de
 Name | Description | Extension | Status | Notes
 --- | --- | --- | --- | ---
 [[GAM Protobuf\|File-Formats#gam-graph-alignment--map-vgs-bam]] | Graph Alignment/Map, vg's main format for aligned reads | `.gam` | Recommended | 
-GAF | [Graph Alignment Format](https://github.com/lh3/gfatools/blob/master/doc/rGFA.md#the-graph-alignment-format-gaf), a text-based format for aligned reads | `.gaf` | Recommended for interchange |
+GAF | [Graph Alignment Format](https://github.com/lh3/gfatools/blob/master/doc/rGFA.md#the-graph-alignment-format-gaf), a text-based format for aligned reads | `.gaf` | Recommended for interchange | To ensure that read sequences are recoverable, vg uses the `cs` tag to encode a "difference string", [as used in `minimap2`](https://lh3.github.io/minimap2/minimap2.html#10), instead of the `cg` CIGAR string tag.
 Sorted GAM | GAM file with reads sorted by graph node ID. Useful for random access with an index. | `.sorted.gam` | Recommended |
 GAM JSON | JSON version of the Protobuf GAM format. | `.json` | Conditionally useful | Used for analyzing reads with `jq`.
 GAMP Protobuf | Multi-path alignment version of GAM | `.gamp` | Recommended |
