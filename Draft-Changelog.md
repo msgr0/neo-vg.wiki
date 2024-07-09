@@ -9,6 +9,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Experimental haploid scoring model for haplotype sampling.
 * Faster BAM output when using a GBZ format graph
 * `vg inject` no longer reports invalid alignments
+* `vg giraffe --parameter-preset` long-form option should now work again
 
 ## Updated Submodules
 
