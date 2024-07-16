@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg inject` no longer reports invalid alignments
 * `vg giraffe --parameter-preset` long-form option should now work again
 * `vg surject` now complains if extra command line arguemnts are provided
+* vg Mac builds no longer pass -headerpad without an argument to the linker
 
 ## Updated Submodules
 
