@@ -14,6 +14,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg Mac builds no longer pass `-headerpad` without an argument to the linker
 * `vg giraffe` in non-chaining single-end mode will again prioritize minimizers the same way as in paired-end mode
 * README no longer interpretable as suggesting that users build with very old Clang
+* `vg surject` now uses an unlimited `--max-anchors` by default
 
 ## Updated Submodules
 
