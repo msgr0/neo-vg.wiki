@@ -12,6 +12,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe --parameter-preset` long-form option should now work again
 * `vg surject` now complains if extra command line arguemnts are provided
 * vg Mac builds no longer pass `-headerpad` without an argument to the linker
+* `vg giraffe` in non-chaining single-end mode will again prioritize minimizers the same way as in paired-end mode
 
 ## Updated Submodules
 
