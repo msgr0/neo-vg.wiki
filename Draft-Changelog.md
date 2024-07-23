@@ -15,6 +15,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` in non-chaining single-end mode will again prioritize minimizers the same way as in paired-end mode
 * README no longer interpretable as suggesting that users build with very old Clang
 * `vg surject` now uses an unlimited `--max-anchors` by default
+* `vg clip` faster on graphs with high path depth
 
 ## Updated Submodules
 
