@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * README no longer interpretable as suggesting that users build with very old Clang
 * `vg surject` now uses an unlimited `--max-anchors` by default
 * `vg clip` faster on graphs with high path depth
+* `vg surject` has improved base-level alignment accuracy with long reads
 
 ## Updated Submodules
 
