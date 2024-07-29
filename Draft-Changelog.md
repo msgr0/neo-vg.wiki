@@ -17,6 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject` now uses an unlimited `--max-anchors` by default
 * `vg clip` faster on graphs with high path depth
 * `vg surject` has improved base-level alignment accuracy with long reads
+* Random walk band padding is now available outside `MultipathAligner`
 
 ## Updated Submodules
 
