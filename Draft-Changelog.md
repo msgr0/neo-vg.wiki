@@ -18,6 +18,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg clip` faster on graphs with high path depth
 * `vg surject` has improved base-level alignment accuracy with long reads
 * Random walk band padding is now available outside `MultipathAligner`
+* Gapless extension queue order should no longer cause `vg giraffe` output to very across compilers
+* `vg giraffe --show-work` no longer claims to not be doing rescue when it is
+
 
 ## Updated Submodules
 
