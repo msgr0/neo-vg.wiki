@@ -20,6 +20,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * Random walk band padding is now available outside `MultipathAligner`
 * Gapless extension queue order should no longer cause `vg giraffe` output to very across compilers
 * `vg giraffe --show-work` no longer claims to not be doing rescue when it is
+* `vg annotate` can now output alignments in GAF.
+* When reading more than 1000 BED or GFF records, vg will no longer dump the first records to standard output and forget about them.
+
 
 
 ## Updated Submodules
