@@ -61,7 +61,6 @@ To cut a new release:
     git submodule update --init --recursive
     rm -f lib/libsdsl.a
     sed -i s/march=native/march=nehalem/ deps/sdsl-lite/CMakeLists.txt
-    locate libz.a || (sudo apt-get update && make get-deps)
     CXXFLAGS=" -march=nehalem " make -j8 static
     strip -d bin/vg
     bin/vg test
@@ -109,7 +108,9 @@ To cut a new release:
     docker rmi "${IMAGE_ID}"
     ```
 11. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
-12. [ ] Contact Rose Miyatsu (or Krizia Chambers while Rose is out) at UCSC by e-mail to promote the release. Send a couple sentences about the milestones reached in the release, a link to the release on Github, and the [vg logo](https://github.com/vgteam/vg/blob/master/doc/figures/vg_logo.png) or any more relevant image available. Include these relevant Twitters: [@BenedictPaten](https://twitter.com/BenedictPaten) [@erikgarrison](https://twitter.com/erikgarrison) [@jeizenga](https://twitter.com/jeizenga) [@jltsiren](https://twitter.com/jltsiren) [@amnovak](https://twitter.com/amnovak) [@JMonlong](https://twitter.com/JMonlong) [@glenn_hickey](https://twitter.com/glenn_hickey) [@XianChang6](https://twitter.com/XianChang6)
+12. [ ] Contact Rose Miyatsu (or Krizia Chambers while Rose is out) at UCSC by e-mail to promote the release. Send a couple sentences about the milestones reached in the release, a link to the release on Github, and the [vg logo](https://github.com/vgteam/vg/blob/master/doc/figures/vg_logo.png) or any more relevant image available.
+    1. [ ] Include these relevant Bluesky handles: [@benedictpaten.bsky.social](https://bsky.app/profile/benedictpaten.bsky.social)
+    2. [ ] Include these relevant Twitter handles: [@BenedictPaten](https://twitter.com/BenedictPaten) [@erikgarrison](https://twitter.com/erikgarrison) [@jeizenga](https://twitter.com/jeizenga) [@jltsiren](https://twitter.com/jltsiren) [@amnovak](https://twitter.com/amnovak) [@JMonlong](https://twitter.com/JMonlong) [@glenn_hickey](https://twitter.com/glenn_hickey) [@XianChang6](https://twitter.com/XianChang6)
 13. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
 
 
