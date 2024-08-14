@@ -86,7 +86,7 @@ To cut a new release:
     git checkout ${VG_VERSION}
     git submodule sync
     git submodule update --init --recursive
-    make include/vg_git_version.hpp || true
+    make version
     docker pull mirror.gcr.io/library/ubuntu:20.04
     docker build --target run -t quay.io/vgteam/vg:${VG_VERSION} -f Dockerfile .
     docker build --target test -f Dockerfile .
