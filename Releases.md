@@ -42,7 +42,7 @@ To cut a new release:
     LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
     git checkout "${LATEST_TAG}"
     git submodule update --init --recursive
-    make include/vg_git_version.hpp
+    make version
     rm -Rf .git
     find deps -name ".git" -exec rm -Rf "{}" \;
     cd ..
@@ -86,7 +86,7 @@ To cut a new release:
     git checkout ${VG_VERSION}
     git submodule sync
     git submodule update --init --recursive
-    make include/vg_git_version.hpp
+    make include/vg_git_version.hpp || true
     docker pull mirror.gcr.io/library/ubuntu:20.04
     docker build --target run -t quay.io/vgteam/vg:${VG_VERSION} -f Dockerfile .
     docker build --target test -f Dockerfile .
