@@ -8,6 +8,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * vg's self-reported version information should no longer be able to lag behind the actual Git revision checked out
 * `vg stats --snarl-contents` added to print a table of `snarl` / `depth` / `parent` / `nested node ids`
+* `vg inject` can now handle reads that softclip after the end of the target path
 
 ## Updated Submodules
 
