@@ -7,12 +7,13 @@ When a pangenome graph is used as a reference for read mapping, the variants tha
 
 The usual approach is building a graph with only common variants. **Starting with vg version 1.49.0**, there is another option: building a personalized reference for each sample. This is achieved by counting kmers in the reads and generating a small number of synthetic haplotypes based on the kmer counts.
 
-## Preprint
+## Article
 
 Jouni Sirén, Parsa Eskandar, Matteo Tommaso Ungaro, Glenn Hickey, Jordan M. Eizenga, Adam M. Novak, Xian Chang, Pi-Chuan Chang, Mikhail Kolmogorov, Andrew Carroll, Jean Monlong, and Benedict Paten:
-**Personalized Pangenome References**.
-bioRxiv, 2023.
-DOI: [10.1101/2023.12.13.571553](https://doi.org/10.1101/2023.12.13.571553)
+**Personalized pangenome references**.
+Nature Methods, 2024.  
+DOI: [10.1038/s41592-024-02407-2](https://doi.org/10.1038/s41592-024-02407-2)  
+Preprint: [bioRxiv](https://doi.org/10.1101/2023.12.13.571553)
 
 # Preprocessing the graph
 
