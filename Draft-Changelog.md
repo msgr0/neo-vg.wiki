@@ -9,7 +9,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg's self-reported version information should no longer be able to lag behind the actual Git revision checked out
 * `vg stats --snarl-contents` added to print a table of `snarl` / `depth` / `parent` / `nested node ids`
 * `vg inject` can now handle reads that softclip after the end of the target path
-* `vg paths -n` option added to normalize graphs using path information to "snap together" redundant paths through snarls.  After running, no two path traversals through a snarl will ever produce the same sequence string without the traversals themselves being identical. 
+* `vg paths -n` option added to normalize graphs using path information to "snap together" redundant paths through snarls.  After running, no two path traversals through a snarl will ever produce the same sequence string without the traversals themselves being identical.
+* vg build system no longer patches kff-cpp-api CMakeLists.txt.
 
 ## Updated Submodules
 
