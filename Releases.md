@@ -43,6 +43,7 @@ To cut a new release:
     git checkout "${LATEST_TAG}"
     git submodule update --init --recursive
     make version
+    (cd deps/htslib && make htscodecs/htscodecs/version.h)
     rm -Rf .git
     find deps -name ".git" -exec rm -Rf "{}" \;
     cd ..
