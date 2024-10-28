@@ -53,7 +53,7 @@ For `jq`
 Now, obtain the repo and its submodules:
 
 ```git clone --recursive https://github.com/vgteam/vg.git```
-Then build with ```. ./source_me.sh && make static```, and run with ```./bin/vg```.
+Then build with ```make static```, and run with ```./bin/vg```.
 
 
 
@@ -89,7 +89,7 @@ XG now depends on DYNAMIC make sure you get it. Also do not build it static. You
 
 ## VG
 ```bash
-. ./source_me.sh; make && make test
+make && make test
 ```
 
 Cry for all the failing tests...

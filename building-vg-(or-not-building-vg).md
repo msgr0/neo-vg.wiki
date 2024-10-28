@@ -52,7 +52,6 @@ export LIBRARY_PATH=$LD_LIBRARY_PATH;
 
     git clone --recursive https://github.com/vgteam/vg
     cd vg
-    source source_me.sh
     make -j 4
 
 ### Docker
