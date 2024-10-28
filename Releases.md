@@ -3,9 +3,9 @@ The latest stable release of vg can always be found at: [https://github.com/vgte
 ### Release schedule
 vg aims to make a new release available every six weeks.
 
-The next release, **1.52.0**, is scheduled for **October 23, 2023**.
-* [Release Issue](https://github.com/vgteam/vg/issues/4087)
-* [Release Milestone](https://github.com/vgteam/vg/milestone/84)
+The next release, **1.61.0**, is scheduled for **November 4, 2024**.
+* [Release Issue](https://github.com/vgteam/vg/issues/4409)
+* [Release Milestone](https://github.com/vgteam/vg/milestone/93)
 * [Draft Changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog)
 
 ### Versioning
@@ -42,15 +42,25 @@ To cut a new release:
     LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
     git checkout "${LATEST_TAG}"
     git submodule update --init --recursive
-    make include/vg_git_version.hpp
+    make version
+    (cd deps/htslib && make htscodecs/htscodecs/version.h)
     rm -Rf .git
     find deps -name ".git" -exec rm -Rf "{}" \;
     cd ..
     mv vg "vg-${LATEST_TAG}"
-    tar -czf "vg-${LATEST_TAG}.tar.gz" "vg-${LATEST_TAG}"
-    rm -Rf "vg-${LATEST_TAG}"
-    ```         
-3. [ ] Build and upload a static Linux binary (/bin/vg file) for the release  (Mac OS X can't build static binaries.)
+    COPYFILE_DISABLE=1 pax -w "vg-${LATEST_TAG}" | gzip -c - >"vg-${LATEST_TAG}.tar.gz"
+    mv "vg-${LATEST_TAG}" "vg-${LATEST_TAG}.in"
+    ```
+3. [ ] Test the tarball. If it does not build, fix it.
+    ```
+    tar -xf "vg-${LATEST_TAG}.tar.gz"
+    (cd "vg-${LATEST_TAG}" && make -j$(nproc))
+    ```
+4. [ ] Clean up after a successful tarball build.
+    ```
+    rm -Rf "vg-${LATEST_TAG}" "vg-${LATEST_TAG}.in"
+    ```
+5. [ ] Build and upload a static Linux binary (/bin/vg file) for the release  (Mac OS X can't build static binaries.)
     ```
     cd vg
     git remote add upstream https://github.com/vgteam/vg.git || true
@@ -61,24 +71,23 @@ To cut a new release:
     git submodule update --init --recursive
     rm -f lib/libsdsl.a
     sed -i s/march=native/march=nehalem/ deps/sdsl-lite/CMakeLists.txt
-    locate libz.a || (sudo apt-get update && make get-deps)
-    CXXFLAGS=" -march=nehalem " make -j8 static
+    CXXFLAGS=" -march=nehalem " make -j$(nproc) static
     strip -d bin/vg
     bin/vg test
     ```
-4. [ ] In the new release:
+6. [ ] In the new release:
     1. [ ] Copy-paste the description of the previous release.
     2. [ ] Edit the links and Docker container names in the description to point to the new release 
     2. [ ] Insert changes from the [draft changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog)
     3. [ ] List any new dependencies
     4. [ ] List any updated, moved, new, or removed submodules
-    It may help to consult the log of commits since the last release, or to use a command like `git diff v1.43.0..v1.44.0 deps/`.
-5. [ ] Clear the [draft changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog) for the next release
-6. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
-7. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template under the `Release process` heading [on this wiki page](https://github.com/vgteam/vg/wiki/Releases).
+    It may help to consult the log of commits since the last release, or to use a command like `git diff --stat v1.58.0..v1.59.0 deps`.
+7. [ ] Clear the [draft changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog) for the next release
+8. [ ] Create a milestone for the next release [here](https://github.com/vgteam/vg/milestones/new), named **vX.Y+1.Z**, due in 6 weeks.
+9. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template under the `Release process` heading [on this wiki page](https://github.com/vgteam/vg/wiki/Releases).
     1. [ ] Assign it to the milestone.
-8. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
-9. [ ] After [this PR](https://github.com/vgteam/vg/pull/3681) is in, Gitlab should be responsible for building multi-arch (ARM and x86) Docker releases. Make sure that the `production-build-job` on Gitlab succeeded. If something went wrong, you can build and push the container manually **for your current architecture only**:
+10. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
+11. [ ] Gitlab is responsible for building multi-arch (ARM and x86) Docker releases. Make sure that the `production-build-job` on Gitlab succeeded in the [Gitlab CI pipeline for the correct tag of vg](https://ucsc-ci.com/vgteam/vg/-/tags). If something went wrong, you can build and push the container manually **for your current architecture only**:
     ```
     VG_VERSION="vX.Y.Z"
     
@@ -87,7 +96,7 @@ To cut a new release:
     git checkout ${VG_VERSION}
     git submodule sync
     git submodule update --init --recursive
-    make include/vg_git_version.hpp
+    make version
     docker pull mirror.gcr.io/library/ubuntu:20.04
     docker build --target run -t quay.io/vgteam/vg:${VG_VERSION} -f Dockerfile .
     docker build --target test -f Dockerfile .
@@ -98,9 +107,21 @@ To cut a new release:
     docker logout quay.io
     ```
     See also [this issue](https://github.com/vgteam/vg/issues/3644) for building multi-arch Docker images manually.
-10. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
-11. [ ] Contact Rose Miyatsu at UCSC by e-mail to promote the release. Send a couple sentences about the milestones reached in the release, a link to the release on Github, and the [vg logo](https://github.com/vgteam/vg/blob/master/doc/figures/vg_logo.png) or any more relevant image available. Include these relevant Twitters: [@BenedictPaten](https://twitter.com/BenedictPaten) [@erikgarrison](https://twitter.com/erikgarrison) [@jeizenga](https://twitter.com/jeizenga) [@jltsiren](https://twitter.com/jltsiren) [@amnovak](https://twitter.com/amnovak) [@JMonlong](https://twitter.com/JMonlong) [@glenn_hickey](https://twitter.com/glenn_hickey) [@XianChang6](https://twitter.com/XianChang6)
-12. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
+12. [ ] Once the Docker build is complete, obtain the ARM64 static binary from the container, and upload it to the release.
+    ```
+    VG_VERSION="vX.Y.Z"
+    IMAGE_ID="quay.io/vgteam/vg:${VG_VERSION}"
+    docker pull --platform linux/arm64 "${IMAGE_ID}"
+    CONTAINER_ID="$(docker create --platform linux/arm64 "${IMAGE_ID}")"
+    docker cp "${CONTAINER_ID}:vg/bin/vg" "./vg-arm64"
+    docker rm "${CONTAINER_ID}"
+    docker rmi "${IMAGE_ID}"
+    ```
+13. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
+14. [ ] Contact Rose Miyatsu at UCSC by e-mail to promote the release. Send a couple sentences about the milestones reached in the release, a link to the release on Github, and the [vg logo](https://github.com/vgteam/vg/blob/master/doc/figures/vg_logo.png) or any more relevant image available.
+    1. [ ] Include these relevant Bluesky handles: [@benedictpaten.bsky.social](https://bsky.app/profile/benedictpaten.bsky.social)
+    2. [ ] Include these relevant Twitter handles: [@BenedictPaten](https://twitter.com/BenedictPaten) [@erikgarrison](https://twitter.com/erikgarrison) [@jeizenga](https://twitter.com/jeizenga) [@jltsiren](https://twitter.com/jltsiren) [@amnovak](https://twitter.com/amnovak) [@JMonlong](https://twitter.com/JMonlong) [@glenn_hickey](https://twitter.com/glenn_hickey) [@XianChang6](https://twitter.com/XianChang6)
+15. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
 
 
 ### References

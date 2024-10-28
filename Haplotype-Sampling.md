@@ -7,6 +7,14 @@ When a pangenome graph is used as a reference for read mapping, the variants tha
 
 The usual approach is building a graph with only common variants. **Starting with vg version 1.49.0**, there is another option: building a personalized reference for each sample. This is achieved by counting kmers in the reads and generating a small number of synthetic haplotypes based on the kmer counts.
 
+## Article
+
+Jouni Sirén, Parsa Eskandar, Matteo Tommaso Ungaro, Glenn Hickey, Jordan M. Eizenga, Adam M. Novak, Xian Chang, Pi-Chuan Chang, Mikhail Kolmogorov, Andrew Carroll, Jean Monlong, and Benedict Paten:
+**Personalized pangenome references**.
+Nature Methods, 2024.  
+DOI: [10.1038/s41592-024-02407-2](https://doi.org/10.1038/s41592-024-02407-2)  
+Preprint: [bioRxiv](https://doi.org/10.1101/2023.12.13.571553)
+
 # Preprocessing the graph
 
 ```
@@ -31,6 +39,8 @@ The r-index can be built using the `vg gbwt` [[subcommand|VG GBWT Subcommand]]. 
 
 We build a new minimizer index instead of loading a prebuilt one from disk. Because we do not need the distance index annotations used by `vg giraffe`, we can save memory by building a smaller index without them.
 
+**Note:** If the graph is complex, distance index construction may require excessive amounts of memory. If you do not need this distance index for any other purpose, you can save memory by building a limited version of the index with option `--snarl-limit 1`. This will print a warning about oversized snarls, which can be safely ignored.
+
 ## Generating haplotype information
 
 We generate the haplotype information using the `vg haplotypes` subcommand. There are two required arguments: the input graph that will be preprocessed, and the output file for the haplotype information, specified with option `-H` / `--haplotype-output`.
@@ -51,7 +61,7 @@ Manual sampling, temporary graph:
 ```
 export TMPDIR=/scratch/tmp
 kmc -k29 -m128 -okff -t16 -hp sample.fq.gz ${TMPDIR}/sample $TMPDIR
-vg haplotypes -v 2 -t 16 --include-reference \
+vg haplotypes -v 2 -t 16 --include-reference --diploid-sampling \
     -i graph.hapl -k ${TMPDIR}/sample.kff -g ${TMPDIR}/sampled.gbz graph.gbz
 vg giraffe -p -t 16 -Z ${TMPDIR}/sampled.gbz -i -f sample.fq.gz > sample.gam
 ```
@@ -66,7 +76,7 @@ vg giraffe -p -t 16 -Z graph.gbz --haplotype-name graph.hapl --kmer-name ${TMPDI
 
 Haplotype sampling is based on kmer counts in the reads. It assumes a diploid sample. Using the counts, the algorithm classifies each kmer used in the haplotype information as absent, heterozygous, present, or frequent in the sequenced sample. It then selects a small number of most relevant haplotypes in each subchain and concatenates them to form synthetic haplotypes.
 
-**Note:** Read coverage should be sufficient to tell the difference between heterozygous and homozygous kmers reliably.
+**Note:** Read coverage should be at least 20x to tell the difference between heterozygous and homozygous kmers reliably.
 
 ## Kmer counting
 
@@ -85,11 +95,11 @@ The first selected haplotype should be the best approximation for the consensus 
 The following options can be used with the `vg haplotypes` command:
 
 * `--coverage`: Kmer coverage in the reads. Default: estimate from kmer counts.
-* `--num-haplotypes`: Number of generated synthetic haplotypes. Default: 4.
+* `--num-haplotypes`: Number of generated synthetic haplotypes, or the number of candidate haplotypes in the diploid sampling mode. Default: 4 generated haplotypes or 32 candidates.
 * `--present-discount`: Multiplicative factor for discounting scores for present kmers. Default: 0.9.
 * `--het-adjustment`: Additive term for adjusting scores for heterozygous kmers. Default: 0.05.
 * `--absent-score`: Score for absent kmers. Default: 0.8.
-* `--diploid-sampling`: Enable diploid sampling mode (see below).
+* `--diploid-sampling`: Enable the diploid sampling mode (see below).
 * `--include-reference`: Include reference paths and generic paths from the full graph in the sampled graph.
 * `-v` / `--verbosity`: Verbosity level (0 = silent, 1 = basic, 2 = detailed). Default: 0.
 * `-t` / `--threads`: Approximate number of threads to be used. Default: depends on the system.
@@ -117,16 +127,16 @@ Starting with **vg version 1.51.0**, haplotype sampling is integrated into Giraf
 * `-Z` / `--gbz-name`: Full GBZ graph file. Do not provide distance / minimizer indexes.
 * `--haplotype-name`: Haplotype information file.
 * `--kff-name`: KFF file with kmer counts.
-* `--index-basename`: Name prefix for the sample-specific graph/index files. If omitted, Giraffe will use the base name of the full graph as prefix.
+* `--index-basename`: Name prefix for the sample-specific graph/index files. If omitted, Giraffe will use the path and the base name of the full graph as prefix.
 * `-N` / `--sample`: Sample name. If omitted, Giraffe will use the base name of the KFF file as sample name.
 
-This will run haplotype with default parameters and option `--include-reference`. The sample-specific graph/index files will have names of the form `prefix.sample.extension`. If the name of the full graph is `graph.gbz` or `graph.giraffe.gbz`, Giraffe will use `graph` as the prefix in the usual way. This can be overridden with option `--index-basename`.
+Starting from **vg version 1.54.0**, this will do diploid sampling (see below) from 32 candidates with default parameters and option `--include-reference`. Until **version 1.53.0**, it sampled 4 haplotypes instead. The sample-specific graph/index files will have names of the form `prefix.sample.extension`. If the name of the full graph is `graph.gbz` or `graph.giraffe.gbz`, Giraffe will use `graph` as the prefix in the usual way. This can be overridden with option `--index-basename`.
 
 **Note:** Sample-specific graph/index files will take tens of gigabytes for each human sample. If you are mapping multiple samples, you may want to use option `--index-basename` to have more control over the location of the files.
 
 ## Diploid sampling
 
-Starting with **vg version 1.51.0**, there is an experimental diploid sampling mode. The mode is enabled by `vg haplotypes` option `--diploid-sampling`. In the diploid sampling mode, we first select the specified number of candidate haplotypes using the usual greedy algorithm. Then we consider all pairs of candidates and choose the highest-scoring pair according to a simple scoring scheme:
+Starting with **vg version 1.51.0**, there is an optional diploid sampling mode. The mode is enabled by `vg haplotypes` option `--diploid-sampling`. In the diploid sampling mode, we first select the specified number of candidate haplotypes using the usual greedy algorithm. Then we consider all pairs of candidates and choose the highest-scoring pair according to a simple scoring scheme:
 
 * Present kmer: -1 / 0 / +1 for 0 / 1 / 2 copies in the haplotypes
 * Heterozygous kmer: 0 / +1 / 0

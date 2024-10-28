@@ -1,7 +1,8 @@
 # Index types
 
-This assumes vg **version 1.33.0** unless otherwise noted.
+The following assumes vg **version 1.41.0** unless otherwise noted.
 
+This page provides further information on the indexes discussed in [[Index Construction]].
 Some file types not listed here are described at [[File Types]].
 
 ## Graphs
@@ -18,15 +19,15 @@ The usual extension for XG files is `.xg`.
 
 ### GBWTGraph / GBZ
 
-GBWTGraph is an immutable graph induced by the paths stored in an GBWT index. It uses the GBWT for graph topology and stores the sequences in the graph itself. Nodes and edges of the original graph not used on any GBWT thread are not included in the GBWTGraph. Any changes to the GBWT index make the GBWTGraph invalid.
+GBWTGraph is an immutable graph induced by the paths stored in an GBWT index. It uses the GBWT for graph topology and stores the sequences in the graph itself. Nodes and edges of the original graph not used on any GBWT thread are not included in the GBWTGraph. Because any changes to the GBWT index make the GBWTGraph invalid, standalone GBWTGraph files are now deprecated.
 
-GBZ is a wrapper that stores a GBWT index and the corresponding GBWTGraph. While the GBWTGraph file format corresponds closely to the in-memory representation of the data, GBZ compresses the sequences and is much more space-efficient. The GBZ format requires vg **version 1.34.0** or later.
+GBZ is a wrapper that stores a GBWT index and the corresponding GBWTGraph. While the GBWTGraph file format corresponds closely to the in-memory representation of the data, GBZ compresses the sequences and is much more space-efficient.
 
 GBWTGraphs can be built with `vg gbwt -g` (step 5 of the pipeline). Option `--gbz-format` stores the graph in GBZ format.
 
-A GBWTGraph often contains many haplotypes. Since the introduction of path senses in **version 1.41.0**, `vg convert` will include the haplotypes when converting a GBWTGraph / GBZ graph to other graph types. This can make the resulting graph excessively large. To avoid including the haplotypes, use `vg convert` with option `-H` / `--drop-haplotypes`.
+A GBWTGraph often contains many haplotypes. Since the introduction of path senses in version 1.41.0, `vg convert` will include the haplotypes when converting a GBWTGraph / GBZ graph to other graph types. This can make the resulting graph excessively large. To avoid including the haplotypes, use `vg convert` with option `-H` / `--drop-haplotypes`.
 
-The usual extensions are `.gg` for GBWTGraph and `.gbz` for GBZ.
+The usual extension for a GBZ graph is `.gbz`.
 
 ## Indexes
 
@@ -54,16 +55,15 @@ The usual extension for a GBWT index is `.gbwt`.
 
 A distance index stores a hierarchical snarl decomposition of the graph and uses it for computing shortest distances between positions in the graph.
 
-Building a distance index first requires finding the snarls with `vg snarls -T`. The index is then built with `vg index -j`.
+The index is built with `vg index -j`.
 
 The typical extension for a distance index is `.dist`.
 
 ### Minimizer index
 
-A minimizer index stores a subset of kmers from the haplotypes and the corresponding graph positions in a hash table. The positions may also be annotated with distance information for faster distance index queries.
+A minimizer index stores a subset of kmers from the haplotypes and the corresponding graph positions in a hash table. The positions must be annotated with distance information for faster distance index queries.
 
-Minimizer indexes are built with `vg minimizer`. The construction requires a GBWT index with haplotypes and the original graph or the corresponding GBWTGraph.
-
+Minimizer indexes are built with `vg minimizer`. The construction requires a GBZ graph.
 The usual extension for a minimizer index is `.min`.
 
 ## Workflows
@@ -76,12 +76,8 @@ The `vg map` workflow requires a graph (usually XG index) and a GCSA index with 
 
 Giraffe requires the following indexes:
 
-* GBWT index with haplotypes. The GBWT should be augmented with artificial haplotypes for decoys etc (`vg gbwt -a`). If the number of haplotypes is large (hundreds or more), it is usually better to downsample them (`vg gbwt -l`; also augments the result).
-* The corresponding GBWTGraph.
-* A distance index for the original graph or the GBWTGraph.
-* A minimizer index for the GBWTGraph, annotated with information from the distance index.
-
-The original graph (usually in XG format) must also be provided for output in SAM / BAM / CRAM format. If the original graph is provided, the GBWTGraph may be omitted, as it can be built quickly from the graph.
-
-The minimizer index may also be omitted, as it can be built quickly.
-
+* A GBZ graph containing:
+  * GBWT index with haplotypes. The GBWT should be augmented with artificial haplotypes for decoys etc (`vg gbwt -a`). If the number of haplotypes is large (hundreds or more), it is usually better to downsample them (`vg gbwt -l`; also augments the result).
+  * The corresponding GBWTGraph.
+* A distance index.
+* A minimizer index annotated with information from the distance index.

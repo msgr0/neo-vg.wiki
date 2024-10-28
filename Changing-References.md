@@ -40,6 +40,8 @@ sample1#0#chr1#0	HAPLOTYPE	sample1	0	chr1	0	NO_SUBRANGE
 sample2#0#chr1#0	HAPLOTYPE	sample2	0	chr1	0	NO_SUBRANGE
 ```
 
+## Changing at GBZ Build Time
+
 Tools like `vg surject` won't operate on haplotype paths by default. If we want to change the graph to make a haplotype path into a reference path, we can apply a transformation when converting formats to promote haplotypes for a sample:
 
 <!-- !test check Convert to HashGraph while changing path sense -->
@@ -113,7 +115,7 @@ And we will see that there aren't any:
 
 When there are a lot of haplotypes stored in a GBWT or GBZ, it can be infeasible to convert to `.vg` format and back to manipulate the references. In this case, you can edit the GBWT or GBZ file to adjust how the stored paths are interpreted.
 
-In a GBWT or GBZ, some samples have reference paths, and other samples have haplotype paths. The samples which have reference paths are stored in a `reference_samples` tag in the GBWT tags section, analogous to the `RS` GFA tag that vg supports. This tag contains a space-separated list of reference sample names.
+In a GBWT or GBZ, some samples have reference paths, and other samples have haplotype paths. The samples which have reference paths are stored in a `reference_samples` tag in the GBWT tags section, analogous to the `RS` GFA header tag that vg supports. This tag contains a [space-separated](https://github.com/jltsiren/gbwtgraph/blob/58e22d6ff078e7326bf44ddf58a98c6592681ba6/src/utils.cpp#L31-L32) list of reference sample names (e.g. `RS:Z:GRCh38 CHM13`). See [[File Formats]] for further information.
 
 If we look at this tag in the GBZ file with a reference that we just prepared:
 
@@ -136,6 +138,8 @@ We can adjust the tag and write a modified GBZ file:
 vg gbwt -Z --set-tag "reference_samples=sample2" --gbz-format -g demo-retagged.gbz demo-reindexed.gbz
 ```
 
+Starting from **version 1.53.0**, the `--set-tag "reference_samples=sample2` option can be replaced with `--set-reference sample2`.
+
 Note that **the sample name should not contain any `#` characters**; [these are used in PanSN sequence names](https://github.com/pangenome/PanSN-spec) to delimit sample, phase, and contig portions of the name, and additionally in vg to append a phase block number to haplotypes. (See [[Path Metadata Model]].) If your graph has a path `HG002#1#ctg1234#0` which you would like to make into a reference path, add the tag `reference_samples=HG002`. 
 
 After that, if we inspect the path metadata:
@@ -155,6 +159,35 @@ sample2#0#chr1	REFERENCE	sample2	0	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
 ```
 
 **Note that path name has changed** to reflect its new status as a reference. Haplotypes have a `#0` (or `#1`, `#2`, etc.) at the end to denote "phase block", in case the entire underlying contig is not phased together in the sample. Reference paths do not have this, but can instead have a trailing bracketed number to indicate that they represent only part of a full contig, starting at that offset (as would be found in an extracted subgraph or if part of the graph is removed). See [[Path Metadata Model]] for more information on how these names are generated for GBZ graphs from the GBZ's structured metadata.
+
+## Multiple References
+
+Instead of a single reference sample name, we can use a space-separated list of them:
+
+<!-- !test check Tag multiple references -->
+```sh
+vg gbwt -Z --set-tag "reference_samples=sample1 sample2" --gbz-format -g demo-multi.gbz demo-reindexed.gbz
+```
+
+Starting from **version 1.53.0**, you can instead use the `--set-reference` option multiple times: `--set-reference sample1 --set-reference sample2`.
+
+If we inspect the path metadata once again:
+
+<!-- !test in Dump multi-sample path metadata -->
+```sh
+vg paths -M -x demo-multi.gbz
+```
+
+The result will be:
+
+<!-- !test out Dump multi-sample path metadata -->
+```
+#NAME	SENSE	SAMPLE	HAPLOTYPE	LOCUS	PHASE_BLOCK	SUBRANGE
+sample1#0#chr1	REFERENCE	sample1	0	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
+sample2#0#chr1	REFERENCE	sample2	0	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
+```
+
+You can use this to allow you to `vg surject` into paths from different references using the same GBZ, or to `vg annotate -p` a set of GAM reads with their positions along paths from multiple samples. But, be careful when using *very large* numbers of references in a GBZ. There is per-reference startup overhead when loading a GBZ, because each path in each reference sample needs to be traced to build position lookup data.
 
 ## Cleanup
 
