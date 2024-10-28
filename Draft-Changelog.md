@@ -9,6 +9,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Changed the protocol of the `elfutils` submodule from git:// to https://
 * Set snarl distance to 0 in path normalizer now that distance index is fixed.
 * GCSA indexing now checks for I/O errors on temporary kmer files.
+* `make get-deps` can no longer demand you set a timezone even when `DEBIAN_FRONTEND=noninteractive` in the calling shell.
 
 ## Updated Submodules
 
