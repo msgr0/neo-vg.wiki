@@ -15,6 +15,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Mac CI now uses macOS 15 base image.
 * `source_me.sh` is no longer needed.
 * fix validate bug on protobuf graphs
+* `vg surject --prune-low-cplx` should no longer assess different contexts for different orientations of the same read, and should properly detect short tail anchors.
 
 ## Updated Submodules
 
