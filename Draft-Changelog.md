@@ -14,6 +14,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg paths -o` added to apply a `ReferencePathOverlayHelper` before looking at the paths.
 * Mac CI now uses macOS 15 base image.
 * `source_me.sh` is no longer needed.
+* fix validate bug on protobuf graphs
 
 ## Updated Submodules
 
