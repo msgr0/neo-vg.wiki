@@ -17,6 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * fix validate bug on protobuf graphs
 * `vg surject --prune-low-cplx` should no longer assess different contexts for different orientations of the same read, and should properly detect short tail anchors.
 * `sublinear-Li-Stephens` now builds with the same compiler as the rest of the vg build
+* `vg rna` can now output a haplotypes GBWT with node IDs matching the spliced graph
 
 ## Updated Submodules
 
