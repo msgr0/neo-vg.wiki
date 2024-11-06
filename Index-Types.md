@@ -51,7 +51,7 @@ Steps 1-2 of the `vg gbwt` pipeline builds a GBWT index from several input types
 
 The usual extension for a GBWT index is `.gbwt`.
 
-**Note:** Older materials may refer to the paths stored in a GBWT index as threads. This separation between full paths and lightweight threads existed, because GBWT paths have more limited functionality and often cannot be used in places that expect a proper path. This distinction has been obsolete since the introduction of the [[Path Metadata Model]].
+**Note:** Older materials may refer to the paths stored in a GBWT index as threads, which can easily be confused with computational threads. This separation between full paths and lightweight threads existed, because GBWT paths have more limited functionality and often cannot be used in places that expect a proper path. This distinction has been obsolete since the introduction of the [[Path Metadata Model]].
 
 ### Distance index
 
