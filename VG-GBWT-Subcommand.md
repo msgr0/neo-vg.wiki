@@ -1,8 +1,8 @@
 # Overview
 
-The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBZ graphs. This wiki page assumes VG **version 1.41.0** unless otherwise noted.
+The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBZ graphs. This wiki page assumes VG **version 1.55.0** or later unless otherwise noted.
 
-**2023-11-09:** Separate GBWTGraph files are now deprecated. You should use a GBZ graph instead.
+**Note:** Separate GBWTGraph files are deprecated. You should use a GBZ graph instead.
 
 ## File types
 
@@ -63,8 +63,8 @@ Some GBWT construction options involve multiple non-overlapping construction job
 
 * VCF input (`-v` / `--vcf-input`)
 * GFA input (`-G` / `--gfa-input`)
-* Local haplotypes (`-l` / `--local-haplotypes`) from **version 1.55.0**
-* Greedy path cover (`-P` / `--path-cover`) from **version 1.55.0**
+* Local haplotypes (`-l` / `--local-haplotypes`)
+* Greedy path cover (`-P` / `--path-cover`)
 
 Each job uses two threads, but one thread is usually idle most of the time. The number of parallel jobs can be set with the following option:
 
@@ -267,7 +267,7 @@ Note that this is a greedy algorithm for a maximum coverage problem. We try to c
 
 ## Path cover options
 
-Path cover generation requires an input graph (`-x` / `--xg-name`), an output GBWT (`-o` / `--output`), and one algorithm. Starting from VG **version 1.55.0**, path cover options can use a GBZ graph (`-Z` / `--gbz-input`) instead of an input graph.
+Path cover generation requires an input graph (`-x` / `--xg-name`), an output GBWT (`-o` / `--output`), and one algorithm. Path cover options can also use a GBZ graph (`-Z` / `--gbz-input`) instead of an input graph.
 
 * `-a` / `--augment-gbwt`: Augment the input GBWT with a greedy path cover of components with no paths.
 * `-l`/ `--local-haplotypes`: Create a path cover based on sampling local haplotypes in the same proportions as in the input GBWT.
@@ -298,7 +298,7 @@ Greedy path cover does not use input GBWTs.
 vg gbwt -x graph.xg -o sampled.gbwt -l haplotypes.gbwt
 ```
 
-**Example:** From GBZ to GBZ (from **version 1.55.0**).
+**Example:** From GBZ to GBZ.
 ```
 # Generate 64 paths per component by sampling the local haplotypes proportionally.
 vg gbwt -g haplotypes.gbz --gbz-format -l -Z graph.gbz
@@ -375,7 +375,7 @@ See [[Changing references]] for more information on the `reference_samples` tag 
 vg gbwt --set-reference GRCh38 --set-reference CHM13 --gbz-format -g output.gbz -Z graph.gbz
 ```
 
-Starting from **version 1.53.0**, reference samples can also be set using option `--set-reference sample`. The option clears any existing reference samples, and it can be repeated to set multiple references. Internally, option `--set-reference` uses the same mechanism as option `--set-tag`.
+It is more convenient to set reference samples directly with option `--set-reference sample`. The option clears any existing reference samples, and it can be repeated to set multiple references. Internally, option `--set-reference` uses the same mechanism as option `--set-tag`.
 
 Setting a reference sample requires one input GBWT and an output GBWT.
 
@@ -419,7 +419,7 @@ vg gbwt -o graph.gbwt -g graph.gg -Z graph.gbz
 ```
 
 ### Combining a GBWT and GBWTGraph into a GBZ file
-This is the reverse of the above extraction, available since vg **version 1.47.0**.
+This is the reverse of the above extraction.
 
 **Example:**
 ```
