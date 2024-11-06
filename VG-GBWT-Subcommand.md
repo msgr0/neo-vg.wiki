@@ -63,6 +63,7 @@ Some GBWT construction options involve multiple non-overlapping construction job
 
 * VCF input (`-v` / `--vcf-input`)
 * GFA input (`-G` / `--gfa-input`)
+* Alignment input (`-A` / `--alignment-input`)
 * Local haplotypes (`-l` / `--local-haplotypes`)
 * Greedy path cover (`-P` / `--path-cover`)
 
@@ -214,6 +215,15 @@ vg gbwt -x graph.xg -o alignments.gbwt -A aln1.gaf aln2.gaf
 ```
 
 The paths corresponding to alignments can be converted to paths and stored in a GBWT index with option `-A`/ `--alignment-input`. Multiple alignment files can be given as input args, but they will be processed sequentially. The default input format is GAF. Alignment files in the GAM format used by older versions of VG can be indexed with option `--gam-format`.
+
+While this option can be parallelized using option `--num-jobs`, the behavior is different from other GBWT construction options. With other inputs, the total number of jobs depends on the weakly connected components in the graph, and `--num-jobs` specifies how many jobs will be run in paralllel. With alignment input, `--num-jobs` has two effects:
+
+* Number threads used for reading the input files.
+* Approximate total number of GBWT construction jobs. The actual number of jobs will depend on the weakly connected components.
+
+All jobs will run in parallel, because reads assigned to any job can arrive at any time, and we do not want to do multiple passes over the input. The total number of threads used will be at most `--num-jobs` plus the actual number of construction jobs.
+
+**Note:** Because parallelization depends largely on all construction jobs being active at the same time, it works best when the reads are shuffled. With sorted reads, only one construction job is active at once, while the other jobs remain idle.
 
 # Merging GBWT indexes (step 2)
 
