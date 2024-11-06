@@ -6,8 +6,11 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+* GBWT construction from a GAM/GAF file now uses parallel construction jobs.
 
 ## Updated Submodules
+
+* sdsl-lite, gcsa2, gbwt, gbwtgraph
 
 ## New Submodules
 
