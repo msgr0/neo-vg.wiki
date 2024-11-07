@@ -6,7 +6,9 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-* GBWT construction from a GAM/GAF file now uses parallel construction jobs.
+ * GBWT construction from a GAM/GAF file now uses parallel construction jobs.
+ * `vg chunk` and `vg find` now generate subpaths with subrange metadata when cutting up paths.
+ * `vg gbwt` will accept subranges on fragment 0 and discard the fragment number.
 
 ## Updated Submodules
 
