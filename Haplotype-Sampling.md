@@ -59,7 +59,9 @@ The following options can be used:
 
 # Haplotype sampling
 
-Manual sampling, temporary graph:
+Once you have a GBZ graph and a `.hapl` file of haplotype information, you can make a`.kff` file of kmer counts from a sequencing sample, and haplotype-sample the graph to create a personalized pangenome reference for your sample.
+
+You can do this manually, saving the sampled graph to disk:
 ```
 export TMPDIR=/scratch/tmp
 kmc -k29 -m128 -okff -t16 -hp sample.fq.gz ${TMPDIR}/sample $TMPDIR
@@ -68,7 +70,7 @@ vg haplotypes -v 2 -t 16 --include-reference --diploid-sampling \
 vg giraffe -p -t 16 -Z ${TMPDIR}/sampled.gbz -i -f sample.fq.gz > sample.gam
 ```
 
-Giraffe integration (requires **vg version 1.51.0**):
+You can also use the haplotype sampling integration in Giraffe to do make the sampled graph during the read alignment process (requires **vg version 1.51.0**):
 ```
 export TMPDIR=/scratch/tmp
 kmc -k29 -m128 -okff -t16 -hp sample.fq.gz ${TMPDIR}/sample $TMPDIR
