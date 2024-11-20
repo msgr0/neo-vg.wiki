@@ -31,7 +31,9 @@ The preprocessing step is done once per graph. It transforms each chromosome int
 
 ## Required indexes
 
-Preprocessing needs three indexes in addition to the GBZ graph: a distance index, an r-index, and a minimizer index.
+To sample the graph, you only need two files: the GBZ graph and the `.hapl` file with the haplotype information.
+
+To *generate* the haplotype index, you need three indexes in addition to the GBZ graph: a distance index, an r-index, and a minimizer index.
 
 The distance index can be built using the `vg index` [[subcommand|Index Construction]].
 
