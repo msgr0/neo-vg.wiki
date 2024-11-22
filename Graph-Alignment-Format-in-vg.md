@@ -7,8 +7,8 @@ To ensure that read sequences are recoverable, vg [uses a `minimap2`-style `cs` 
 Here are some particular tags vg supports:
 
 Shared with `minimap2`:
-- AS: Alignment score from dynamic programing
-- dv: Divergence
+- `AS`: Alignment score from dynamic programing
+- `dv`: Divergence
 
 Newly invented:
 - `bq`: [Base qualities](https://github.com/vgteam/libvgio/blame/b9c6acf0619a3060e2c2d1171a2899ba06ccca7d/src/alignment_io.cpp#L370-L372)
