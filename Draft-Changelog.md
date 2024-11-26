@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg gbwt` will accept subranges on fragment 0 and discard the fragment number.
  * `vg map`, `vg mpmap`, and `vg giraffe` can now annotate output with SAM-style flags from FASTQ comments with `--comments-as-tags`
  * `vg surject` now detects when multipath alignments obviously don't belong to the graph they are being surjected to.
+ * Updated `libbdsg` to check if a distance index actually has distances.
 
 
 ## Updated Submodules
