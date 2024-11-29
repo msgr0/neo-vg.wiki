@@ -1,4 +1,3 @@
-# vg manpage
 
 *Automatically made for vg version v1.61.0-36-g64d7e82e0 "Plodio".*
 
