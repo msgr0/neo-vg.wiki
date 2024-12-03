@@ -43,6 +43,8 @@ We build a new minimizer index instead of loading a prebuilt one from disk. Beca
 
 **Note:** If the graph is complex, distance index construction may require excessive amounts of memory. If you do not need this distance index for any other purpose, you can save memory by building a limited version of the index with option `--snarl-limit 1`. This will print a warning about oversized snarls, which can be safely ignored. Do **not** use a snarl limit of 0; this will remove all distances, including the top-level chain distances which haplotype sampling needs.
 
+**Note:** Starting from **vg version 1.62.0**, it is recommended to use option `--no-nested-distance` instead of `--snarl-limit 1`.
+
 ## Generating haplotype information
 
 We generate the haplotype information using the `vg haplotypes` subcommand. There are two required arguments: the input graph that will be preprocessed, and the output file for the haplotype information, specified with option `-H` / `--haplotype-output`.
