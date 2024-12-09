@@ -19,7 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 ## Updated Submodules
 
-* sdsl-lite, gcsa2, gbwt, gbwtgraph
+* sdsl-lite, gcsa2, gbwt, gbwtgraph, libbdsg
 
 ## New Submodules
 
