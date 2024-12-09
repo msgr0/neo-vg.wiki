@@ -14,6 +14,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * Updated `libbdsg` to check if a distance index actually has distances and to improve memory use of distance indexing when not including distances
  * `vg index` now includes include flag `--no-nested-distance` to build a distance index with distances only on the top-level chain
  * `vg deconstruct -n` bug that bypassed some nested sites fixed. 
+ * When reading a `.gff3` file with `vg rna`, validate exon ordering by base-pair position instead of number attribute. This allows reverse-strand exons to be numbered _either_ by base-pair order or transcription order.
 
 
 
