@@ -13,6 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg surject` now detects when multipath alignments obviously don't belong to the graph they are being surjected to.
  * Updated `libbdsg` to check if a distance index actually has distances and to improve memory use of distance indexing when not including distances
  * `vg index` now includes include flag `--no-nested-distance` to build a distance index with distances only on the top-level chain
+* Add `--snarl-sample` to `vg stats -R`.  This adds BED-style reference coordinates to the front of each row in the snarl output table, using the input sample to select reference paths.  If no selected path is found `.`'s are written.  If multiple paths / intervals find (in case of cyclces), the first one found is printed. 
  * `vg deconstruct -n` bug that bypassed some nested sites fixed. 
  * When reading a `.gff3` file with `vg rna`, validate exon ordering by base-pair position instead of number attribute. This allows reverse-strand exons to be numbered _either_ by base-pair order or transcription order.
 
