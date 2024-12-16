@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add `--snarl-sample` to `vg stats -R`.  This adds BED-style reference coordinates to the front of each row in the snarl output table, using the input sample to select reference paths.  If no selected path is found `.`'s are written.  If multiple paths / intervals find (in case of cyclces), the first one found is printed. 
  * `vg deconstruct -n` bug that bypassed some nested sites fixed. 
  * When reading a `.gff3` file with `vg rna`, validate exon ordering by base-pair position instead of number attribute. This allows reverse-strand exons to be numbered _either_ by base-pair order or transcription order.
+ * Have `vg rna` gracefully ignore features with bad chromosome names if they're not included in `--feature-type` and thus won't be parsed anyways
 
 
 
