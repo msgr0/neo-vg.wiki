@@ -87,7 +87,7 @@ To cut a new release:
 9. [ ] Create an issue **Release vg vX.Y+1.Z** for the next release [on the Github issues page](https://github.com/vgteam/vg/issues/new), using the checklist template under the `Release process` heading [on this wiki page](https://github.com/vgteam/vg/wiki/Releases).
     1. [ ] Assign it to the milestone.
 10. [ ] Update [this wiki page](https://github.com/vgteam/vg/wiki/Releases) with the next release version, date, issue, and milestone.
-11. [ ] Gitlab is responsible for building multi-arch (ARM and x86) Docker releases. Make sure that the `production-build-job` on Gitlab succeeded in the [Gitlab CI pipeline for the correct tag of vg](https://ucsc-ci.com/vgteam/vg/-/tags). If something went wrong, you can build and push the container manually **for your current architecture only**:
+11. [ ] Gitlab is responsible for building multi-arch (ARM and x86) Docker releases. Make sure that the `production-build-job` on Gitlab succeeded in the [Gitlab CI pipeline for the correct tag of vg](https://ucsc-ci.com/vgteam/vg/-/pipelines?scope=tags&page=1). If something went wrong, you can build and push the container manually **for your current architecture only**:
     ```
     VG_VERSION="vX.Y.Z"
     
