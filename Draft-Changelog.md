@@ -6,6 +6,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+* Add a man page (`make doc/man/vg.1`)
 
 ## Updated Submodules
 
