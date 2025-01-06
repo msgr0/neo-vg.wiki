@@ -61,7 +61,7 @@ Once your indexes are built, you can then map reads using `vg giraffe`. For exam
 <!-- !test check Map to autoindexed graph with Giraffe -->
 ```sh
 cp ./wiki-data/mock-hs37d5/data/sim.fq .
-vg giraffe -Z hs37d5-pangenome.giraffe.gbz -m hs37d5-pangenome.min -d hs37d5-pangenome.dist -f sim.fq >mapped.gam
+vg giraffe -Z hs37d5-pangenome.giraffe.gbz -m hs37d5-pangenome.shortread.withzip.min -z hs37d5-pangenome.shortread.zipcodes -d hs37d5-pangenome.dist -f sim.fq >mapped.gam
 rm sim.fq
 ```
 
