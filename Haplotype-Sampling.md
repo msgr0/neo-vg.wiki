@@ -31,7 +31,9 @@ The preprocessing step is done once per graph. It transforms each chromosome int
 
 ## Required indexes
 
-Preprocessing needs three indexes in addition to the GBZ graph: a distance index, an r-index, and a minimizer index.
+To sample the graph, you only need two files: the GBZ graph and the `.hapl` file with the haplotype information.
+
+To *generate* the haplotype index, you need three indexes in addition to the GBZ graph: a distance index, an r-index, and a minimizer index.
 
 The distance index can be built using the `vg index` [[subcommand|Index Construction]].
 
@@ -39,7 +41,7 @@ The r-index can be built using the `vg gbwt` [[subcommand|VG GBWT Subcommand]]. 
 
 We build a new minimizer index instead of loading a prebuilt one from disk. Because we do not need the distance index annotations used by `vg giraffe`, we can save memory by building a smaller index without them.
 
-**Note:** If the graph is complex, distance index construction may require excessive amounts of memory. If you do not need this distance index for any other purpose, you can save memory by building a limited version of the index with option `--snarl-limit 1`. This will print a warning about oversized snarls, which can be safely ignored.
+**Note:** If the graph is complex, distance index construction may require excessive amounts of memory. If you do not need this distance index for any other purpose, you can save memory by building a limited version of the index with option `--snarl-limit 1`. This will print a warning about oversized snarls, which can be safely ignored. Do **not** use a snarl limit of 0; this will remove all distances, including the top-level chain distances which haplotype sampling needs.
 
 ## Generating haplotype information
 
@@ -57,7 +59,9 @@ The following options can be used:
 
 # Haplotype sampling
 
-Manual sampling, temporary graph:
+Once you have a GBZ graph and a `.hapl` file of haplotype information, you can make a`.kff` file of kmer counts from a sequencing sample, and haplotype-sample the graph to create a personalized pangenome reference for your sample.
+
+You can do this manually, saving the sampled graph to disk:
 ```
 export TMPDIR=/scratch/tmp
 kmc -k29 -m128 -okff -t16 -hp sample.fq.gz ${TMPDIR}/sample $TMPDIR
@@ -66,7 +70,7 @@ vg haplotypes -v 2 -t 16 --include-reference --diploid-sampling \
 vg giraffe -p -t 16 -Z ${TMPDIR}/sampled.gbz -i -f sample.fq.gz > sample.gam
 ```
 
-Giraffe integration (requires **vg version 1.51.0**):
+You can also use the haplotype sampling integration in Giraffe to do make the sampled graph during the read alignment process (requires **vg version 1.51.0**):
 ```
 export TMPDIR=/scratch/tmp
 kmc -k29 -m128 -okff -t16 -hp sample.fq.gz ${TMPDIR}/sample $TMPDIR

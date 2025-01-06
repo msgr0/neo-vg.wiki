@@ -3,9 +3,9 @@ The latest stable release of vg can always be found at: [https://github.com/vgte
 ### Release schedule
 vg aims to make a new release available every six weeks.
 
-The next release, **1.61.0**, is scheduled for **November 4, 2024**.
-* [Release Issue](https://github.com/vgteam/vg/issues/4409)
-* [Release Milestone](https://github.com/vgteam/vg/milestone/93)
+The next release, **1.62.0**, is scheduled for **December 16, 2024**.
+* [Release Issue](https://github.com/vgteam/vg/issues/4435)
+* [Release Milestone](https://github.com/vgteam/vg/milestone/94)
 * [Draft Changelog](https://github.com/vgteam/vg/wiki/Draft-Changelog)
 
 ### Versioning
@@ -119,8 +119,8 @@ To cut a new release:
     ```
 13. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
 14. [ ] Contact Rose Miyatsu at UCSC by e-mail to promote the release. Send a couple sentences about the milestones reached in the release, a link to the release on Github, and the [vg logo](https://github.com/vgteam/vg/blob/master/doc/figures/vg_logo.png) or any more relevant image available.
-    1. [ ] Include these relevant Bluesky handles: [@benedictpaten.bsky.social](https://bsky.app/profile/benedictpaten.bsky.social)
-    2. [ ] Include these relevant Twitter handles: [@BenedictPaten](https://twitter.com/BenedictPaten) [@erikgarrison](https://twitter.com/erikgarrison) [@jeizenga](https://twitter.com/jeizenga) [@jltsiren](https://twitter.com/jltsiren) [@amnovak](https://twitter.com/amnovak) [@JMonlong](https://twitter.com/JMonlong) [@glenn_hickey](https://twitter.com/glenn_hickey) [@XianChang6](https://twitter.com/XianChang6)
+    1. [ ] Include these relevant Bluesky handles: [@benedictpaten.bsky.social](https://bsky.app/profile/benedictpaten.bsky.social) [@adamnovak.graphs.vg](https://bsky.app/profile/adamnovak.graphs.vg) [@erikg.bsky.social](https://bsky.app/profile/erikg.bsky.social) and topic emojis: 🧪🧬🖥️
+    2. [ ] Include these relevant Twitter handles: [@BenedictPaten](https://twitter.com/BenedictPaten) [@erikgarrison](https://twitter.com/erikgarrison) [@jeizenga](https://twitter.com/jeizenga) [@jltsiren](https://twitter.com/jltsiren) [@JMonlong](https://twitter.com/JMonlong) [@glenn_hickey](https://twitter.com/glenn_hickey) [@XianChang6](https://twitter.com/XianChang6)
 15. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
 
 

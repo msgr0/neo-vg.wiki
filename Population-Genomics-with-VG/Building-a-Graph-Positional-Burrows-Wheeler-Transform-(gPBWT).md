@@ -1,5 +1,11 @@
 # Building a Graph Positional Burrows-Wheeler Transform (gPBWT)
 
+
+***
+**This functionality has been removed from vg! Instead of storing haplotypes in a gPBWT, you can now use the much better supported GBWT or GBZ formats. See [[VG GBWT Subcommand]].**
+***
+
+
 VG includes functionality for embedding information about haplotypes from a VCF into the XG index. Currently, this only works for directed acyclic vg graphs (such as those generated directly from a VCF).
 
 This page will walk you through creating a VG graph with embedded alt information from a single-chromosome VCF file, creating the gPBWT-enabled XG index for that chromosome, and querying the gPBWT for the number of haplotypes matching a path.

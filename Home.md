@@ -15,6 +15,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 
 * [[File Formats]]
 * [[Basic Operations]]
+* [[Haplotype Sampling]]
 * [[Considerations for Batch Processing]]
 * [[Programming with the vg API]]
 * [[Path Metadata Model]]
@@ -32,7 +33,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 
 * `vg giraffe`: [[Mapping short reads with Giraffe]]
 * `vg giraffe`: [[Giraffe best practices]]
-* `vg giraffe`: [[Mapping to a personalized reference|Haplotype Sampling]]
+* `vg giraffe`: [[Mapping to a personalized reference with Haplotype Sampling|Haplotype Sampling]]
 * `vg mpmap`: [[Multipath alignments and vg mpmap]]
 * `vg map`: [[Working with a whole genome variation graph]]
 

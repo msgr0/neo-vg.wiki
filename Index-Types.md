@@ -1,6 +1,6 @@
 # Index types
 
-The following assumes vg **version 1.41.0** unless otherwise noted.
+The following assumes vg **version 1.41.0** or later unless otherwise noted.
 
 This page provides further information on the indexes discussed in [[Index Construction]].
 Some file types not listed here are described at [[File Types]].
@@ -19,7 +19,7 @@ The usual extension for XG files is `.xg`.
 
 ### GBWTGraph / GBZ
 
-GBWTGraph is an immutable graph induced by the paths stored in an GBWT index. It uses the GBWT for graph topology and stores the sequences in the graph itself. Nodes and edges of the original graph not used on any GBWT thread are not included in the GBWTGraph. Because any changes to the GBWT index make the GBWTGraph invalid, standalone GBWTGraph files are now deprecated.
+GBWTGraph is an immutable graph induced by the paths stored in an GBWT index. It uses the GBWT for graph topology and stores the sequences in the graph itself. Nodes and edges of the original graph not used on any GBWT path are not included in the GBWTGraph. Because any changes to the GBWT index make the GBWTGraph invalid, standalone GBWTGraph files are now deprecated.
 
 GBZ is a wrapper that stores a GBWT index and the corresponding GBWTGraph. While the GBWTGraph file format corresponds closely to the in-memory representation of the data, GBZ compresses the sequences and is much more space-efficient.
 
@@ -43,13 +43,15 @@ The usual extensions are `.gcsa` for GCSA and `.gcsa.lcp` for the LCP array.
 
 ### GBWT
 
-The GBWT is an FM-index that stores similar threads (lightweight paths) space-efficiently. In most applications, it is used for storing (real or artificial) haplotypes.
+The GBWT is an FM-index that stores similar paths space-efficiently. In most applications, it is used for storing (real or artificial) haplotypes.
 
-A GBWT index may also contain metadata with structured (sample, contig, haplotype, fragment) names for each thread. Threads with sample name `_gbwt_ref` are often interpreted as reference paths.
+A GBWT index may also contain metadata with structured (sample, contig, haplotype, fragment) names for each path. Paths with sample name `_gbwt_ref` are often interpreted as generic paths.
 
 Steps 1-2 of the `vg gbwt` pipeline builds a GBWT index from several input types, including phased VCF (`-v`), GFA (`-G`), GBZ (`-Z`), embedded paths in a graph (`-E`), and GAM/GAF (`-A` / `-A --gam-format`).
 
-The usual extension for a GBWT index is `.gbwt`. 
+The usual extension for a GBWT index is `.gbwt`.
+
+**Note:** Older materials may refer to the paths stored in a GBWT index as threads, which can easily be confused with computational threads. This separation between full paths and lightweight threads existed, because GBWT paths have more limited functionality and often cannot be used in places that expect a proper path. This distinction has been obsolete since the introduction of the [[Path Metadata Model]].
 
 ### Distance index
 
