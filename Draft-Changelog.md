@@ -8,6 +8,12 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * Add a man page (`make doc/man/vg.1`, https://github.com/vgteam/vg/wiki/vg-manpage)
 * Better description of how to use input options for types of JSONs in `vg view`
+* Long Read Giraffe is now in vg. The `vg giraffe` subcommand now supports long reads.
+  * `vg giraffe` now has `--parameter-preset hifi` and `--parameter_preset r10` for using a new chaining-based algorithm to map long reads. `--parameter-preset chaining-sr` uses the new algorithm for single-ended short reads; the old `--parameter-preset default` and `--parameter-preset fast` remain available with the old non-chaining algorithm for short reads or paired-end inputs.
+   * `giraffe-facts.py` script now knows how to read GAM files internally and no longer needs JSON preprocessing.
+   * The `vg giraffe` minimizer file format has changed.
+   * There is also a new `.zipcodes` index file used in `vg giraffe` mapping.
+   * Improvements have been made to the distance index format used in `vg giraffe`.
 
 ## Updated Submodules
 
