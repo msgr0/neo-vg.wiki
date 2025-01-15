@@ -18,7 +18,7 @@ Preprint: [bioRxiv](https://doi.org/10.1101/2023.12.13.571553)
 # Preprocessing the graph
 
 ```
-vg index -j graph.dist graph.gbz
+vg index -j graph.dist --no-nested-distance graph.gbz
 vg gbwt -p --num-threads 16 -r graph.ri -Z graph.gbz
 vg haplotypes -v 2 -t 16 -H graph.hapl graph.gbz
 ```
