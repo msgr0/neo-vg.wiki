@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
    * There is also a new `.zipcodes` index file used in `vg giraffe` mapping.
    * Improvements have been made to the distance index format used in `vg giraffe`.
 * Haplotype information files used in haplotype sampling are a bit smaller. Existing files can still be used.
+* Allow selecting the `identity` field in `vg filter --tsv-out` 
 
 ## Updated Submodules
 
