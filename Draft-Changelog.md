@@ -16,7 +16,9 @@ When you do a release, copy the changelog from this page and clear it out.
    * There is also a new `.zipcodes` index file used in `vg giraffe` mapping.
    * Improvements have been made to the distance index format used in `vg giraffe`.
 * Haplotype information files used in haplotype sampling are a bit smaller. Existing files can still be used.
-* Allow selecting the `identity` field in `vg filter --tsv-out` 
+* Allow selecting the `identity` field in `vg filter --tsv-out`
+* `vg giraffe`, `vg mpmap`, and `vg map` will now fail early with an error when encountering a read with a quality string of the wrong length (as from a truncated FASTQ)
+* vg now tries to limit itself to a good number of threads for the number of CPUs in any enclosing Slurm job, via `SLURM_JOB_CPUS_PER_NODE` and CPU affinity masks.
 
 ## Updated Submodules
 
