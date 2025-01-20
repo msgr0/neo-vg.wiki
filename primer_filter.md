@@ -34,9 +34,16 @@ The `SEQUENCE_TEMPLATE` is the nucleotide sequence the primers are found from.
 `vg primers` requires the following indexes of the pangenome:
 
 - the *xg* index created with `vg index -x`
-- the *distance*/*snarl* index created with `vg index -j`
+- the *distance* index created with `vg index -j`
 - the [*r-index*](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand) created with `vg gbwt -r`
 - the [*gbz*](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand) created with `vg gbwt`
+
+If the `SEQUENCE_ID` field is not formatted correctly and the reference coordinates cannot be found, then `vg primers` will try to find the reference coordinates by mapping the template sequence with `vg giraffe` then projecting onto the reference with `vg surject`.
+This process is not recommended because it is not guaranteed that a good alignment will be found.
+If the sequence needs to be mapped, then `vg primers` additionally requires the following files:
+
+- the *minimizer* index created with `vg minimizer`. We recommend that this is run with `-k 31 -w 50 -W` and `-z` to create the zipcode file
+- the *zipcode* file, also created with vg minimizer
 
 # Interpreting output of `vg primers`
 
