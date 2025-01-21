@@ -19,6 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Allow selecting the `identity` field in `vg filter --tsv-out`
 * `vg giraffe`, `vg mpmap`, and `vg map` will now fail early with an error when encountering a read with a quality string of the wrong length (as from a truncated FASTQ)
 * vg now tries to limit itself to a good number of threads for the number of CPUs in any enclosing Slurm job, via `SLURM_JOB_CPUS_PER_NODE` and CPU affinity masks.
+* `vg chunk` can now properly take a chunk of a path that already has a subrange
 
 ## Updated Submodules
 
