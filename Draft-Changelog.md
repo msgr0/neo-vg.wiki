@@ -22,6 +22,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg chunk` can now properly take a chunk of a path that already has a subrange
 * `vg inject` now has `--add-identity` to calculate 'identity' statistic (e.g. for linear mapper output BAMs)
 * Add `vg primers` to get stats about variants in PCR primers from [primer3](https://github.com/primer3-org/primer3)
+* Stop `identity()` from penalizing soft clips (insertions at start/end of path) as part of the total length
+   * Note that **this changes calculation used for the `identity` field in GAM files**!
 
 ## Updated Submodules
 
