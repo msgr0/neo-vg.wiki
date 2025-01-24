@@ -30,7 +30,7 @@ vg gbwt --gbz-format -g hprc-v1.1-mc-chm13.d9.gbz -G longread/graph.gfa
 
 ## Indexing the Graph
 
-While `vg giraffe` can do its own indexing, you can pre-index the graph to prevent your first `vg giraffe` run from needign to do it (and then distribute the indexes to your cluster nodes, if operating on a cluster). You can do this with:
+While `vg giraffe` can do its own indexing, you can pre-index the graph to prevent your first `vg giraffe` run from needing to do it (and then distribute the indexes to your cluster nodes, if operating on a cluster). You can do this with:
 
 <!-- !test check Can build example long read target graph indexes -->
 ```
@@ -141,7 +141,7 @@ vg convert --gaf-to-gam hifi.mapped.gaf hprc-v1.1-mc-chm13.d9.gbz >hifi.mapped.g
 Note that **these conversions require the graph file!**
 
 #### Stripping GAM Metadata
-If you are trying to use a `vg giraffe` GAM file with an older non-vg tool that reads GAM, and you get messages like:
+If you are trying to use a `vg giraffe` GAM file with an older non-vg tool that reads GAM, or an old version of vg, and you get messages like:
 ```
 what(): [vg::io::MessageIterator] obsolete, invalid, or corrupt input at message 12345 group 45678
 ```
