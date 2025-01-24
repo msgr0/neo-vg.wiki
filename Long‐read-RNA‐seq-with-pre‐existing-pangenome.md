@@ -49,9 +49,9 @@ vg rna --progress --use-hap-ref --gbz-format graph.gbz \
 ```
 # Build .gbz from .gbwt and .pg
 vg gbwt -x pantran.pg --gbz-format -g pantran.gbz transcripts.gbwt
-# Build indexes# Use preset "-b hifi" for Kinnex
-vg autoindex --workflow lr-giraffe --prefix pantran --gbz giraffe --progress -b hifi --gbz-name pantran.gbz \
-    --fastq-in vg/test/reads/x.match.fq --discard
+# Build indexes
+vg autoindex --workflow lr-giraffe --prefix pantran --gbz pantran.gbz
+# Use preset "-b hifi" for Kinnex
 vg giraffe --progress -b hifi --gbz-name pantran.gbz \
     --fastq-in reads.fastq --mapq-score-scale 0.01 > giraffe.gam
 ```
