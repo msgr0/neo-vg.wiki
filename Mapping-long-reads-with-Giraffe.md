@@ -78,3 +78,77 @@ And if you want to go straight to linear-reference BAM, that's available too. Bu
 ```
 vg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p -o BAM -P >hifi.mapped.bam
 ```
+
+## Working with Long Read Alignments
+
+Once you have aligned your reads, you will want to work with them.
+
+### Collecting GAM Statistics
+
+If you have a GAM, you can get some quality control statistics with:
+
+<!-- !test check Can get long read GAM stats -->
+```
+vg stats -a hifi.mapped.gam
+```
+
+If you're following along with the single-read example input, you might see something like this:
+```
+Total alignments: 1
+Total primary: 1
+Total secondary: 0
+Total aligned: 1
+Total perfect: 1
+Total gapless (softclips allowed): 1
+Total paired: 0
+Total properly paired: 0
+Alignment score: mean 15580, median 15580, stdev 0, max 15580 (1 reads)
+Mapping quality: mean 60, median 60, stdev 0, max 60 (1 reads)
+Insertions: 0 bp in 0 read events
+Deletions: 0 bp in 0 read events
+Substitutions: 0 bp in 0 read events
+Softclips: 0 bp in 0 read events
+Total time: 0.00598654 seconds
+Speed: 167.041 reads/second
+```
+
+If you have unusually few reads with mapping quality 60, or an unusually large number of softclipped bases, that could be a sign of trouble.
+
+### Converting Formats
+
+If you mapped your reads in one format, you might need to convert them to a different one for analysis.
+
+You can **convert GAM to GAF**:
+<!-- !test check Can convert GAM to GAF -->
+```
+vg convert --gam-to-gaf hifi.mapped.gam >hifi.mapped.gaf
+```
+
+You can also go the other way and **convert GAF to GAM**:
+<!-- !test check Can convert GAF to GAM -->
+```
+vg convert --gaf-to-gam hifi.mapped.gaf >hifi.mapped.gam
+```
+
+#### Stripping GAM Metadata
+If you are trying to use a `vg giraffe` GAM file with an older non-vg tool that reads GAM, and you get messages like:
+```
+what(): [vg::io::MessageIterator] obsolete, invalid, or corrupt input at message 12345 group 45678
+```
+Then you may be dealing with a tool that does not understand the run-level metadata embedded in the GAM file by newer versions of Giraffe. In that case, converting from GAM to GAF and back to GAM again can be used to remove that metadata.
+
+### Surjecting Long Reads to BAM
+
+If you have GAM or GAF alignments and you want linear-reference BAM files, for tools like DeepVariant, you can use `vg surject` to "surject" your alignments and squash them down to a linear reference. With long reads, it is important to use the `--prune-low-cplx`/`-P` option of `vg surject`, because it is common for the reads to span low-complexity regions such as tandem repeats, and most downstream tools (such as variant callers) will expect local alignments to such regions to be optimal against the linear reference.
+
+<!-- !test check Can surject GAM to BAM -->
+```
+vg surject -b -x hprc-v1.1-mc-chm13.d9.gbz hifi.mapped.gam --prune-low-cplx >hifi.mapped.bam
+```
+
+If you want to surject GAF alignments, you also need the `--gaf-input`/`-G` option:
+<!-- !test check Can surject GAF to BAM -->
+```
+vg surject -b -x hprc-v1.1-mc-chm13.d9.gbz -G hifi.mapped.gaf --prune-low-cplx >hifi.mapped.bam
+```
+
