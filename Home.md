@@ -15,6 +15,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 
 * [[File Formats]]
 * [[Basic Operations]]
+* [[Working with Long Reads|Mapping long reads with Giraffe]]
 * [[Haplotype Sampling]]
 * [[Considerations for Batch Processing]]
 * [[Programming with the vg API]]
