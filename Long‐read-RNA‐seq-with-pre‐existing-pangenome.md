@@ -147,3 +147,13 @@ rpvg --long-reads --score-not-qual --single-path \
     --path-info info.tsv -i haplotype-transcripts -o quantification
 ```
 
+<details>
+<summary>
+After following along, you can clean up the extraneous files.
+</summary>
+
+<!-- !test check Clean up files -->
+```
+rm info.tsv transcripts.gbwt pantran.{xg,pg,gbz,dist,longread.withzip.min,longread.zipcodes} giraffe.{gaf,gam,gaffe.gam} graph.gbz annotations.{ref,sample1,sample2}.gff3 reads.fastq
+rm -Rf quantification
+```
