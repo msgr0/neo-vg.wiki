@@ -129,14 +129,16 @@ If you mapped your reads in one format, you might need to convert them to a diff
 You can **convert GAM to GAF**:
 <!-- !test check Can convert GAM to GAF -->
 ```
-vg convert --gam-to-gaf hifi.mapped.gam >hifi.mapped.gaf
+vg convert --gam-to-gaf hifi.mapped.gam hprc-v1.1-mc-chm13.d9.gbz >hifi.mapped.gaf
 ```
 
 You can also go the other way and **convert GAF to GAM**:
 <!-- !test check Can convert GAF to GAM -->
 ```
-vg convert --gaf-to-gam hifi.mapped.gaf >hifi.mapped.gam
+vg convert --gaf-to-gam hifi.mapped.gaf hprc-v1.1-mc-chm13.d9.gbz >hifi.mapped.gam
 ```
+
+Note that **these conversions require the graph file!**
 
 #### Stripping GAM Metadata
 If you are trying to use a `vg giraffe` GAM file with an older non-vg tool that reads GAM, and you get messages like:
