@@ -1,4 +1,19 @@
-This tutorial covers mapping logn reads to a pangenome reference with `vg giraffe`. This tutorial covers **DNA reads** from long-read sequencers like those from Oxford Nanopore or PacBio; for RNA-seq, see [[Long‐read RNA‐seq with pre‐existing pangenome]]. For short reads like Illumina or Element, see [[Mapping short reads with Giraffe]].
+<!-- !test program bash -eo pipefail -->
+This tutorial covers mapping long reads to a pangenome reference with `vg giraffe`. This tutorial covers **DNA reads** from long-read sequencers like those from Oxford Nanopore or PacBio; for RNA-seq, see [[Long‐read RNA‐seq with pre‐existing pangenome]]. For short reads like Illumina or Element, see [[Mapping short reads with Giraffe]].
 
 ## Installation
 Long-read support was released in **vg 1.63.0**. Make sure to [install a new enough version of vg](https://github.com/vgteam/vg?tab=readme-ov-file#installation).
+
+## Obtaining Data
+
+You will need a file of reads to align. For this example, we will use `longread/hifi.fq`. You will also need a pangenome to map to. For this example, we will use `https://s3-us-west-2.amazonaws.com/human-pangenomics/pangenomes/freeze/freeze1/minigraph-cactus/hprc-v1.1-mc-chm13/hprc-v1.1-mc-chm13.d9.gbz`, the "AF-Filtered VG indexes" graph from [the Human Pangenome Reference Consortium version 1.1 release](https://github.com/human-pangenomics/hpp_pangenome_resources/tree/main), based on a CHM13 linear reference. 
+
+<details>
+<summary>
+If you don't want to use the full-size graph, you can use a small test graph included with vg to follow along.
+</summary>
+<!-- !test check Can build example long read target graph -->
+```
+vg gbwt --gbz-format -g hprc-v1.1-mc-chm13.d9.gbz -G longread/graph.gfa
+```
+</details>
