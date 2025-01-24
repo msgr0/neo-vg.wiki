@@ -24,6 +24,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add `vg primers` to get stats about variants in PCR primers from [primer3](https://github.com/primer3-org/primer3)
 * Stop `identity()` from penalizing soft clips (insertions at start/end of path) as part of the total length
    * Note that **this changes calculation used for the `identity` field in GAM files**!
+* `vg autoindex` will no longer duplicate input gbz as `.giraffe.gbz` when indexing for Giraffe.
 
 ## Updated Submodules
 
