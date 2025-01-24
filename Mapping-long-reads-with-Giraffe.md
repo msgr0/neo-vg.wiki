@@ -65,6 +65,14 @@ To invoke `vg giraffe` in long-read mode, use the `--parameter-preset`/`-b` opti
 vg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p >hifi.mapped.gam
 ```
 
+Giraffe will automatically find the correct long-read indexes to go with the `.gbz` graph, or generate them if they are missing. If you want to pass them explicitly, you can use the `--minimizer-name`/`-m`, `--zipcode-name`/`-z`, and `--dist-name`/`-d` options.
+
+Giraffe will also guess the number of threads to use, but you can override this with the `--threads`/`-t` option.
+
+For more on the *many* available `vg giraffe` options, see [[vg manpage#giraffe]].
+
+### Mapping in Other Formats
+
 If you prefer standard GAF-format output, you can ask for that with the `--output-format`/`-o` option:
 
 <!-- !test check Can align long reads to GAF -->
@@ -150,5 +158,13 @@ If you want to surject GAF alignments, you also need the `--gaf-input`/`-G` opti
 <!-- !test check Can surject GAF to BAM -->
 ```
 vg surject -b -x hprc-v1.1-mc-chm13.d9.gbz -G hifi.mapped.gaf --prune-low-cplx >hifi.mapped.bam
+```
+
+## Conclusion
+
+After following along with the tutorial, remember to clean up:
+<!-- !test check Can clean up -->
+```
+rm hifi.mapped.{gaf,gam,bam} hprc-v1.1-mc-chm13.d9.{dist,gbz,longread.withzip.min,longread.zipcodes}
 ```
 
