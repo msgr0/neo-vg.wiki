@@ -123,8 +123,8 @@ The GAMs produced by `vg giraffe` have [metadata incompatible with rpvg](https:/
 <!-- !test check Can sanitize GAM -->
 ```
 # Sanitize the GAM
-vg convert --gam-to-gaf giraffe.gam pantran.xg > giraffe.gaf
-vg convert --gaf-to-gam giraffe.gaf pantran.xg > giraffe.gaf.gam
+vg convert --gam-to-gaf giraffe.gam pantran.pg > giraffe.gaf
+vg convert --gaf-to-gam giraffe.gaf pantran.pg > giraffe.gaf.gam
 ```
 
 The `rpvg` run requires a `.xg` version of the graph, so make one form the `.pg` file:
@@ -154,6 +154,6 @@ After following along, you can clean up the extraneous files.
 
 <!-- !test check Clean up files -->
 ```
-rm info.tsv transcripts.gbwt pantran.{xg,pg,gbz,dist,longread.withzip.min,longread.zipcodes} giraffe.{gaf,gam,gaffe.gam} graph.gbz annotations.{ref,sample1,sample2}.gff3 reads.fastq
+rm info.tsv transcripts.gbwt pantran.{xg,pg,gbz,dist,longread.withzip.min,longread.zipcodes} giraffe.{gaf,gam,gaf.gam} graph.gbz annotations.{ref,sample1,sample2}.gff3 reads.fastq
 rm -Rf quantification
 ```
