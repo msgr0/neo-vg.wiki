@@ -25,6 +25,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Stop `identity()` from penalizing soft clips (insertions at start/end of path) as part of the total length
    * Note that **this changes calculation used for the `identity` field in GAM files**!
 * `vg autoindex` will no longer duplicate input gbz as `.giraffe.gbz` when indexing for Giraffe.
+* GAF sorting with `vg gamsort` is much faster than before.
 
 ## Updated Submodules
 
