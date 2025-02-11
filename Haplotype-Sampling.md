@@ -18,7 +18,7 @@ Preprint: [bioRxiv](https://doi.org/10.1101/2023.12.13.571553)
 # Preprocessing the graph
 
 ```
-vg index -j graph.dist graph.gbz
+vg index -j graph.dist --no-nested-distance graph.gbz
 vg gbwt -p --num-threads 16 -r graph.ri -Z graph.gbz
 vg haplotypes -v 2 -t 16 -H graph.hapl graph.gbz
 ```
@@ -42,6 +42,8 @@ The r-index can be built using the `vg gbwt` [[subcommand|VG GBWT Subcommand]]. 
 We build a new minimizer index instead of loading a prebuilt one from disk. Because we do not need the distance index annotations used by `vg giraffe`, we can save memory by building a smaller index without them.
 
 **Note:** If the graph is complex, distance index construction may require excessive amounts of memory. If you do not need this distance index for any other purpose, you can save memory by building a limited version of the index with option `--snarl-limit 1`. This will print a warning about oversized snarls, which can be safely ignored. Do **not** use a snarl limit of 0; this will remove all distances, including the top-level chain distances which haplotype sampling needs.
+
+**Note:** Starting from **vg version 1.62.0**, it is recommended to use option `--no-nested-distance` instead of `--snarl-limit 1`.
 
 ## Generating haplotype information
 

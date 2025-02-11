@@ -12,7 +12,7 @@ To add testable examples to a file:
     <!-- !test program bash -eo pipefail -->
     ```
 2. Write your example as a ` ``` ... ``` ` code block that is able to execute in the vg repo's `test` directory.
-3. Put a comment before the code block that tells `txm` to run it, and gived it a name:
+3. Put a comment before the code block that tells `txm` to run it, and give it a name:
     ```
     <!-- !test check Your test description here -->
     ```

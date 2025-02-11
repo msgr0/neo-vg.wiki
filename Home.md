@@ -15,6 +15,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 
 * [[File Formats]]
 * [[Basic Operations]]
+* [[Working with Long Reads|Mapping long reads with Giraffe]]
 * [[Haplotype Sampling]]
 * [[Considerations for Batch Processing]]
 * [[Programming with the vg API]]
@@ -32,6 +33,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 ## Read alignment
 
 * `vg giraffe`: [[Mapping short reads with Giraffe]]
+* `vg giraffe`: [[Mapping long reads with Giraffe]]
 * `vg giraffe`: [[Giraffe best practices]]
 * `vg giraffe`: [[Mapping to a personalized reference with Haplotype Sampling|Haplotype Sampling]]
 * `vg mpmap`: [[Multipath alignments and vg mpmap]]
