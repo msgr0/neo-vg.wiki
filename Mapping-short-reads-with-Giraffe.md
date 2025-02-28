@@ -25,11 +25,28 @@ rm *.fa *.fa.fai *.vcf.gz *.vcf.gz.tbi
 
 This will build all the files needed for Giraffe to run:
 
+<!-- !test in List index files -->
+```sh
+ls hs37d5-pangenome*
+```
+
+<!-- !test out List index files -->
+```
+hs37d5-pangenome.dist
+hs37d5-pangenome.giraffe.gbz
+hs37d5-pangenome.shortread.withzip.min
+hs37d5-pangenome.shortread.zipcodes
+```
+
+These are:
+
+* Minimum distance index in the `.dist` file.
 * GBZ graph `.giraffe.gbz` containing:
   * GBWT haplotype index, augmented with a path cover of graph components without haplotypes and/or subsampled to a reasonable number of local haplotypes.
   * GBWTGraph that provides node sequences.
-* Minimizer index for seed finding, annotated with positions in the distance index, in the `.min` file.
-* Minimum distance index in the `.dist` file.
+* Minimizer index for seed finding, annotated with zipcodes for seed positions, in the `.min` file.
+* Zipcodes file for long zipcodes.
+
 
 Before version 1.34.0, the GBWT and the GBWTGraph were stored in separate `.giraffe.gbwt` and `.gg` files.
 
@@ -44,7 +61,7 @@ If you have a graph with haplotypes as P-lines, you must build the indexes manua
 ```
 vg gbwt --gbz-format -g graph.gbz -G graph.gfa
 vg index -j graph.dist graph.gfa
-vg minimizer -d graph.dist -o graph.min graph.gbz
+vg minimizer -d graph.dist -o graph.shortread.withzip.min -z graph.shortread.zipcodes graph.gbz
 ```
 
 See [[VG GBWT Subcommand]] and [[Index Construction]] for further details.
@@ -61,7 +78,7 @@ Once your indexes are built, you can then map reads using `vg giraffe`. For exam
 <!-- !test check Map to autoindexed graph with Giraffe -->
 ```sh
 cp ./wiki-data/mock-hs37d5/data/sim.fq .
-vg giraffe -Z hs37d5-pangenome.giraffe.gbz -m hs37d5-pangenome.min -d hs37d5-pangenome.dist -f sim.fq >mapped.gam
+vg giraffe -Z hs37d5-pangenome.giraffe.gbz -m hs37d5-pangenome.shortread.withzip.min -d hs37d5-pangenome.dist -f sim.fq >mapped.gam
 rm sim.fq
 ```
 
