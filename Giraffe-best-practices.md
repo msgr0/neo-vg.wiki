@@ -66,6 +66,12 @@ Some environments offer an option to combine stdout and stderr into a single out
 
 ## SAM / BAM / CRAM output
 
+With SAM / BAM / CRAM output, the alignments will be projected to the nearest reference path. If the graph contains multiple references (e.g. GRCh38 and CHM13), a subset of reference paths can be selected with option `--ref-paths`. Alternatively, you can select a single reference using `vg gbwt`:
+
+```
+vg gbwt --set-reference GRCh38 --gbz-format -g output.gbz -Z input.gbz
+```
+
 **As of vg version 1.49.0**, there are inconsistent reports of poor performance when writing the alignments in SAM / BAM / CRAM format. To avoid that, you can specify a second graph with `vg giraffe` option `-x` / `--xg-name`. The other graph must be compatible with the GBZ graph.
 
 You can convert a GBZ graph into XG format using:

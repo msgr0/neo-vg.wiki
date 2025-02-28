@@ -107,12 +107,13 @@ The following options can be used with the `vg haplotypes` command:
 * `--absent-score`: Score for absent kmers. Default: 0.8.
 * `--diploid-sampling`: Enable the diploid sampling mode (see below).
 * `--include-reference`: Include reference paths and generic paths from the full graph in the sampled graph.
+* `--set-reference`: Set this sample as a reference, overriding what is specified in the full graph (may repeat). **Requires vg version 1.64.0.**
 * `-v` / `--verbosity`: Verbosity level (0 = silent, 1 = basic, 2 = detailed). Default: 0.
 * `-t` / `--threads`: Approximate number of threads to be used. Default: depends on the system.
 
 **Note:** Coverage estimation heuristic assumes that the most common kmer count above 1 is close to either the coverage or coverage/2. There will be a warning if the heuristic considers the estimate unreliable.
 
-**Note:** Option `--include-reference` is necessary if the sampled graph is intended for a workflow based on a linear reference genome. That includes mapping reads in the BAM format and calling variants relative to a linear reference genome.
+**Note:** Option `--include-reference` is necessary if the sampled graph is intended for a workflow based on a linear reference genome. That includes mapping reads in the BAM format and calling variants relative to a linear reference genome. Starting from **vg version 1.64.0**, you specify the reference samples with `--set-reference`, overriding what is specified in the full graph.
 
 ## Index construction and read mapping
 
@@ -134,6 +135,7 @@ Starting with **vg version 1.51.0**, haplotype sampling is integrated into Giraf
 * `--haplotype-name`: Haplotype information file.
 * `--kff-name`: KFF file with kmer counts.
 * `--index-basename`: Name prefix for the sample-specific graph/index files. If omitted, Giraffe will use the path and the base name of the full graph as prefix.
+* `--set-reference`: Set this sample as a reference, overriding what is specified in the full graph (may repeat). **Requires vg version 1.64.0.**
 * `-N` / `--sample`: Sample name. If omitted, Giraffe will use the base name of the KFF file as sample name.
 
 Starting from **vg version 1.54.0**, this will do diploid sampling (see below) from 32 candidates with default parameters and option `--include-reference`. Until **version 1.53.0**, it sampled 4 haplotypes instead. The sample-specific graph/index files will have names of the form `prefix.sample.extension`. If the name of the full graph is `graph.gbz` or `graph.giraffe.gbz`, Giraffe will use `graph` as the prefix in the usual way. This can be overridden with option `--index-basename`.
