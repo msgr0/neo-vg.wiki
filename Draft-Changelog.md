@@ -19,6 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Haplotype sampling can sample fragmented haplotypes in large snarls.
 * vg man page now includes options hidden behind `--help`.
 * Wiki pages for long-read Giraffe are now under CI testing
+* vg giraffe should no longer produce final mappings with nonzero offsets or other wrong answers when a read tail doubles back on itself.
 
 
 
