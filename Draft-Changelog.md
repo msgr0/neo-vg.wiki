@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * GFA `L`-lines now written before `P/W` lines when converting to GFA (using vg's own implementation).  The main upshot is that paths in the output of `vg convert -fW` can now be viewed in BandageNG.
 * Giraffe now rebuilds both the minimizers and zipcodes if either needs to be rebuilt
 * Loading an old minimizer file now fails
+* Haplotype sampling can sample fragmented haplotypes in large snarls.
 
 
 
