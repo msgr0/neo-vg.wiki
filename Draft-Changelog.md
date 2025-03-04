@@ -17,6 +17,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * Giraffe now rebuilds both the minimizers and zipcodes if either needs to be rebuilt
 * Loading an old minimizer file now fails
 * Haplotype sampling can sample fragmented haplotypes in large snarls.
+* vg man page now includes options hidden behind `--help`.
+* Wiki pages for long-read Giraffe are now under CI testing
+
 
 
 
