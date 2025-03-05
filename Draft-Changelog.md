@@ -22,6 +22,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg giraffe should no longer produce final mappings with nonzero offsets or other wrong answers when a read tail doubles back on itself.
 * GBWTGraph GFA parsing algorithm can handle missing SeqStart/SeqEnd fields in W-lines.
 * Reference samples for haplotype sampling can be selected with `--set-reference` in `vg haplotypes` and `vg giraffe`.
+* `vg giraffe` can now handle self-loop cycles that happen to fall exactly where it wants to put an all-insertion edit.
 
 
 
