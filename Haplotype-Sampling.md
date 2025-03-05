@@ -27,7 +27,9 @@ We assume that the graph is based on multiple sequence alignment and has a fairl
 
 The preprocessing step is done once per graph. It transforms each chromosome into a sequence of subchains (blocks) of target length 10 kbp. The idea is that we can choose the most relevant haplotypes independently in each subchain and concatenate them to form synthetic haplotypes. For each subchain, we select some kmers that are specific to the subchain and represent each haplotype by their presence / absence. At the moment, the kmers are minimizers with a single hit in the graph.
 
-**Note:** As of **vg version 1.51.0**, preprocessing will fail if the graph contains components (~chromosomes, contigs) with multiple top-level chains in the snarl decomposition. Such components lack the necessary linear structure.
+**Note:** As of **vg version 1.63.1**, preprocessing will fail if the graph contains components (~chromosomes, contigs) with multiple top-level chains in the snarl decomposition. Such components lack the necessary linear structure.
+
+**Note:** There is an improved preprocessing step starting from **vg version 1.64.0**. It allows sampling fragmented haplotypes in graph regions that have been clipped. Haplotype information (`.hapl`) files built with older versions should be rebuilt to take advantage of the improvements. 
 
 ## Required indexes
 
