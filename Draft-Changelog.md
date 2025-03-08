@@ -24,6 +24,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Reference samples for haplotype sampling can be selected with `--set-reference` in `vg haplotypes` and `vg giraffe`.
 * `vg giraffe` can now handle self-loop cycles that happen to fall exactly where it wants to put an all-insertion edit.
 * `vg giraffe` allows multiple tips for anchor nodes if they are the same length and back-translation can work.
+* `vg giraffe` should no longer find and be very confident in obviously insignificant rescue alignments for paired reads.
 
 
 
