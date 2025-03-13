@@ -11,7 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 ## Updated Submodules
 
-* gbwt, gbwtgraph
+* gcsa2, gbwtgraph
 
 ## New Submodules
 
