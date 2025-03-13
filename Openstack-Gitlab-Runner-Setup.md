@@ -70,7 +70,7 @@ systemctl start docker.service || true
 ```
 Note that some of these commands may complain; Docker probably isn't already installed and running.
 
-- Go get an S3-compatible access key and secret key for Ceph's S3-compatible storage from the cluster administrators
+- Go get an S3-compatible access key and secret key for Ceph's S3-compatible storage from cluster-admin. You need access to the `gitlab-cache` bucket.
 
 - Set up the Gitlab runner on the server:
 ```
