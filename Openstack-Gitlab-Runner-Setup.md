@@ -69,15 +69,26 @@ systemctl start docker.socket || true
 systemctl start docker.service || true
 ```
 Note that some of these commands may complain; Docker probably isn't already installed and running.
+
+- Go get an S3-compatible access key and secret key for Ceph's S3-compatible storage from the cluster administrators
+
 - Set up the Gitlab runner on the server:
 ```
+S3API_ACCESS_KEY=!!!FILL!IN!!!
+S3API_SECRET_KEY=!!!FILL!IN!!!
 TASK_MEMORY=25G
 TASKS_PER_NODE=1
 CPUS_PER_TASK=8
+
 bash -c "export DEBIAN_FRONTEND=noninteractive; curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash"
 DEBIAN_FRONTEND=noninteractive apt update && sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
 DEBIAN_FRONTEND=noninteractive apt install -y docker.io gitlab-runner
-gitlab-runner register --non-interactive --url https://ucsc-ci.com --token "${RUNNER_TOKEN}" --limit "${TASKS_PER_NODE}" --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-cpus "${CPUS_PER_TASK}" --docker-image docker:dind
+gitlab-runner register --non-interactive \
+    --url https://ucsc-ci.com --token "${RUNNER_TOKEN}" --limit "${TASKS_PER_NODE}" \
+    --executor docker --docker-privileged --docker-memory "${TASK_MEMORY}" --docker-cpus "${CPUS_PER_TASK}" --docker-image docker:dind \
+    --cache-type S3 --cache-s3-bucket-name gitlab-cache --cache-path "cache" --cache-shared true \
+    --cache-s3-server-address "gi-cprv-md.prism:7480" --cache-s3-insecure true \
+    --cache-s3-access-key "${S3API_ACCESS_KEY}" --cache-s3-secret-key "${S3API_SECRET_KEY}" 
 sed -i "s/concurrent = 1/concurrent = ${TASKS_PER_NODE}/g" /etc/gitlab-runner/config.toml
 echo "  output_limit = 40960" >>/etc/gitlab-runner/config.toml
 gitlab-runner restart
