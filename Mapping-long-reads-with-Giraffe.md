@@ -24,7 +24,7 @@ If you don't want to use the full-size graph, you can use a small test graph inc
 <!-- !test check Can build example long read target graph -->
 ```
 vg gbwt --gbz-format -g hprc-v1.1-mc-chm13.d9.gbz -G longread/graph.gfa
-vg paths --extract-fasta --reference-paths --sample CHM13 -x hprc-v1.1-mc-chm13.d9.gbz >CHM13.pansn.fa
+vg paths --extract-fasta --sample CHM13 -x hprc-v1.1-mc-chm13.d9.gbz >CHM13.pansn.fa
 ```
 
 </details>
