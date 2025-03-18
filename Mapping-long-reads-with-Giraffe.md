@@ -89,6 +89,15 @@ samtools dict CHM13.pansn.fa >CHM13.pansn.dict
 vg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p -o BAM --ref-paths CHM13.pansn.dict -P >hifi.mapped.bam
 ```
 
+#### Adapting BAM Sequence Names
+
+After making a BAM, make sure to check the headers with `samtools view -H hifi.mapped.bam`, and make sure the sequence names are what you want. They will probably be in PanSN format (like `CHM13#0#chr1`). If your downstream tools expect your BAM to have sequence names without the assembly name in them, like just `chr1`, you will need to reheader your BAM:
+
+<!-- !test check Can reheader a BAM -->
+```
+samtools reheader -c "sed s/CHM13#0#//g" hifi.mapped.bam >hifi.mapped.reheadered.bam
+```
+
 ## Working with Long Read Alignments
 
 Once you have aligned your reads, you will want to work with them.
@@ -166,6 +175,8 @@ If your paths are in PanSN name format (like `CHM13#0#chr1`), you need a path li
 ```
 vg surject -b -x hprc-v1.1-mc-chm13.d9.gbz hifi.mapped.gam --prune-low-cplx --ref-paths CHM13.pansn.dict >hifi.mapped.bam
 ```
+
+Note that the surjected BAM will use sequence names that match the path names in the graph (i.e. PanSN names), and may need to be processed with `samtools reheader` for use with a non-PanSN FASTA file. See [[Mapping long reads with Giraffe#Adapting BAM Sequence Names]] above.
 
 If you want to surject GAF alignments, you also need the `--gaf-input`/`-G` option:
 <!-- !test check Can surject GAF to BAM -->
