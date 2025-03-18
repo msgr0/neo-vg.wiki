@@ -189,6 +189,6 @@ vg surject -b -x hprc-v1.1-mc-chm13.d9.gbz -G hifi.mapped.gaf --prune-low-cplx -
 After following along with the tutorial, remember to clean up:
 <!-- !test check Can clean up -->
 ```
-rm hifi.mapped.{gaf,gam,bam} hprc-v1.1-mc-chm13.d9.{dist,gbz,longread.withzip.min,longread.zipcodes} CHM13.pansn.{fa,dict}
+rm hifi.mapped.{gaf,gam,bam,reheadered.bam} hprc-v1.1-mc-chm13.d9.{dist,gbz,longread.withzip.min,longread.zipcodes} CHM13.pansn.{fa,dict}
 ```
 
