@@ -14,9 +14,20 @@ Protocol Buffers are used by many of the vg file formats. There are a few things
 
 Protobuf specifies only the encoding of a single _message_ or object at a time, of a limited maximum size. This is usually 64 megabytes, and although vg raises this limit, it cannot be made arbitrarily large. Consequently, VG's Protobuf-based formats, such as `.vg` for graphs and `.gam` for read alignments, need to hold multiple messages per file. For graphs, each message is a partial [Graph](https://github.com/vgteam/libvgio/blob/eb1fe76878aff8f26f0a2f38a1c133ec2f353e57/deps/vg.proto#L7-L17), and for reads, each message is an [Alignment](https://github.com/vgteam/libvgio/blob/eb1fe76878aff8f26f0a2f38a1c133ec2f353e57/deps/vg.proto#L109-L151).
 
-These messages are strung together using a framing format, implemented in `libvgio`. A file consists of a series of _groups_. Each group starts with a count, serialized as a Protobuf varint64, and then has that many messages, with each message being prefixed with its length as a varint64. The first (and sometimes only) message in a group, instead of actually being a message, can instead be a _type tag_: a string describing the type of the objects in the group (usually the name of the Protobuf type, or `GAM` for `Alignment`s). This is intended to prevent one Protobuf-based file type from accidentally being decoded as another. This is a real concern: Protobuf serialized data consists entirely of filed numbers and field values, with no type information, and people often insert the wrong file into vg tools. It also allows other data to be embedded in the file, with different type tags. When reading, the reader is expected to skip over groups with unrecognized type tags.
+These messages are strung together using a framing format, implemented in `libvgio`. A file consists of a series of _groups_. Each group starts with a count, serialized as a Protobuf varint64, and then has that many messages, with each message being prefixed with its length as a varint64. 
+
+The first (and sometimes only) message in a group, instead of actually being a message, can instead be a _type tag_: a string describing the type of the objects in the group (usually the name of the Protobuf type, or `GAM` for `Alignment`s). This is intended to prevent one Protobuf-based file type from accidentally being decoded as another. This is a real concern: Protobuf serialized data consists entirely of filed numbers and field values, with no type information, and people often insert the wrong file into vg tools. It also allows other data to be embedded in the file, with different type tags. When reading, the reader is expected to skip over groups with unrecognized type tags.
 
 The whole stream of groups can be optionally [block-GZIP compressed](https://www.htslib.org/doc/bgzip.html).
+
+To decode one of these files, you need to:
+
+1. Check if the file is GZIP-compressed, and if so decompress it. The `bgzf` functions in `htslib` can do this transparently.
+2. Read the varint count for the group.
+3. Read the varint size for the first message in the group.
+4. Read the first message in the group and interpret it as a type tag string. (For GAM, you would see the three bytes `G`, `A`, `M`.)
+6. Read the varint size of each other message in the group, and then the message bytes. If the type tag was the one you want, decode each message to the appropriate Protobuf type. Otherwise, discard each message.
+7. Repeat from step 2 until the end of the file. 
 
 ## .vg (HashGraph, PackedGraph, or Protobuf graph format)
 
