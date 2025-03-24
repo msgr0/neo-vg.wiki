@@ -2,7 +2,7 @@
 
 NAME
 ====
-vg - variation graph tool, vg version v1.62.0-1441-g22a8b60cf "Ranzano".
+vg - variation graph tool, vg version v1.64.0-32-gbc61c69e0 "Vibbiana".
 
 
 DESCRIPTION
@@ -82,7 +82,6 @@ Annotate alignments with graphs and graphs with alignments.
 
 
 
-vg: option `--help' requires an argument
 usage: vg annotate [options] >output.{gam,vg,tsv}
 graph annotation options:
     -x, --xg-name FILE     xg index or graph to annotate (required)
@@ -155,7 +154,7 @@ support calling options:
     -k, --pack FILE          Supports created from vg pack for given input graph
     -m, --min-support M,N    Minimum allele support (M) and minimum site support (N) for call [default = 2,4]
     -e, --baseline-error X,Y Baseline error rates for Poisson model for small (X) and large (Y) variants [default= 0.005,0.01]
-    -B, --bias-mode          Use old ratio-based genotyping algorithm as opposed to porbablistic model
+    -B, --bias-mode          Use old ratio-based genotyping algorithm as opposed to probablistic model
     -b, --het-bias M,N       Homozygous alt/ref allele must have >= M/N times more support than the next best allele [default = 6,6]
 GAF options:
     -G, --gaf               Output GAF genotypes instead of VCF
@@ -248,7 +247,6 @@ general:
 
 
 ```
-vg: unrecognized option `--help'
 usage: vg construct [options] >new.vg
 options:
 construct from a reference and variant calls:
@@ -374,7 +372,6 @@ Filter alignments by properties.
 
 
 
-vg: unrecognized option `--help'
 usage: vg filter [options] <alignment.gam> > out.gam
 Filter alignments by properties.
 
@@ -433,7 +430,6 @@ Use an index to find nodes, edges, kmers, paths, or positions.
 
 
 
-vg: unrecognized option `--help'
 usage: vg find [options] >sub.vg
 options:
 graph features:
@@ -483,17 +479,24 @@ sequences:
 
 
 ```
-vg: unrecognized option `--help'
-gamsort: sort a GAM/GAF file, or index a sorted GAM file
-Usage: gamsort [Options] gamfile
-Options:
-  -i / --index FILE       produce an index of the sorted GAM file
-  -d / --dumb-sort        use naive sorting algorithm (no tmp files, faster for small GAMs)
-  -s / --shuffle          Shuffle reads by hash (GAM only)
-  -p / --progress         Show progress.
-  -G / --gaf-input        Input is a GAF file.
-  -c / --chunk-size       Number of reads per chunk when sorting GAFs.
-  -t / --threads          Use the specified number of threads.
+usage: vg gamsort [options] input > output
+
+Sort a GAM/GAF file, or index a sorted GAM file.
+
+General options:
+    -p, --progress          show progress
+    -s, --shuffle           shuffle reads by hash
+    -t, --threads N         use N worker threads (default: 4 for GAM, 1 for GAF)
+
+GAM sorting options:
+    -i, --index FILE        produce an index of the sorted GAM file
+    -d, --dumb-sort         use naive sorting algorithm (no tmp files, faster for small GAMs)
+
+GAF sorting options:
+    -G, --gaf-input         input is a GAF file
+    -c, --chunk-size N      number of reads per chunk (default: 1000000)
+    -m, --merge-width N     number of files to merge at once (default: 32)
+    -S, --stable            use stable sorting
 
 
 ```
@@ -628,6 +631,7 @@ haplotype sampling:
   --haplotype-name FILE         sample from haplotype information in FILE
   --kff-name FILE               sample according to kmer counts in FILE
   --index-basename STR          name prefix for generated graph/index files (default: from graph name)
+  --set-reference STR           include this sample as a reference in the personalized graph (may repeat)
 alternate graphs:
   -x, --xg-name FILE            map to this graph (if no -Z / -g), or use this graph for HTSLib output
   -g, --graph-name FILE         map to this GBWTGraph (if no -Z)
@@ -637,113 +641,8 @@ output options:
   -R, --read-group NAME         add this read group
   -o, --output-format NAME      output the alignments in NAME format (gam / gaf / json / tsv / SAM / BAM / CRAM) [gam]
   --ref-paths FILE              ordered list of paths in the graph, one per line or HTSlib .dict, for HTSLib @SQ headers
+  --ref-name NAME               name of reference assembly in the graph to use for HTSlib output
   --named-coordinates           produce GAM/GAF outputs in named-segment (GFA) space
-  -P, --prune-low-cplx          prune short and low complexity anchors during linear format realignment
-  -n, --discard                 discard all output alignments (for profiling)
-  --output-basename NAME        write output to a GAM file beginning with the given prefix for each setting combination
-  --report-name NAME            write a TSV of output file and mapping speed to the given file
-  --show-work                   log how the mapper comes to its conclusions about mapping locations
-Giraffe parameters:
-  -A, --rescue-algorithm NAME   use algorithm NAME for rescue (none / dozeu / gssw) [dozeu]
-  --fragment-mean FLOAT         force the fragment length distribution to have this mean (requires --fragment-stdev)
-  --fragment-stdev FLOAT        force the fragment length distribution to have this standard deviation (requires --fragment-mean)
-  --set-refpos                  set refpos field on reads to reference path positions they visit
-  --track-provenance            track how internal intermediate alignment candidates were arrived at
-  --track-correctness           track if internal intermediate alignment candidates are correct (implies --track-provenance)
-  --track-position              coarsely track linear reference positions of good intermediate alignment candidates (implies --track-provenance)
-  -B, --batch-size INT          number of reads or pairs per batch to distribute to threads [512]
-program options:
-  --watchdog-timeout INT                       complain after INT seconds working on a read or read pair [10]
-  --log-reads                                  log each read being mapped
-  -B, --batch-size INT                         complain after INT seconds working on a read or read pair [512]
-scoring options:
-  --match INT                                  use this match score [1]
-  --mismatch INT                               use this mismatch penalty [4]
-  --gap-open INT                               use this gap open penalty [6]
-  --gap-extend INT                             use this gap extension penalty [1]
-  --full-l-bonus INT                           the full-length alignment bonus [5]
-result options:
-  -M, --max-multimaps INT                      produce up to INT alignments for each read [1]
-computational parameters:
-  -c, --hit-cap INT                            use all minimizers with at most INT hits [10]
-  -C, --hard-hit-cap INT                       ignore all minimizers with more than INT hits [500]
-  -F, --score-fraction FLOAT                   select minimizers between hit caps until score is FLOAT of total [0.9]
-  -U, --max-min INT                            use at most INT minimizers, 0 for no limit [500]
-  --min-coverage-flank INT                     when trying to cover the read with minimizers, count INT towards the coverage of each minimizer on each side [250]
-  --num-bp-per-min INT                         use maximum of number minimizers calculated by READ_LENGTH / INT and --max-min [1000]
-  --downsample-window-length INT               maximum window length for downsampling [18446744073709551615]
-  --downsample-window-count INT                downsample minimizers with windows of length read_length/INT, 0 for no downsampling [0]
-  -D, --distance-limit INT                     cluster using this distance limit [200]
-  -e, --max-extensions INT                     extend up to INT clusters [800]
-  -a, --max-alignments INT                     align up to INT extensions [8]
-  -s, --cluster-score FLOAT                    only extend clusters if they are within INT of the best score [50]
-  -S, --pad-cluster-score FLOAT                also extend clusters within INT of above threshold to get a second-best cluster [20]
-  -u, --cluster-coverage FLOAT                 only extend clusters if they are within FLOAT of the best read coverage [0.3]
-  --max-extension-mismatches INT               maximum number of mismatches to pass through in a gapless extension [4]
-  -v, --extension-score INT                    only align extensions if their score is within INT of the best score [1]
-  -w, --extension-set FLOAT                    only align extension sets if their score is within INT of the best score [20]
-  -O, --no-dp                                  disable all gapped alignment
-  -r, --rescue-attempts INT                    attempt up to INT rescues per read in a pair [15]
-  -L, --max-fragment-length INT                assume that fragment lengths should be smaller than INT when estimating the fragment length distribution [2000]
-  --exclude-overlapping-min                    exclude overlapping minimizers
-  --paired-distance-limit FLOAT                cluster pairs of read using a distance limit FLOAT standard deviations greater than the mean [2]
-  --rescue-subgraph-size FLOAT                 search for rescued alignments FLOAT standard deviations greater than the mean [4]
-  --rescue-seed-limit INT                      attempt rescue with at most INT seeds [100]
-  --explored-cap                               use explored minimizer layout cap on mapping quality
-  --mapq-score-window INT                      window to rescale score to for mapping quality, or 0 if not used [0]
-  --mapq-score-scale FLOAT                     scale scores for mapping quality [1]
-long-read/chaining parameters:
-  --align-from-chains                          chain up extensions to create alignments, instead of doing each separately
-  --zipcode-tree-score-threshold FLOAT         only fragment trees if they are within INT of the best score [50]
-  --pad-zipcode-tree-score-threshold FLOAT     also fragment trees within INT of above threshold to get a second-best cluster [20]
-  --zipcode-tree-coverage-threshold FLOAT      only fragment trees if they are within FLOAT of the best read coverage [0.3]
-  --zipcode-tree-scale FLOAT                   at what fraction of the read length should zipcode trees be split up [2]
-  --min-to-fragment INT                        minimum number of fragmenting problems to run [4]
-  --max-to-fragment INT                        maximum number of fragmenting problems to run [10]
-  --max-direct-chain INT                       take up to this many fragments per zipcode tree and turn them into chains instead of chaining. If this is 0, do chaining. [0]
-  --gapless-extension-limit INT                do gapless extension to seeds in a tree before fragmenting if the read length is less than this [0]
-  --fragment-max-lookback-bases INT            maximum distance to look back when making fragments [300]
-  --fragment-max-lookback-bases-per-base FLOAT maximum distance to look back when making fragments, per base [0.03]
-  --max-fragments INT                          how many fragments should we try to make when fragmenting something [18446744073709551615]
-  --fragment-max-indel-bases INT               maximum indel length in a transition when making fragments [2000]
-  --fragment-max-indel-bases-per-base FLOAT    maximum indel length in a transition when making fragments, per read base [0.2]
-  --fragment-gap-scale FLOAT                   scale for gap scores when fragmenting [1]
-  --fragment-points-per-possible-match FLOAT   points to award non-indel connecting bases when fragmenting [0]
-  --fragment-score-fraction FLOAT              minimum fraction of best fragment score to retain a fragment [0.1]
-  --fragment-max-min-score FLOAT               maximum for fragment score threshold based on the score of the best fragment [1.79769e+308]
-  --fragment-min-score FLOAT                   minimum score to retain a fragment [60]
-  --fragment-set-score-threshold FLOAT         only chain fragments in a tree if their overall score is within this many points of the best tree [0]
-  --min-chaining-problems INT                  ignore score threshold to get this many chaining problems [1]
-  --max-chaining-problems INT                  do no more than this many chaining problems [2147483647]
-  --max-lookback-bases INT                     maximum distance to look back when chaining [3000]
-  --max-lookback-bases-per-base FLOAT          maximum distance to look back when chaining, per read base [0.3]
-  --max-indel-bases INT                        maximum indel length in a transition when chaining [2000]
-  --max-indel-bases-per-base FLOAT             maximum indel length in a transition when chaining, per read base [0.2]
-  --item-bonus INT                             bonus for taking each item when fragmenting or chaining [0]
-  --item-scale FLOAT                           scale for items' scores when fragmenting or chaining [1]
-  --gap-scale FLOAT                            scale for gap scores when chaining [1]
-  --points-per-possible-match FLOAT            points to award non-indel connecting bases when chaining [0]
-  --chain-score-threshold FLOAT                only align chains if their score is within this many points of the best score [100]
-  --min-chains INT                             ignore score threshold to get this many chains aligned [4]
-  --min-chain-score-per-base FLOAT             do not align chains with less than this score per read base [0.01]
-  --max-min-chain-score INT                    accept chains with this score or more regardless of read length [200]
-  --max-skipped-bases INT                      when skipping seeds in a chain for alignment, allow a gap of at most INT in the graph [0]
-  --max-chains-per-tree INT                    align up to this many chains from each tree [1]
-  --max-chain-connection INT                   maximum distance across which to connect seeds with WFAExtender when aligning a chain [100]
-  --max-tail-length INT                        maximum length of a tail to align with WFAExtender when aligning a chain [100]
-  --max-dp-cells INT                           maximum number of alignment cells to allow in a tail or BGA connection [18446744073709551615]
-  --max-tail-gap INT                           maximum number of gap bases to allow in a Dozeu tail [18446744073709551615]
-  --max-middle-gap INT                         maximum number of gap bases to allow in a middle connection [18446744073709551615]
-  --max-tail-dp-length INT                     maximum number of bases in a tail to do DP for, to avoid score overflow [30000]
-  --max-middle-dp-length INT                   maximum number of bases in a middle connection to do DP for, before making it a tail [2147483647]
-  --wfa-max-mismatches INT                     maximum mismatches (or equivalent-scoring gaps) to allow in the shortest WFA connection or tail [2]
-  --wfa-max-mismatches-per-base FLOAT          maximum additional mismatches (or equivalent-scoring gaps) to allow per involved read base in WFA connections or tails [0.1]
-  --wfa-max-max-mismatches INT                 maximum mismatches (or equivalent-scoring gaps) to allow in the longest WFA connection or tail [20]
-  --wfa-distance INT                           band distance to allow in the shortest WFA connection or tail [10]
-  --wfa-distance-per-base FLOAT                band distance to allow per involved read base in WFA connections or tails [0.1]
-  --wfa-max-distance INT                       band distance to allow in the longest WFA connection or tail [200]
-  --sort-by-chain-score                        order alignment candidates by chain score instead of base-level score
-  --min-unique-node-fraction FLOAT             minimum fraction of an alignment that must be from distinct oriented nodes for the alignment to be distinct [0]
 
 ```
 
@@ -752,15 +651,10 @@ long-read/chaining parameters:
 
 
 ```
-vg: unrecognized option `--help'
 Usage:
     vg haplotypes [options] -k kmers.kff -g output.gbz graph.gbz
     vg haplotypes [options] -H output.hapl graph.gbz
     vg haplotypes [options] -i graph.hapl -k kmers.kff -g output.gbz graph.gbz
-    vg haplotypes [options] -i graph.hapl --vcf-input variants.vcf graph.gbz > output.tsv
-    vg haplotypes [options] -i graph.hapl -k kmers.kff --extract M:N graph.gbz > output.fa
-    vg haplotypes [options] -i graph.hapl -k kmers.kff --classify output.kmers graph.gbz
-    vg haplotypes [options] -i graph.hapl --statistics ref_sample graph.gbz > output.tsv
 
 Haplotype sampling based on kmer counts.
 
@@ -793,19 +687,11 @@ Options for sampling haplotypes:
         --extra-fragments     in diploid sampling, select all candidates in bad subchains
         --badness F           threshold for the badness of a subchain (default: 4)
         --include-reference   include named and reference paths in the output
+        --set-reference X     use sample X as a reference sample (may repeat)
 
 Other options:
     -v, --verbosity N         verbosity level (0 = silent, 1 = basic, 2 = detailed, 3 = debug; default: 0)
     -t, --threads N           approximate number of threads (default: 8 on this system)
-
-Developer options:
-        --validate            validate the generated information (may be slow)
-        --vcf-input X         map the variants in VCF file X to subchains
-        --contig-prefix X     a prefix for transforming VCF contig names into GBWT contig names
-        --extract M:N         extract haplotypes in chain M, subchain N in FASTA format
-        --score-output X      write haplotype scores to X (use with --extract)
-        --classify X          classify kmers and write output to X
-        --statistics X        output subchain statistics over reference sample X
 
 
 ```
@@ -840,7 +726,6 @@ options:
 
 
 ```
-vg: unrecognized option `--help'
 usage: vg index [options] <graph1.vg> [graph2.vg ...]
 Creates an index on the specified graph or graphs. All graphs indexed must 
 already be in a joint ID space.
@@ -883,6 +768,7 @@ options:
     -r, --rescore            re-score alignments
     -o, --output-format NAME output the alignments in NAME format (gam / gaf / json) [gam]
     -t, --threads N          number of threads to use
+error:[get_input_file_name] specify input filename, or "-" for standard input
 
 ```
 
@@ -891,7 +777,6 @@ options:
 
 
 ```
-vg: unrecognized option `--help'
 usage: vg map [options] -d idxbase -f in1.fq [-f in2.fq] >aln.gam
 Align reads to a graph.
 
@@ -963,6 +848,7 @@ output:
     -%, --gaf                     output alignments in GAF format
     --surject-to TYPE             surject the output into the graph's paths, writing TYPE := bam |sam | cram
     --ref-paths FILE              ordered list of paths in the graph, one per line or HTSlib .dict, for HTSLib @SQ headers
+    --ref-name NAME               name of reference assembly in the graph for HTSlib output
     --buffer-size INT             buffer this many alignments together before outputting in GAM [512]
     -X, --compare                 realign GAM input (-G), writing alignment with "correct" field set to overlap with input
     -v, --refpos-table            for efficient testing output a table of name, chr, pos, mq, score
@@ -1099,7 +985,8 @@ output:
   -F, --output-fmt TYPE     format to output alignments in: 'GAMP for' multipath alignments, 'GAM' or 'GAF' for single-path
                             alignments, 'SAM', 'BAM', or 'CRAM' for linear reference alignments (may also require -S) [GAMP]
   -S, --ref-paths FILE      paths in the graph either 1) one per line in a text file, or 2) in an HTSlib .dict, to treat as
-                            reference sequences for HTSlib formats (see -F) [all paths]
+                            reference sequences for HTSlib formats (see -F) [all reference paths, all generic paths]
+      --ref-name NAME       reference assembly in the graph to use for HTSlib formats (see -F) [all references]
   -N, --sample NAME         add this sample name to output
   -R, --read-group NAME     add this read group to output
   -p, --suppress-progress   do not report progress to stderr
@@ -1176,7 +1063,6 @@ Traverse paths in the graph.
 
 
 
-vg: unrecognized option `--help'
 usage: vg paths [options]
 options:
   input:
@@ -1393,6 +1279,7 @@ options:
   -t, --threads N          number of threads to use
   -p, --into-path NAME     surject into this path or its subpaths (many allowed, default: reference, then non-alt generic)
   -F, --into-paths FILE    surject into path names listed in HTSlib sequence dictionary or path list FILE
+  -n, --into-ref NAME      surject into this reference assembly
   -i, --interleaved        GAM is interleaved paired-ended, so when outputting HTS formats, pair reads
   -M, --multimap           include secondary alignments to all overlapping paths instead of just primary
   -G, --gaf-input          input file is GAF instead of GAM
@@ -1431,7 +1318,6 @@ format conversions for graphs and alignments
 
 
 
-vg: unrecognized option `--help'
 usage: vg view [options] [ <graph.vg> | <graph.json> | <aln.gam> | <read1.fq> [<read2.fq>] ]
 options:
     -g, --gfa                  output GFA format (default)
