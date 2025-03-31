@@ -6,7 +6,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-
+* fix `call -v` to use consistent ref traversals (resulting in more accurate coverage info)
 
 
 
