@@ -18,7 +18,7 @@ mkdir deps
 cd deps
 git submodule add https://github.com/vgteam/libbdsg.git
 cd libbdsg
-git checkout 2a513fb363f9f7c2f058faf9964b761e18e18310
+git checkout fda57209a024be1f92a10608a15367383804307a
 git submodule update --init --recursive
 cd ../..
 
