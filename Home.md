@@ -45,7 +45,8 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[SV genotyping and variant calling]]
 * [[Long read assemblies using vg msga]]
 * [[Simulating reads with vg sim]]
-* [[Transcriptomic analyses]]
+* [[Transcriptomic analyses]] and RNASeq
+* [[Long‐read RNA‐seq with pre‐existing pangenome]]
 * [[Changing references]]
 * [[Extracting a FASTA from a Graph]]
 * [[VCF export with vg deconstruct]]
