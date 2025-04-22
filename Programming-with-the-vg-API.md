@@ -45,9 +45,11 @@ Then you can build the project:
 cd myproject
 mkdir build
 cd build
-cmake ..
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
 make -j $(nproc)
 ```
+
+Note that `-DCMAKE_POLICY_VERSION_MINIMUM=3.5` is required until https://github.com/simongog/libdivsufsort/pull/2 or a similar change is made in `libdifsubsort` and propagated through `sdsl-lite` and `libbdsg`, unless you are using CMake older than 4.0.
 
 To actually use the library, you will need to define a CMake target for your code, and connect it to the `libbdsg` library target:
 
@@ -69,7 +71,7 @@ add_executable(myproject ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp)
 target_link_libraries(myproject libbdsg)
 
 EOF
-(cd build && cmake ..)
+(cd build && cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..)
 ```
 
 ## Using libbdsg to load and access a graph
@@ -253,7 +255,7 @@ target_link_libraries(myproject gbwtgraph)
 EOF
 
 # Configure the build
-(cd build && cmake ..)
+(cd build && cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..)
 ```
 
 Once that's done, we can load a GBZ file and interact with it using the normal `handlegraph::HandleGraph` interface.
