@@ -1,4 +1,4 @@
-Mapping reads with `vg giraffe` creates a GAM with metadata about each alignment. In addition to the high-level statistics from `vg stats -a`, `vg filter` has a `--tsv-out` option to write a TSV with information about each read in a (possibly filtered subset of a) GAM/GAMP.
+The various mappers in vg (`giraffe`, `map`, `mpmap`) create GAMs/GAMPs which include metadata about each alignment. In addition to the high-level statistics from `vg stats -a`, `vg filter` has a `--tsv-out` option to write a TSV with information about each read in a (possibly filtered subset of a) GAM/GAMP.
 
 ## Syntax
 
