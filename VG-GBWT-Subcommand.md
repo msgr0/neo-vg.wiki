@@ -393,7 +393,7 @@ Setting a reference sample requires one input GBWT and an output GBWT.
 
 We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise.
 
-The GBWTGraph can be serialized serialized in the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) with option `--gbz-format`. As this format also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary.
+The GBWTGraph can be serialized in the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) with option `--gbz-format`. As this format also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary.
 
 It is also possible to store the GBWTGraph in a separate file, but this practice is **deprecated**. Using the separate graph requires the final GBWT. It does not work without it or with other GBWT indexes.
 
