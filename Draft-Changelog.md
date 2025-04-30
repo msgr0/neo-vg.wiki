@@ -7,6 +7,7 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * vg can build on CMake 4
+* Mention the [new wiki page](https://github.com/vgteam/vg/wiki/Getting-alignment-statistics-with-%E2%80%90%E2%80%90tsv%E2%80%90out) about the `--tsv-out` option within its helptext
 
 ## Updated Submodules
 
