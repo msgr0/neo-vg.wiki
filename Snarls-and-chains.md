@@ -47,7 +47,7 @@ and
 In this example, the subgraph between nodes 4 and 6 is a snarl, highlighted in green.
 By splitting the boundary nodes into their two node sides, the subgraph containing the snarl becomes unreachable with the rest of the graph.
 This snarl is delimited by the right side of node 4 and the left side of node 6.
-For specificity, the snarl may be written as "Snarl $4_r$-$6_l$" to refer to the node sides, or "Snarl 4fd-6fd" to refer to the traversal of the nodes.
+For specificity, the snarl may be written as "Snarl $4_r-6_l$" to refer to the node sides, or "Snarl 4fd-6fd" to refer to the traversal of the nodes.
 However, as there is only one snarl with nodes 4 and 6 as boundary nodes, we will generally refer to it as "Snarl 4-6".
 
 ### Chains
