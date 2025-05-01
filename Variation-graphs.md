@@ -36,7 +36,7 @@ A sequence of nodes like this is known as a *walk* or a *path* through the graph
 For a path through the graph to be valid, there must exist an edge between each pair of consecutive nodes.
 For example, there is no valid path walking from node 1 directly to node 4, without taking node 2 or node 4.
 
-![paths_graph](https://github.com/user-attachments/assets/388eeb1f-6827-4c23-a7ec-ae922a5c776b)
+![paths_graph](https://github.com/user-attachments/assets/58727e3b-cf4a-49d0-a5b9-1c9a65cdfcdd)
 
 This structure is a variation graph.
 
