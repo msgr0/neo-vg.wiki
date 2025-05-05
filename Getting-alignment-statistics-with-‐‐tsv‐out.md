@@ -1,4 +1,4 @@
-The various mappers in vg (`giraffe`, `map`, `mpmap`) create GAMs/GAMPs which include metadata about each alignment. In addition to the high-level statistics from `vg stats -a`, `vg filter` has a `--tsv-out` option to write a TSV with information about each read in a (possibly filtered subset of a) GAM/GAMP.
+The various mappers in vg (`giraffe`, `map`, `mpmap`) create GAMs which include metadata about each alignment. In addition to the high-level statistics from `vg stats -a`, `vg filter` has a `--tsv-out` option to write a TSV with information about each read in a (possibly filtered subset of a) GAM.
 
 ## Syntax
 
@@ -12,11 +12,11 @@ vg filter --tsv-out "FIELD1;FIELD2" mappings.gam > statistics.tsv
 
 The output file is a TSV with a header line of column names. The first column name will have a `#` prefix. Non-header lines have the requested fields for a single read in the GAM.
 
-Other `vg filter` options are still applied. For example, this command takes a GAMP as input, outputting name and score only for mapped reads whose names begin with `hifi`:
+Other `vg filter` options are still applied. For example, this command outputs name and score only for mapped reads whose names begin with `hifi`:
 
 ```
-vg filter --name-prefix hifi --only-mapped --input-mp-alns \
-    --tsv-out "name;score" mappings.gamp > statistics.tsv
+vg filter --name-prefix hifi --only-mapped \
+    --tsv-out "name;score" mappings.gam > statistics.tsv
 ```
 
 ## Available fields
