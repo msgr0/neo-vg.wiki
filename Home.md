@@ -50,7 +50,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Changing references]]
 * [[Extracting a FASTA from a Graph]]
 * [[VCF export with vg deconstruct]]
-* [[Getting alignment statistics with ‐‐tsv‐out]]
+* [[Getting alignment statistics with vg filter]]
 
 ## VG Project Management
 
