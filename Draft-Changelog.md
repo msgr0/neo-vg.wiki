@@ -13,6 +13,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * Renamed GAM-related `vg chunk` options to be about generic alignments (with fallback aliases of the old names).
 * Change README and vg giraffe's helptext to indicate that it supports long reads as well as short reads
 * `vg giraffe` no longer un-maps the read being used for rescue when no significant alignment is found for the read being rescued
+* vg can now surject to CRAM. To use an external reference, you will need to pre-populate the reference cache (see `REF_PATH` and `REF_CACHE` documentation at https://www.htslib.org/workflow/cram.html).
+* `vg surject` now slides by twice the anchor length looking for suspicious anchors
+* `vg surject` now uses a slightly increased gap open penalty in DP to encourage idiomatic gaps.
 
 ## Updated Submodules
 
