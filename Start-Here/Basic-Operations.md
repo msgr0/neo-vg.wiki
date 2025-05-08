@@ -130,7 +130,7 @@ vg map -x index.xg -g index.gcsa -f reads.fq -i > mapped.gam
 vg map -x index.xg -g index.gcsa -f reads1.fq -f reads2.fq > mapped.gam
 ```
 
-The mappings are output in GAM format, an analogue of BAM for graphs. Statistics from the GAM can be pulled for QC by `vg filter`: [[Getting alignment statistics with ‐‐tsv‐out]].
+The mappings are output in GAM format, an analogue of BAM for graphs. Statistics from the GAM can be pulled for QC by `vg filter`: [[Getting alignment statistics with vg filter]].
 
 If you generated a GBWT index of haplotypes, you can use it to inform your read mapping by adding `--gbwt-name graph.gbwt` to the `vg map` command line, giving the filename of the GBWT haplotype index.
 
