@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg can now surject to CRAM. To use an external reference, you will need to pre-populate the reference cache (see `REF_PATH` and `REF_CACHE` documentation at https://www.htslib.org/workflow/cram.html).
 * `vg surject` now slides by twice the anchor length looking for suspicious anchors
 * `vg surject` now uses a slightly increased gap open penalty in DP to encourage idiomatic gaps.
+* `vg filter --progress` now shows you the progress of reading through the input file.
 
 ## Updated Submodules
 
