@@ -17,6 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject` now slides by twice the anchor length looking for suspicious anchors
 * `vg surject` now uses a slightly increased gap open penalty in DP to encourage idiomatic gaps.
 * `vg filter --progress` now shows you the progress of reading through the input file.
+* Standardize capitalization in helptext
 
 ## Updated Submodules
 
