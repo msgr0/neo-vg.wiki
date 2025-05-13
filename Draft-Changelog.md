@@ -21,6 +21,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject` should no longer suffer from score overflows in tail alignment from the new higher gap open penalty.
 * Fix broken link in README due to wiki page rename
 * `giraffe-facts.py` script works again (with backported changes from the long read Giraffe experiments repo) and is now under CI test
+* `vg surject` no longer increases the gap open penalty by default, but allows it to be adjusted with `--extra-gap-cost`/`-E`.
 
 ## Updated Submodules
 
