@@ -22,6 +22,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Fix broken link in README due to wiki page rename
 * `giraffe-facts.py` script works again (with backported changes from the long read Giraffe experiments repo) and is now under CI test
 * `vg surject` no longer increases the gap open penalty by default, but allows it to be adjusted with `--extra-gap-cost`/`-E`.
+* `vg giraffe` will always assign MAPQ 0 to unmapped reads in pairs
 
 ## Updated Submodules
 
