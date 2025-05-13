@@ -19,6 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg filter --progress` now shows you the progress of reading through the input file.
 * Standardize capitalization in helptext
 * `vg surject` should no longer suffer from score overflows in tail alignment from the new higher gap open penalty.
+* Fix broken link in README due to wiki page rename
 
 ## Updated Submodules
 
