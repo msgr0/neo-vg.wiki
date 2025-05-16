@@ -24,7 +24,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject` no longer increases the gap open penalty by default, but allows it to be adjusted with `--extra-gap-cost`/`-E`.
 * `vg giraffe` will always assign MAPQ 0 to unmapped reads in pairs
 *  * assertion error fixed in `vg paths -n`
-
+* Add option to `vg convert` to promote generic-sense paths to haplotype-sense paths
 
 ## Updated Submodules
 
