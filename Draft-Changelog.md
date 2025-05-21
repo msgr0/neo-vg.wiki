@@ -26,6 +26,9 @@ When you do a release, copy the changelog from this page and clear it out.
 *  * assertion error fixed in `vg paths -n`
 * Add option to `vg convert` to promote generic-sense paths to haplotype-sense paths
 * Old vg CI jobs will now be canceled automatically when a new commit is pushed to a branch
+* Reads fetched from indexed GAF files are now deduplicated because one read might intersect multiple ID ranges
+* Reads fetched from indexed GAF files are now parsed and checked for actual intersection with the query range
+
 
 ## Updated Submodules
 
