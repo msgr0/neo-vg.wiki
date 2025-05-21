@@ -25,6 +25,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` will always assign MAPQ 0 to unmapped reads in pairs
 *  * assertion error fixed in `vg paths -n`
 * Add option to `vg convert` to promote generic-sense paths to haplotype-sense paths
+* Old vg CI jobs will now be canceled automatically when a new commit is pushed to a branch
 
 ## Updated Submodules
 
