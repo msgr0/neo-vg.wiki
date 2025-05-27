@@ -29,6 +29,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Reads fetched from indexed GAF files are now deduplicated because one read might intersect multiple ID ranges
 * Reads fetched from indexed GAF files are now parsed and checked for actual intersection with the query range
 * snarl clipping options in `vg clip` expanded and refined
+* `vg giraffe` now admits to taking FASTA input with `-f`
 
 
 ## Updated Submodules
