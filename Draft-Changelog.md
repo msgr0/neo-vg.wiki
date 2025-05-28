@@ -34,10 +34,13 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add new option `--track-last` to track either last correct alignment (current/default) or last existing alignment in `scripts/giraffe-facts.py`
 * `vg construct` progress bars should fit longer PanSN contig names
 * Zip code tree iterator no longer tries to handle a stack depth that can't occur in `S_SKIP_CHAIN`
-
+* Option to output the GBWT of the paths when sorting GAF with `vg gamsort`.
 
 
 ## Updated Submodules
+
+* gbwtgraph
+* sdsl-lite
 
 ## New Submodules
 
