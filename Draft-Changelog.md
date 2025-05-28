@@ -32,6 +32,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` now admits to taking FASTA input with `-f`
 * Add a CIGAR option to `--tsv-out`
 * Add new option `--track-last` to track either last correct alignment (current/default) or last existing alignment in `scripts/giraffe-facts.py`
+* `vg construct` progress bars should fit longer PanSN contig names
 
 
 
