@@ -23,7 +23,7 @@ vg gbwt -p --num-threads 16 -r graph.ri -Z graph.gbz
 vg haplotypes -v 2 -t 16 -H graph.hapl graph.gbz
 ```
 
-We assume that the graph is based on multiple sequence alignment and has a fairly linear high-level structure. Such graphs can be built using the [[Minigraph-Cactus pipeline|https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md]] (use the default / `clip` graph). The graph and the haplotypes must be in GBZ format.
+We assume that the graph is based on a multiple sequence alignment and has a fairly linear high-level structure. Such graphs can be built using the [[Minigraph-Cactus pipeline|https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md]] (use the default / `clip` graph). The graph and the haplotypes must be in GBZ format.
 
 The preprocessing step is done once per graph. It transforms each chromosome into a sequence of subchains (blocks) of target length 10 kbp. The idea is that we can choose the most relevant haplotypes independently in each subchain and concatenate them to form synthetic haplotypes. For each subchain, we select some kmers that are specific to the subchain and represent each haplotype by their presence / absence. At the moment, the kmers are minimizers with a single hit in the graph.
 
@@ -82,7 +82,7 @@ vg giraffe -p -t 16 -Z graph.gbz --haplotype-name graph.hapl --kmer-name ${TMPDI
     -N sample -i -f sample.fq.gz > sample.gam
 ```
 
-Haplotype sampling is based on kmer counts in the reads. It assumes a diploid sample. Using the counts, the algorithm classifies each kmer used in the haplotype information as absent, heterozygous, present, or frequent in the sequenced sample. It then selects a small number of most relevant haplotypes in each subchain and concatenates them to form synthetic haplotypes.
+Haplotype sampling is based on kmer counts in the reads. It assumes a diploid sample. Using the counts, the algorithm classifies each kmer used in the haplotype information as absent, heterozygous, present, or frequent in the sequenced sample. It then selects a small number of the most relevant haplotypes in each subchain and concatenates them to form synthetic haplotypes.
 
 **Note:** Read coverage should be at least 20x to tell the difference between heterozygous and homozygous kmers reliably.
 
