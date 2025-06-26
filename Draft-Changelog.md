@@ -8,6 +8,9 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * GAF path end positions are calculated correctly in some edge cases.
 * `--keep-path` can now be used multiple times in vg mod
+* `vg giraffe --track-correctness` should no longer crash when read truth positions are on paths that exist in the graph, but are too short to reach where the read is.
+* Bring `vg cluster` up-to-date: now accepts GBZ files, can do short-read or long-read giraffe, and allows `--prefix` for better compatibility with `vg autoindex`
+* Add some options to `vg cluster` to help with chaining issue diagnosis: print out cyclic snarl sizes, seeds with high hit amounts
 
 ## Updated Submodules
 
