@@ -11,6 +11,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe --track-correctness` should no longer crash when read truth positions are on paths that exist in the graph, but are too short to reach where the read is.
 * Bring `vg cluster` up-to-date: now accepts GBZ files, can do short-read or long-read giraffe, and allows `--prefix` for better compatibility with `vg autoindex`
 * Add some options to `vg cluster` to help with chaining issue diagnosis: print out cyclic snarl sizes, seeds with high hit amounts
+* Fix GFA haplotype sniffing for GFAs with P-lines
+* Use graph metadata and not path name to determine reference/haplotype status for paths in `vg call` and `vg deconstruct`.
+* Loading transcript files will now produce a human-readable error message when there are duplicate transcripts with the same ID on different paths.
 
 ## Updated Submodules
 
