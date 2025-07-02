@@ -63,7 +63,7 @@ Name | Description | Extension | Status | Notes
 Distance Index (v1) | Index for computing distances between points in a graph | `.dist` | Deprecated | Used in `vg giraffe`
 Distance Index (v2) | Index for computing distances between points in a graph | `.dist` | Recommended |
 [[GCSA\|File-Formats#gcsa-gcsa-generalized-compressed-suffix-array-index]] | [Generalized Compressed Suffix Array](https://github.com/jltsiren/gcsa2), version 2, for finding substrings in a graph | `.gcsa` | Recommended | Used in `vg map` and `vg mpmap`
-Zipcodes | UStore supplemental distance information for substrings in a graph | `.zipcodes`, `.shortread.zipcodes`, `.longread.zipcodes` | Recommended | Used in `vg giraffe`.
+Zipcodes | Stores supplemental distance information for substrings in a graph | `.zipcodes`, `.shortread.zipcodes`, `.longread.zipcodes` | Recommended | Used in `vg giraffe`.
 Minimizer Index with Zipcodes | Used to find "minimizer" substrings in a graph, when also using a `.zipcodes` file | `.withzip.min`, `.shortread.withzip.min`, `.longread.withzip.min` | Recommended | Used in `vg giraffe`
 Minimizer Index | Used to find "minimizer" substrings in a graph | `.min` | Deprecated | Use a pair of `.zipcodes` and `.withzip.min` files instead.
 BED | [Browser Extensible Data](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) format, used for defining regions | `.bed` | Recommended | 
