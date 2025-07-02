@@ -61,12 +61,16 @@ The index is built with `vg index -j`.
 
 The typical extension for a distance index is `.dist`.
 
+### Zipcodes file
+
+A zipcodes file stores "zipcode" information for seed kmers in the graph, when that information is too long to embed directly in the minimizer index (see below). The zipcodes file is built with `vg minimizer` at the same time as the minimizer index, by using the `-z`/`--zipcode-name` option.
+
 ### Minimizer index
 
 A minimizer index stores a subset of kmers from the haplotypes and the corresponding graph positions in a hash table. The positions must be annotated with distance information for faster distance index queries.
 
 Minimizer indexes are built with `vg minimizer`. The construction requires a GBZ graph.
-The usual extension for a minimizer index is `.min`.
+The usual extension for a minimizer index is `.withzip.min`; the `.withzip` part indicates that the minimizer index has embedded zipcode information and is paired with a zipcodes file (see above).
 
 ## Workflows
 
