@@ -4,19 +4,19 @@
 
 Paired-end mapping from an interleaved FASTQ file to GAM format using 32 threads:
 ```
-vg giraffe -p -t 32 -Z graph.gbz -d graph.dist -m graph.min \
+vg giraffe -p -t 32 -Z graph.gbz -d graph.dist -z graph.shortread.zipcodes -m graph.shortread.withzip.min \
     -i -f reads.fq.gz > output.gam
 ```
 
 Paired-end mapping from two FASTQ files to GAM format using 32 threads:
 ```
-vg giraffe -p -t 32 -Z graph.gbz -d graph.dist -m graph.min \
+vg giraffe -p -t 32 -Z graph.gbz -d graph.dist -z graph.shortread.zipcodes -m graph.shortread.withzip.min \
     -f reads.R1.fq.gz -f reads.R2.fq.gz > output.gam
 ```
 
 Paired-end mapping from an interleaved FASTQ file to BAM format using 32 threads:
 ```
-vg giraffe -p -t 32 -Z graph.gbz -d graph.dist -m graph.min -x graph.xg \
+vg giraffe -p -t 32 -Z graph.gbz -d graph.dist -z graph.shortread.zipcodes -m graph.shortread.withzip.min -x graph.xg \
     -i -f reads.fq.gz -o BAM > output.bam
 ```
 
@@ -32,15 +32,15 @@ If you start from a graph in GFA format, use W-lines for the haplotype paths. Th
 
 The [Minigraph–Cactus pipeline](https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md) builds graphs like that, and the default parameters are suitable for human-like genomes. With a small number of haplotypes (e.g. 10), the default (`clip`) graph is usually a good choice. With substantially more haplotypes, you may get better results with the `filter` graph that drops nodes used only by a single haplotype.
 
-## Distance index and minimizer index
+## Distance index, zipcodes file, and minimizer index
 
-In addition to the graph, Giraffe also needs a distance index and a minimizer index. These can be specified with options `-d` / `--dist-name` and `-m` / `--minimizer-name`. Specifying the index files explicitly is recommended in scripts and especially in production use.
+In addition to the graph, Giraffe also needs a distance index, a zipcodes file, and a minimizer index. These can be specified with options `-d` / `--dist-name`, `-z` / `--zipcode-name`, and `-m` / `--minimizer-name`. Specifying the index files explicitly is recommended in scripts and especially in production use.
 
-If the indexes are not specified and the graph is named `graph.gbz` or `graph.giraffe.gbz`, Giraffe will guess that the indexes are in files `graph.dist` and `graph.min`. If these files do not exist, Giraffe will try to build the indexes. This can cause issues when running multiple Giraffe jobs using the same indexes.
+If the indexes are not specified and the graph is named `graph.gbz` or `graph.giraffe.gbz`, Giraffe will guess the index names. For the distance index, it will check `graph.dist`. For the zipcodes file, it will try `graph.shortread.zipcodes` or `graph.longread.zipcodes` depending on the parameter preset, and then `graph.zipcodes`. For the minimizer index, it will try `graph.shortread.withzip.min` or `graph.longread.withzip.min` depending on the preset, then `graph.withzip.min`, and finally `graph.min`. If these files do not exist, Giraffe will try to build the indexes. This can cause issues when running multiple Giraffe jobs using the same indexes, or when the more specific/newer files are absent but older files are present. (For example, and old `.min` file without zipcode support might be picked up when what you really wanted was for Giraffe to build a new `.longread.withzip.min` file.)
 
 The distance index is a memory-mapped file. **As of vg version 1.48.0**, the file will be opened in read+write mode by default. This can cause issues in HPC clusters and other distributed environments, where multiple computers try to access the same distance index file. To avoid this, make the file read-only.
 
-Giraffe relies on distance index annotations in the minimizer index. Without them, mapping speed will be slow. Minimizer indexes built using `vg autoindex` always contain them. If you build the minimizer index manually using `vg minimizer`, you must specify the distance index using option `-d` / `--distance-index`.
+Giraffe relies on distance index annotations (in the form of zipcodes) in the minimizer index and its associated zipcodes file. Without them, mapping speed will be slow. Minimizer indexes built using `vg autoindex` always contain them. If you build the minimizer index manually using `vg minimizer`, you must specify the distance index using option `-d` / `--distance-index`, and you must also build the zipcodes file at the same time with `-z` / `--zipcode-name`.
 
 ## Reads
 
