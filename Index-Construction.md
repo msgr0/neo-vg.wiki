@@ -399,12 +399,12 @@ The distance index can be built directly from the graph. (graph.pg, xg, vg, ...)
 vg index -j graph.dist graph.xg
 ```
 
-## Minimizer index
+## Minimizer index and zipcodes file
 
-Minimizer index construction requires a GBZ graph and a distance index:
+Minimizer index construction requires a GBZ graph and a distance index, and also generates an associated zipcodes file
 
 ```
-vg minimizer -t 16 -d graph.dist -o graph.min graph.gbz
+vg minimizer -t 16 -d graph.dist -o graph.withzip.min -z graph.zipcodes graph.gbz
 ```
 
 The above command uses 16 threads. It is also possible to build a minimizer index from a separate GBWT index and the corresponding graph, but that practice is deprecated.
