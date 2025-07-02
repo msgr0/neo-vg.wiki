@@ -64,10 +64,10 @@ vg index test.vg -L -x test.xg
 vg index test.vg -v test.vcf -G test.gbwt
 vg gbwt -x test.xg test.gbwt -g test.gbz --gbz-format
 vg index test.gbz -j test.dist
-vg minimizer test.gbz -d test.dist -o test.min
+vg minimizer test.gbz -d test.dist -o test.withzip.min -z test.zipcodes
 ```
 
-You can now use `test.gbz`, `test.dist` and `test.min` as input for `vg giraffe` and `test.xg` as input for `vg call`.
+You can now use `test.gbz`, `test.dist` and `test.withzip.min`, and `test.zipcodes` as input for `vg giraffe`, and `test.xg` as input for `vg call`.
 
 ## Whole genome calling
 
