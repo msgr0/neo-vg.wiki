@@ -16,6 +16,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Loading transcript files will now produce a human-readable error message when there are duplicate transcripts with the same ID on different paths.
 * The GBWT built while sorting GAF with `vg gamsort` is now forward-only by default.
 * `vg sim` now can output in FASTQ format via `--fastq-out`
+* Make `vg mod -t` take an argument and stop `-E` from requiring one
+* In `vg chunk`, fix the long names for `-P`, `-c`, `-r`, and `-R`, and make the latter two accept arguments.
 
 ## Updated Submodules
 
