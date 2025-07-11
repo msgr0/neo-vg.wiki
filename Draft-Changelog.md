@@ -21,6 +21,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * Register command line options correctly & put them under test (`scripts/check_options.py`). This involved a _lot_ of minor bugfixes and helptext modifications, collected in a [Google Doc](https://docs.google.com/document/d/1V4wj4c7OPFfcZ4nsd5hnRWgR_lfSzfMXvVHjEhodAZo/edit?usp=sharing).
 * Manually wrap option helptext lines after 80 characters
 * `vg sim` now works with sample name even when no GBWT is provided.
+* CI now enforces the minimum required GCC version.
+* vg now requires a minimum GCC version of 7, the oldest major version available in the Ubuntu releases we test on for CI.
+
 
 ## Updated Submodules
 
