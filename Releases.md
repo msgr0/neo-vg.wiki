@@ -48,7 +48,7 @@ To cut a new release:
     find deps -name ".git" -exec rm -Rf "{}" \;
     cd ..
     mv vg "vg-${LATEST_TAG}"
-    (COPYFILE_DISABLE=1 pax -w "vg-${LATEST_TAG}" || tar -c "vg-${LATEST_TAG}") | gzip -c - >"vg-${LATEST_TAG}.tar.gz"
+    ((which pax >/dev/null && COPYFILE_DISABLE=1 pax -w "vg-${LATEST_TAG}") || tar -c "vg-${LATEST_TAG}") | gzip -c - >"vg-${LATEST_TAG}.tar.gz"
     mv "vg-${LATEST_TAG}" "vg-${LATEST_TAG}.in"
     ```
 3. [ ] Test the tarball. If it does not build, fix it.
