@@ -24,6 +24,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * CI now enforces the minimum required GCC version.
 * vg now requires a minimum GCC version of 7, the oldest major version available in the Ubuntu releases we test on for CI.
 * `vg giraffe` usage example now shows using a `.zipcodes` file and a `.withzip.min` file.
+* vg can now be built with the [mimalloc allocator](https://github.com/microsoft/mimalloc) (v3 beta)
 
 
 ## Updated Submodules
