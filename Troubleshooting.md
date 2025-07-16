@@ -62,3 +62,13 @@ When you are done with gdb, do `quit` and let the vg process continue on.
 
 Then you can open a Github issue for the slow snarl finding and attach
 the backtrace(s).
+
+### My code is slow and I want to profile it with `callgrind`!
+
+If you are trying to speed up part of vg, you can use [the `callgrind` profiler from Valgrind](https://valgrind.org/docs/manual/cl-manual.html) to collect profiling information, and [the KCachegrind GUI viewer tool](https://kcachegrind.github.io/html/Home.html) (also distributed as QCachegrind) to view it.
+
+1. If you are interested in a particular part of the code, make sure to `#include <valgrind/callgrind.h>`, and call `CALLGRIND_START_INSTRUMENTATION;` just before the code you are interested in. This lets you skip profiling setup/index loading steps, and look only at the actual operation. Several `vg` subcommands already have this machinery in place, behind a `USE_CALLGRIND` `#define` switch. See for example https://github.com/vgteam/vg/blob/379c37db5d3f0f7f1a084782ce72dfcad1d6f60d/src/subcommand/giraffe_main.cpp#L42
+2. Run your command with `valgrind --tool=callgrind vg ...`. If you are using `CALLGRIND_START_INSTRUMENTATION` to profile only part of the code, use `valgrind --tool=callgrind --instr-atstart=no vg ...` instead. This will create a file named `callgrind.out.<pid of your process>` with your profiling data.
+3. If profiling on a remote machine, download the `callgrind.out.<pid>` file to your local machine.
+4. Open the file with KCachegrind or QCachegrind. For Mac on Homebrew, you can `brew install qcachegrind` to get it. Linux distributions will [package it as `kcachegrind`](https://packages.ubuntu.com/noble/kcachegrind). Windows builds are available of [dubious provenance](https://sourceforge.net/projects/qcachegrind-windows-2020-build/) and [advanced age](https://sourceforge.net/projects/qcachegrindwin/).
+5. Explore the profile and figure out where your time is going. You can consult [this useful guide to interpreting KCachegrind's interface](https://stackoverflow.com/a/41070186), or [this overview blog post](https://baptiste-wicht.com/posts/2011/09/profile-c-application-with-callgrind-kcachegrind.html), to learn to use the tool. You can also read the [full KCachegrind Handbook](https://docs.kde.org/stable5/en/kcachegrind/kcachegrind/index.html).
