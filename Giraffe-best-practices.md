@@ -32,6 +32,18 @@ If you start from a graph in GFA format, use W-lines for the haplotype paths. Th
 
 The [Minigraph–Cactus pipeline](https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md) builds graphs like that, and the default parameters are suitable for human-like genomes. With a small number of haplotypes (e.g. 10), the default (`clip`) graph is usually a good choice. With substantially more haplotypes, you may get better results with the `filter` graph that drops nodes used only by a single haplotype.
 
+### Handling long nodes
+
+VG does not work well with graphs that contain long nodes. In particular, a minimizer index cannot be built if there are nodes longer than 1024 bp. If you build/index a graph with `vg autoindex`, build a graph with `vg construct`, or convert a GFA graph to GBZ with `vg gbwt -G`, long nodes are automatically chopped into sufficiently short pieces. 
+
+If the nodes of a GFA graph were chopped (or their ids converted from strings to integers), the resulting GBZ graph contains a translation from the chopped graph to the original graph. With option `--named-coordinates`, Giraffe will output alignments in the original graph. Some other vg commands also have similar options, but you should avoid using them. Having two incompatible versions of the graph is confusing and error-prone, and the translation is not guaranteed to survive operations that change the graph.
+
+Instead, **you should stick to the vg version of the graph**. If you need a compatible GFA file for other tools, you can generate it with:
+
+```
+vg convert -f --no-translation graph.gbz > graph.gfa
+```
+
 ## Distance index, zipcodes file, and minimizer index
 
 In addition to the graph, Giraffe also needs a distance index, a zipcodes file, and a minimizer index. These can be specified with options `-d` / `--dist-name`, `-z` / `--zipcode-name`, and `-m` / `--minimizer-name`. Specifying the index files explicitly is recommended in scripts and especially in production use.
