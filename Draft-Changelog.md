@@ -6,7 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
- * `vg index` now accepts a `-w` option to up-weight nodes to push the top-level chain through them when finding snarls
+* `vg index` now accepts a `-w` option to up-weight nodes to push the top-level chain through them when finding snarls
+* Added a warning that path selection options are not compatible with `vg paths -g`
 
 ## Updated Submodules
 
