@@ -350,15 +350,24 @@ Augmentation requires one input GBWT.
 
 ### Removing a sample
 
-**Example:**
+**Example:** Remove a sample from a GBWT index.
 ```
 # Remove sample NA12878 from the GBWT.
 vg gbwt -o removed.gbwt -R NA12878 1000gp.gbwt
 ```
 
+**Example:** Remove a sample from a GBZ graph.
+```
+# Extract the GBWT index from the graph.
+vg gbwt -o graph.gbwt -Z graph.gbz
+
+# Remove the sample and write the output in GBZ format.
+vg gbwt -R NA12878 -g removed.gbz --gbz-format -x graph.gbz graph.gbwt
+```
+
 Option `-R X` / `--remove-sample X` removes all paths corresponding to sample name `X` from the input GBWT (may repeat).
 
-Removing samples requires one input GBWT and an output GBWT (`-o` / `--output`).
+Removing samples requires one input GBWT and an output GBWT (`-o` / `--output`). Removing a sample from a GBZ graph requires two steps, as the GBWT index stored in a GBZ graph cannot be modified without breaking the graph.
 
 ### Setting tags
 
