@@ -6,12 +6,9 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-
-
+ * `vg index` now accepts a `-w` option to up-weight nodes to push the top-level chain through them when finding snarls
 
 ## Updated Submodules
-
-* libvgio
 
 ## New Submodules
 
