@@ -36,7 +36,7 @@ Some statistics are pulled directly from the GAM, though not all GAM fields are 
 * `sequence`: read sequence (pulled from GAM)  
 * `length`: length of read sequence (pulled from GAM)  
 * `time_used`: time spent on mapping (pulled from GAM)  
-* `annotation`: any annotations (pulled from GAM)  
+* `annotation`: all annotations (pulled from GAM)  
 * `annotation.X`: value of the `X` annotation (pulled from GAM)
 
 Please request additional fields by opening an [issue](https://github.com/vgteam/vg/issues).
