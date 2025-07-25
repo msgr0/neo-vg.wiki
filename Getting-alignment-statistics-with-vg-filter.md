@@ -27,8 +27,8 @@ Some statistics are pulled directly from the GAM, though not all GAM fields are 
 * `score`: Alignment score (pulled from GAM) \- note that several options in `vg filter` can affect score, such as `--rescore`, `--frac-score`, and `--substitutions`  
 * `correctly_mapped`: `True` if a read was correctly mapped, `False` otherwise (pulled from GAM) \- **requires a known-truth mapping location**, e.g. for simulated reads  
 * `correctness`: `correct` if a read was correctly mapped, `off_reference` if it was set to have no truth, `incorrect` otherwise (pulled from GAM) \- **requires a known-truth mapping location**, e.g. for simulated reads  
-* `softclip_start`: number of base pairs soft-clipped off the beginning of a read (calculated on the fly)  
-* `softclip_end`: number of base pairs soft-clipped off the end of a read (calculated on the fly) \- **NOT the index of a soft-clip position**  
+* `softclip_start`: number of bases soft-clipped off the beginning of a read (calculated on the fly)  
+* `softclip_end`: number of bases soft-clipped off the end of a read (calculated on the fly) \- **NOT the index of a soft-clip position**  
 * `cigar`: the read's CIGAR string; `X` is a mismatch and all `M`s are true matches (calculated on the fly)
 * `identity`: identity score of mapping (pulled from GAM) \- calculated as (\# matches) / (\#matches \+ mismatches \+ insertions), ignoring soft clips  
 * `is_perfect`: `1` if an alignment is “perfect”, consisting of only matches and no mismatches, indels, or soft clips, `0` otherwise (calculated on the fly)  
