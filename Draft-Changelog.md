@@ -13,6 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add option `vg autoindex --no-guessing` to allow force-regenerating indices
 * Lookup of regions within paths that are themselves subpaths (like `Stella_v1p1#0#Chr4__Stella_v1p1[11578420-11580540]:0-100`) should now work again.
 * Add errors when using incompatible options in `vg depth`
+* SAM-style tags are no longer lost on unmapped reads during surject
 
 ## Updated Submodules
 
