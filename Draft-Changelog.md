@@ -15,6 +15,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add errors when using incompatible options in `vg depth`
 * SAM-style tags are no longer lost on unmapped reads during surject
 * vg's vcflib build will now use the default `python3` instead of the latest installed Python (which might not have its headers)
+* Add `nodes` as a `vg filter --tsv-out` field option; prints a comma-separated list of nodes traversed by the read's path
 
 ## Updated Submodules
 
