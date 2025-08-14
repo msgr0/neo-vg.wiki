@@ -30,8 +30,9 @@ Some statistics are pulled directly from the GAM, though not all GAM fields are 
 * `softclip_start`: number of bases soft-clipped off the beginning of a read (calculated on the fly)  
 * `softclip_end`: number of bases soft-clipped off the end of a read (calculated on the fly) \- **NOT the index of a soft-clip position**  
 * `cigar`: the read's CIGAR string; `X` is a mismatch and all `M`s are true matches (calculated on the fly)
+* `nodes`: a comma-separated list of node IDs and orientations (e.g. `89607846+,89607845+,89607844+,89607843-,`) in the order in which the read's alignment traverses them (pulled from GAM)
 * `identity`: identity score of mapping (pulled from GAM) \- calculated as (\# matches) / (\#matches \+ mismatches \+ insertions), ignoring soft clips  
-* `is_perfect`: `1` if an alignment is “perfect”, consisting of only matches and no mismatches, indels, or soft clips, `0` otherwise (calculated on the fly)  
+* `is_perfect`: `1` if an alignment is “perfect”, consisting of only matches and no mismatches, indels, or soft clips, `0` otherwise (calculated on the fly)
 * `mapping_quality`: MQ score (pulled from GAM)  
 * `sequence`: read sequence (pulled from GAM)  
 * `length`: length of read sequence (pulled from GAM)  
