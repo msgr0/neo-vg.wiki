@@ -47,7 +47,7 @@ This is an incomplete list of vg subcommands. For a complete list, run `vg help`
     - [`vg stats`](#stats): get stats about the graph.
     - [`vg paths`](#paths): get stats about the paths. [wiki page](https://github.com/vgteam/vg/wiki/Path-Metadata-Model)
     - [`vg gbwt`](#gbwt): get stats about a GBWT.
-    - [`vg filter`](#filter): get stats about alignments (use `--tsv-out`).
+    - [`vg filter`](#filter): get stats about alignments ([use `--tsv-out`](https://github.com/vgteam/vg/wiki/Getting-alignment-statistics-with-vg-filter)).
 - **Manipulating a graph**
     - [`vg mod`](#mod): filter, transform, and edit the graph.
     - [`vg prune`](#prune): prune the graph for GCSA2 indexing.
