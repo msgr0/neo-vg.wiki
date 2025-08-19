@@ -117,7 +117,7 @@ Total time: 0.912064 seconds
 Speed: 21928.3 reads/second
 ```
 
-In real data, you should expect `Insertions`, `Deletions`, `Substitutions`, and `Softclips` all to be nonzero, and if your reads are paired you would want to see almost all your reads under `Total properly paired`
+In real data, you should expect `Insertions`, `Deletions`, `Substitutions`, and `Softclips` all to be nonzero, and if your reads are paired you would want to see almost all your reads under `Total properly paired`. To pull more granular statistics (e.g. mapping quality by read name), use [`vg filter --tsv-out`](github.com/vgteam/vg/wiki/Getting-alignment-statistics-with-vg-filter).
 
 When you are done following along, you can clean up after yourself:
 
