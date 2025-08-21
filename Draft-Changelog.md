@@ -21,6 +21,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg filter` now checks to make sure you aren't using `--rescore` or related options when they would do nothing.
 * Internal changes in `vg giraffe` to allow multiple presets to potentially share settings.
 * Bug fixes for chain transition distance measurement with the zip code tree in `vg giraffe`
+* vg now supports Protobuf 30+ and its string view return types.
 
 
 ## Updated Submodules
