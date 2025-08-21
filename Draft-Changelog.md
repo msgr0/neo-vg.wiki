@@ -22,6 +22,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Internal changes in `vg giraffe` to allow multiple presets to potentially share settings.
 * Bug fixes for chain transition distance measurement with the zip code tree in `vg giraffe`
 * vg now supports Protobuf 30+ and its string view return types.
+* `vg mod` now has an `--invert-keep-paths` option to save the complement of path names passed to `--keep-paths`
 
 
 ## Updated Submodules
