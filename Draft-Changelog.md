@@ -24,7 +24,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg now supports Protobuf 30+ and its string view return types.
 * `vg mod` now has an `--invert-keep-paths` option to save the complement of path names passed to `--keep-paths`
 * `vg giraffe -b hifi` preset now uses a `--max-min-chain-score` of 100
-* `vg` now has a `libbdsg` that can run `is_regular_snarl()` on a distanceless distance index.
+* `vg` now has a `libbdsg` that can run `is_regular_snarl()` on a distance-less distance index.
 
 
 ## Updated Submodules
