@@ -23,6 +23,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Bug fixes for chain transition distance measurement with the zip code tree in `vg giraffe`
 * vg now supports Protobuf 30+ and its string view return types.
 * `vg mod` now has an `--invert-keep-paths` option to save the complement of path names passed to `--keep-paths`
+* `vg giraffe -b hifi` preset now uses a `--max-min-chain-score` of 100
 
 
 ## Updated Submodules
