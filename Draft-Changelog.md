@@ -6,7 +6,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-
+ * `vg inject` now produces useful error messages when reads go out of range on paths
 
 
 ## Updated Submodules
