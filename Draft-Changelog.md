@@ -9,6 +9,10 @@ When you do a release, copy the changelog from this page and clear it out.
  * `vg inject` now produces useful error messages when reads go out of range on paths
  * `vg autoindex` now gives you hints about what files would help it, when it can't make the indexes it wants to make.
  * `vg chains` subcommand for extracting top-level chains from a distance index or a snarls file for GBZ-base.
+ * `vg inject` will no longer spontaneously map SAM/BAM reads that have their mapping fields filled in but are flagged as unmapped.
+ * `vg inject` will now throw away scores for unmapped reads
+ * `vg stats` and `vg inject` can now understand reads that are asserted to be "mapped", but where the position/path is not provided, a thing the SAM spec does not appear to prohibit.
+
 
 
 ## Updated Submodules
