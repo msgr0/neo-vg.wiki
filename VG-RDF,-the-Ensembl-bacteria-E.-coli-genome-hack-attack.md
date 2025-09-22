@@ -1,6 +1,6 @@
 Some of us would like to have an VG of the Ensembl E.coli bacterial genomes that so that we can see what mapped annotations from Ensembl&UniProt would look like on a VG datamodel.
 
-# Getting started: making a VG from a bunch of E.coli genomes.
+## Getting started: making a VG from a bunch of E.coli genomes.
 
 ```bash
 mkdir ecoli
@@ -31,7 +31,7 @@ vg construct \
 ```
 We are making a reference graph from the first E.coli genome and limit the node size to 1000.
 
-Then its time to index the E.coli VG which we started with as root path in the vg graph.
+Then it's time to index the E.coli VG which we started with as root path in the vg graph.
 ```bash 
 vg index -x ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.xg \
   -g ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gcsa \
@@ -40,7 +40,7 @@ vg index -x ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.xg \
 ```
 
 
-Then its time to align other ecoli genomes to the first one
+Then it's time to align other E.coli genomes to the first one
 
 ```bash
 vg msga \
@@ -66,8 +66,7 @@ Then the BED file first column needs to correspond with your VG paths, you can c
 vg paths -L  -v k12_and_o157.vg 
 ```
 
-The bed file, from Ensembl genomes, first column will have the value `Chromosome` this needs to 
-be changed to match the name of the path in the VG graph representing that Chromosome. I use this quick sed/bash one liner.
+In the BED file, from Ensembl genomes, the first column will have the value `Chromosome`. This needs to be changed to match the name of the path in the VG graph representing that Chromosome. I use this quick sed/bash one liner.
 
 ```
 sed 
@@ -96,7 +95,7 @@ We then need to make a new XG index to this v2 VG file.
 vg index -x k12_and_o157_v2.xg k12_and_o157_v2.vg 
 ```
 
-We then fix the second bed file from ensembl genomes to make the 1st column match the path name in our VG file
+We then fix the second bed file from Ensembl genomes to make the 1st column match the path name in our VG file
 
 ```
 sed "s/Chromosome/Escherichia_coli_o157_h7_str_sakai.ASM886v1:Chromosome/" Escherichia_coli_o157_h7_str_sakai.ASM886v1.bed > Escherichia_coli_o157_h7_str_sakai.ASM886v1.bed.fixed   
@@ -122,7 +121,7 @@ We then can get RDF out of the VG file v3 (step3) with vg view -t k12_and_o157_v
 
 
 
-# Preparing Ensembl and VG RDF
+## Preparing Ensembl and VG RDF
 
 We get the Ensembl RDF from
 ```bash
@@ -131,17 +130,17 @@ wget "$ensembl33bac9/escherichia_coli_str_k_12_substr_dh10b/escherichia_coli_str
 wget "$ensembl33bac9/escherichia_coli_o157_h7_str_sakai/escherichia_coli_o157_h7_str_sakai.ttl.gz"
 ```
 
-We turn the merged vg, with ensembl gene paths, into rdf with `vg view`
+We turn the merged vg, with Ensembl gene paths, into an RDF with `vg view`
 
 ```
 ./vg view -t ./ecoli/k12_and_o157_v3.vg > ./ecoli/k12_and_o157_v3.ttl
 ```
-Compress it if you want even if its tiny
+Compress it if you want even if it's tiny
 ```
 xz -T 4 ./ecoli/k12_and_o157_v3.ttl
 ```
 
-Assuming recent virtuoso set up loading assume data is in ${HOME}/ecoli it needs to be an absolute path.
+Assuming recent virtuoso, set up loading. Assuming data is in `${HOME}/ecoli` it needs to be an absolute path.
 
 ```bash
 isql $port $user $pass \ 
@@ -153,7 +152,7 @@ isql $port $user $pass \
 isql $port $user $pass \
     exec="rdf_loader_run(log_enable=>2);"
 ```
-# Checking the VG and Ensembl data 
+## Checking the VG and Ensembl data 
 
 Sanity check the loaded VG data
 ```sparql
@@ -175,7 +174,7 @@ WHERE {
 }
 ```
 
-linking up the `faldo:reference` set in Ensembl RDF and the `vg:path`
+linking up the `faldo:reference` set in the Ensembl RDF and the `vg:path`
 ```sparql
 PREFIX vg:<http://example.org/vg/>
 PREFIX faldo:<http://biohackathon.org/resource/faldo#>
@@ -185,9 +184,9 @@ WHERE {
   ?node vg:path|faldo:reference ?path 
 }
 ```
-Gives the chromosomes, plasmids and paths as in the db.
+Gives the chromosomes, plasmids and paths as in the DB.
 
-Get the start and end positions of all protein coding genes on the Ecoli sakai chromosome that is a path in our VG graph.
+Get the start and end positions of all protein coding genes on the E.coli sakai chromosome that is a path in our VG graph.
 
 ```sparql
 PREFIX owl:<http://www.w3.org/2002/07/owl#> 
@@ -204,7 +203,7 @@ WHERE {
 }
 ```
 
-# Introducing links between VG and Ensembl RDF.
+## Introducing links between VG and Ensembl RDF.
 
 We just use skos:closeMatch for now.
 
@@ -226,7 +225,7 @@ WHERE
     }
 ```
 
-# Real work with VG and Ensembl RDF
+## Real work with VG and Ensembl RDF
 
 Find the transcripts/genes in Ensembl that share nodes with an other one.
 ```sparql
