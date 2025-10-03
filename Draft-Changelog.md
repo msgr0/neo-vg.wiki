@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg mapping tools can now produce supplementary alignments for SAM/BAM output
 * `vg giraffe` now implements a recombination aware chaining algorithm
 * GBWTGraph can again be built for more than 64 paths
+* `vg find -G` now includes regions of paths touched by the extracted graph
 
 
 
