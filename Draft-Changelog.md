@@ -15,6 +15,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * Zip code trees for `vg giraffe`'s chaining mode now have non-heuristic* distances in non-DAG snarls [*intra-chain reversals are still not handled at all] As a practical matter, we get significant speedups on HiFi and R10 reads (especially for the slowest reads) and a tiny increase in read identity scores (though some increase and some decrease)
 * vg mapping tools can now produce supplementary alignments for SAM/BAM output
 * `vg giraffe` now implements a recombination aware chaining algorithm
+* GBWTGraph can again be built for more than 64 paths
 
 
 
