@@ -19,7 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg find -G` now includes regions of paths touched by the extracted graph
 * `vg haplotypes --include-reference` now also includes reference paths that do not visit any snarls.
 * Breaking changes to the haplotype information (`.hapl`) files used by `vg haplotypes`. Old files can no longer be used.
-
+* Improve automatic manpage generation
 
 
 ## Updated Submodules
