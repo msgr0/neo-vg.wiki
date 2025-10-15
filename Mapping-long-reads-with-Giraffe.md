@@ -131,7 +131,7 @@ Total time: 0.00598654 seconds
 Speed: 167.041 reads/second
 ```
 
-If you have unusually few reads with mapping quality 60, or an unusually large number of softclipped bases, that could be a sign of trouble. To pull more granular statistics (e.g. mapping quality by read name), use [`vg filter --tsv-out`](github.com/vgteam/vg/wiki/Getting-alignment-statistics-with-vg-filter).
+If you have unusually few reads with mapping quality 60, or an unusually large number of softclipped bases, that could be a sign of trouble. To pull more granular statistics (e.g. mapping quality by read name), use [`vg filter --tsv-out`](https://github.com/vgteam/vg/wiki/Getting-alignment-statistics-with-vg-filter).
 
 ### Converting Formats
 
