@@ -1,8 +1,9 @@
+% vg(1)  | Variation Graph Toolkit
 
 
 NAME
 ====
-vg - variation graph tool, vg version v1.64.0-32-gbc61c69e0 "Vibbiana".
+vg - variation graph tool, vg version v1.69.0 "Bologna".
 
 
 DESCRIPTION
@@ -10,7 +11,7 @@ DESCRIPTION
 
 vg is a toolkit for variation graph data structures, interchange formats, alignment, genotyping, and variant calling methods.
 
-For more in-depth explanations of tools and workflows, see the [vg wiki page](https://github.com/vgteam/vg/wiki)
+For more in-depth explanations of tools and workflows, see the [vg wiki page](https://github.com/vgteam/vg/wiki).
 
 
 
@@ -47,7 +48,7 @@ This is an incomplete list of vg subcommands. For a complete list, run `vg help`
     - [`vg stats`](#stats): get stats about the graph.
     - [`vg paths`](#paths): get stats about the paths. [wiki page](https://github.com/vgteam/vg/wiki/Path-Metadata-Model)
     - [`vg gbwt`](#gbwt): get stats about a GBWT.
-    - [`vg filter`](#filter): get stats about alignments ([use `--tsv-out`](https://github.com/vgteam/vg/wiki/Getting-alignment-statistics-with-vg-filter)).
+    - [`vg filter`](#filter): get stats about alignments (use `--tsv-out`).
 - **Manipulating a graph**
     - [`vg mod`](#mod): filter, transform, and edit the graph.
     - [`vg prune`](#prune): prune the graph for GCSA2 indexing.
@@ -99,6 +100,7 @@ alignment annotation options:
   -P, --progress         show progress
   -t, --threads N        use the specified number of threads
   -h, --help             print this help message to stderr and exit
+
 ```
 
 
@@ -132,6 +134,7 @@ logging and computation:
   -t, --threads NUM      number of threads [all available]
   -V, --verbosity NUM    log to stderr {0 = none, 1 = basic, 2 = debug}[1]
   -h, --help             print this help message to stderr and exit
+
 ```
 
 
@@ -196,6 +199,7 @@ general options:
       --progress            show progress
   -t, --threads N           number of threads to use
   -h, --help                print this help message to stderr and exit
+
 ```
 
 
@@ -267,6 +271,7 @@ general:
   -O, --output-fmt STR          output format {vg, pg, hg, gfa} [pg (vg for -T)]
   -t, --threads N               for parallel tasks, use this many threads [1]
   -h, --help                    print this help message to stderr and exit
+
 ```
 
 
@@ -309,6 +314,7 @@ shared construction options:
                          note: nodes larger than ~1024 bp can't be GCSA2-indexed
   -p, --progress         show progress
   -h, --help             print this help message to stderr and exit
+
 ```
 
 
@@ -316,8 +322,6 @@ shared construction options:
 
 
 ```
-convert graphs between handle-graph compliant formats as well as GFA
-
 usage: vg convert [options] <input-graph>
 input options:
   -g, --gfa-in               input in GFA format
@@ -364,6 +368,7 @@ alignment options:
 general options:
   -t, --threads N            use N threads [numCPUs]
   -h, --help                 print this help message to stderr and exit
+
 ```
 
 
@@ -404,6 +409,7 @@ options:
   -t, --threads N          use N threads
   -v, --verbose            print some status messages
   -h, --help               print this help message to stderr and exit
+
 ```
 
 
@@ -476,13 +482,15 @@ options:
   -t, --threads N              number of threads [1]
       --progress               show progress
   -h, --help                   print this help message to stderr and exit
+
 ```
 
 
 ## find: use an index to find nodes, edges, kmers, paths, or positions
 
 
-```usage: vg find [options] >sub.vg
+```
+usage: vg find [options] >sub.vg
 options:
   -h, --help                  print this help message to stderr and exit
 graph features:
@@ -499,7 +507,7 @@ graph features:
   -r, --node-range N:M        get nodes from N to M
   -G, --gam GAM               accumulate the graph touched by GAM's alignments
       --connecting-start POS  find graph from POS (node ID, + or -, node offset)
-                              connecteing to --connecting-end
+                              connecting to --connecting-end
       --connecting-end POS    find graph to POS (node ID, + or -, node offset)
                               connecting from --connecting-start
       --connecting-range INT  traverse up to INT bases when going 
@@ -535,6 +543,7 @@ sequences:
   -D, --distance              return distance on path between pair of nodes (-n)
                               if -P not used, best path chosen heurstically
   -Q, --paths-named STR       return all paths with name prefix STR (may repeat)
+
 ```
 
 
@@ -564,6 +573,8 @@ GAF sorting options:
   -g, --gbwt-output FILE  write a GBWT index of the paths to FILE
   -b, --bidirectional     make the GBWT index bidirectional
   -h, --help              print this help message to stderr and exit
+
+
 ```
 
 
@@ -590,9 +601,9 @@ GBWT construction parameters (for steps 1 and 4):
 
 Multithreading:
       --num-jobs N        use at most N parallel build jobs
-                          (for -v, -G, -A, -l, -P) [80]
+                          (for -v, -G, -A, -l, -P) [4]
       --num-threads N     use N parallel search threads
-                          (for -b and -r) [160]
+                          (for -b and -r) [8]
 
 Step 1: GBWT construction (requires -o and one of { -v, -G, -Z, -E, A }):
   -v, --vcf-input         index the haplotypes in the VCF files specified in
@@ -678,6 +689,8 @@ Step 7: Metadata (one input GBWT):
 Step 8: Paths (one input GBWT):
   -c, --count-paths       print the number of paths
   -e, --extract FILE      extract paths in SDSL format to FILE
+
+
 ```
 
 
@@ -730,6 +743,7 @@ output options:
                                 or HTSlib .dict, for HTSLib @SQ headers
       --ref-name NAME           name of reference in the graph for HTSlib output
       --named-coordinates       make GAM/GAF output in named-segment (GFA) space
+
 ```
 
 
@@ -781,8 +795,10 @@ Options for sampling haplotypes:
 Other options:
   -v, --verbosity N            verbosity level [0]
                                {0 = silent, 1 = basic, 2 = detailed, 3 = debug}
-  -t, --threads N              approximate number of threads [16 on this system]
+  -t, --threads N              approximate number of threads [8 on this system]
   -h, --help                   print this help message to stderr and exit
+
+
 ```
 
 
@@ -801,6 +817,7 @@ options:
   -m, --mapping FILE   create an empty node mapping for vg prune
   -s, --sort           assign new node IDs in generalized topological sort order
   -h, --help           print this help message to stderr and exit
+
 ```
 
 
@@ -841,6 +858,7 @@ snarl distance index options
       --no-nested-distance  only store distances along the top-level chain
   -w, --upweight-node N     upweight the node with ID N to push it to be part
                             of a top-level chain (may repeat)
+
 ```
 
 
@@ -857,6 +875,7 @@ options:
   -o, --output-format NAME  output alignment format {gam / gaf / json} [gam]
   -t, --threads N           number of threads to use
   -h, --help                print this help message to stderr and exit
+
 ```
 
 
@@ -990,6 +1009,7 @@ output:
   -D, --debug                      print debugging information to stderr
   -^, --log-time                   print runtime to stderr
   -h, --help                       print this help message to stderr and exit
+
 ```
 
 
@@ -1028,12 +1048,15 @@ Other options:
   -l, --load-index FILE      load this index and insert the new kmers into it
                              (overrides minimizer / weighted minimizer options)
   -g, --gbwt-name FILE       use this GBWT index (required with a non-GBZ graph)
+  -E, --rec-mode             use recombination-aware MinimizerIndex
   -p, --progress             show progress information
-  -t, --threads N            use N threads for index construction [16]
+  -t, --threads N            use N threads for index construction [8]
                              (using more than 16 threads rarely helps)
       --no-dist              build the index without distance index annotations
                              (not recommended)
   -h, --help                 print this help message to stderr and exit
+
+
 ```
 
 
@@ -1096,6 +1119,7 @@ options:
   -G, --sample-graph FILE  subset augmented graph to sample graph via Locus file
   -t, --threads N          for parallel tasks, use this many threads
   -h, --help               print this help message to stderr and exit
+
 ```
 
 
@@ -1180,6 +1204,7 @@ scoring:
   -w, --score-matrix FILE   use this 4x4 integer substitution scoring matrix
                             (in the order ACGT)
   -m, --remove-bonuses      remove full length alignment bonus in reported score
+
 ```
 
 
@@ -1208,6 +1233,7 @@ options:
   -s, --trim-ends N      ignore the first and last N bases of each read
   -t, --threads N        use N threads [numCPUs]
   -h, --help             print this help message to stderr and exit
+
 ```
 
 
@@ -1253,6 +1279,7 @@ configuration:
   -o, --overlay            apply a ReferencePathOverlayHelper to the graph
   -t, --threads N          number of threads to use [all available]
                            applies only to snarl finding within -n
+
 ```
 
 
@@ -1289,9 +1316,11 @@ Unfolding options:
 
 Other options:
   -p, --progress         show progress
-  -t, --threads N        use N threads [160]
+  -t, --threads N        use N threads [8]
   -d, --dry-run          determine the validity of the combination of options
   -h, --help             print this help message to stderr and exit
+
+
 ```
 
 
@@ -1338,6 +1367,8 @@ Output options:
   -i, --write-info FILE      write pantranscriptome transcript info table as TSV
   -q, --out-exclude-ref      exclude reference transcripts from pantranscriptome
   -g, --gbwt-bidirectional   use bidirectional paths in GBWT index construction
+
+
 ```
 
 
@@ -1394,6 +1425,7 @@ simulate from paths:
   -u, --unsheared             sample from unsheared fragments
   -E, --path-pos-file FILE    output a TSV with sampled position on path
                               of each read (requires -F)
+
 ```
 
 
@@ -1436,6 +1468,7 @@ options:
   -v, --verbose            output longer reports
   -P, --progress           show progress
   -h, --help               print this help message to stderr and exit
+
 ```
 
 
@@ -1463,6 +1496,7 @@ options:
   -c, --cram-output         write CRAM to stdout
   -b, --bam-output          write BAM to stdout
   -s, --sam-output          write SAM to stdout
+  -u, --supplementary       divide into supplementary alignments as necessary
   -l, --subpath-local       let the multipath mapping surjection produce local
                             (rather than global) alignments
   -T, --max-tail-len N      only align up to N bases of read tails [10000]
@@ -1492,13 +1526,15 @@ options:
   -w, --watchdog-timeout N  warn when reads take more than N seconds to surject
   -r, --progress            show progress
   -h, --help                print this help message to stderr and exit
+
 ```
 
 
 ## view: format conversions for graphs and alignments
 
 
-```usage: vg view [options] [ <graph.vg> | <graph.json> | <aln.gam> | <read1.fq> [<read2.fq>] ]
+```
+usage: vg view [options] [ <graph.vg> | <graph.json> | <aln.gam> | <read1.fq> [<read2.fq>] ]
 options:
   -g, --gfa                 output GFA format (default)
   -F, --gfa-in              input GFA format, reducing overlaps if they occur
@@ -1552,6 +1588,7 @@ options:
       --verbose             explain the file being read with --extract-tag
   -7, --threads N           for parallel operations use this many threads [1]
   -h, --help                print this help message to stderr and exit
+
 ```
 
 
@@ -1561,3 +1598,8 @@ BUGS
 Bugs can be reported at: https://github.com/vgteam/vg/issues
 
 For technical support, please visit: https://www.biostars.org/tag/vg/
+
+
+
+
+
