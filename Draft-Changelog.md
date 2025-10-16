@@ -20,6 +20,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg haplotypes --include-reference` now also includes reference paths that do not visit any snarls.
 * Breaking changes to the haplotype information (`.hapl`) files used by `vg haplotypes`. Old files can no longer be used.
 * Improve automatic manpage generation
+* Fixed haplotypes supported by minimizers (for recombination-aware `vg giraffe`)
 
 
 ## Updated Submodules
