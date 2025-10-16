@@ -21,6 +21,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * Breaking changes to the haplotype information (`.hapl`) files used by `vg haplotypes`. Old files can no longer be used.
 * Improve automatic manpage generation
 * Fixed haplotypes supported by minimizers (for recombination-aware `vg giraffe`)
+* Add tiebreak on identity for alignments with identical score (`vg giraffe`)
+* Heuristically detect & fix when snarl ranks are sorted backwards in zip code tree
+
 
 
 ## Updated Submodules
