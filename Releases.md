@@ -13,7 +13,7 @@ vg currently does not implement semantic versioning. We do try
 to minimize breaking changes but there are no guarantees in place.
 
 We do try to maintain a semantic-like naming scheme for releases (e.g.
-the major release after 1.7.0 is 1.8.0).
+the normal release after 1.7.0 is 1.8.0).
 
 ### Docker
 The vgteam docker register also receives a new docker image when a release is cut.
