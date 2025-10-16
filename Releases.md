@@ -118,7 +118,26 @@ To cut a new release:
     docker rmi "${IMAGE_ID}"
     ```
 13. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
-14. [ ] Run `python3 doc/vgmanmd.py` and copy the output into the [manpage wiki](https://github.com/vgteam/vg/wiki/vg-manpage).
+14. [ ] Update the [manpage wiki](https://github.com/vgteam/vg/wiki/vg-manpage) to agree with the release code:
+    ```
+    git fetch --tags origin
+    LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
+    git checkout "${LATEST_TAG}"
+    git submodule update --init --recursive
+    make -j$(nproc)
+    cd doc/wiki
+    git remote add upstream git@github.com:vgteam/vg.wiki.git
+    git fetch upstream
+    git checkout upstream/master
+    git branch -D wiki-manpage
+    git checkout -b wiki-manpage
+    (cd ../.. && python3 doc/vgmanmd.py >doc/wiki/vg-manpage.md)
+    git add vg-manpage.md
+    git commit -m "Update manpage for vg ${LATEST_TAG}"
+    git push upstream wiki-manpage:master
+    cd ../..
+    git submodule update --init --recursive
+    ```
 15. [ ] Contact Rose Miyatsu at UCSC by e-mail to promote the release. Send a couple sentences about the milestones reached in the release, a link to the release on Github, and the [vg logo](https://github.com/vgteam/vg/blob/master/doc/figures/vg_logo.png) or any more relevant image available.
     1. [ ] Include these relevant Bluesky handles: [@benedictpaten.bsky.social](https://bsky.app/profile/benedictpaten.bsky.social) [@adamnovak.graphs.vg](https://bsky.app/profile/adamnovak.graphs.vg) [@thinks.lol](https://bsky.app/profile/thinks.lol) [@jltsiren.bsky.social](https://bsky.app/profile/jltsiren.bsky.social) [@xian-chang.bsky.social](https://bsky.app/profile/xian-chang.bsky.social) [@jmonlong.bsky.social](https://bsky.app/profile/jmonlong.bsky.social) and topic emojis: 🧪🧬🖥️
 16. [ ] Close the previous release issue, and the previous release milestone [in the milestone list](https://github.com/vgteam/vg/milestones).
