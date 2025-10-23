@@ -6,7 +6,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-
+* Minor formatting improvements in README
 
 
 ## Updated Submodules
