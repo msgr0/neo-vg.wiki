@@ -231,6 +231,6 @@ scatter.py \
 ```
 
 This gives an image like:
-<img width="2400" height="1800" alt="A scatter plot titled 'chain dotplot (n = 2615)'. Reference is plotted on the x-axis from 9.574E7 to 9.588E7 and read is plotted on the y-axis from 0 to about 25000, both using linear scales. 520 lines are plotted. The plot is full of short red lines connecting runs of red points and declining at a steep angle. Near the left side there is a long green line connecting the points in some of the red lines, declining unevenly at a steep angle." src="https://github.com/user-attachments/assets/ea8c4b6a-7484-4643-9d5e-52a0dc23e96f" />
+<img alt="A scatter plot titled 'chain dotplot (n = 2615)'. Reference is plotted on the x-axis from 9.574E7 to 9.588E7 and read is plotted on the y-axis from 0 to about 25000, both using linear scales. 520 lines are plotted. The plot is full of short red lines connecting runs of red points and declining at a steep angle. Near the left side there is a long green line connecting the points in some of the red lines, declining unevenly at a steep angle." src="https://github.com/user-attachments/assets/ea8c4b6a-7484-4643-9d5e-52a0dc23e96f" />
 
 The red points connected together indicate fragments, and the green line behind some of them shows the best chain. 
