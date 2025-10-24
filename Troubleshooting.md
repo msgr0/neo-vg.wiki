@@ -201,7 +201,7 @@ At several places, a compact notation like `{R:1103=G:161416495+62(+30)-16141649
 * `(-1)`: The hint position for the anchor's end is 1bp to the left of the past-end position for the anchor in the graph
 * `*31`: The anchor is 31bp long in the read
 
-If you want to debug chaining, you can consult the `best-chain-dotplot*.tsv` file that is written. It describes the zip code tree that had the highest-scoring chain in it. For each anchor, and for each occurrence of an anchor in a fragment or chain, it gives where it is along reference paths embedded in the graph, and then where it is along the read. It has entries like this:
+If you want to debug chaining, you can consult the `best-chain-dotplot*.tsv` file that is written. It describes the zip code tree that had the highest-scoring chain in it. For each anchor, and for each occurrence of an anchor in a fragment or chain, it gives where it is along reference paths embedded in the graph, and then where it is along the read. It has entries like this (note that this is **not** the same read as in the log above):
 ```
 CHM13#0#chr3	95824937	162
 CHM13#0#chr3	95786934	162
@@ -230,7 +230,7 @@ scatter.py \
   <(cat best-chain-dotplot*.tsv | grep "CHM13")
 ```
 
-This gives an image like:
+This gives an image like this:
 <img alt="A scatter plot titled 'chain dotplot (n = 2615)'. Reference is plotted on the x-axis from 9.574E7 to 9.588E7 and read is plotted on the y-axis from 0 to about 25000, both using linear scales. 520 lines are plotted. The plot is full of short red lines connecting runs of red points and declining at a steep angle. Near the left side there is a long green line connecting the points in some of the red lines, declining unevenly at a steep angle." src="https://github.com/user-attachments/assets/ea8c4b6a-7484-4643-9d5e-52a0dc23e96f" />
 
 The red points connected together indicate fragments, and the green line behind some of them shows the best chain. 
