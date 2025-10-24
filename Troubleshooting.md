@@ -200,3 +200,37 @@ At several places, a compact notation like `{R:1103=G:161416495+62(+30)-16141649
 * `161416495+93`: The past-end position of the matched range in the graph is on node 161416495, on the `+` strand, at 0-based position 93
 * `(-1)`: The hint position for the anchor's end is 1bp to the left of the past-end position for the anchor in the graph
 * `*31`: The anchor is 31bp long in the read
+
+If you want to debug chaining, you can consult the `best-chain-dotplot*.tsv` file that is written. It describes the zip code tree that had the highest-scoring chain in it. For each anchor, and for each occurrence of an anchor in a fragment or chain, it gives where it is along reference paths embedded in the graph, and then where it is along the read. It has entries like this:
+```
+CHM13#0#chr3	95824937	162
+CHM13#0#chr3	95786934	162
+CHM13#0#chr3-chain-0	95786934	162
+CHM13#0#chr3-chain-0	95786666	430
+CHM13#0#chr3-frag-13	95843741	130
+CHM13#0#chr3-frag-14	95786934	162
+CHM13#0#chr3-frag-14	95786666	430
+```
+
+Each name consists of a path name (or `NO_PATH`), and then possibly a type (`frag`, `chain`, etc.) and a number for which item of that type the anchor appears in. Then there is a coordinate along the path (or 0 of there is no path) and a coordinate along the read.
+
+If you are using a graph where only one path of your chosen reference is in a connected component, and your reference is `CHM13`, you can plot this information with [this scatterplot script](https://gist.github.com/adamnovak/c4f0bf93a80096cccf44#file-scatter-py) and this command:
+```
+scatter.py \
+  --category_regex \
+  --categories "chain" "frag" "CHM13" \
+  --types "line" "line" "point" \
+  --markers "o" "." "." \
+  --colors "g" "r" "b" \
+  --no_legend \
+  --x_label "Reference" \
+  --y_label "Read" \
+  --title "Chain Dotplot" \
+  --save chain-dotplot.png \
+  <(cat best-chain-dotplot*.tsv | grep "CHM13")
+```
+
+This gives an image like:
+<img width="2400" height="1800" alt="A scatter plot titled 'chain dotplot (n = 2615)'. Reference is plotted on the x-axis from 9.574E7 to 9.588E7 and read is plotted on the y-axis from 0 to about 25000, both using linear scales. 520 lines are plotted. The plot is full of short red lines connecting runs of red points and declining at a steep angle. Near the left side there is a long green line connecting the points in some of the red lines, declining unevenly at a steep angle." src="https://github.com/user-attachments/assets/ea8c4b6a-7484-4643-9d5e-52a0dc23e96f" />
+
+The red points connected together indicate fragments, and the green line behind some of them shows the best chain. 
