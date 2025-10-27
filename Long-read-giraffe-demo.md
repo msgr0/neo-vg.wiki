@@ -53,7 +53,7 @@ Mapped 5000 reads across 1 threads in 93.4668 seconds with 0 additional single-t
 Mapping speed: 53.4949 reads per second per thread
 Used 186.828 CPU-seconds (including output).
 Achieved 26.7626 reads per CPU-second (including output)
-Memory footprint: 0.418903 GB](https://github.com/vgteam/vg/?tab=readme-ov-file#installation)
+Memory footprint: 0.418903 GB
 ```
 On a normal laptop computer running Giraffe with one thread, this took about 30 seconds to index the graph and a minute and a half to map the reads.
 
