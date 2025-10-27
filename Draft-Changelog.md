@@ -8,6 +8,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 * Minor formatting improvements in README
 * Fix bug in distance indexing where there weren't enough bits per int to represent all values
+* Add more softclip statistics to `vg stats`
 
 
 ## Updated Submodules
