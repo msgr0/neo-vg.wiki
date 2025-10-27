@@ -190,7 +190,7 @@ T0:     MAPQ is 14
 
 (Almost) every line starts with an indicator of which thread it came from, and the log describes the minimizer finding, seed selection, zip code tree construction, fragment generation, chaining, alignment, and winning-alignment-selection stages of the algorithm in order. Each stage talks about which of the candidates from the previous stage look good enough to continue with, and what various heuristic scores they achieved. During the chaining stage, a log of the chaining dynamic programming process is also dumped, so you can see all the fragments and the transitions that were considered between them, and how those transitions were scored.
 
-If you are mapping simulated reads, and you use `--track-correctness`, candidate items that agree with the input read's annotated linear reference truth positions will be marked as `CORRECT` in the log.
+If you are mapping simulated reads from a GAM with embedded truth positions (like you would use as a `vg gamcompare` truth set), and you use `--track-correctness`, candidate items that agree with the input read's annotated linear reference truth positions will be marked as `CORRECT` in the log.
 
 At several places, a compact notation like `{R:1103=G:161416495+62(+30)-161416495+93(-1)*31}` is used to represent an anchoring match (or an entire fragment) aligning the read and the graph. This breaks down into:
 * `R:1103`: The anchor starts at 0-based position 1103 on the read
