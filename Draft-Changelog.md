@@ -9,6 +9,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Minor formatting improvements in README
 * Fix bug in distance indexing where there weren't enough bits per int to represent all values
 * Add more softclip statistics to `vg stats`
+* `vg inject` now has the option `--allow-missing-contig`/`-a` which treats reads mapped to missing contigs as unmapped instead of erroring (Resolves #4613)
 
 
 ## Updated Submodules
