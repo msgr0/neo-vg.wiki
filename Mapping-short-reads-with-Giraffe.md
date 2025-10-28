@@ -111,7 +111,7 @@ Total paired: 0
 Total properly paired: 0
 Insertions: 0 bp in 0 read events
 Deletions: 0 bp in 0 read events
-Substitutions: 0 bp in 0 read events
+Substitutions: 0 bp (0% of bases, 0 bp/alignment) in 0 read events
 Softclips: 0 bp in 0 read events
 Total time: 0.912064 seconds
 Speed: 21928.3 reads/second
