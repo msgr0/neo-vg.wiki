@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add more softclip statistics to `vg stats`
 * `vg inject` now has the option `--allow-missing-contig`/`-a` which treats reads mapped to missing contigs as unmapped instead of erroring (Resolves #4613)
 * Warn in `vg snarls` when `-l`, `-o`, or `-a` is used without `--traversals`
+* Make helptext for `vg index --snarl-limit` match reality
 
 
 ## Updated Submodules
