@@ -12,6 +12,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg inject` now has the option `--allow-missing-contig`/`-a` which treats reads mapped to missing contigs as unmapped instead of erroring (Resolves #4613)
 * Warn in `vg snarls` when `-l`, `-o`, or `-a` is used without `--traversals`
 * Make helptext for `vg index --snarl-limit` match reality
+* Fixes for `vg minimizer` and `autoindex` after the `rec-mode` changes (`vg minimizer` no longer fails to save oversized zipcode references. Minimizer indexes should be rebuilt to ensure they are correct.)
 
 
 ## Updated Submodules
