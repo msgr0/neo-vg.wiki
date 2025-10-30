@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
   * New version of the minimizer index. Existing indexes must be rebult.
   * Fixes for `vg minimizer` and `autoindex` after the `rec-mode` changes (`vg minimizer` no longer fails to save oversized zipcode references).
   * The index now knows the type of the payload stored with each hit.
+* Fix bug causing `vg pack -d -e` crash. 
 
 ## Updated Submodules
 
