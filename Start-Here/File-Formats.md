@@ -69,6 +69,10 @@ GAM is great, but there is not really an implicit order of sequences in the form
 
 Under the hood, the GAM index is a RocksDB database. RocksDB is a disk-based key-value store (essentially a map). It's nice because it keeps us from having to put a GAM in memory, which would cause serious problems for most machines, but unfortunately it can be a little slow since we have to go to and from disk.
 
+## .gaf (Graph Alignment Format)
+
+GAF is a text-based sequence-to-graph alignment format with tab-separated fields similar to SAM. The version vg supports has diverged from the original. A [draft specification](https://github.com/jltsiren/gbz-base/blob/main/GAF.md) detailing the differences is available. The specification will move to the vg repository once it has stabilized-
+
 ## .dot (DOT format for graphtools viz)
 DOT is a standard format used by graphtools, a package for graph visualization designed by AT&T labs a long, long time ago. It's kind of human readable, but it's best used as an intermediate between vg and a PDF or SVG file.
 
