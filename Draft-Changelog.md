@@ -22,12 +22,16 @@ When you do a release, copy the changelog from this page and clear it out.
 * At least attempt to enforce the use of some new standardized parsing/validity functions
 * Create utility functions `info()`, `warn()`, and `error()` for pretty error/warning printing (also exposed by a `Logger` object) and use them in subcommands + `src/index_registry.cpp`
 * Fix two broken tests in `test/t/03_vg_view.t`
+* GAF files include header lines starting with `@`. **All tools reading GAF files must be updated to handle headers.**
+* Unaligned sequences are preserved in the GAF format as insertions aligned to an empty target path.
+
 
 
 ## Updated Submodules
 
 * gbwtgraph
 * libhandlegraph
+* libvgio
 * sdsl-lite
 
 ## New Submodules
