@@ -24,6 +24,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Fix two broken tests in `test/t/03_vg_view.t`
 * GAF files include header lines starting with `@`. **All tools reading GAF files must be updated to handle headers.**
 * Unaligned sequences are preserved in the GAF format as insertions aligned to an empty target path.
+* `libhandlegraph` versions have been re-synced
 
 
 
