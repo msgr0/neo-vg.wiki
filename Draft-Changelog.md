@@ -26,6 +26,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Unaligned sequences are preserved in the GAF format as insertions aligned to an empty target path.
 * `libhandlegraph` versions have been re-synced
 * `deconstruct -f` option to write fasta file of off-reference sequence, as well as a tsv table describing its locations
+* `vg giraffe` will again use path payloads from the minimizer index
 
 
 
