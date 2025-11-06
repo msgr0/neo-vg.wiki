@@ -14,8 +14,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * Make helptext for `vg index --snarl-limit` match reality
 * Minimizer index changes:
   * New version of the minimizer index. Existing indexes must be rebult.
-  * Fixes for `vg minimizer` and `autoindex` after the `rec-mode` changes (`vg minimizer` no longer fails to save oversized zipcode references).
+  * Fixes for `vg minimizer` and `autoindex` after the `--rec-mode` changes (`vg minimizer` no longer fails to save oversized zipcode references).
   * The index now knows the type of the payload stored with each hit.
+  * A `--rec-mode` also knows the path name fields used to identify haplotypes.
 * Fix bug causing `vg pack -d -e` crash.
 * `vg describe` subcommand for identifying and describing files based on header information.
 * Create utility functions for basic parsing/validity checks, and use them in subcommands + `src/index_registry.cpp`
