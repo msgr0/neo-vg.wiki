@@ -28,7 +28,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * `libhandlegraph` versions have been re-synced
 * `deconstruct -f` option to write fasta file of off-reference sequence, as well as a tsv table describing its locations
 * `vg giraffe` will again use path payloads from the minimizer index
-
+* If `vg index --snarl-limit` has a threshold equal to a snarl's size, it no longer counts as an oversized snarl
+* Hint to the user what value they might need to increase `--snarl-limit` to
 
 
 
@@ -38,6 +39,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * libhandlegraph
 * libvgio
 * sdsl-lite
+* libbdsg
 
 ## New Submodules
 
