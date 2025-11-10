@@ -30,6 +30,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` will again use path payloads from the minimizer index
 * If `vg index --snarl-limit` has a threshold equal to a snarl's size, it no longer counts as an oversized snarl
 * Hint to the user what value they might need to increase `--snarl-limit` to
+* `vg snarls -w` option added to specify node weights (similar to `index -w`)
+* `vg call` and `vg deconstruct` now use reference-guided snarl decomposition by default. 
+
 
 
 
