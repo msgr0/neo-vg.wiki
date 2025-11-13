@@ -35,6 +35,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg clip`, `vg simplify` and `vg stats` now use reference information when applicable/available during snarl computation.
 * Empty string SAM tags can now be parsed when embedded in GAM records.
 * `vg surject -p` now works on haplotype paths (with their `#0`, `#1` etc. fragment numbers) in a GBZ.
+* vg manpage generator now includes `vg combine`
 
 
 
