@@ -20,8 +20,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Fix bug causing `vg pack -d -e` crash.
 * `vg describe` subcommand for identifying and describing files based on header information.
 * Create utility functions for basic parsing/validity checks, and use them in subcommands + `src/index_registry.cpp`
-* At least attempt to enforce the use of some new standardized parsing/validity functions
-* Create utility functions `info()`, `warn()`, and `error()` for pretty error/warning printing (also exposed by a `Logger` object) and use them in subcommands + `src/index_registry.cpp`
+    * At least attempt to enforce the use of some new standardized parsing/validity functions
+    * Create utility functions `info()`, `warn()`, and `error()` for pretty error/warning printing (also exposed by a `Logger` object) and use them in subcommands + `src/index_registry.cpp`
 * Fix two broken tests in `test/t/03_vg_view.t`
 * GAF files include header lines starting with `@`. **All tools reading GAF files must be updated to handle headers.**
 * Unaligned sequences are preserved in the GAF format as insertions aligned to an empty target path.
@@ -38,7 +38,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg manpage generator now includes `vg combine`
 * In `vg giraffe` chaining mode, don't bother calculating DP matrix size if a conservative/minimal size estimate would exceed the maximum threshold
 * Put long read giraffe preprint link in README for citation
-
+* Remove [duct tape](https://github.com/vgteam/vg/pull/4715) by reordering snarl ranks, which **breaks previous distance indexes**
 
 ## Updated Submodules
 
