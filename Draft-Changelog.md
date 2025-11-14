@@ -37,7 +37,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject -p` now works on haplotype paths (with their `#0`, `#1` etc. fragment numbers) in a GBZ.
 * vg manpage generator now includes `vg combine`
 * In `vg giraffe` chaining mode, don't bother calculating DP matrix size if a conservative/minimal size estimate would exceed the maximum threshold
-
+* Put long read giraffe preprint link in README for citation
 
 
 ## Updated Submodules
