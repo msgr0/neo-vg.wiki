@@ -13,7 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Warn in `vg snarls` when `-l`, `-o`, or `-a` is used without `--traversals`
 * Make helptext for `vg index --snarl-limit` match reality
 * Minimizer index changes:
-  * New version of the minimizer index. Existing indexes must be rebult.
+  * New version of the minimizer index. **Existing indexes must be rebuilt.**
   * Fixes for `vg minimizer` and `autoindex` after the `--rec-mode` changes (`vg minimizer` no longer fails to save oversized zipcode references).
   * The index now knows the type of the payload stored with each hit.
   * A `--rec-mode` also knows the path name fields used to identify haplotypes.
@@ -23,8 +23,9 @@ When you do a release, copy the changelog from this page and clear it out.
     * At least attempt to enforce the use of some new standardized parsing/validity functions
     * Create utility functions `info()`, `warn()`, and `error()` for pretty error/warning printing (also exposed by a `Logger` object) and use them in subcommands + `src/index_registry.cpp`
 * Fix two broken tests in `test/t/03_vg_view.t`
-* GAF files include header lines starting with `@`. **All tools reading GAF files must be updated to handle headers.**
-* Unaligned sequences are preserved in the GAF format as insertions aligned to an empty target path.
+* Changes to GAF output:
+    * Header lines starting with `@`. **All tools reading GAF files must be updated to handle headers.**
+    * Unaligned sequences are preserved as insertions aligned to an empty target path.
 * `libhandlegraph` versions have been re-synced
 * `deconstruct -f` option to write fasta file of off-reference sequence, as well as a tsv table describing its locations
 * `vg giraffe` will again use path payloads from the minimizer index
