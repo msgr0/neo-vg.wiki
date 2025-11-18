@@ -3,7 +3,7 @@
 
 NAME
 ====
-vg - variation graph tool, vg version v1.69.0 "Bologna".
+vg - variation graph tool, vg version v1.70.0 "Zebedassi".
 
 
 DESCRIPTION
@@ -53,6 +53,7 @@ This is an incomplete list of vg subcommands. For a complete list, run `vg help`
     - [`vg mod`](#mod): filter, transform, and edit the graph.
     - [`vg prune`](#prune): prune the graph for GCSA2 indexing.
     - [`vg ids`](#ids): manipulate graph node ids.
+    - [`vg combine`](#combine): merge graphs into a combined graph. Useful for per-chromosome graphs.
     - [`vg paths`](#paths): manipulate paths in a graph.
     - [`vg gbwt`](#gbwt): manipulate GBWTs and associated indexes. [wiki page](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand)
     - [`vg annotate`](#annotate): annotate a graph or alignments.
@@ -78,7 +79,7 @@ COMMANDS
 ```
 usage: vg annotate [options] >output.{gam,vg,tsv}
 graph annotation options:
-  -x, --xg-name FILE     xg index or graph to annotate (required)
+  -x, --xg-name FILE     XG index or graph to annotate (required)
   -b, --bed-name FILE    BED file to convert to GAM (may repeat)
   -f, --gff-name FILE    GFF3 file to convert to GAM (may repeat)
   -g, --ggff             output GGFF subgraph annotation file
@@ -87,7 +88,7 @@ graph annotation options:
   -s, --snarls FILE      snarls to expand GFF intervals into
 alignment annotation options:
   -a, --gam FILE         alignments to annotate (required)
-  -x, --xg-name FILE     xg index of the graph against which the
+  -x, --xg-name FILE     XG index of the graph against which the
                          alignments are aligned (required)
   -p, --positions        annotate alignments with reference positions
   -m, --multi-position   annotate alignments with multiple reference positions
@@ -219,7 +220,7 @@ For a single-range chunk (-p or -r), the graph data is sent to
 standard output instead of a file.
 
 options:
-  -x, --xg-name FILE            use this graph or xg index to chunk subgraphs
+  -x, --xg-name FILE            use this graph or XG index to chunk subgraphs
   -G, --gbwt-name FILE          use this GBWT haplotype index
                                 for haplotype extraction (for -T)
   -a, --aln-name FILE           chunk alignments instead of graph (may repeat)
@@ -239,7 +240,7 @@ id range chunking:
   -r, --node-range N:M          write the chunk for this node range to stdout
   -R, --node-ranges FILE        write the chunk for each node range in
                                 (newline or whitespace separated) file
-  -n, --n-chunks N              generate N id-range chunks, determined via xg
+  -n, --n-chunks N              generate N id-range chunks, determined via XG
 simple alignment chunking:
   -m, --aln-split-size N        split alignments (-a, sort/index not required)
                                 up into chunks with at most N reads each
@@ -253,7 +254,7 @@ general:
   -s, --chunk-size N            create chunks spanning N bases
                                 (or nodes with -r/-R) for all input regions.
   -o, --overlap N               overlap between chunks when using -s [0]
-  -E, --output-bed FILE         write all created chunks to a bed file
+  -E, --output-bed FILE         write all created chunks to a BED file
   -b, --prefix BASENAME         write output chunk files [./chunk]
                                 Files for chunk i will be named
                                 <BASENAME>-<i>-<name>-<start>-<length>.<ext> 
@@ -271,6 +272,28 @@ general:
   -O, --output-fmt STR          output format {vg, pg, hg, gfa} [pg (vg for -T)]
   -t, --threads N               for parallel tasks, use this many threads [1]
   -h, --help                    print this help message to stderr and exit
+
+```
+
+
+## combine: merge multiple graph files together
+
+
+```
+usage: vg combine [options] <graph1.vg> [graph2.vg ...] >merged.vg
+Combines one or more graphs into a single file, regardless of input format.
+Node IDs will be modified as needed to resolve conflicts (same as vg ids -j).
+
+Options:
+  -c, --cat-proto       merge by converting each to Protobuf (if not already)
+                        and catting the results.
+                        node IDs not modified [DEPRECATED]
+  -p, --connect-paths   add edges necessary to connect paths with the same name
+                        which are present in different graphs.
+                        ex: If path x is present in graphs N-1 and N, then
+                        an edge connecting the last node of x in N-1 
+                        and the first node of x in N will be added.
+  -h, --help            print this help message to stderr and exit
 
 ```
 
@@ -394,7 +417,7 @@ options:
                            (by default only top-level snarls reported).
   -c, --context-jaccard N  set context mapping size used to disambiguate alleles
                            at sites with multiple reference traversals [10000]
-  -u, --untangle-travs     use context mapping fpr reference-relative positions
+  -u, --untangle-travs     use context mapping for reference-relative positions
                            of each step in allele traversals (AP INFO field).
   -K, --keep-conflicted    retain conflicted genotypes in output.
   -S, --strict-conflicts   drop genotypes when we have more than one haplotype
@@ -404,8 +427,9 @@ options:
   -L, --cluster F          cluster traversals whose (handle) Jaccard coefficient
                            is >= F together [1.0; experimental]
   -n, --nested             write a nested VCF, plus special tags [experimental]
+  -f, --nested-fasta F     Write off-reference FASTA to F (and some indexing
+                           information to F.nesting.tsv) [experimental]
   -R, --star-allele        use *-alleles to denote alleles that span
-                           but do not cross the site. Only works with -n
   -t, --threads N          use N threads
   -v, --verbose            print some status messages
   -h, --help               print this help message to stderr and exit
@@ -448,7 +472,7 @@ options:
                                with an insert > N [99999]
   -m, --min-end-matches N      drop reads without >=N matches on each end
   -S, --drop-split             remove split reads taking nonexistent edges
-  -x, --xg-name FILE           use this xg index/graph (required for -S and -D)
+  -x, --xg-name FILE           use this XG index/graph (required for -S and -D)
   -v, --verbose                print out statistics on numbers of reads dropped
   -V, --no-output              print out -v statistics and do not write the GAM
   -T, --tsv-out FIELD[;FIELD]  write TSV of given fields instead of filtered GAM
@@ -531,9 +555,10 @@ alignments:
                               nodes between N and M (inclusive)
   -A, --to-graph VG           get alignments to the provided subgraph
 sequences:
-  -g, --gcsa FILE             use this GCSA2 index of the graph's sequence space
+  -g, --gcsa FILE             use this GCSA2 (FILE) & LCP (FILE.lcp) indexes
+                              of the graph's sequence space
                               (required for sequence queries)
-  -S, --sequence STR          search for sequence STR using
+  -S, --sequence STR          search for sequence STR
   -M, --mems STR              describe the super-maximal exact matches
                               of the STR (GCSA2) in JSON
   -B, --reseed-length N       find non-super-maximal MEMs inside SMEMs length>=N
@@ -601,9 +626,9 @@ GBWT construction parameters (for steps 1 and 4):
 
 Multithreading:
       --num-jobs N        use at most N parallel build jobs
-                          (for -v, -G, -A, -l, -P) [4]
+                          (for -v, -G, -A, -l, -P) [32]
       --num-threads N     use N parallel search threads
-                          (for -b and -r) [8]
+                          (for -b and -r) [64]
 
 Step 1: GBWT construction (requires -o and one of { -v, -G, -Z, -E, A }):
   -v, --vcf-input         index the haplotypes in the VCF files specified in
@@ -795,7 +820,7 @@ Options for sampling haplotypes:
 Other options:
   -v, --verbosity N            verbosity level [0]
                                {0 = silent, 1 = basic, 2 = detailed, 3 = debug}
-  -t, --threads N              approximate number of threads [8 on this system]
+  -t, --threads N              approximate number of threads [16 on this system]
   -h, --help                   print this help message to stderr and exit
 
 
@@ -836,16 +861,16 @@ general options:
 xg options:
   -x, --xg-name FILE        use this file to store a succinct, queryable version
                             of graph(s), or read for GCSA or distance indexing
-  -L, --xg-alts             include alt paths in xg
+  -L, --xg-alts             include alt paths in XG
 gcsa options:
-  -g, --gcsa-out FILE       output a GCSA2 index to the given file
+  -g, --gcsa-out FILE       output GCSA2 (FILE) & LCP (FILE.lcp) indexes
   -f, --mapping FILE        use this node mapping in GCSA2 construction
   -k, --kmer-size N         index kmers of size N in the graph [16]
   -X, --doubling-steps N    use N doubling steps for GCSA2 construction [4]
   -Z, --size-limit N        limit temp disk space usage to N GB [2048]
   -V, --verify-index        validate the GCSA2 index using the input kmers
                             (important for testing)
-gam indexing options:
+GAM indexing options:
   -l, --index-sorted-gam    input is sorted .gam format alignments,
                             store a GAI index of the sorted GAM in INPUT.gam.gai
 vg in-place indexing options:
@@ -853,7 +878,7 @@ vg in-place indexing options:
                             store a VGI index of the sorted vg in INPUT.vg.vgi
 snarl distance index options
   -j, --dist-name FILE      use this file to store a snarl-based distance index
-      --snarl-limit N       don't store distances for snarls > N nodes [10000]
+      --snarl-limit N       don't store distances for snarls > N nodes [50000]
                             if 0 then don't store distances, only the snarl tree
       --no-nested-distance  only store distances along the top-level chain
   -w, --upweight-node N     upweight the node with ID N to push it to be part
@@ -869,12 +894,13 @@ snarl distance index options
 usage: vg inject -x graph.xg [options] input.[bam|sam|cram] >output.gam
 
 options:
-  -x, --xg-name FILE        use this graph or xg index (required, non-XG okay)
-  -i, --add-identity        calculate & add 'identity' statistic to output GAM
-  -r, --rescore             re-score alignments
-  -o, --output-format NAME  output alignment format {gam / gaf / json} [gam]
-  -t, --threads N           number of threads to use
-  -h, --help                print this help message to stderr and exit
+  -x, --xg-name FILE          use this graph or XG index (required, non-XG okay)
+  -i, --add-identity          calculate & add 'identity' statistic to output GAM
+  -r, --rescore               re-score alignments
+  -o, --output-format NAME    output alignment format {gam / gaf / json} [gam]
+  -a, --allow-missing-contig  treat alignments to missing contigs as unmapped
+  -t, --threads N             number of threads to use
+  -h, --help                  print this help message to stderr and exit
 
 ```
 
@@ -887,8 +913,9 @@ usage: vg map [options] -d idxbase -f in1.fq [-f in2.fq] >aln.gam
 Align reads to a graph.
 
 graph/index:
-  -d, --base-name BASE             use BASE.xg and BASE.gcsa as input indexes
-  -x, --xg-name FILE               use this xg index or graph [<graph>.vg.xg]
+  -d, --base-name BASE             use indexes BASE.xg, BASE.gcsa, and BASE.gbwt
+                                   (overrides all other inputs)
+  -x, --xg-name FILE               use this XG index or graph [<graph>.vg.xg]
   -g, --gcsa-name FILE             use this GCSA2 index [<graph>.gcsa]
   -1, --gbwt-name FILE             use this GBWT haplotype index [<graph>.gbwt]
 algorithm:
@@ -1017,11 +1044,9 @@ output:
 
 
 ```
-usage: vg minimizer [options] -d graph.dist -o graph.min graph
+usage: vg minimizer [options] -d graph.dist -o graph.min graph.gbz
 
-Builds a (w, k)-minimizer index or a (k, s)-syncmer index of the threads in the
-GBWT. The graph can be any HandleGraph, which will be made into a GBWTGraph.
-The transformation can be avoided by providing a GBWTGraph or a GBZ graph.
+Builds a (w, k)-minimizer index or a (k, s)-syncmer index.
 
 Required options:
   -d, --distance-index FILE  annotate hits with positions in this distance index
@@ -1043,14 +1068,11 @@ Weighted minimizers:
                              (default: guess)
 
 Other options:
-  -z, --zipcode-name FILE    store the distances that are too big in afile
+  -z, --zipcode-name FILE    store the distances that are too big in a file
                              if no -z, some distances may be discarded
-  -l, --load-index FILE      load this index and insert the new kmers into it
-                             (overrides minimizer / weighted minimizer options)
-  -g, --gbwt-name FILE       use this GBWT index (required with a non-GBZ graph)
-  -E, --rec-mode             use recombination-aware MinimizerIndex
+  -E, --rec-mode             build recombination-aware MinimizerIndex
   -p, --progress             show progress information
-  -t, --threads N            use N threads for index construction [8]
+  -t, --threads N            use N threads for index construction [16]
                              (using more than 16 threads rarely helps)
       --no-dist              build the index without distance index annotations
                              (not recommended)
@@ -1316,7 +1338,7 @@ Unfolding options:
 
 Other options:
   -p, --progress         show progress
-  -t, --threads N        use N threads [8]
+  -t, --threads N        use N threads [64]
   -d, --dry-run          determine the validity of the combination of options
   -h, --help             print this help message to stderr and exit
 
@@ -1377,7 +1399,7 @@ Output options:
 
 ```
 usage: vg sim [options]
-Samples sequences from the xg-indexed graph.
+Samples sequences from an XG-indexed graph.
 
 basic options:
   -h, --help                  print this help message to stderr and exit
@@ -1480,7 +1502,7 @@ usage: vg surject [options] <aln.gam> >[proj.cram]
 Transforms alignments to be relative to particular paths.
 
 options:
-  -x, --xg-name FILE        use this graph or xg index (required)
+  -x, --xg-name FILE        use this graph or XG index (required)
   -t, --threads N           number of threads to use
   -p, --into-path NAME      surject into this path or its subpaths (may repeat)
                             default: reference, then non-alt generic
