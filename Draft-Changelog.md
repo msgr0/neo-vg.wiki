@@ -6,6 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+* Running `vg augment` with no arguments will print helptext
+
 ## Updated Submodules
 
 ## New Submodules
