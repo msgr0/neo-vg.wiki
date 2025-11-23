@@ -190,6 +190,14 @@ The GBWT index in a GBZ file can be extracted with option `-Z` / `--gbz-input`. 
 
 The segment to node translation table can also be extracted with option `--translation FILE`.
 
+Starting from **version 1.71.0**, newly constructed GBZ graphs will have [stable graph names](https://github.com/jltsiren/pggname). This information will propagate to (some) other file types, and some vg subcommands use it for determining if the input files are compatible. Option `--set-pggname` can be used for computing the name for an existing graph.
+
+**Example:**
+```
+# Compute the stable graph name for an existing GBZ graph.
+vg gbwt -g graph.gbz --set-pggname -Z graph.gbz
+```
+
 ## Construction from embedded paths
 
 Construction from embedded paths requires an input graph (`-x` / `--xg-name`).
