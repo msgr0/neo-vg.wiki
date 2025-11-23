@@ -2,13 +2,13 @@
 
 The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBZ graphs. This wiki page assumes VG **version 1.55.0** or later unless otherwise noted.
 
-**Note:** Separate GBWTGraph files are deprecated. You should use a GBZ graph instead.
+**Note:** Separate GBWTGraph files are deprecated. Starting from **version 1.71.0**, vg no longer supports them. You should use a GBZ graph instead.
 
 ## File types
 
 * [[GBWT|https://github.com/jltsiren/gbwt]] is an FM-index that can store a large number of similar paths space-efficiently. The default extensions is `.gbwt`.
 * R-index is an optional structure that augments the GBWT for faster `locate()` queries. It is not currently used in the VG toolkit. The default extension is `.ri`.
-* [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `PathHandleGraph` implementation based of the graph induced by the paths stored in a GBWT index. It provides fast access to node sequences and an option to restrict graph traversals to paths supported by the indexed paths. The default extension is `.gg`, but separate GBWTGraph files are now **deprecated**.
+* [[GBWTGraph|https://github.com/jltsiren/gbwtgraph]] is a `PathHandleGraph` implementation based of the graph induced by the paths stored in a GBWT index. It provides fast access to node sequences and an option to restrict graph traversals to paths supported by the indexed paths. The default extension is `.gg`, but separate GBWTGraph files are **no longer supported**.
 * [[GBZ|https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md]] is a wrapper for GBWT and GBWTGraph. The file format is more space-efficient than `.gg`. The default extension is `.gbz`.
 * GBWT construction from GFA format may produce a segment-to-node translation table if GFA segments are too long or the segments have string names. The translation is also stored in the GBWTGraph.
 
@@ -402,9 +402,9 @@ Setting a reference sample requires one input GBWT and an output GBWT.
 
 We can build a GBWTGraph corresponding to the final GBWT with option `-g X` / `--graph-name X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise.
 
-The GBWTGraph can be serialized in the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) with option `--gbz-format`. As this format also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary.
+The GBWTGraph can be serialized in the [GBZ format](https://github.com/jltsiren/gbwtgraph/blob/master/SERIALIZATION.md) with option `--gbz-format`. As this format also includes the GBWT index, option `-o X` / `--output X` is ignored and unnecessary. Starting from vg **version 1.71.0**, the output will always be in the GBZ format and flag `--gbz-format` is unnecessary.
 
-It is also possible to store the GBWTGraph in a separate file, but this practice is **deprecated**. Using the separate graph requires the final GBWT. It does not work without it or with other GBWT indexes.
+It is also possible to store the GBWTGraph in a separate file, but this practice is **no longer supported**. Using the separate graph requires the final GBWT. It does not work without it or with other GBWT indexes.
 
 GBWTGraph construction requires one input GBWT and a graph, (`-x` / `--xg-name`), GFA input (`-G` / `--gfa-input`), or GBZ input (`-Z` / `--gbz-input`).
 
