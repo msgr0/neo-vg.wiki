@@ -18,7 +18,7 @@ PackedGraph | Graph format based on succinct data structures, from [libbdsg](htt
 Memory-Mapped PackedGraph | A version of PackedGraph that can be incrementally read from disk | `.mpg`? | Experimental | Might not actually be adopted; GBZ solves a different but often more important problem
 ODGI (vg flavor) | "Optimized Dynamic Genome/Graph Implementation" format. | `.odgi` | Removed | vg used to support a version implemented in [libbdsg](https://github.com/vgteam/libbdsg), which was **NOT** wire-compatible with the version implemented in [the odgi project](https://github.com/pangenome/odgi), and so was removed.
 [[XG\|File-Formats#xg-xg-lightweight-graph--path-index]] | Compressed, immutable graph format. Doesn't really stand for anything. | `.xg` | Conditionally useful | PackedGraph may be better, but many tools reference "xg files" as historically this was the only practical format for whole-genome graphs.
-GBWTGraph | Supplemental information to turn a GBWT into a graph. | `.gg` | Deprecated | Stores node sequences only; defines a graph when used together with a GBWT file of haplotypes.
+GBWTGraph | Supplemental information to turn a GBWT into a graph. | `.gg` | Deprecated until 1.70.0, removed in 1.71.0 | Stores node sequences only; defines a graph when used together with a GBWT file of haplotypes.
 VG JSON | This is the VG Protobuf format, with the Protobuf `Graph` objects represented as JSON. | `.json` | Conditionally useful | Useful for exporting small graphs for analysis with `jq`, or importing graphs from tools that can't use `libbdsg` or `libvgio`. Generally GFA should be used instead.
 Indexed VG Protobuf | This is the VG Protobuf format, stored in a sorted order with an auxilliary index file for random access. | `.sorted.vg` | Deprecated | Was never very popular, and Memory-Mapped PackedGraph is intended as a replacement.
 FASTA | "FASTA" format for storing DNA sequences | `.fa`, `.fasta`, `.fna` | Recommended for linear references | This is a linear genome reference format that `vg construct` can consume.
@@ -30,7 +30,7 @@ These formats store short or long reads from DNA sequencing machines, and can de
 Name | Description | Extension | Status | Notes
 --- | --- | --- | --- | ---
 [[GAM Protobuf\|File-Formats#gam-graph-alignment--map-vgs-bam]] | Graph Alignment/Map, vg's main format for aligned reads | `.gam` | Recommended | 
-GAF | [Graph Alignment Format](https://github.com/lh3/gfatools/blob/master/doc/rGFA.md#the-graph-alignment-format-gaf), a text-based format for aligned reads | `.gaf` | Recommended for interchange | See [[Graph Alignment Format in vg]] for notes on tag meanings. In particular, vg uses the `cs` tag "difference string" instead of a CIGAR.
+GAF | [Graph Alignment Format](https://github.com/vgteam/vg/blob/master/doc/static/GAF.md), a text-based format for aligned reads | `.gaf` | Recommended for interchange | Diverged from the original specification since 1.70.0
 Sorted GAM | GAM file with reads sorted by graph node ID. Useful for random access with an index. | `.sorted.gam` | Recommended |
 GAM JSON | JSON version of the Protobuf GAM format. | `.json` | Conditionally useful | Used for analyzing reads with `jq`.
 GAMP Protobuf | Multi-path alignment version of GAM | `.gamp` | Recommended |
