@@ -12,8 +12,17 @@ When you do a release, copy the changelog from this page and clear it out.
 * Explainer explanations for reads now explain all chains, not just the best one.
 * Explainer explanations for reads now include coordinates on all haplotypes, not just references.
 * New `scripts/plot_chains.sh` script to plot all the chains for explained reads against all the contigs
+* GBZ graphs store [stable graph names (pggname)](https://github.com/jltsiren/pggname).
+    * The information is copied to haplotype information files, minimizer indexes, and GFA/GAF headers.
+    * Some subcommands (e.g. `vg giraffe`, `vg haplotypes`, `vg pack`) use the information to determine if the input files are compatible.
+* Standalone GBWTGraph (`.gg`) files are no longer supported.
+* New version of haplotype information (`.hapl`) files with tags. Old files can still be read.
 
 ## Updated Submodules
+
+* gbwt
+* gbwtgraph
+* libvgio
 
 ## New Submodules
 
