@@ -1,3 +1,5 @@
+For full documentation, see <https://github.com/vgteam/vg/blob/master/doc/static/GAF.md>.
+
 A lot of the information in a Graph Alignment Format file is encoded in tags. To interpret the file you need to know what each tag means.
 
 Many tags are documented [in the `minimap2` man page](https://lh3.github.io/minimap2/minimap2.html#10); when vg emits one of those tags, is generally follows that.
