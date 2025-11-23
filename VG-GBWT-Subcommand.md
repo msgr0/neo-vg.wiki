@@ -430,22 +430,6 @@ vg gbwt -x graph.xg --gbz-format -g sampled.gbz -l haplotypes.gbwt
 vg gbwt --gbz-format -g graph.gbz -G graph.gfa
 ```
 
-### GBWT and GBWTGraph extraction from a GBZ file
-**Example:**
-```
-# Extract GBWT and GBWTGraph from GBZ input.
-vg gbwt -o graph.gbwt -g graph.gg -Z graph.gbz
-```
-
-### Combining a GBWT and GBWTGraph into a GBZ file
-This is the reverse of the above extraction.
-
-**Example:**
-```
-# Combine GBWT and GBWTGraph into GBZ.
-vg gbwt --gbz-format -g graph.gbz -I graph.gg graph.gbwt
-```
-
 ### Building a Useful GBZ
 
 Many times, you will want a single do-everything GBZ file, which contains haplotypes from a set of samples, as well as the generic or reference paths from a base graph. In order to accomplish this, you need to make two separate GBWT files, one for the haplotypes and one for the graph's paths, and then combine them together before building the GBZ.
