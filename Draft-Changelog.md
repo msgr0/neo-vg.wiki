@@ -17,6 +17,7 @@ When you do a release, copy the changelog from this page and clear it out.
     * Some subcommands (e.g. `vg giraffe`, `vg haplotypes`, `vg pack`) use the information to determine if the input files are compatible.
 * Standalone GBWTGraph (`.gg`) files are no longer supported.
 * New version of haplotype information (`.hapl`) files with tags. Old files can still be read.
+* Haplotype sampling should work better with noisy kmer counts.
 
 ## Updated Submodules
 
