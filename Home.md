@@ -6,11 +6,6 @@ Variation graphs are powerful objects capable of describing populations of genom
 
 Please feel free to edit and extend this wiki! For any questions or concerns please use the issues page in this repository, or drop by [the vg chat on gitter](https://gitter.im/vgteam/vg) or irc (#vg in freenode).
 
-## First things first
-
-* [[Building VG (or not building vg)]]  
-* [[Building VG on Cent OS 6.6 or 7  and using it]]
-
 ## VG's formats and some basic usage
 
 * [[File Formats]]
