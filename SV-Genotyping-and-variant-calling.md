@@ -14,6 +14,13 @@ vg construct -f -S -I insertions.fa -a -r ref.fasta -v vars.vcf.gz > graph.vg
 
 *Symbolic SV support is very sensitive to a variety of VCF INFO fields and, in part due to the looseness of the specification, often doesn't work on a given VCF. It is therefore recommended to just convert symbolic VCFs to explicit VCFs before construction, when possible, to avoid these pitfalls.*
 
+*Note*: The `-f` and `-a` options are important whether or not `-S` is needed.
+
+[SVAHA2](https://github.com/edawson/svaha2) is another method for constructing SV graphs in the GFA format. It takes as its arguments a plain-text VCF and a fasta file:  
+```          
+svaha2 -r ref.fa -v vars.vcf > graph.gfa
+```
+
 ### Genotyping directly from the graph
 
 The required input is 
