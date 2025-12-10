@@ -1,5 +1,15 @@
 Some of the solutions to common vg problems, and techniques for solving uncommon problems, are listed here.
 
+- [**Build Problems**](https://github.com/vgteam/vg/wiki/Troubleshooting#build-problems)
+    - [My vg build fails because of something about protobuf](https://github.com/vgteam/vg/wiki/Troubleshooting#my-vg-build-fails-because-of-something-about-protobuf)
+    - [My vg build fails because of something about a regex and/or an LRUCache, with a bunch of template errors.](https://github.com/vgteam/vg/wiki/Troubleshooting#my-vg-build-fails-because-of-something-about-a-regex-andor-an-lrucache-with-a-bunch-of-template-errors)
+- [**Runtime Problems**](https://github.com/vgteam/vg/wiki/Troubleshooting#runtime-problems)
+    - [My `vg` run is slow/stuck!](https://github.com/vgteam/vg/wiki/Troubleshooting#my-vg-run-is-slowstuck)
+    - [My code is slow and I want to profile it with `callgrind`!](https://github.com/vgteam/vg/wiki/Troubleshooting#my-code-is-slow-and-i-want-to-profile-it-with-callgrind)
+    - [I do not like what `vg giraffe` is doing with my reads!](https://github.com/vgteam/vg/wiki/Troubleshooting#i-do-not-like-what-vg-giraffe-is-doing-with-my-reads)
+- [**Batch Problems**](https://github.com/vgteam/vg/wiki/Troubleshooting#batch-problems)
+    - [I want to write all my logs to standard error](https://github.com/vgteam/vg/wiki/Troubleshooting#i-want-to-write-all-my-logs-to-standard-error)
+
 ## Build Problems
 
 ### My vg build fails because of something about protobuf.
@@ -23,11 +33,7 @@ If that doesn't work, the problem is likely with Protobuf and not vg itself, alt
 
 ### My vg build fails because of something about a regex and/or an LRUCache, with a bunch of template errors.
 
-or
-
-### My vg build fails and "4.8" is present in the error log.
-
-This can be caused by using an old compiler and/or C++ standard library. The minimum version of GCC that can build vg is 4.9. Make sure you have GCC 4.9 installed, and that running `g++ --version` reports version 4.9 or greater. Also make sure that GCC is not somehow picking up the headers from a wrong, older C++ standard library. Adjust the environment variables `PATH`, `C_INCLUDE_PATH`, `CPLUS_INCLUDE_PATH`, `LIBRARY_PATH`, `LD_LIBRARY_PATH`, and `LD_RUN_PATH` as necessary to select the correct version of the compiler and standard library, if you have had to install either of them yourself.
+This can be caused by using an old compiler and/or C++ standard library. The minimum version of GCC that can build vg is 7. Make sure you have GCC 7 installed, and that running `g++ --version` reports version 7 or greater. Also make sure that GCC is not somehow picking up the headers from a wrong, older C++ standard library. Adjust the environment variables `PATH`, `C_INCLUDE_PATH`, `CPLUS_INCLUDE_PATH`, `LIBRARY_PATH`, `LD_LIBRARY_PATH`, and `LD_RUN_PATH` as necessary to select the correct version of the compiler and standard library, if you have had to install either of them yourself.
 
 ## Runtime Problems
 
@@ -234,3 +240,13 @@ This gives an image like this:
 <img alt="A scatter plot titled 'chain dotplot (n = 2615)'. Reference is plotted on the x-axis from 9.574E7 to 9.588E7 and read is plotted on the y-axis from 0 to about 25000, both using linear scales. 520 lines are plotted. The plot is full of short red lines connecting runs of red points and declining at a steep angle. Near the left side there is a long green line connecting the points in some of the red lines, declining unevenly at a steep angle." src="https://github.com/user-attachments/assets/ea8c4b6a-7484-4643-9d5e-52a0dc23e96f" />
 
 The red points connected together indicate fragments, and the green line behind some of them shows the best chain. 
+
+## Batch Problems
+
+### I want to write all my logs to standard error
+
+The `vg` command includes built-in stack trace collection code, which can greatly aid in debugging runtime errors. However, by default, vg writes its stack trace to a temporary file on the local machine. This is desirable behavior for interactive usage, but for batch processing it makes more sense to dump the full stack trace to standard error, so that it can be picked up by the scheduling system and returned to the user. It is recommended that batch workflows set the following environment variable to enable this behavior in `vg`:
+
+```
+VG_FULL_TRACEBACK=1
+```
