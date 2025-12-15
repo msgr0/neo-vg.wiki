@@ -1,5 +1,14 @@
 This document sets out the high-level tasks which the `vg` development team hopes to accomplish in the next few versions of `vg` and beyond.
 
+# New stuff
+* [ ] Off-linear-reference-backbone pangenome-aware DV (and supporting vg ecosystem libraries and docs)
+* [ ] Make short-read Giraffe work as well as DRAGEN with re-optimization
+* [ ] Long read Giraffe supplementary alignments, for assembly mapping
+* [ ] API stability guarantees for vg libraries (like htslib, 1-2 releases per year requiring a code change)
+* [ ] Index changes only in major releases, dev vs. maintenance branch separation
+* [ ] Completely new paradigm for pangenome variant calling
+* [ ] Engineering tasks we actually do need to do
+
 # By Time
 
 These are the things we hope to achieve on several planning horizons:
@@ -14,31 +23,30 @@ These are the things we hope to achieve on several planning horizons:
     * [ ] Get read attributes and know what they mean
 * [ ] Drop pinchesAndCacti and sonlib
     * [ ] Drop Cactus-library-based snarl finder (Adam)
-* [ ] Figure out if we need a `libsnarls` actually (Adam, Xian, Jordan)
+* [ ] Figure out if we need a `libsnarls` actually (Adam, Xian, Jordan) (low priority)
 * [ ] Giraffe optimizations/presets for Ultima single-end short reads (A student)
 ### End of Summer (6/23)
-* [ ] Giraffe pretty good on long reads
+* [X] Giraffe pretty good on long reads
 * [ ] Delete at least one index each from `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
     * GCSA to its own command
-* [ ] Eliminate intermediate `Alignment` as surject output, go graph `Alignment` -> BAM record(s) to make supplementary alignments work (Jordan, Aleksis)
-    * [ ] Generalize spliced alignment code to let `vg surject` handle long deletions vs. target path (and generate `30000D` CIGARs)
-    * [ ] Let surject generate supplementary alignments for e.g. mappings over inversions
-* [ ] Haplotype sampling to modified GBZ based on k-mers should be good (Jouni)
-* [ ] User-facing, under-test Giraffe docs for HPRC graphs (Jordan)
-* [ ] Delete old snarl manager (except as a backward-compatible load?) and use snarl-only DI2 everywhere
+* [X] Eliminate intermediate `Alignment` as surject output, go graph `Alignment` -> BAM record(s) to make supplementary alignments work (Jordan, Aleksis)
+    * [X] Generalize spliced alignment code to let `vg surject` handle long deletions vs. target path (and generate `30000D` CIGARs)
+    * [X] Let surject generate supplementary alignments for e.g. mappings over inversions
+* [X] Haplotype sampling to modified GBZ based on k-mers should be good (Jouni)
+* [ ] User-facing, under-test Giraffe docs for HPRC graphs (Faith)
+* [ ] Delete old snarl manager (except as a backward-compatible load?) and use snarl-only DI2 everywhere (Glenn did a little)
 * [ ] No cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
 
 ### End of Fall (12/23)
 * [ ] Releases for vg libraries (libhandlegraph, libbdsg, libvgio)
     * [ ] Enhanced release acceptance testing so a release means production quality, like we would do for a paper. Proven to be able to run some number of genomes. (Tag paper-validated hashes as release?)
-    * [ ] Stability guarantees for vg libraries (like htslib, 1-2 releases per year requiring a code change)
-* [ ] Libraries free of cryptic error messages when the user or inputs are wrong
+    * [ ] API stability guarantees for vg libraries (like htslib, 1-2 releases per year requiring a code change)
+* [ ] Libraries free of cryptic error messages when the user or inputs are wrong (Faith made some progress)
 * [ ] Just front-end the autoindex system with a sensible CLI for single indexes in `vg index`. How do we deprecate things? 3 levels of command? Clear input vs. output distinction.
-* [ ] Diplotyping related to haplotype sampling, compare/collaborate with Erik's version
-* [ ] Use memory-mapped graphs (Adam)
+* [ ] Use memory-mapped graphs (Adam) (memory-mapping in DI2 produced weird slowness on some network filesystems) (Ignore)
     * [ ] For tube map, to enable interactive whole-genome use (Future data vis enthusiast)
     * [ ] For Giraffe
-* [ ] Giraffe actually competitive on long reads
+* [X] Giraffe actually competitive on long reads
 
 ## Later
 * [ ] Example tutorial under test for idiomatic Giraffe on long-node rGFA on long reads with auto-chopping (autoindex already does the work probably) and close [#3126](https://github.com/vgteam/vg/issues/3126)
