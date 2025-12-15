@@ -8,6 +8,7 @@ This document sets out the high-level tasks which the `vg` development team hope
 * [ ] Index changes only in major releases, dev vs. maintenance branch separation
 * [ ] Completely new paradigm for pangenome variant calling
 * [ ] Engineering tasks we actually do need to do
+* [ ] Integrated indel realignment in vg
 
 # Old 2023 Roadmap
 These are the things we hoped to achieve on several planning horizons circa 2023:
