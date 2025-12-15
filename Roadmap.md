@@ -1,6 +1,6 @@
 This document sets out the high-level tasks which the `vg` development team hopes to accomplish in the next few versions of `vg` and beyond.
 
-# New stuff
+# Roadmap 2026 Themes
 * [ ] Off-linear-reference-backbone pangenome-aware DV (and supporting vg ecosystem libraries and docs)
 * [ ] Make short-read Giraffe work as well as DRAGEN with re-optimization
 * [ ] Long read Giraffe supplementary alignments, for assembly mapping
@@ -9,9 +9,8 @@ This document sets out the high-level tasks which the `vg` development team hope
 * [ ] Completely new paradigm for pangenome variant calling
 * [ ] Engineering tasks we actually do need to do
 
-# By Time
-
-These are the things we hope to achieve on several planning horizons:
+# Old 2023 Roadmap
+These are the things we hoped to achieve on several planning horizons circa 2023:
 
 ### End of Spring (6/23)
 * [ ] Actual tutorials and examples for using libvgio/libbdsg for DV use cases (see pysam's progressively increasing examples) (~2 weeks good, ~1/day bad) (Adam)
@@ -25,7 +24,8 @@ These are the things we hope to achieve on several planning horizons:
     * [ ] Drop Cactus-library-based snarl finder (Adam)
 * [ ] Figure out if we need a `libsnarls` actually (Adam, Xian, Jordan) (low priority)
 * [ ] Giraffe optimizations/presets for Ultima single-end short reads (A student)
-### End of Summer (6/23)
+
+### End of Summer (9/23)
 * [X] Giraffe pretty good on long reads
 * [ ] Delete at least one index each from `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
     * GCSA to its own command
