@@ -19,6 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * New version of haplotype information (`.hapl`) files with tags. Old files can still be read.
 * Haplotype sampling should work better with noisy kmer counts.
 * Bugfix for `vg giraffe` chaining; improvements to accuracy and minor effect on runtime
+* Add option `vg haplotypes --ban-sample`
 
 ## Updated Submodules
 
