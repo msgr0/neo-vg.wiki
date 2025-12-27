@@ -21,6 +21,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Bugfix for `vg giraffe` chaining; improvements to accuracy and minor effect on runtime
 * Add option `vg haplotypes --ban-sample`
 * `vg filter` gives a clean error when passing files that don't look like GAMs
+* `vg paths` prints a warning if path criteria select 0 paths
 
 ## Updated Submodules
 
