@@ -1,5 +1,5 @@
 
-<!-- Reference -->
+<!-- Explanation -->
 
 This page is intended to explain variation graphs to non-computer scientists and people new to the field.
 Also see our [explainer videos](https://cglgenomics.sites.ucsc.edu/explainer-videos-for-variation-graphs-vg/).
