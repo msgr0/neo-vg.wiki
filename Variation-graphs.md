@@ -1,3 +1,6 @@
+
+<!-- Reference -->
+
 This page is intended to explain variation graphs to non-computer scientists and people new to the field.
 Also see our [explainer videos](https://cglgenomics.sites.ucsc.edu/explainer-videos-for-variation-graphs-vg/).
 
@@ -43,8 +46,6 @@ This structure is a variation graph.
 ### Variation graphs
 A variation graph is a sequence graph (the nodes and edges) and a collection of haplotype paths through the graph.
 
-<!-- Reference -->
-
 The sequence graph model used by the vg toolkit is a bi-directed graph with some extra restrictions.
 Nodes in sequence graphs have two sides, which are arbitrarily labelled as the *left* and *right* node side.
 Edges connect pairs of node sides.
@@ -56,7 +57,7 @@ A valid path must specify the orientation of each node in the path.
 For example, the blue path representing haplotype 1 above would be node 1 traversing forwards, node 2 traversing forwards, etc.
 We refer to a node and orientation as a *visit* or a *traversal* of that node.
 
-Variation graphs can represent complex variants such as duplications and inversions.
+Variation graphs can also represent complex variants such as duplications and inversions. For more details about variant representation, please read [[Snarls and chains]].
 
 ![the same graph, with an edge added to connect the end of node 8 (end of the insertion) to the start of node 5 (start of the insertion), and an added inversion between node 12 (end of original graph) and a new node 14; in between in a node 13 which has both ends connected to each of 12's end and 14's start](https://github.com/user-attachments/assets/379435b8-13b2-4c31-85d5-2fec020024b3)
 
