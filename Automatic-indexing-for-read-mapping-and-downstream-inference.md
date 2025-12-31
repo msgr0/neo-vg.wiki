@@ -1,3 +1,5 @@
+<!-- How-To Guide -->
+
 ## Preamble
 
 The VG toolkit consists of many different tools, but one of the tasks it is most known for is read mapping. Indeed, VG contains three separate mapping algorithms.
@@ -14,16 +16,16 @@ Internally, `vg autoindex` has the logic of our best practice indexing pipelines
 
 ## Examples
 
-Most invocations for `vg autoindex` require very little configuration. The primary arguments are the `--workflow`, which indicates which mapper you want to run, and a set of interchange data formats.
+Most invocations for `vg autoindex` require very little configuration. The primary arguments are the `--workflow`, which indicates which mapper you want to run, and a set of interchange data formats. Files used are within the [`test` directory of vg](https://github.com/vgteam/vg/tree/master/test).
 
 #### Indexing for `vg map`
 
 ```
 # starting from a FASTA and VCF
-vg autoindex --workflow map --prefix /path/to/output --ref-fasta reference.fasta --vcf variants.vcf.gz
+vg autoindex --workflow map --prefix ./output --ref-fasta small/x.fa --vcf small/x.vcf.gz
 
 # starting from a GFA
-vg autoindex --workflow map --prefix /path/to/output --gfa graph.gfa
+vg autoindex --workflow map --prefix ./output --gfa graphs/gfa_with_reference.gfa
 ```
 
 #### Indexing for `vg mpmap` and downstream inference using `rpvg`
@@ -31,8 +33,8 @@ vg autoindex --workflow map --prefix /path/to/output --gfa graph.gfa
 This invocation creates the indexes required for mapping with `vg mpmap` as well as indexes that are used for transcript inference using [`rpvg`](https://github.com/jonassibbesen/rpvg).
 
 ```
-vg autoindex --workflow mpmap --prefix /path/to/output --ref-fasta reference.fasta --vcf variants.vcf.gz \
-       --tx-gff transcripts.gff
+vg autoindex --workflow mpmap --prefix ./output \
+    --ref-fasta small/x.fasta --vcf small/x.vcf.gz --tx-gff small/x.gtf
 ```
 
 #### Indexing for `vg giraffe`
@@ -40,7 +42,10 @@ vg autoindex --workflow mpmap --prefix /path/to/output --ref-fasta reference.fas
 `vg giraffe` is haplotype-based and performs best with phased variants, but indexes can still be constructed with an unphased VCF. 
 
 ```
-vg autoindex --workflow giraffe --prefix /path/to/output --ref-fasta reference.fasta --vcf variants.vcf.gz
+# Short read indexing
+vg autoindex --workflow sr-giraffe --prefix ./output --ref-fasta small/x.fa --vcf small/x.vcf.gz
+# Long read alignment indexes are slightly different
+vg autoindex --workflow lr-giraffe --prefix ./output --ref-fasta small/x.fa --vcf small/x.vcf.gz
 ```
 
 ## Configuration for computational environment
