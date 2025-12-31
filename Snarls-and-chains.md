@@ -1,7 +1,10 @@
+
+<!-- Explanation -->
+
 Variation graphs can become very large and complicated and it is often useful to break down the graph and describe the commonly occurring nested substructures. 
 Variations in the graph often have a common topological motif, with the variant described by one or more nodes that are flanked by two nodes representing conserved sequence.
 These topological motifs are called snarls.
-Also see our [explainer videos](https://cglgenomics.sites.ucsc.edu/explainer-videos-for-variation-graphs-vg/)
+Also see our [explainer videos](https://cglgenomics.sites.ucsc.edu/explainer-videos-for-variation-graphs-vg/).
 
 ## Representing variants in a variation graph
 
@@ -10,7 +13,7 @@ The two alleles of the SNP are represented by nodes 2 and 3, and the conserved s
 
 ![snp](https://github.com/user-attachments/assets/05499567-1dcf-46de-9afb-7eed80dc23f3)
 
-Similarly, for an insertion/deletion (indel), the inserted sequence is represented by node 2, while the deletion is represented by the edge between nodes 1 and 3.
+Similarly, for an insertion/deletion (indel), the inserted sequence is represented by node 2, while the deletion is represented by the edge between nodes 1 and 3. This is an example of a "regular" deletion allele; another option is a "flat" allele where every allele is allocated at least one base, thus making it easier to label deletions via a node. A "flat" allele could have, for example, deleted the C from the end of node 1, added a C to the start of node 2, and created a new node 3 consisting of just a C that would go in the middle of the deletion edge.
 
 ![indel](https://github.com/user-attachments/assets/b69c7104-beaf-4ee1-b63c-26f8ba2c0bd3)
 
@@ -26,8 +29,11 @@ An inversion is represented by a node that can be traversed in either direction 
 Each of these graphs share the common motif where the variant is represented by a subgraph representing the variable sequence, flanked by two nodes representing conserved sequence.
 We refer to this topological motif as a "snarl".
 The term "bubble" is also common in the literature.
+The "bubble" represents alternative (two or more) paths between two nodes (entrance/exit) in the graph
 A snarl is a generalization of a bubble.
-Generally, we use the term snarl to refer to the subgraph not including the two flanking nodes
+Generally, we use the term snarl to refer to the subgraph not including the two flanking nodes.
+
+In vg, there is almost no difference in the way variants of any size are represented. It is best to first think about our reference, which is Path in the graph, or a string of nodes connected by edges in a linear fashion. A variant's size does not affect the way it appears in the graph - if we did not impose a limit on the number of basepairs in a node, the graph structure representing a very large SV and a single SNP would be indistinguishable.
 
 ## The snarl decomposition
 
@@ -146,3 +152,12 @@ Each child of the root snarl is therefore not necessarily a separate connected c
 
 The Distance Index's definition of snarl does not include the boundary nodes of the snarl.
 The bound of a snarl is a "sentinel" that represents the inner node side of the boundary node, but not technically the node itself.
+
+### Paths and Snarls and SnarlTraversals
+Paths in vg are annotations on Nodes of the graph. This may include mismatches, insertions, and deletions relative to the basepairs of the node. Paths are permitted to be empty (i.e. in the case of a flat genomic deletion), however these empty paths are not useful in practice as they do not provide any coordinate reference to the graph. Paths are composed of Mappings, which are a position (A node ID and a basepair where the mapping begins within that node) and a list of Edits (the operations performed to transform the reference sequence to that described by the path). Tracing along the path's Mappings and replacing the "from" field of each Edit with its "to" field would yield the sequence the path intends to spell out.
+
+Paths in vg only represent alleles, excluding the start and end nodes of a bubble.
+
+Snarls are equivalent to bubbles in the graph - they have a pair of nodes that define an entrance and exit, as well as a set of child nodes / snarls that describe their inner structure. SnarlTraversals are exactly equivalent to Paths, except they are restricted to only have perfect matches to the underlying graph (i.e. no Edit fields exist nor would they be permissible except as exact matches). SnarlTraversals must be associated with a Snarl.
+
+Snarls and SnarlTraversals solve the problem of empty paths. By requiring an entrance/exit for each Snarl, we can represent a deleted genomic region as a SnarlTraversal containing no nodes but associated with a Snarl describing the flanking entrance/exit nodes.
