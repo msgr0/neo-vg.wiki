@@ -20,7 +20,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 
 ## Graph / index construction
 
-* [[Graph construction from a reference and a VCF file|Construction]]
+* [[Construction examples]]
 * [[Index types|Index Types]]
 * [[Automatic index construction|Automatic indexing for read mapping and downstream inference]]
 * [[Manual index construction|Index Construction]]
