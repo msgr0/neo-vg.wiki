@@ -1,8 +1,9 @@
+<!-- Reference -->
 
 `vg primers` can be used to filter PRC primers based on properties of the pangenome such as whether there are variations in the primers and the possible lengths of the PRC product.
 `vg primers` takes pangenome indexes and the output of `primer3` as input and outputs a `.tsv` file of the input primers and properties from the pangenome.
 
-# Get primers with `primer3`
+## Get primers with `primer3`
 
 The input to `vg primers` is the output of the command line version of [`primer3`](https://github.com/primer3-org/primer3).
 
@@ -29,7 +30,7 @@ They are the reference path name in the graph, the name of the gene, the exon or
 The names of the reference paths in the graph can be found with `vg paths -L -R`.
 The `SEQUENCE_TEMPLATE` is the nucleotide sequence the primers are found from.
 
-# Filtering primers with `vg primers`
+## Filtering primers with `vg primers`
 
 `vg primers` requires the following indexes of the pangenome:
 
@@ -45,7 +46,7 @@ If the sequence needs to be mapped, then `vg primers` additionally requires the 
 - the *minimizer* index created with `vg minimizer`. We recommend that this is run with `-k 31 -w 50 -W` and `-z` to create the zipcode file
 - the *zipcode* file, also created with vg minimizer
 
-# Interpreting output of `vg primers`
+## Interpreting output of `vg primers`
 
 `vg primers` outputs a tsv file with the following fields for each primer:
 
