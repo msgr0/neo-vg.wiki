@@ -1,3 +1,5 @@
+<!-- Tutorial -->
+
 Some of us would like to have an VG of the Ensembl E.coli bacterial genomes that so that we can see what mapped annotations from Ensembl&UniProt would look like on a VG datamodel.
 
 ## Getting started: making a VG from a bunch of E.coli genomes.
