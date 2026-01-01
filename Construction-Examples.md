@@ -19,11 +19,13 @@ These filepaths assume that `test` is the current working directory:
 ```
 CONSTRUCTION=./wiki-data/mock-hs37d5
 GRAPHS=${CONSTRUCTION}/graphs
+INDEXES=${CONSTRUCTION}/indexes
 MAPPING=${GRAPHS}/node_mapping
 LOGS=${CONSTRUCTION}/logs
 
 # Create necessary directories
 mkdir -p ${GRAPHS}
+mkdir -p ${INDEXES}
 mkdir -p ${LOGS}
 LARGE_DISK_TMP="$(dirname "$(mktemp -u)")"
 
@@ -38,13 +40,6 @@ Now we make a file `$i.vg` for each chromosome `$i`. The result will be around 4
 
 <!-- !test check build individual chromosome graphs -->
 ```
-CONSTRUCTION=./wiki-data/mock-hs37d5
-LOGFILE=${CONSTRUCTION}/logs/vg_all.log
-
-DATA=${CONSTRUCTION}/data
-REFERENCE=${DATA}/hs37d5.fa
-GRAPHS=${CONSTRUCTION}/graphs
-
 START=$(date +%s)
 echo "Start time: $START" >> $LOGFILE
 
@@ -62,18 +57,36 @@ However, if we wish to use these chromosome graphs in concert, it is useful to a
 
 <!-- !test check harmonize node IDs -->
 ```
-CONSTRUCTION=./wiki-data/mock-hs37d5
-LOGFILE=${CONSTRUCTION}/logs/vg_all.log
-
-DATA=${CONSTRUCTION}/data
-GRAPHS=${CONSTRUCTION}/graphs
-MAPPING=${GRAPHS}/node_mapping
-
 # Harmonize node IDs across files
 vg ids -j -m $MAPPING $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
 
 STOP=$(date +%s)
 echo >> $LOGFILE
+echo "Finish time: $STOP" >> $LOGFILE
+echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
+```
+
+## XG construction
+
+You may want to index those VG graphs, creating A compact [XG-format](https://github.com/vgteam/vg/wiki/File-Formats#xg-xg-lightweight-graph--path-index) representation for quick access by other algorithms. This is a job for `vg index -x`. We can pass all the VG graphs as input and get back a single XG index.
+
+<!-- test check build XG index -->
+```
+OUTPUT=all
+XG=${INDEXES}/${OUTPUT}.xg
+
+# Set up log file
+LOGFILE=${LOGS}/xg_${OUTPUT}.log
+rm -f $LOGFILE
+
+START=$(date +%s)
+echo "Start time: $START" >> $LOGFILE
+echo >> $LOGFILE
+
+# Perform XG indexing
+vg index -x $XG $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
+
+STOP=$(date +%s)
 echo "Finish time: $STOP" >> $LOGFILE
 echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
@@ -123,34 +136,6 @@ rm -f $XG_ALTS
 STOP=$(date +%s)
 echo "Finish time: $STOP" >> $LOGFILE
 echo "GBWT construction: $(($STOP-$MID)) seconds" >> $LOGFILE
-echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
-```
-
-## XG construction
-
-```
-#!/bin/bash
-
-GRAPHS=${CONSTRUCTION}/graphs
-INDEXES=${CONSTRUCTION}/indexes
-LOGS=${CONSTRUCTION}/logs
-
-export TMPDIR=${LARGE_DISK_TMP}
-
-OUTPUT=all
-XG=${INDEXES}/${OUTPUT}.xg
-
-LOGFILE=${LOGS}/xg_${OUTPUT}.log
-rm -f $LOGFILE
-
-START=$(date +%s)
-echo "Start time: $START" >> $LOGFILE
-echo >> $LOGFILE
-
-vg index -x $XG $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
-
-STOP=$(date +%s)
-echo "Finish time: $STOP" >> $LOGFILE
 echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
 
