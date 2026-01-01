@@ -1,13 +1,15 @@
-# Overview
+<!-- Reference -->
+
+## Overview
 
 When a pangenome graph is used as a reference for read mapping, the variants that are included in the graph affect the results. Roughly speaking,
 
-* variants that are present both in the graph and in the sequenced sample make mapping faster and more accurate; while
-* variants that are present in the graph but not in the sample make mapping slower and less accurate.
+* variants that are present **both in the graph and in the sequenced sample** make mapping faster and more accurate; while
+* variants that are present in the **graph but not in the sample** make mapping slower and less accurate.
 
 The usual approach is building a graph with only common variants. **Starting with vg version 1.49.0**, there is another option: building a personalized reference for each sample. This is achieved by counting kmers in the reads and generating a small number of synthetic haplotypes based on the kmer counts.
 
-## Article
+### Article
 
 Jouni Sirén, Parsa Eskandar, Matteo Tommaso Ungaro, Glenn Hickey, Jordan M. Eizenga, Adam M. Novak, Xian Chang, Pi-Chuan Chang, Mikhail Kolmogorov, Andrew Carroll, Jean Monlong, and Benedict Paten:
 **Personalized pangenome references**.
@@ -15,7 +17,7 @@ Nature Methods, 2024.
 DOI: [10.1038/s41592-024-02407-2](https://doi.org/10.1038/s41592-024-02407-2)  
 Preprint: [bioRxiv](https://doi.org/10.1101/2023.12.13.571553)
 
-# Preprocessing the graph
+## Preprocessing the graph
 
 ```
 vg index -j graph.dist --no-nested-distance graph.gbz
@@ -23,15 +25,15 @@ vg gbwt -p --num-threads 16 -r graph.ri -Z graph.gbz
 vg haplotypes -v 2 -t 16 -H graph.hapl graph.gbz
 ```
 
-We assume that the graph is based on a multiple sequence alignment and has a fairly linear high-level structure. Such graphs can be built using the [[Minigraph-Cactus pipeline|https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md]] (use the default / `clip` graph). The graph and the haplotypes must be in GBZ format.
+We assume that the graph is based on a multiple sequence alignment and has a fairly linear high-level structure. In particular, all haplotype paths must participate in the same top-level [chain](https://github.com/vgteam/vg/wiki/Snarls-and-chains). Such graphs can be built using the [[Minigraph-Cactus pipeline|https://github.com/ComparativeGenomicsToolkit/cactus/blob/master/doc/pangenome.md]] (use the default / `clip` graph). The graph and the haplotypes must be in GBZ format.
 
-The preprocessing step is done once per graph. It transforms each chromosome into a sequence of subchains (blocks) of target length 10 kbp. The idea is that we can choose the most relevant haplotypes independently in each subchain and concatenate them to form synthetic haplotypes. For each subchain, we select some kmers that are specific to the subchain and represent each haplotype by their presence / absence. At the moment, the kmers are minimizers with a single hit in the graph.
+The preprocessing step is done once per graph. It transforms each chromosome into a sequence of subchains (blocks) of target length 10 kbp. The idea is that we can choose the most relevant haplotypes independently in each subchain and concatenate them to form synthetic haplotypes. For each subchain, we select some kmers that are specific to the subchain and represent each haplotype by their presence/absence. At the moment, the kmers are minimizers with a single hit in the graph.
 
 **Note:** As of **vg version 1.63.1**, preprocessing will fail if the graph contains components (~chromosomes, contigs) with multiple top-level chains in the snarl decomposition. Such components lack the necessary linear structure.
 
 **Note:** There is an improved preprocessing step starting from **vg version 1.64.0**. It allows sampling fragmented haplotypes in graph regions that have been clipped. Haplotype information (`.hapl`) files built with older versions should be rebuilt to take advantage of the improvements. 
 
-## Required indexes
+### Required indexes
 
 To sample the graph, you only need two files: the GBZ graph and the `.hapl` file with the haplotype information.
 
@@ -43,11 +45,9 @@ The r-index can be built using the `vg gbwt` [[subcommand|VG GBWT Subcommand]]. 
 
 We build a new minimizer index instead of loading a prebuilt one from disk. Because we do not need the distance index annotations used by `vg giraffe`, we can save memory by building a smaller index without them.
 
-**Note:** If the graph is complex, distance index construction may require excessive amounts of memory. If you do not need this distance index for any other purpose, you can save memory by building a limited version of the index with option `--snarl-limit 1`. This will print a warning about oversized snarls, which can be safely ignored. Do **not** use a snarl limit of 0; this will remove all distances, including the top-level chain distances which haplotype sampling needs.
+**Note:** If the graph is complex, distance index construction may require excessive amounts of memory. If you do not need this distance index for any other purpose, you can save memory by building a limited version of the index with option `--no-nested-distance` (or `--snarl-limit 1` instead for vg versions <1.62.0). This will print a warning about oversized snarls, which can be safely ignored. Do **not** use a snarl limit of 0; this will remove all distances, including the top-level chain distances which haplotype sampling needs.
 
-**Note:** Starting from **vg version 1.62.0**, it is recommended to use option `--no-nested-distance` instead of `--snarl-limit 1`.
-
-## Generating haplotype information
+### Generating haplotype information
 
 We generate the haplotype information using the `vg haplotypes` subcommand. There are two required arguments: the input graph that will be preprocessed, and the output file for the haplotype information, specified with option `-H` / `--haplotype-output`.
 
@@ -61,7 +61,7 @@ The following options can be used:
 * `-v` / `--verbosity`: Verbosity level (0 = silent, 1 = basic, 2 = detailed). Default: 0.
 * `-t` / `--threads`: Approximate number of threads to be used. Default: depends on the system.
 
-# Haplotype sampling
+## Haplotype sampling
 
 Once you have a GBZ graph and a `.hapl` file of haplotype information, you can make a`.kff` file of kmer counts from a sequencing sample, and haplotype-sample the graph to create a personalized pangenome reference for your sample.
 
@@ -86,13 +86,13 @@ Haplotype sampling is based on kmer counts in the reads. It assumes a diploid sa
 
 **Note:** Read coverage should be at least 20x to tell the difference between heterozygous and homozygous kmers reliably.
 
-## Kmer counting
+### Kmer counting
 
 We assume that the kmer counts are in the [KFF format](https://github.com/Kmer-File-Format/kff-reference). Any kmer counter supporting the format should work, though we have used only [KMC](https://github.com/refresh-bio/KMC) so far. Kmers with a single occurrence in the reads can be safely ignored, and the counts for a kmer and its reverse complement can be combined or separate.
 
 It is important to use the same kmer length in kmer counting as in the haplotype information (default: 29).
 
-## Sampling the haplotypes
+### Sampling the haplotypes
 
 We use the `vg haplotypes` for sampling the haplotypes. In addition to the input graph, we need the haplotype information and the kmer counts we generated earlier. These can be specified using options `-i` / `--haplotype-input` and `-k` / `--kmer-input`, respectively. The output is a sampled GBZ graph, which will be written to a file specified by option `-g` / `--gbz-output`.
 
@@ -110,6 +110,7 @@ The following options can be used with the `vg haplotypes` command:
 * `--diploid-sampling`: Enable the diploid sampling mode (see below).
 * `--include-reference`: Include reference paths and generic paths from the full graph in the sampled graph.
 * `--set-reference`: Set this sample as a reference, overriding what is specified in the full graph (may repeat). **Requires vg version 1.64.0.**
+* `--ban-sample`: Disallow sampling haplotypes from this sample no matter their score. **Requires vg version 1.71.0.**
 * `-v` / `--verbosity`: Verbosity level (0 = silent, 1 = basic, 2 = detailed). Default: 0.
 * `-t` / `--threads`: Approximate number of threads to be used. Default: depends on the system.
 
@@ -117,7 +118,7 @@ The following options can be used with the `vg haplotypes` command:
 
 **Note:** Option `--include-reference` is necessary if the sampled graph is intended for a workflow based on a linear reference genome. That includes mapping reads in the BAM format and calling variants relative to a linear reference genome. Starting from **vg version 1.64.0**, you specify the reference samples with `--set-reference`, overriding what is specified in the full graph.
 
-## Index construction and read mapping
+### Index construction and read mapping
 
 The haplotype sampling pipeline is currently intended for short read mapping with `vg giraffe`. For that purpose, we need a distance index and a minimizer index. As discussed in [[Giraffe best practices]], if you give `vg giraffe` a GBZ graph without the indexes, it will build them automatically. While that can cause issues when multiple jobs are using the same graph simultaneously, the sampled graph is only intended for mapping a single set of reads. Hence we can use the automatic behavior safely.
 
@@ -129,7 +130,7 @@ vg minimizer -p -t 16 -o sampled.min -d sampled.dist sampled.gbz
 
 **Note:** The sampled graph is a subgraph of the input graph. Any alignments to the sampled graph are also valid alignments to the input graph.
 
-## Giraffe integration
+### Giraffe integration
 
 Starting with **vg version 1.51.0**, haplotype sampling is integrated into Giraffe. To use it, run `vg giraffe` with the following options:
 
@@ -144,7 +145,7 @@ Starting from **vg version 1.54.0**, this will do diploid sampling (see below) f
 
 **Note:** Sample-specific graph/index files will take tens of gigabytes for each human sample. If you are mapping multiple samples, you may want to use option `--index-basename` to have more control over the location of the files.
 
-## Diploid sampling
+### Diploid sampling
 
 Starting with **vg version 1.51.0**, there is an optional diploid sampling mode. The mode is enabled by `vg haplotypes` option `--diploid-sampling`. In the diploid sampling mode, we first select the specified number of candidate haplotypes using the usual greedy algorithm. Then we consider all pairs of candidates and choose the highest-scoring pair according to a simple scoring scheme:
 
