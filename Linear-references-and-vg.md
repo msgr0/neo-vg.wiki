@@ -5,9 +5,9 @@
 
 While `vg` is built around pangenome [[variation graphs]], in some cases you may need linear references as part of your analysis. This page covers a few such useful operations.
 
-- [[Linear references and vg|Extract a FASTA from a graph]]
-- [[Linear references and vg|Convert a FASTA file into a single-haplotype "stick" graph]]
-- [[Linear references and vg|Extract a single-haplotype "stick" graph from a larger graph]]
+- [Extract a FASTA from a graph](https://github.com/vgteam/vg/wiki/Linear-references-and-vg#extract-a-fasta-from-a-graph)
+- [Convert a FASTA file into a single-haplotype "stick" graph](https://github.com/vgteam/vg/wiki/Linear-references-and-vg#convert-a-fasta-file-into-a-single-haplotype-stick-graph)
+- [Extract a single-haplotype "stick" graph from a larger graph](https://github.com/vgteam/vg/wiki/Linear-references-and-vg#extract-a-single-haplotype-stick-graph-from-a-larger-graph)
 
 ## Extract a_FASTA from a graph
 
