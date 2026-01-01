@@ -68,7 +68,7 @@ echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 
 ## XG construction
 
-You may want to index those VG graphs, creating A compact [XG-format](https://github.com/vgteam/vg/wiki/File-Formats#xg-xg-lightweight-graph--path-index) representation for quick access by other algorithms. This is a job for `vg index -x`. We can pass all the VG graphs as input and get back a single XG index.
+You may want to index those VG graphs, creating a compact [XG-format](https://github.com/vgteam/vg/wiki/File-Formats#xg-xg-lightweight-graph--path-index) representation for quick access by other algorithms. This is a job for `vg index -x`. We can pass all the VG graphs as input and get back a single XG index.
 
 <!-- test check build XG index -->
 ```
