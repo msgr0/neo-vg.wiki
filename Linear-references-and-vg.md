@@ -9,7 +9,7 @@ While `vg` is built around pangenome [[variation graphs]], in some cases you may
 - [Convert a FASTA file into a single-haplotype "stick" graph](https://github.com/vgteam/vg/wiki/Linear-references-and-vg#convert-a-fasta-file-into-a-single-haplotype-stick-graph)
 - [Extract a single-haplotype "stick" graph from a larger graph](https://github.com/vgteam/vg/wiki/Linear-references-and-vg#extract-a-single-haplotype-stick-graph-from-a-larger-graph)
 
-## Extract a_FASTA from a graph
+## Extract a FASTA from a graph
 
 Graph references often contain linear references within them, which you might want copies of for, for example, calling variants with a linear-reference-based caller like Google's DeepVariant. If you don't already have a FASTA file for an assembly that is included in a graph, you can use vg to extract the assembly FASTA directly from the graph, like this:
 
