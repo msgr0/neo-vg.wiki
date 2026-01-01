@@ -1,7 +1,10 @@
 <!-- !test program bash -eo pipefail -->
+
+<!-- Reference -->
+
 ## Overview
 
-The vg build system is able to test examples in the Github wiki, and in the vg README. This is accomplished by adding the git version of the Github wiki as a submodule in `/doc/wiki` in the vg repo, and using the `txm` tool to execute test cases in the wiki Markdown files that are annotated with special comments
+The vg build system is able to test examples in the [Github wiki](https://github.com/vgteam/vg/wiki), and in the [vg README](https://github.com/vgteam/vg/blob/master/README.md). This is accomplished by adding the git version of the Github wiki as a submodule in `/doc/wiki` in the vg repo, and using the `txm` tool to execute test cases in the wiki Markdown files that are annotated with special comments
 
 ## How-To
 
@@ -54,7 +57,3 @@ And here is the code used to create it:
     ```
     echo "racecar" | rev
     ```
-
-
-
-
