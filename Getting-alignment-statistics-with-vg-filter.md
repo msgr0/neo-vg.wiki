@@ -1,3 +1,5 @@
+<!-- !test program bash -eo pipefail -->
+
 <!-- Reference -->
 
 The various mappers in vg (`giraffe`, `map`) create [GAMs](https://github.com/vgteam/vg/wiki/File-Types#read-and-alignment-formats) which include alignment metadata. In addition to the high-level statistics from `vg stats -a`, `vg filter` has a `--tsv-out` option to write a TSV with information about each individual read in a (possibly filtered subset of a) GAM.
@@ -21,11 +23,16 @@ vg filter --name-prefix hifi --only-mapped \
 
 ## Output example
 
-The output file is a TSV with a header line of column names. The first column name will have a `#` prefix. Non-header lines have the requested fields for a single read in the GAM. For example, running on the test file in [`test/surject/perpendicular.gam`](https://github.com/vgteam/vg/blob/master/test/surject/perpendicular.gam) results in:
+The output file is a TSV with a header line of column names. The first column name will have a `#` prefix. Non-header lines have the requested fields for a single read in the GAM. For example, running on the test file in [`test/surject/perpendicular.gam`](https://github.com/vgteam/vg/blob/master/test/surject/perpendicular.gam):
+
+<!-- !test check vg filter -->
+```
+$ vg filter --tsv-out "name;score;cigar" ./surject/perpendicular.gam
+```
+
+Results in:
 
 ```
-$ vg filter --tsv-out "name;score;cigar" ./test/surject/perpendicular.gam
-
 #name   score   cigar
 A00744:46:HV3C3DSXX:2:1503:9887:31485   121     10M1X19M1X10M15D28M1X17M1X63M
 ```
