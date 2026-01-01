@@ -2,45 +2,48 @@
 <!-- Tutorial -->
 
 <!-- !test program bash -eo pipefail -->
-# 1000GP index construction
 
-We assume the following directory structure:
+Many users will not need to construct their own graphs and will instead be using a publicly-released reference, such as from the [HRPC](https://humanpangenome.org/data/). However, if you wish to construct your own graphs, this page will walk you through the process.
 
-* The `vg` tool is on your PATH
-* `${CONSTRUCTION}/data` constains the reference (`hs37d5.fa`) and VCF files (`chrN.vcf.gz`) with phasing information.
-* `${CONSTRUCTION}/graphs` contains the graphs.
-* `${CONSTRUCTION}/indexes` contains the indexes.
-* `${CONSTRUCTION}/logs` contains the log files.
-* `${LARGE_DISK_TMP}` is a temporary directory with at least 1.5 TB space.
+You'll need to [install `vg`](https://github.com/vgteam/vg?tab=readme-ov-file#installation) first and have it on your PATH. This page will walk you through indexing an example graph using files in `test/wiki-data/mock-hs37d5/data`. If you want to substitute in your own data, then make sure it has the same shape as the test data ([README](https://github.com/vgteam/vg/blob/master/test/wiki-data/README.md)). All chromosomes have `chr<#/X/Y/MT>.vcf.gz` and associated `.tbi` indexes, along with files `hs37d5.fa`, `hs37d5.fa.fai`, and `sim.fq`.
+
+If actually working with whole-genome data set `${LARGE_DISK_TMP}` to a temporary directory with at least 1.5 TB space.
 
 ## Graph construction
 
 In `vg construct`, we take a VCF file and the reference sequence it was based on and generate a variation graph suitable for use by other tools in vg. In the construction process we interpret the VCF+ref combination as a [directed acyclic sequence graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph). Variants in the input are decomposed using pairwise alignment between the reference and alternate, so that the input is interpreted as if it had been passed through [vcfallelicprimitives](https://github.com/vcflib/vcflib/blob/master/doc/vcfallelicprimitives.md).
 
+These filepaths assume that `test` is the current working directory:
+
+<!-- !test check set up files -->
+```
+CONSTRUCTION=./wiki-data/mock-hs37d5
+GRAPHS=${CONSTRUCTION}/graphs
+MAPPING=${GRAPHS}/node_mapping
+LOGS=${CONSTRUCTION}/logs
+
+# Create necessary directories
+mkdir -p ${GRAPHS}
+mkdir -p ${LOGS}
+LARGE_DISK_TMP="$(dirname "$(mktemp -u)")"
+
+# Make sure logfile is open
+LOGFILE=${LOGS}/vg_all.log
+rm -f $LOGFILE
+```
+
 The construction process can be distributed, as we'll construct the whole genome graph one chromosome at a time. We specify which chromosome we want to work on by giving `vg construct` the `-R`/`--region` parameter, which limits the constructed graph to a particular reference range. Any samtools-format region specifier will work, but here we'll use whole chromosomes. Presently, it's advisable to break the construction apart due to memory requirements of vg--- it is optimized for high performance mutable graphs, and stores them in memory in a very non-succinct way.
 
 Now we make a file `$i.vg` for each chromosome `$i`. The result will be around 4.5G of `.vg` files, which are compressed [protobufv3](https://github.com/google/protobuf) defined by the vg [format specification](https://github.com/vgteam/libvgio/blob/master/deps/vg.proto) with a chunked on-disk format implemented by [stream.hpp](https://github.com/ekg/stream).
 
-<!-- !test check Construct an hs37d5 graph -->
+<!-- !test check build individual chromosome graphs -->
 ```
-#!/bin/bash
-
-# If you just want to follow along without really building a whole genome
-# graph, from the vg test directory, you can set:
 CONSTRUCTION=./wiki-data/mock-hs37d5
-LARGE_DISK_TMP="$(dirname "$(mktemp -u)")"
+LOGFILE=${CONSTRUCTION}/logs/vg_all.log
 
 DATA=${CONSTRUCTION}/data
 REFERENCE=${DATA}/hs37d5.fa
 GRAPHS=${CONSTRUCTION}/graphs
-MAPPING=${GRAPHS}/node_mapping
-
-mkdir -p ${GRAPHS}
-
-LOGS=${CONSTRUCTION}/logs
-mkdir -p ${LOGS}
-LOGFILE=${LOGS}/vg_all.log
-rm -f $LOGFILE
 
 START=$(date +%s)
 echo "Start time: $START" >> $LOGFILE
@@ -53,8 +56,20 @@ STOP=$(date +%s)
 echo >> $LOGFILE
 echo "Checkpoint: $STOP" >> $LOGFILE
 echo "Construction: $(($STOP-$START)) seconds" >> $LOGFILE
+```
 
-# Harmonize the node ids
+However, if we wish to use these chromosome graphs in concert, it is useful to avoid node ID overlap. Currently each graph will have auto-generated node IDs which are only guaranteed to not conflict within that graph. The solution is `vg ids -j`. This command modifies all graph files provided by incrementing IDs as necessary to avoid cross-file conflicts.
+
+<!-- !test check harmonize node IDs -->
+```
+CONSTRUCTION=./wiki-data/mock-hs37d5
+LOGFILE=${CONSTRUCTION}/logs/vg_all.log
+
+DATA=${CONSTRUCTION}/data
+GRAPHS=${CONSTRUCTION}/graphs
+MAPPING=${GRAPHS}/node_mapping
+
+# Harmonize node IDs across files
 vg ids -j -m $MAPPING $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
 
 STOP=$(date +%s)
