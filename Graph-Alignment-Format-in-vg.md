@@ -1,3 +1,6 @@
+
+<!-- Reference -->
+
 For full documentation, see <https://github.com/vgteam/vg/blob/master/doc/static/GAF.md>.
 
 A lot of the information in a Graph Alignment Format file is encoded in tags. To interpret the file you need to know what each tag means.
