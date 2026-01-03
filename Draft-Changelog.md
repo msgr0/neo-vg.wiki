@@ -22,6 +22,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add option `vg haplotypes --ban-sample`
 * `vg filter` gives a clean error when passing files that don't look like GAMs
 * `vg paths` prints a warning if path criteria select 0 paths
+* `vg gbwt` and `vg autoindex` support GFA files with grammar-compressed walks.
 
 ## Updated Submodules
 
