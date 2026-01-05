@@ -60,7 +60,6 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 
 * [[RDF:-for-VG]]
 * [[Example:-Serving-out-an-RDF-version-of-a-VG-graph-with-Apache-Fuseki]]
-* [[Example: Serving out an RDF version of a VG graph with Blazegraph]]
 * [[Annotating-a-VG-graph-the-RDF-way]]
 * [2 ecoli genomes, with ensembl and uniprot annotation](/vgteam/vg/wiki/VG-RDF,-the-Ensembl-bacteria-E.-coli-genome-hack-attack)
 
