@@ -45,56 +45,56 @@ These are things we would like to do eventually.
     * [ ] Will need to involve non-independent read mapping
     * [ ] Solve CNVs with EM
 
-- [ ] Eliminate `vg::VG`
-    - [ ] Steal all the things only it can do away from it
-- [ ] Default everything to GAF instead of GAM
-    - [ ] mpGAF
-    - [ ] Also [pgvf](https://github.com/pangenome/pgvf-spec) (Graph to graph)
-    - [ ] Calls and snarls in one of these?
-- [ ] Python bindings for `libhandlegraph` algorithms
-    - [ ] Are they the right algorithms?
-- [ ] Use of MCMC techniques in the genotyper with multipath alignments 
+* [ ] Eliminate `vg::VG`
+    * [ ] Steal all the things only it can do away from it
+* [ ] Default everything to GAF instead of GAM
+    * [ ] mpGAF
+    * [ ] Also [pgvf](https://github.com/pangenome/pgvf-spec) (Graph to graph)
+    * [ ] Calls and snarls in one of these?
+* [ ] Python bindings for `libhandlegraph` algorithms
+    * [ ] Are they the right algorithms?
+* [ ] Use of MCMC techniques in the genotyper with multipath alignments
 
-- [ ] vg deconstruct and Beagle to impute genotypes into partially-mapped and called data, as a PanGenie alternative (Erik, Andrea)
+* [ ] vg deconstruct and Beagle to impute genotypes into partially-mapped and called data, as a PanGenie alternative (Erik, Andrea)
 
-- Alignment
-    - [ ] Adoption of the multipath alignment paradigm as the default
-    - [ ] Graph-to-graph mapping (Xian)
-- Variant Calling
-    - [ ] Implementation of an HHGA-like machine learning based variant caller
-    - [ ] Integration of variant calling and assembly polishing processes
-    - [ ] Prune the zoo of TraversalFinders, and expose the useful ones to Python
-- Visualization
-    - [ ] Browser-free tube map
-    - [ ] Better tube map handling of edge cases
-        - [ ] No haplotypes on a node
-        - [ ] Starting on a rare haplotype
-- Infrastructure
-    - [ ] Destructively modernize and unify IO
-        - [ ] Eliminate VPKG framing if possible in favor of magic numbers everywhere
-            - [ ] Resolve ensuing questions about GAM format
-                - [ ] Just use GAF?
-            - [ ] Handle things like GFA that need to manually sniff
-        - [ ] Just save from the object; no more `save_handle_graph`
-        - [ ] Magic format registration for `libvgio` magic numbers for loading
-        - [ ] Depend on `libvgio` in `libbdsg` to do the IO there and pick the right handle graph implementation
-    - [ ] Replace Protobuf internal formats with faster ones
-    - [ ] Revision of ID assignment logic to allow deterministic node breaking
-    - [ ] Accept gzipped GFA if practical (can't mmap)
-    - [ ] Improved HandleGraph API
-        - [ ] Abstract away node boundaries
-        - [ ] View all sequence as C++17 string_views instead of sequence-owning strings
-        - [ ] O(1) reverse complement DNAStringView
-    - [ ] CMake-ify the main vg build
-    - [ ] Eliminate old systems and their associated submodules, or factor them out into their own projects
-        - [ ] `vg vectorize` could be its own project
-            - [ ] Update `vg vectorize` to modern, system Vowpal Wabbit
-            - [ ] Or pull it out into its own submodule and remove Vowpal Wabbit dependency from vg
-        - [ ] `vg genotype`
-        - [ ] `vg srpe`
-    - [ ] More cross-language support
-        - [ ] Interoperate with Rust handle graph users/providers
-        - [ ] Interoperate with Java handle graph users/providers
+* Alignment
+    * [ ] Adoption of the multipath alignment paradigm as the default
+    * [ ] Graph-to-graph mapping (Xian)
+* Variant Calling
+    * [ ] Implementation of an HHGA-like machine learning based variant caller
+    * [ ] Integration of variant calling and assembly polishing processes
+    * [ ] Prune the zoo of TraversalFinders, and expose the useful ones to Python
+* Visualization
+    * [ ] Browser-free tube map
+    * [ ] Better tube map handling of edge cases
+        * [ ] No haplotypes on a node
+        * [ ] Starting on a rare haplotype
+* Infrastructure
+    * [ ] Destructively modernize and unify IO
+        * [ ] Eliminate VPKG framing if possible in favor of magic numbers everywhere
+            * [ ] Resolve ensuing questions about GAM format
+                * [ ] Just use GAF?
+            * [ ] Handle things like GFA that need to manually sniff
+        * [ ] Just save from the object; no more `save_handle_graph`
+        * [ ] Magic format registration for `libvgio` magic numbers for loading
+        * [ ] Depend on `libvgio` in `libbdsg` to do the IO there and pick the right handle graph implementation
+    * [ ] Replace Protobuf internal formats with faster ones
+    * [ ] Revision of ID assignment logic to allow deterministic node breaking
+    * [ ] Accept gzipped GFA if practical (can't mmap)
+    * [ ] Improved HandleGraph API
+        * [ ] Abstract away node boundaries
+        * [ ] View all sequence as C++17 string_views instead of sequence-owning strings
+        * [ ] O(1) reverse complement DNAStringView
+    * [ ] CMake-ify the main vg build
+    * [ ] Eliminate old systems and their associated submodules, or factor them out into their own projects
+        * [ ] `vg vectorize` could be its own project
+            * [ ] Update `vg vectorize` to modern, system Vowpal Wabbit
+            * [ ] Or pull it out into its own submodule and remove Vowpal Wabbit dependency from vg
+        * [ ] `vg genotype`
+        * [ ] `vg srpe`
+    * [ ] More cross-language support
+        * [ ] Interoperate with Rust handle graph users/providers
+        * [ ] Interoperate with Java handle graph users/providers
         
 
     
