@@ -1,6 +1,8 @@
 This document sets out the high-level tasks which the `vg` development team hopes to accomplish in the next few versions of `vg` and beyond.
 
-# Roadmap 2026 Themes
+# Roadmap 2026
+
+## Themes
 * [ ] Off-linear-reference-backbone pangenome-aware DV (and supporting vg ecosystem libraries and docs)
 * [ ] Make short-read Giraffe work as well as DRAGEN with re-optimization
 * [ ] Long read Giraffe supplementary alignments, for assembly mapping
@@ -10,62 +12,43 @@ This document sets out the high-level tasks which the `vg` development team hope
 * [ ] Engineering tasks we actually do need to do
 * [ ] Integrated indel realignment in vg
 
-# Old 2023 Roadmap
-These are the things we hoped to achieve on several planning horizons circa 2023:
+## Tasks
 
-### End of Spring (6/23)
-* [ ] Actual tutorials and examples for using libvgio/libbdsg for DV use cases (see pysam's progressively increasing examples) (~2 weeks good, ~1/day bad) (Adam)
+* [ ] Drop pinchesAndCacti and sonlib (Adam)
+    * [ ] Drop Cactus-library-based snarl finder
+* [ ] User-facing, under-test Giraffe docs for HPRC graphs (Faith)
+
+# Wishlist
+
+These are things we would like to do eventually.
+* [ ] Actual tutorials and examples for using libvgio/libbdsg for DV use cases (see pysam's progressively increasing examples)
     * [ ] Better developer documentation (model: pysam docs) for vg library, 
     * [ ] Links from libvgio Doxygen section to Protobuf-derived doc pages
-* [X] Support DV use cases in vg libraries (libhandlegraph/libvgio) (Adam)
+* [ ] More utilities/use cases in vg libraries (libhandlegraph/libvgio)
     * [ ] Query the graph (for nodes/edges)
     * [ ] GRCh38 location -> retrieve aligned reads near there
     * [ ] Get read attributes and know what they mean
-* [ ] Drop pinchesAndCacti and sonlib
-    * [ ] Drop Cactus-library-based snarl finder (Adam)
-* [ ] Figure out if we need a `libsnarls` actually (Adam, Xian, Jordan) (low priority)
-* [ ] Giraffe optimizations/presets for Ultima single-end short reads (A student)
-
-### End of Summer (9/23)
-* [X] Giraffe pretty good on long reads
-* [ ] Delete at least one index each from `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
-    * GCSA to its own command
-* [X] Eliminate intermediate `Alignment` as surject output, go graph `Alignment` -> BAM record(s) to make supplementary alignments work (Jordan, Aleksis)
-    * [X] Generalize spliced alignment code to let `vg surject` handle long deletions vs. target path (and generate `30000D` CIGARs)
-    * [X] Let surject generate supplementary alignments for e.g. mappings over inversions
-* [X] Haplotype sampling to modified GBZ based on k-mers should be good (Jouni)
-* [ ] User-facing, under-test Giraffe docs for HPRC graphs (Faith)
+* [ ] Figure out if we need a `libsnarls` actually (low priority)
+* [ ] Giraffe optimizations/presets for Ultima single-end short reads
 * [ ] Delete old snarl manager (except as a backward-compatible load?) and use snarl-only DI2 everywhere (Glenn did a little)
-* [ ] No cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144) (Adam, Jordan)
-
-### End of Fall (12/23)
+* [ ] No cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144)
 * [ ] Releases for vg libraries (libhandlegraph, libbdsg, libvgio)
     * [ ] Enhanced release acceptance testing so a release means production quality, like we would do for a paper. Proven to be able to run some number of genomes. (Tag paper-validated hashes as release?)
     * [ ] API stability guarantees for vg libraries (like htslib, 1-2 releases per year requiring a code change)
 * [ ] Libraries free of cryptic error messages when the user or inputs are wrong (Faith made some progress)
 * [ ] Just front-end the autoindex system with a sensible CLI for single indexes in `vg index`. How do we deprecate things? 3 levels of command? Clear input vs. output distinction.
-* [ ] Use memory-mapped graphs (Adam) (memory-mapping in DI2 produced weird slowness on some network filesystems) (Ignore)
-    * [ ] For tube map, to enable interactive whole-genome use (Future data vis enthusiast)
-    * [ ] For Giraffe
-* [X] Giraffe actually competitive on long reads
-
-## Later
 * [ ] Example tutorial under test for idiomatic Giraffe on long-node rGFA on long reads with auto-chopping (autoindex already does the work probably) and close [#3126](https://github.com/vgteam/vg/issues/3126)
     * [ ] Queries (`vg find`) in rGFA space
 * [ ] Completely new paradigm for pangenome variant calling so we don't need population-specific reference hacks
     * [ ] Variant calling against rGFA references, allowing new variants all over
     * [ ] Think about PanGenie fitting in here
     * [ ] Will need to involve non-independent read mapping
-    * [ ] Solve CNVs with EM (Jordan)
+    * [ ] Solve CNVs with EM
 
-## Wishlist
-
-These are things we would like to do eventually.
-
-- [ ] Eliminate `vg::VG` (Jordan)
+- [ ] Eliminate `vg::VG`
     - [ ] Steal all the things only it can do away from it
 - [ ] Default everything to GAF instead of GAM
-    - [ ] mpGAF (Jordan, Jonas)
+    - [ ] mpGAF
     - [ ] Also [pgvf](https://github.com/pangenome/pgvf-spec) (Graph to graph)
     - [ ] Calls and snarls in one of these?
 - [ ] Python bindings for `libhandlegraph` algorithms
@@ -107,7 +90,6 @@ These are things we would like to do eventually.
         - [ ] `vg vectorize` could be its own project
             - [ ] Update `vg vectorize` to modern, system Vowpal Wabbit
             - [ ] Or pull it out into its own submodule and remove Vowpal Wabbit dependency from vg
-        - [X] Eliminate RocksDB from vg; everybody using `vg map` uses GCSA indexes now.
         - [ ] `vg genotype`
         - [ ] `vg srpe`
     - [ ] More cross-language support
