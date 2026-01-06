@@ -25,6 +25,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg gbwt` and `vg autoindex` support GFA files with grammar-compressed walks.
 * Random double space in a `vg autoindex` logging line is now a single space
 * The random zip code tree test works with the `--rng-seed` option.
+* `-P` option added to `vg snarls` and `vg index` to specify a reference backbone for orienting the snarl tree.  This can be required to run `vg haplotypes` on some graphs from minigraph-cactus with newer vg versions.  Can be thought of as a much higher-level version of the current `-w` interface which lets you manually upweight nodes. 
 
 ## Updated Submodules
 
