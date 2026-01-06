@@ -17,6 +17,8 @@ This document sets out the high-level tasks which the `vg` development team hope
 * [ ] Drop pinchesAndCacti and sonlib (Adam)
     * [ ] Drop Cactus-library-based snarl finder
 * [ ] User-facing, under-test Giraffe docs for HPRC graphs (Faith)
+* [ ] Removal of non-chaining Giraffe codepath
+    * [ ] Paired-end support for chaining Giraffe codepath
 
 # Wishlist
 
