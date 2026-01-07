@@ -3,7 +3,7 @@
 
 NAME
 ====
-vg - variation graph tool, vg version v1.70.0 "Zebedassi".
+vg - variation graph tool, vg version v1.71.0 "Cera".
 
 
 DESCRIPTION
@@ -349,7 +349,6 @@ usage: vg convert [options] <input-graph>
 input options:
   -g, --gfa-in               input in GFA format
   -r, --in-rgfa-rank N       import rgfa tags with rank <= N as paths [0]
-  -b, --gbwt-in FILE         input graph is a GBWTGraph using the GBWT in FILE
       --ref-sample STR       change haplotypes for this sample to
                              reference paths (may repeat)
       --hap-locus STR        change generic paths with this locus
@@ -626,9 +625,9 @@ GBWT construction parameters (for steps 1 and 4):
 
 Multithreading:
       --num-jobs N        use at most N parallel build jobs
-                          (for -v, -G, -A, -l, -P) [32]
+                          (for -v, -G, -A, -l, -P) [4]
       --num-threads N     use N parallel search threads
-                          (for -b and -r) [64]
+                          (for -b and -r) [8]
 
 Step 1: GBWT construction (requires -o and one of { -v, -G, -Z, -E, A }):
   -v, --vcf-input         index the haplotypes in the VCF files specified in
@@ -661,8 +660,9 @@ Step 1: GBWT construction (requires -o and one of { -v, -G, -Z, -E, A }):
       --path-fields X     parse metadata as haplotypes, mapping regex submatches
                           to these fields instead of vg-parser-compatible rules
       --translation FILE  write the segment to node translation table to FILE
-  -Z, --gbz-input         extract GBWT & GBWTGraph from GBZ from (one) input arg
-  -I, --gg-in FILE        load GBWTGraph from FILE and GBWT from (one) input arg
+  -Z, --gbz-input         use GBZ as input GBWT and input graph (one input arg)
+      --set-pggname       compute the pggname for the GBZ if not already present
+      --unset-pggname     clear the stored pggname for the GBZ if present
   -E, --index-paths       index the embedded non-alt paths in the graph
                           (requires -x, no input args)
   -A, --alignment-input   index the alignments in the GAF files specified
@@ -695,8 +695,7 @@ Step 4: Path cover GBWT construction
                           or greedy path cover GBWT
 
 Step 5: GBWTGraph construction (requires an input graph and one input GBWT):
-  -g, --graph-name FILE   build GBWTGraph and store it in FILE
-      --gbz-format        serialize both GBWT and GBWTGraph in GBZ format
+  -g, --graph-name FILE   build GBZ graph and store it in FILE
                           (makes -o unnecessary)
 
 Step 6: R-index construction (one input GBWT):
@@ -816,11 +815,12 @@ Options for sampling haplotypes:
       --badness F              threshold for badness of a subchain [4]
       --include-reference      include named and reference paths in the output
       --set-reference NAME     use sample X as a reference sample (may repeat)
+      --ban-sample NAME        don't use NAME haplotypes, no matter the score
 
 Other options:
   -v, --verbosity N            verbosity level [0]
                                {0 = silent, 1 = basic, 2 = detailed, 3 = debug}
-  -t, --threads N              approximate number of threads [16 on this system]
+  -t, --threads N              approximate number of threads [8 on this system]
   -h, --help                   print this help message to stderr and exit
 
 
@@ -883,6 +883,7 @@ snarl distance index options
       --no-nested-distance  only store distances along the top-level chain
   -w, --upweight-node N     upweight the node with ID N to push it to be part
                             of a top-level chain (may repeat)
+  -P, --path-prefix NAME    upweight tips of paths with given prefix to orient                            snarl tree. often necessary when running vg                            haplotypes downstream
 
 ```
 
@@ -1072,7 +1073,7 @@ Other options:
                              if no -z, some distances may be discarded
   -E, --rec-mode             build recombination-aware MinimizerIndex
   -p, --progress             show progress information
-  -t, --threads N            use N threads for index construction [16]
+  -t, --threads N            use N threads for index construction [8]
                              (using more than 16 threads rarely helps)
       --no-dist              build the index without distance index annotations
                              (not recommended)
@@ -1338,7 +1339,7 @@ Unfolding options:
 
 Other options:
   -p, --progress         show progress
-  -t, --threads N        use N threads [64]
+  -t, --threads N        use N threads [8]
   -d, --dry-run          determine the validity of the combination of options
   -h, --help             print this help message to stderr and exit
 
