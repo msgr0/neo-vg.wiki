@@ -6,6 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+* Giraffe now just uses a single chaining pass, instead of a fragmenting pass and then a chaining pass
+
 ## Updated Submodules
 
 ## New Submodules
