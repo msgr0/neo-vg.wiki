@@ -10,7 +10,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 
 * [[File Formats]]
   * [[File Types]]
-  * [GAF Specification](https://github.com/vgteam/vg/blob/master/doc/static/GAF.md)
+  * [[Graph Alignment Format in vg]] (or [full GAF specification](https://github.com/vgteam/vg/blob/master/doc/static/GAF.md))
 * [[Basic Operations]]
 * [[Working with Long Reads|Mapping long reads with Giraffe]]
 * [[Haplotype Sampling]]
