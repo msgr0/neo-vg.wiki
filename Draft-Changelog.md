@@ -10,6 +10,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Remove a useless check/error that can by definition never be raised
 * `vg paths` should again work on GBZ files containing only haplotypes
 * Giraffe/DeepVariant is now under CI test.
+* Per-unit-test-set binaries (like `bin/unittest/snarl_distance_index`) work again
+* Operations on GBZ graphs no longer hide haplotype paths from the PathHandleGraph iteration functions. vg attempts to request the appropriate path senses when haplotype paths should be ignored for a particular operation.
 
 ## Updated Submodules
 
