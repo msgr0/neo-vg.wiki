@@ -102,3 +102,8 @@ By default, Giraffe uses a single output thread and one mapping thread for every
 ## Expected performance
 
 Mapping a 30x human sample using 32 mapping threads should take 1-10 hours, depending on the computer and the graph. This corresponds roughly to 500-5000 reads per second per thread. After the first few minutes, the size of the output file should grow at a steady pace. If you see substantially lower performance, something is likely wrong.
+
+## Workarounds
+
+* Some common performance issues can be avoided by making the distance index read-only or by using a local copy of the index (see the section on distance indexes above).
+* Paired-end mapping to a complex graph can be made faster by disabling mate rescue with `--rescue-algorithm none`.
