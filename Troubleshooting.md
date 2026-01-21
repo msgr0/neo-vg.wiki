@@ -196,7 +196,7 @@ T0:     Scaled scores: 16.5254, 12.3652, 8.78274
 T0:     MAPQ is 14
 ```
 
-(Almost) every line starts with an indicator of which thread it came from, and the log describes the minimizer finding, seed selection, zip code tree construction, fragment generation, chaining, alignment, and winning-alignment-selection stages of the algorithm in order. Each stage talks about which of the candidates from the previous stage look good enough to continue with, and what various heuristic scores they achieved. During the chaining stage, a log of the chaining dynamic programming process is also dumped, so you can see all the fragments and the transitions that were considered between them, and how those transitions were scored.
+(Almost) every line starts with an indicator of which thread it came from, and the log describes the minimizer finding, seed selection, zip code tree construction, fragment generation (though this will be removed as of vg 1.72), chaining, alignment, and winning-alignment-selection stages of the algorithm in order. Each stage talks about which of the candidates from the previous stage look good enough to continue with, and what various heuristic scores they achieved. During the chaining stage, a log of the chaining dynamic programming process is also dumped, so you can see all the fragments and the transitions that were considered between them, and how those transitions were scored.
 
 If you are mapping simulated reads from a GAM with embedded truth positions (like you would use as a `vg gamcompare` truth set), and you use `--track-correctness`, candidate items that agree with the input read's annotated linear reference truth positions will be marked as `CORRECT` in the log.
 
@@ -209,7 +209,11 @@ At several places, a compact notation like `{R:1103=G:161416495+62(+30)-16141649
 * `(-1)`: The hint position for the anchor's end is 1bp to the left of the past-end position for the anchor in the graph
 * `*31`: The anchor is 31bp long in the read
 
-If you want to debug chaining, you can consult the `best-chain-dotplot*.tsv` file that is written. It describes the zip code tree that had the highest-scoring chain in it. For each anchor, and for each occurrence of an anchor in a fragment or chain, it gives where it is along reference paths embedded in the graph, and then where it is along the read. It has entries like this (note that this is **not** the same read as in the log above):
+#### Plotting Chaining Dotplots
+
+Debugging information for each read is also written to `explanation_<READNAME>` directories when `--show-work` is provided.
+
+If you want to debug chaining, you can consult the `chain<CHAINNUM>-dotplot*.tsv` files that are written in that directory for each chain, starting with the best chain as chain 0. They describes the zip code tree for each chain, and how the chain fits into the seeds in it. For each anchor, and for each occurrence of an anchor in a fragment or chain, it gives where it is along reference paths embedded in the graph, and then where it is along the read. It has entries like this (note that this is **not** the same read as in the log above):
 ```
 CHM13#0#chr3	95824937	162
 CHM13#0#chr3	95786934	162
@@ -235,8 +239,10 @@ scatter.py \
   --y_label "Read" \
   --title "Chain Dotplot" \
   --save chain-dotplot.png \
-  <(cat best-chain-dotplot*.tsv | grep "CHM13")
+  <(cat explanation_*/chain0-dotplot*.tsv | grep "CHM13")
 ```
+
+Make sure you only have one `explanation_<READNAME>` directory, or adjust the `cat` command to retrieve the file for the read and chain you are interested in.
 
 This gives an image like this:
 <img alt="A scatter plot titled 'chain dotplot (n = 2615)'. Reference is plotted on the x-axis from 9.574E7 to 9.588E7 and read is plotted on the y-axis from 0 to about 25000, both using linear scales. 520 lines are plotted. The plot is full of short red lines connecting runs of red points and declining at a steep angle. Near the left side there is a long green line connecting the points in some of the red lines, declining unevenly at a steep angle." src="https://github.com/user-attachments/assets/ea8c4b6a-7484-4643-9d5e-52a0dc23e96f" />
