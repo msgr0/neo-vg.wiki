@@ -38,7 +38,9 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 
 ## Other VG tools
 
-* [[Visualization]]
+* Visualizing graphs:
+    * [[Introduction to visualization]]
+    * [[Complex graph visualization]]
 * [[SV genotyping and variant calling]]
 * [[Long read assemblies using vg msga]]
 * [[Simulating reads with vg sim]]
