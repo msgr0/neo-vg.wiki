@@ -14,6 +14,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Operations on GBZ graphs no longer hide haplotype paths from the `PathHandleGraph` iteration functions. `vg` attempts to request the appropriate path senses when haplotype paths should be ignored for a particular operation.
 * `vg giraffe` chaining mode bugfix; minor accuracy improvement
 * vg now requires C++17 on Linux
+* `vg giraffe` help now mentions its `start[:end[:step]]` range specification syntax
 
 ## Updated Submodules
 
