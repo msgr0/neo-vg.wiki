@@ -1,47 +1,81 @@
-## Simulating the truth
+<!-- How-to guide -->
 
-Understanding mapper performance is difficult in the case of real data. We can't easily know the true position of a read in a reference genome, and if we could it would only be possible by using a read aligner to find the likely positions. In consequence, we need to simulate reads in order to be certain of the true alignment position. Here we walk through a process that allows us to evaluate mapper performance using reads sampled with error from a pangenome. Scripts included in the vg repository's `scripts/` directory simplify this process.
+Understanding mapper performance is difficult in the case of real data. We can't easily know the true position of a read in a reference genome, and if we could it would only be possible by using a read aligner to find the likely positions. In consequence, we need to simulate reads in order to be certain of the true alignment position. Here we walk through a process that allows us to evaluate mapper performance using reads sampled with error from a pangenome.
 
-### The pangenome
+## Prepare the graphs
 
-We can use any variation graph as a basis for comparison, but our comparison will ultimately rely on embedded reference paths in the graph in order to generate comparisons with non-graph aligners. In effect this limits us to using VCF-based variation graphs as our basis graph.
-
-### Using vg sim
-
-`vg sim` allows us to sample reads from a variation graph with configurable levels of error. Reads can be single or paired ended. A basic pair model that is typical for Illumina short read data is set by default, and the mean and variance may be configured as desired.
-
-## Annotating the truth with positions
+We can use any variation graph as a basis for comparison, but our comparison will ultimately rely on embedded reference paths in the graph in order to generate comparisons with non-graph aligners. Thus make sure that the graph used has a reference path. See [[Changing References]] to set any given path as a reference. An example, using `graphs/cactus-BRCA2.gfa` and `small/x.fa_1.fastq` in the [`test` directory of vg](https://github.com/vgteam/vg/tree/master/test):
 
 ```bash
-vg annotate -x SGRP2/SGRP2-cerevisiae.xg -p -a F271.100k.ilv.gam | vg view -a - | pv -l | jq -r '[.name, .refpos[0].name, .refpos[0].offset] | @tsv' | sort >F271.100k.ilv.true_pos
+# Put path "13" into PanSN format so we can make it a reference later
+# https://github.com/pangenome/PanSN-spec
+sed "s/P\t13/P\tref#0#13/" graphs/cactus-BRCA2.gfa > graph.gfa
+# Index GFA to magically produce a GBZ
+vg autoindex --prefix graph --workflow sr-giraffe --gfa graph.gfa
+# Convert path "13" to a reference
+vg gbwt -Z --set-tag "reference_samples=ref" --gbz-format -g graph.ref.gbz graph.giraffe.gbz
 ```
 
-## Aligning with vg map and friends
-
-Uses `scripts/pos_compare.py` as a helper.
-
-### vg map
+We'll also need a comparable [linear reference](https://github.com/vgteam/vg/wiki/Linear-references-and-vg). We extract the reference path:
 
 ```bash
-vg map -iG F271.100k.ilv.gam -x SGRP2/SGRP2-cerevisiae.pathonly.xg -g SGRP2/SGRP2-cerevisiae.pathonly.gcsa -t 4 2>err | vg annotate -x SGRP2/SGRP2-cerevisiae.pathonly.xg -p -a - | vg view -a - | pv -l | jq -rc  '[.name, .refpos[0].name, .refpos[0].offset, if .mapping_quality == null then 0 else .mapping_quality end ] | @tsv'  | sed s/null/0/g | sort >x.pos; join F271.100k.ilv.true_pos x.pos | ./pos_compare.py >vg-ref.compare
+vg paths --extract-fasta -x graph.ref.gbz --paths-by ref > linear.fa
+# Index for bwa-mem (note: Minimap2 is a better comparison for long reads)
+bwa index linear.fa
 ```
+
+For a real test, you should use a genome-wide graph, such as those [released by the HPRC](https://humanpangenome.org/data/)
+
+## Generating reads with known-truth positions
+
+Next we generate reads with `vg sim`. Make sure to annotate them with `--multi-position` for better correctness checking. 
 
 ```bash
-vg map -iG F271.100k.ilv.gam -x SGRP2/SGRP2-cerevisiae.xg -g SGRP2/SGRP2-cerevisiae.gcsa -t 4 2>err | vg annotate -x SGRP2/SGRP2-cerevisiae.xg -p -a - | vg view -a - | pv -l | jq -rc  '[.name, .refpos[0].name, .refpos[0].offset, if .mapping_quality == null then 0 else .mapping_quality end ] | @tsv'  | sed s/null/0/g | sort >x.pos; join F271.100k.ilv.true_pos x.pos | ./pos_compare.py >vg-pan.compare
+# Simulate single-end reads
+vg sim -x graph.ref.gbz -n 1000 -F small/x.fa_1.fastq -a --multi-position --random-seed 47 > sim_errors.gam
+# Convert to FASTQ for linear tools
+vg view --fastq-out --align-in sim_errors.gam > sim_errors.fq
 ```
 
-### bwa mem
+Note that `vg sim` can also handle long reads. Simply provide a different FASTQ training file and/or use a larger `-l` argument. Paired-end reads are also possible. See the [vg sim wiki](https://github.com/vgteam/vg/wiki/Simulating-reads-with-vg-sim) for more details.
+
+## Get read alignments
+
+Time for the main event!
 
 ```bash
-bwa mem SGRP2/SGD_2010.fasta F271.100k.ilv_1.fq.gz F271.100k.ilv_2.fq.gz | grep -v ^@ | perl -ne '@val = split("\t", $_); print @val[0] . "_" . (@val[1] & 64 ? "1" : @val[1] & 128 ? "2" : "?"), "\t" . @val[2] . "\t" . @val[3] . "\t" . @val[4] . "\n";' | pv -l | sort >x.pos; join F271.100k.ilv.true_pos x.pas | ./pos_compare.py | awk 'BEGIN { OFS="\t"; print "correct", "mq", "aligner"; } { print $2, $3, "bwa.mem" }' >bwa.compare
+vg giraffe --preset default -Z graph.ref.gbz -f sim_errors.fq > giraffe.gam
+bwa mem linear.fa sim_errors.fq > bwa.sam
 ```
 
-Combine the results:
+It's possible to export the GAM file into SAM format, but since this is a vg wiki page we'll work in vg's native formats. Thus, we can `inject` the SAM alignments into graph-space:
 
 ```bash
-cat bwa.compare >x.tsv
-file=vg-ref.compare ; cat $file | awk 'BEGIN { OFS="\t"; } { print $2, $3, "'$file'" }' >>x.tsv
-file=vg-pan.compare ; cat $file | awk 'BEGIN { OFS="\t"; } { print $2, $3, "'$file'" }' >>x.tsv
+# Get rid of secondary and supplementary alignments (which confuse vg's comparison tools)
+samtools view -b -F 256 -F 2048 bwa.sam > bwa.bam
+# Inject into graph-space
+vg inject -x graph.ref.gbz --add-identity bwa.bam > bwa.gam
 ```
 
-## Generating the ROC and Q-Q plots
+## Comparing the alignments
+
+There are a few ways to compare these read alignments. High-level statistics come from `vg stats -a <file.gam>`. Read-by-read information comes from [`vg filter`](https://github.com/vgteam/vg/wiki/Getting-alignment-statistics-with-vg-filter). However, we probably want to be "fair", and the linear alignments will necessarily look worse because they can't align against the variation present in the graph. So, let's force all the alignments to be on the reference:
+
+```bash
+# Into BAM for a linear surjection
+vg surject -x graph.ref.gbz --bam-output giraffe.gam > giraffe.bam
+# Back to graph-space
+vg inject -x graph.ref.gbz --add-identity giraffe.bam > giraffe.surject.gam
+```
+
+And finally, we can check the correctness of the alignments using `vg gamcompare`. The `--range 0` here means that we're not allowing any wiggle room as to alignment locations. **Long reads** may benefit from being more flexible by using `vg annotate --multi-position` and `vg gamcompare --range 200` to allow for a little ambiguity, e.g. in repetitive regions.
+
+```bash
+# Annotate first, so that gamcompare knows what it's looking at
+vg annotate -x graph.ref.gbz --gam giraffe.surject.gam > giraffe.annot.gam
+vg annotate -x graph.ref.gbz --gam bwa.gam > bwa.annot.gam
+
+# Compare for correctness using the original simulations as truth
+vg gamcompare --range 0 giraffe.annot.gam sim_errors.gam > giraffe.compare.gam
+vg gamcompare --range 0 bwa.annot.gam sim_errors.gam > bwa.compare.gam
+```
