@@ -2,7 +2,7 @@
 
 Understanding mapper performance is difficult in the case of real data. We can't easily know the true position of a read in a reference genome, and if we could it would only be possible by using a read aligner to find the likely positions. In consequence, we need to simulate reads in order to be certain of the true alignment position. Here we walk through a process that allows us to evaluate mapper performance using reads sampled with error from a pangenome.
 
-## Prepare the graphs
+## Preparing the references
 
 We can use any variation graph as a basis for comparison, but our comparison will ultimately rely on embedded reference paths in the graph in order to generate comparisons with non-graph aligners. Thus make sure that the graph used has a reference path. See [[Changing References]] to set any given path as a reference. An example, using `graphs/cactus-BRCA2.gfa` and `small/x.fa_1.fastq` in the [`test` directory of vg](https://github.com/vgteam/vg/tree/master/test):
 
@@ -39,7 +39,7 @@ vg view --fastq-out --align-in sim_errors.gam > sim_errors.fq
 
 Note that `vg sim` can also handle long reads. Simply provide a different FASTQ training file and/or use a larger `-l` argument. Paired-end reads are also possible. See the [vg sim wiki](https://github.com/vgteam/vg/wiki/Simulating-reads-with-vg-sim) for more details.
 
-## Get read alignments
+## Getting read alignments
 
 Time for the main event!
 
