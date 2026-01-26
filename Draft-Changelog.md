@@ -15,6 +15,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` chaining mode bugfix; minor accuracy improvement
 * vg now requires C++17 on Linux
 * `vg giraffe` help now mentions its `start[:end[:step]]` range specification syntax
+* Help `vg autoindex` not error when indexing a graph with oversized snarls
 
 ## Updated Submodules
 
