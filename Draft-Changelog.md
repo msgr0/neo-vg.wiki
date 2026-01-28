@@ -16,6 +16,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg now requires C++17 on Linux
 * `vg giraffe` help now mentions its `start[:end[:step]]` range specification syntax
 * Help `vg autoindex` not error when indexing a graph with oversized snarls
+* Update `vg surject` helptext to be clear that GAM is the default output format
 
 ## Updated Submodules
 
