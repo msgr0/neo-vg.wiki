@@ -47,7 +47,7 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Simulating reads with vg sim]]
 * [[Transcriptomic analyses]] and RNASeq
 * [[Long‐read RNA‐seq with pre‐existing pangenome]]
-* [[Changing references]]
+* [[Changing references]] (How to modify which paths in a GBWT or GBZ are considered a "reference")
 * [[Linear references and vg]]
 * [[VCF export with vg deconstruct]]
 * [[Getting alignment statistics with vg filter]]
