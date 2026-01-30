@@ -1,5 +1,9 @@
 <!-- !test program bash -eo pipefail -->
 
+- [Changing reference paths at GBZ build time](https://github.com/vgteam/vg/wiki/Changing-References#-at-gbz-build-time)
+- [Changing reference paths in large GBZ and GBWT files with many haplotypes](https://github.com/vgteam/vg/wiki/Changing-References#-in-large-gbz-and-gbwt-files-with-many-haplotypes)
+- [Changing reference paths to have multiple references](https://github.com/vgteam/vg/wiki/Changing-References#-to-have-multiple-references)
+
 <!-- Reference -->
 
 ## What is a reference path?
