@@ -1,6 +1,8 @@
+<!-- Tutorial -->
+
 We're now setting up a set of Gitlab runners for vg on the GI's Openstack local cloud.
 
-# Runner setup
+## Runner setup
 
 - Make sure you have an SSH key set up in Openstack
 - Get Openstack YAML file from http://gicloud.prism/dashboard/project/api_access/
@@ -95,7 +97,7 @@ gitlab-runner restart
 ```
 - Unpause the runner in the web UI
 
-# Registry proxy setup
+## Registry proxy setup
 
 On a runner server with free resources, start a persistent Docker registry proxy:
 
