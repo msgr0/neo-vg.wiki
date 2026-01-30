@@ -1,16 +1,18 @@
+<!-- !test program bash -eo pipefail -->
+
 <!-- Tutorial / Explanation -->
 
 `vg` allows you to visualize graphs by generating a graphviz-formatted output stream. Here, I'll show you some techniques that are available for the visualization of various elements in the `vg` universe.
 
 ## Visualization example
 
-Basic visualization in `vg` can be accomplished by processing the graphviz output from `vg view`. For example, starting in the `test/` directory, we can use the following to visualize the graph in chromium:
+Basic visualization in `vg` can be accomplished by processing the graphviz output from `vg view`. For example, starting in the `test/` directory, we can use the following to visualize the graph:
 
+<!-- !test check Run a small visualization -->
 ```shell
 vg construct -v tiny/tiny.vcf.gz -r tiny/tiny.fa \
     | vg view -d - \
     | dot -Tsvg -o x.svg
-chromium-browser x.svg
 ```
 
 ![pangenome graph with a few sites of variation](https://cloud.githubusercontent.com/assets/145425/10789042/0534eac2-7d73-11e5-92bd-310d4f1d9f24.png)
