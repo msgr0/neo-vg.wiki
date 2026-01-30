@@ -1,4 +1,14 @@
+<!-- !test program bash -eo pipefail -->
+
 <!-- Reference -->
+
+- [Extending `vg view -d` to visualize paths](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#extending-vg-view--d-to-visualize-paths)
+- [Path labeling in visualization](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#path-labeling-in-visualization)
+- [Viewing alignments](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#viewing-alignments)
+- [Large graphs](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#large-graphs)
+    - [Visualizing subgraphs](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#visualizing-subgraphs)
+    - [Visualizing large subgraphs](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#visualizing-large-subgraphs)
+    - [Using `vg viz`](https://github.com/vgteam/vg/wiki/Complex-graph-visualization#using-vg-viz)
 
 This page assumes you are already familiar with the content of [[Introduction to visualization]]; in particular, you should already understand the sequence graph representation used.
 
@@ -40,11 +50,17 @@ Given the importance of alignments in sequence analysis, it should be easy to vi
 
 If you have your alignments in GAM (graph alignment / map) format, you can visualize them against a graph using another extension to `vg view -d`:
 
+<!-- !test check Visualize small GAM -->
 ```
-vg construct -v tiny.vcf.gz -r tiny.fa >t.vg
-vg index -x t.xg -g t.gcsa -k 11 t.vg         
-vg sim -l 20 -n 10 -e 0.05 -i 0.02 -x t.xg t.vg  >t.reads
-vg map -T t.reads -x t.xg -g t.gcsa >t.gam
+# Construct graph
+vg construct -v tiny/tiny.vcf.gz -r tiny/tiny.fa > t.vg
+# Index graph
+vg index -x t.xg -g t.gcsa -k 11 t.vg
+# Generate reads 
+vg sim -l 20 -n 10 -e 0.05 -i 0.02 -x t.xg t.vg > t.reads
+# Align reads
+vg map -T t.reads -x t.xg -g t.gcsa > t.gam
+# View alignment
 vg view -d t.vg -A t.gam | dot -Tsvg -o aln.svg
 ```
 
@@ -60,32 +76,34 @@ When working with a larger graph (for example, a whole-genome graph), it can bec
 
 One approach to dealing with large graphs is to subset them down to just the part you are interested in, and to draw that. If you are interested in multiple subregions of the same graph, the best way to do this is to make an xg index of the graph with `vg index` and to pull out and visualize subgraphs around interesting nodes or path regions with `vg find`. You can do that like this:
 
+<!-- !test check Visualize BRCA2 subgraphs -->
 ```
 # Build an xg index of the graph
-vg index -x graph.xg graph.vg
+vg convert --gfa-in graphs/cactus-BRCA2.gfa --xg-out > graph.xg
 
-# Extract a subgraph centered on node 1234 (-n 1234), looking out
+# Extract a subgraph centered on node 490 (-n 490), looking out
 # a context of 3 nodes (-c 3) and visualize it with paths.
-vg find -x graph.xg -n 1234 -c 3 | vg view -dp - | dot -Tsvg -o subgraph.svg
+vg find -x graphs/cactus-BRCA2.gfa  -n 490 -c 3 | vg view -dp - | dot -Tsvg -o subgraph.svg
 
 # View a subgraph around multiple nodes of interest.
 # Note that if the contexts extracted for the source nodes don't
 # touch you will get a graph with multiple disconnected pieces.
 # Paths may end up jumping from piece to piece in a misleading way.
-vg find -x graph.xg -n 1234 -n 5678 -c 3 | vg view -dp - | dot -Tsvg -o subgraph2.svg
+vg find -x graph.xg -n 490 -n 506 -c 3 | vg view -dp - | dot -Tsvg -o subgraph2.svg
 
-# View a subgraph centered on part of a path ("ref", from position 5000 to position 5100)
-vg find -x graph.xg -p ref:5000-5100 -c 3 | vg view -dp - | dot -Tsvg -o subgraph3.svg
+# View a subgraph centered on part of a path ("ref", from position 4900 to position 5000)
+vg find -x graph.xg -p 13:4900-5000 -c 3 | vg view -dp - | dot -Tsvg -o subgraph3.svg
 ```
 
 If you have a vg file and you are only wanting to pull out a single subgraph, it can be easier to use `vg mod` to directly subset your graph, without making an xg index:
 
+<!-- !test check Visualize BRCA2 subgraph with mod -->
 ```
-# Extract a subgraph centered on node 1234 (-g 1234), looking out
+vg convert --gfa-in graphs/cactus-BRCA2.gfa > graph.pg
+# Extract a subgraph centered on node 490 (-g 490), looking out
 # a context of 3 nodes (-x 3) and visualize it with paths.
-vg mod -g 1234 -x 3 graph.vg | vg view -dp - | dot -Tsvg -o subgraph.svg
+vg mod -g 490 -x 3 graph.vg | vg view -dp - | dot -Tsvg -o subgraph.svg
 ```
-
 
 ### Visualizing large subgraphs
 
@@ -95,6 +113,7 @@ If you find that you *do* want to draw more graph at a time than `dot` can handl
 
 If you have a large graph in xg format, and you really *do* want to lay it all out in one image, you can use `vg viz` to draw it. `vg viz` uses a simple linear layout of all the nodes, which it can precalculate before rendering anything, and so it can be much faster. You can run it like this:
 
+<!-- !test check Visualize BRCA2 with viz -->
 ```
 vg viz -x graph.xg --out graph.svg
 ```
