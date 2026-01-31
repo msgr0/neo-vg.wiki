@@ -18,6 +18,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Help `vg autoindex` not error when indexing a graph with oversized snarls
 * Update `vg surject` helptext to be clear that GAM is the default output format
 * `vg giraffe` in non-chaining mode will no longer mis-index pair distances when rescue fails
+* `vg giraffe --supplementary`
 
 ## Updated Submodules
 
