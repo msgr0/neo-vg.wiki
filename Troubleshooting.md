@@ -250,6 +250,7 @@ This gives an image like this:
 
 The red points connected together indicate fragments, and the green line behind some of them shows the best chain. 
 
+If you want to show anchors introducing recombination, add `--show_rec` to the previous command. (This option is only available in branch `recombination-output` at the moment)
 ## Batch Problems
 
 ### I want to write all my logs to standard error
