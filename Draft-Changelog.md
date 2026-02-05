@@ -19,6 +19,8 @@ When you do a release, copy the changelog from this page and clear it out.
 * Update `vg surject` helptext to be clear that GAM is the default output format
 * `vg giraffe` in non-chaining mode will no longer mis-index pair distances when rescue fails
 * `vg giraffe --supplementary`
+* `test/build_graph` executable should no longer be mistaken for malware
+* Fixed some non-wrapping `vg index` helptext
 
 ## Updated Submodules
 
