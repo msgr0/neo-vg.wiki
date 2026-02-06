@@ -216,6 +216,10 @@ if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
 endif()
 find_package( OpenMP REQUIRED )
 
+# Other dependencies: libzstd, libcrypto
+find_package(ZSTD REQUIRED)
+find_package(OpenSSL REQUIRED)
+
 # GBWT
 foreach (gbwt_source IN ITEMS algorithms.cpp bwtmerge.cpp cached_gbwt.cpp dynamic_gbwt.cpp fast_locate.cpp files.cpp gbwt.cpp internal.cpp metadata.cpp support.cpp test.cpp utils.cpp variants.cpp)
     list(APPEND gbwt_libFiles "deps/gbwt/src/${gbwt_source}")
@@ -226,7 +230,7 @@ endif()
 set( gbwt_SRCS ${gbwt_libFiles} ${gbwt_headerFiles})
 add_library( gbwt ${gbwt_SRCS} )
 target_include_directories( gbwt PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/deps/gbwt/include")
-target_link_libraries( gbwt PUBLIC sdsl OpenMP::OpenMP_CXX )
+target_link_libraries( gbwt PUBLIC sdsl OpenMP::OpenMP_CXX ZSTD::zstd )
 install(TARGETS gbwt
         LIBRARY DESTINATION lib
         ARCHIVE DESTINATION lib
@@ -242,7 +246,7 @@ endif()
 set( gbwtgraph_SRCS ${gbwtgraph_libFiles} ${gbwtgraph_headerFiles})
 add_library( gbwtgraph ${gbwtgraph_SRCS} )
 target_include_directories( gbwtgraph PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/deps/gbwtgraph/include")
-target_link_libraries( gbwtgraph PUBLIC gbwt handlegraph_shared )
+target_link_libraries( gbwtgraph PUBLIC gbwt handlegraph_shared OpenSSL::crypto )
 install(TARGETS gbwtgraph
         LIBRARY DESTINATION lib
         ARCHIVE DESTINATION lib
