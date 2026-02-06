@@ -18,7 +18,7 @@ mkdir deps
 cd deps
 git submodule add https://github.com/vgteam/libbdsg.git
 cd libbdsg
-git checkout 46917e3dd7a4b5f0995d01b798688eea13f708fc
+git checkout c075778651956b27f212360bca8cff502b2abfc4
 git submodule update --init --recursive
 cd ../..
 
@@ -27,7 +27,7 @@ cat >CMakeLists.txt <<'EOF'
 cmake_minimum_required(VERSION 3.10)
 project(myproject VERSION 0.0.1)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 
 # We will not need libbdsg's Python bindings
 set(BUILD_PYTHON_BINDINGS OFF CACHE INTERNAL "" FORCE)
@@ -181,13 +181,13 @@ cd deps
 # Install GBWT library
 git submodule add https://github.com/jltsiren/gbwt.git
 cd gbwt
-git checkout 180e041a029af05f1d74e57058e3c16974c85362
+git checkout beffaa25e789a9082061f885e12acb8747bbb574
 cd ..
 
 # Install gbwtgraph library
 git submodule add https://github.com/jltsiren/gbwtgraph.git
 cd gbwtgraph
-git checkout 3cb45d5f0c9950d2db4493b2445acb60c8f24199
+git checkout fd9133a66c42869f1d96ff08a3c1e812aebd08f1
 cd ..
 
 cd ..
@@ -233,7 +233,7 @@ install(TARGETS gbwt
         PUBLIC_HEADER DESTINATION include)
  
 # GBWTGraph
-foreach (gbwtgraph_source IN ITEMS algorithms.cpp cached_gbwtgraph.cpp gbwtgraph.cpp gbz.cpp gfa.cpp internal.cpp minimizer.cpp path_cover.cpp utils.cpp)
+foreach (gbwtgraph_source IN ITEMS algorithms.cpp cached_gbwtgraph.cpp gbwtgraph.cpp gbz.cpp gfa.cpp internal.cpp minimizer.cpp naive_graph.cpp path_cover.cpp utils.cpp)
     list(APPEND gbwtgraph_libFiles "deps/gbwtgraph/src/${gbwtgraph_source}")
 endforeach()
 if(MSVC)
