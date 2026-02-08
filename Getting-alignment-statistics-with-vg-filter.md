@@ -27,7 +27,7 @@ The output file is a TSV with a header line of column names. The first column na
 
 <!-- !test check vg filter -->
 ```
-$ vg filter --tsv-out "name;score;cigar" ./surject/perpendicular.gam
+vg filter --tsv-out "name;score;cigar" ./surject/perpendicular.gam
 ```
 
 Results in:

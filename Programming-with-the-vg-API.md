@@ -18,7 +18,7 @@ mkdir deps
 cd deps
 git submodule add https://github.com/vgteam/libbdsg.git
 cd libbdsg
-git checkout 46917e3dd7a4b5f0995d01b798688eea13f708fc
+git checkout 8f8ca02bc5985432637dc0c8aebf1041206ffa81
 git submodule update --init --recursive
 cd ../..
 
@@ -27,7 +27,7 @@ cat >CMakeLists.txt <<'EOF'
 cmake_minimum_required(VERSION 3.10)
 project(myproject VERSION 0.0.1)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 
 # We will not need libbdsg's Python bindings
 set(BUILD_PYTHON_BINDINGS OFF CACHE INTERNAL "" FORCE)
@@ -181,13 +181,13 @@ cd deps
 # Install GBWT library
 git submodule add https://github.com/jltsiren/gbwt.git
 cd gbwt
-git checkout 180e041a029af05f1d74e57058e3c16974c85362
+git checkout beffaa25e789a9082061f885e12acb8747bbb574
 cd ..
 
 # Install gbwtgraph library
 git submodule add https://github.com/jltsiren/gbwtgraph.git
 cd gbwtgraph
-git checkout 3cb45d5f0c9950d2db4493b2445acb60c8f24199
+git checkout fd9133a66c42869f1d96ff08a3c1e812aebd08f1
 cd ..
 
 cd ..
@@ -198,6 +198,9 @@ cat >>CMakeLists.txt <<'EOF'
 # SDSL library ("sdsl" target) already exists from libbdsg
 
 # GBWT and GBWTGraph don't have CMake yet so we need to explain how to build them.
+
+# Use pkg-config to find additional dependencies
+find_package( PkgConfig REQUIRED )
 
 # GBWT dependency: OpenMP
 if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
@@ -216,6 +219,12 @@ if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
 endif()
 find_package( OpenMP REQUIRED )
 
+# GBWT dependency: libzstd
+pkg_check_modules( ZSTD REQUIRED IMPORTED_TARGET libzstd )
+
+# GBWTGraph dependency: libcrypto
+pkg_check_modules( CRYPTO REQUIRED IMPORTED_TARGET libcrypto )
+
 # GBWT
 foreach (gbwt_source IN ITEMS algorithms.cpp bwtmerge.cpp cached_gbwt.cpp dynamic_gbwt.cpp fast_locate.cpp files.cpp gbwt.cpp internal.cpp metadata.cpp support.cpp test.cpp utils.cpp variants.cpp)
     list(APPEND gbwt_libFiles "deps/gbwt/src/${gbwt_source}")
@@ -226,14 +235,14 @@ endif()
 set( gbwt_SRCS ${gbwt_libFiles} ${gbwt_headerFiles})
 add_library( gbwt ${gbwt_SRCS} )
 target_include_directories( gbwt PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/deps/gbwt/include")
-target_link_libraries( gbwt PUBLIC sdsl OpenMP::OpenMP_CXX )
+target_link_libraries( gbwt PUBLIC sdsl OpenMP::OpenMP_CXX PkgConfig::ZSTD )
 install(TARGETS gbwt
         LIBRARY DESTINATION lib
         ARCHIVE DESTINATION lib
         PUBLIC_HEADER DESTINATION include)
  
 # GBWTGraph
-foreach (gbwtgraph_source IN ITEMS algorithms.cpp cached_gbwtgraph.cpp gbwtgraph.cpp gbz.cpp gfa.cpp internal.cpp minimizer.cpp path_cover.cpp utils.cpp)
+foreach (gbwtgraph_source IN ITEMS algorithms.cpp cached_gbwtgraph.cpp gbwtgraph.cpp gbz.cpp gfa.cpp internal.cpp minimizer.cpp naive_graph.cpp path_cover.cpp utils.cpp)
     list(APPEND gbwtgraph_libFiles "deps/gbwtgraph/src/${gbwtgraph_source}")
 endforeach()
 if(MSVC)
@@ -242,7 +251,7 @@ endif()
 set( gbwtgraph_SRCS ${gbwtgraph_libFiles} ${gbwtgraph_headerFiles})
 add_library( gbwtgraph ${gbwtgraph_SRCS} )
 target_include_directories( gbwtgraph PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/deps/gbwtgraph/include")
-target_link_libraries( gbwtgraph PUBLIC gbwt handlegraph_shared )
+target_link_libraries( gbwtgraph PUBLIC gbwt handlegraph_shared PkgConfig::CRYPTO )
 install(TARGETS gbwtgraph
         LIBRARY DESTINATION lib
         ARCHIVE DESTINATION lib

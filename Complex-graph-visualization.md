@@ -102,7 +102,7 @@ If you have a vg file and you are only wanting to pull out a single subgraph, it
 vg convert --gfa-in graphs/cactus-BRCA2.gfa > graph.pg
 # Extract a subgraph centered on node 490 (-g 490), looking out
 # a context of 3 nodes (-x 3) and visualize it with paths.
-vg mod -g 490 -x 3 graph.vg | vg view -dp - | dot -Tsvg -o subgraph.svg
+vg mod -g 490 -x 3 graph.pg | vg view -dp - | dot -Tsvg -o subgraph.svg
 ```
 
 ### Visualizing large subgraphs

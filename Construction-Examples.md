@@ -15,9 +15,11 @@ In `vg construct`, we take a VCF file and the reference sequence it was based on
 
 These filepaths assume that `test` is the current working directory:
 
-<!-- !test check set up files -->
+<!-- !test check graph construction -->
 ```
 CONSTRUCTION=./wiki-data/mock-hs37d5
+DATA=${CONSTRUCTION}/data
+REFERENCE=${DATA}/hs37d5.fa
 GRAPHS=${CONSTRUCTION}/graphs
 INDEXES=${CONSTRUCTION}/indexes
 MAPPING=${GRAPHS}/node_mapping
@@ -32,18 +34,11 @@ LARGE_DISK_TMP="$(dirname "$(mktemp -u)")"
 # Make sure logfile is open
 LOGFILE=${LOGS}/vg_all.log
 rm -f $LOGFILE
-```
 
-The construction process can be distributed, as we'll construct the whole genome graph one chromosome at a time. We specify which chromosome we want to work on by giving `vg construct` the `-R`/`--region` parameter, which limits the constructed graph to a particular reference range. Any samtools-format region specifier will work, but here we'll use whole chromosomes. Presently, it's advisable to break the construction apart due to memory requirements of vg--- it is optimized for high performance mutable graphs, and stores them in memory in a very non-succinct way.
-
-Now we make a file `$i.vg` for each chromosome `$i`. The result will be around 4.5G of `.vg` files, which are compressed [protobufv3](https://github.com/google/protobuf) defined by the vg [format specification](https://github.com/vgteam/libvgio/blob/master/deps/vg.proto) with a chunked on-disk format implemented by [stream.hpp](https://github.com/ekg/stream).
-
-<!-- !test check build individual chromosome graphs -->
-```
 START=$(date +%s)
 echo "Start time: $START" >> $LOGFILE
 
-# Build the VG graphs
+# Build the VG graphs (see below)
 (seq 1 22; echo X; echo Y) | parallel -j 24 \
     "vg construct -r $REFERENCE -v ${DATA}/chr{}.vcf.gz -R {} -C -a > ${GRAPHS}/chr{}.vg"
 
@@ -51,13 +46,8 @@ STOP=$(date +%s)
 echo >> $LOGFILE
 echo "Checkpoint: $STOP" >> $LOGFILE
 echo "Construction: $(($STOP-$START)) seconds" >> $LOGFILE
-```
 
-However, if we wish to use these chromosome graphs in concert, it is useful to avoid node ID overlap. Currently each graph will have auto-generated node IDs which are only guaranteed to not conflict within that graph. The solution is `vg ids -j`. This command modifies all graph files provided by incrementing IDs as necessary to avoid cross-file conflicts.
-
-<!-- !test check harmonize node IDs -->
-```
-# Harmonize node IDs across files
+# Harmonize node IDs (see below)
 vg ids -j -m $MAPPING $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
 
 STOP=$(date +%s)
@@ -66,12 +56,27 @@ echo "Finish time: $STOP" >> $LOGFILE
 echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 ```
 
+### Build the VG graphs
+
+The construction process can be distributed, as we'll construct the whole genome graph one chromosome at a time. We specify which chromosome we want to work on by giving `vg construct` the `-R`/`--region` parameter, which limits the constructed graph to a particular reference range. Any samtools-format region specifier will work, but here we'll use whole chromosomes. Presently, it's advisable to break the construction apart due to memory requirements of vg--- it is optimized for high performance mutable graphs, and stores them in memory in a very non-succinct way.
+
+Now we make a file `$i.vg` for each chromosome `$i`. The result will be around 4.5G of `.vg` files, which are compressed [protobufv3](https://github.com/google/protobuf) defined by the vg [format specification](https://github.com/vgteam/libvgio/blob/master/deps/vg.proto) with a chunked on-disk format implemented by [stream.hpp](https://github.com/ekg/stream).
+
+### Harmonize node IDs
+
+However, if we wish to use these chromosome graphs in concert, it is useful to avoid node ID overlap. Currently each graph will have auto-generated node IDs which are only guaranteed to not conflict within that graph. The solution is `vg ids -j`. This command modifies all graph files provided by incrementing IDs as necessary to avoid cross-file conflicts.
+
 ## XG construction
 
 You may want to index those VG graphs, creating a compact [XG-format](https://github.com/vgteam/vg/wiki/File-Formats#xg-xg-lightweight-graph--path-index) representation for quick access by other algorithms. This is a job for `vg index -x`. We can pass all the VG graphs as input and get back a single XG index.
 
-<!-- test check build XG index -->
+<!-- !test check build XG index -->
 ```
+CONSTRUCTION=./wiki-data/mock-hs37d5
+GRAPHS=${CONSTRUCTION}/graphs
+INDEXES=${CONSTRUCTION}/indexes
+LOGS=${CONSTRUCTION}/logs
+
 OUTPUT=all
 XG=${INDEXES}/${OUTPUT}.xg
 
