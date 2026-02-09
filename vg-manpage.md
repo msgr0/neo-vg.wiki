@@ -3,7 +3,7 @@
 
 NAME
 ====
-vg - variation graph tool, vg version v1.71.0 "Cera".
+vg - variation graph tool, vg version v1.72.0 "Littlefoot".
 
 
 DESCRIPTION
@@ -625,9 +625,9 @@ GBWT construction parameters (for steps 1 and 4):
 
 Multithreading:
       --num-jobs N        use at most N parallel build jobs
-                          (for -v, -G, -A, -l, -P) [4]
+                          (for -v, -G, -A, -l, -P) [32]
       --num-threads N     use N parallel search threads
-                          (for -b and -r) [8]
+                          (for -b and -r) [64]
 
 Step 1: GBWT construction (requires -o and one of { -v, -G, -Z, -E, A }):
   -v, --vcf-input         index the haplotypes in the VCF files specified in
@@ -820,7 +820,7 @@ Options for sampling haplotypes:
 Other options:
   -v, --verbosity N            verbosity level [0]
                                {0 = silent, 1 = basic, 2 = detailed, 3 = debug}
-  -t, --threads N              approximate number of threads [8 on this system]
+  -t, --threads N              approximate number of threads [16 on this system]
   -h, --help                   print this help message to stderr and exit
 
 
@@ -883,7 +883,9 @@ snarl distance index options
       --no-nested-distance  only store distances along the top-level chain
   -w, --upweight-node N     upweight the node with ID N to push it to be part
                             of a top-level chain (may repeat)
-  -P, --path-prefix NAME    upweight tips of paths with given prefix to orient                            snarl tree. often necessary when running vg                            haplotypes downstream
+  -P, --path-prefix NAME    upweight tips of paths with given prefix to orient
+                            snarl tree. often necessary when running vg
+                            haplotypes downstream
 
 ```
 
@@ -1073,7 +1075,7 @@ Other options:
                              if no -z, some distances may be discarded
   -E, --rec-mode             build recombination-aware MinimizerIndex
   -p, --progress             show progress information
-  -t, --threads N            use N threads for index construction [8]
+  -t, --threads N            use N threads for index construction [16]
                              (using more than 16 threads rarely helps)
       --no-dist              build the index without distance index annotations
                              (not recommended)
@@ -1339,7 +1341,7 @@ Unfolding options:
 
 Other options:
   -p, --progress         show progress
-  -t, --threads N        use N threads [8]
+  -t, --threads N        use N threads [64]
   -d, --dry-run          determine the validity of the combination of options
   -h, --help             print this help message to stderr and exit
 
@@ -1499,7 +1501,7 @@ options:
 
 
 ```
-usage: vg surject [options] <aln.gam> >[proj.cram]
+usage: vg surject [options] <aln.gam> >[proj.gam]
 Transforms alignments to be relative to particular paths.
 
 options:
@@ -1516,9 +1518,9 @@ options:
                             overlapping paths instead of just primary
   -G, --gaf-input           input file is GAF instead of GAM
   -m, --gamp-input          input file is GAMP instead of GAM
-  -c, --cram-output         write CRAM to stdout
-  -b, --bam-output          write BAM to stdout
-  -s, --sam-output          write SAM to stdout
+  -c, --cram-output         write CRAM instead of GAM to stdout
+  -b, --bam-output          write BAM instead of GAM to stdout
+  -s, --sam-output          write SAM instead of GAM to stdout
   -u, --supplementary       divide into supplementary alignments as necessary
   -l, --subpath-local       let the multipath mapping surjection produce local
                             (rather than global) alignments
