@@ -21,6 +21,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe --supplementary`
 * `test/build_graph` executable should no longer be mistaken for malware
 * Fixed some non-wrapping `vg index` helptext
+* GBZ version 2 with better compression for sequences (existing files can still be used).
 
 ## Updated Submodules
 
