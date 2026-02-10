@@ -74,6 +74,7 @@ This is an incomplete list of vg subcommands. For a complete list, run `vg help`
 COMMANDS
 ====
 <a id="annotate"/>
+
 ## annotate: annotate alignments with graphs and graphs with alignments
 
 
@@ -107,6 +108,7 @@ alignment annotation options:
 
 
 <a id="autoindex"/>
+
 ## autoindex: mapping tool-oriented index construction from interchange formats
 
 
@@ -142,6 +144,7 @@ logging and computation:
 
 
 <a id="call"/>
+
 ## call: call or genotype VCF variants
 
 
@@ -208,6 +211,7 @@ general options:
 
 
 <a id="chunk"/>
+
 ## chunk: split graph or alignment into chunks
 
 
@@ -281,6 +285,7 @@ general:
 
 
 <a id="combine"/>
+
 ## combine: merge multiple graph files together
 
 
@@ -304,6 +309,7 @@ Options:
 
 
 <a id="construct"/>
+
 ## construct: graph construction
 
 
@@ -348,6 +354,7 @@ shared construction options:
 
 
 <a id="convert"/>
+
 ## convert: convert graphs between handle-graph compliant formats as well as GFA
 
 
@@ -402,6 +409,7 @@ general options:
 
 
 <a id="deconstruct"/>
+
 ## deconstruct: create a VCF from variation in the graph
 
 
@@ -445,6 +453,7 @@ options:
 
 
 <a id="filter"/>
+
 ## filter: filter reads and get statistics by read
 
 
@@ -519,6 +528,7 @@ options:
 
 
 <a id="find"/>
+
 ## find: use an index to find nodes, edges, kmers, paths, or positions
 
 
@@ -582,6 +592,7 @@ sequences:
 
 
 <a id="gamsort"/>
+
 ## gamsort: sort a GAM/GAF file or index a sorted GAM file
 
 
@@ -614,6 +625,7 @@ GAF sorting options:
 
 
 <a id="gbwt"/>
+
 ## gbwt: build and manipulate GBWT and GBZ files
 
 
@@ -731,6 +743,7 @@ Step 8: Paths (one input GBWT):
 
 
 <a id="giraffe"/>
+
 ## giraffe: fast haplotype-aware read alignment
 
 
@@ -785,6 +798,7 @@ output options:
 
 
 <a id="haplotypes"/>
+
 ## haplotypes: haplotype sampling based on kmer counts
 
 
@@ -842,6 +856,7 @@ Other options:
 
 
 <a id="ids"/>
+
 ## ids: manipulate node ids
 
 
@@ -862,6 +877,7 @@ options:
 
 
 <a id="index"/>
+
 ## index: index graphs or alignments for random access or mapping
 
 
@@ -907,6 +923,7 @@ snarl distance index options
 
 
 <a id="inject"/>
+
 ## inject: lift over alignments for the graph
 
 
@@ -926,6 +943,7 @@ options:
 
 
 <a id="map"/>
+
 ## map: MEM-based read alignment
 
 
@@ -1062,6 +1080,7 @@ output:
 
 
 <a id="minimizer"/>
+
 ## minimizer: build a minimizer index or a syncmer index
 
 
@@ -1105,6 +1124,7 @@ Other options:
 
 
 <a id="mod"/>
+
 ## mod: filter, transform, and edit the graph
 
 
@@ -1169,6 +1189,7 @@ options:
 
 
 <a id="mpmap"/>
+
 ## mpmap: splice-aware multipath alignment of short reads
 
 
@@ -1255,6 +1276,7 @@ scoring:
 
 
 <a id="pack"/>
+
 ## pack: convert alignments to a compact coverage index
 
 
@@ -1285,6 +1307,7 @@ options:
 
 
 <a id="paths"/>
+
 ## paths: traverse paths in the graph
 
 
@@ -1332,6 +1355,7 @@ configuration:
 
 
 <a id="prune"/>
+
 ## prune: prune the graph for GCSA2 indexing
 
 
@@ -1374,6 +1398,7 @@ Other options:
 
 
 <a id="rna"/>
+
 ## rna: construct splicing graphs and pantranscriptomes
 
 
@@ -1423,6 +1448,7 @@ Output options:
 
 
 <a id="sim"/>
+
 ## sim: simulate reads from a graph
 
 
@@ -1481,6 +1507,7 @@ simulate from paths:
 
 
 <a id="stats"/>
+
 ## stats: metrics describing graph and alignment properties
 
 
@@ -1525,6 +1552,7 @@ options:
 
 
 <a id="surject"/>
+
 ## surject: map alignments onto specific paths
 
 
@@ -1584,6 +1612,7 @@ options:
 
 
 <a id="view"/>
+
 ## view: format conversions for graphs and alignments
 
 
