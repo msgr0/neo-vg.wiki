@@ -6,7 +6,7 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
-* Fix memory usage regression in `vg call` (#4822)
+* Off-reference cover logic moved from `vg deconstruct` to `vg paths`. `deconstruct` and `call` now have prototype logic to fully take advantage of it.  
 
 ## Updated Submodules
 
