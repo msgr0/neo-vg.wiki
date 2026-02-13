@@ -7,6 +7,7 @@ When you do a release, copy the changelog from this page and clear it out.
 # Changes For Next Release
 
 * Off-reference cover logic moved from `vg deconstruct` to `vg paths`. `deconstruct` and `call` now have prototype logic to fully take advantage of it.  
+ * Fix regression in `vg clip`, `depth`, `simplify` and potentially some uses of `deconstruct` and `call`, that results from a change that ignores haplotypes in .vg files (to be consistent with how .gbz files would have been treated). 
 
 ## Updated Submodules
 
