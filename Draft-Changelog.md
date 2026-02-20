@@ -11,6 +11,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Better distance indexing in complex DAG snarls. **Distance indexes should be re-made.**
 * vg wiki manpage links to subcommand sections now work
 * Add option `--exclude-sample` to `vg paths`
+* Stable GAF sorting is actually stable.
 
 ## Updated Submodules
 
