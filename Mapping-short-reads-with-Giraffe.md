@@ -1,3 +1,5 @@
+<!-- Tutorial -->
+
 <!-- !test program bash -eo pipefail -->
 This tutorial will explain how to use `vg giraffe` to map short reads to a pangenome graph. See also [[Giraffe best practices]].
 
