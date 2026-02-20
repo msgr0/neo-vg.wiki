@@ -10,6 +10,7 @@ When you do a release, copy the changelog from this page and clear it out.
  * Fix regression in `vg clip`, `depth`, `simplify` and potentially some uses of `deconstruct` and `call`, that results from a change that ignores haplotypes in .vg files (to be consistent with how .gbz files would have been treated). 
 * Better distance indexing in complex DAG snarls. **Distance indexes should be re-made.**
 * vg wiki manpage links to subcommand sections now work
+* Add option `--exclude-sample` to `vg paths`
 
 ## Updated Submodules
 
