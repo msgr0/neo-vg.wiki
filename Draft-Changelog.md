@@ -12,6 +12,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * vg wiki manpage links to subcommand sections now work
 * Add option `--exclude-sample` to `vg paths`
 * Stable GAF sorting is actually stable.
+* `vg surject -S` no longer loses read names with GAM input
 
 ## Updated Submodules
 
