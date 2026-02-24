@@ -13,6 +13,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * Add option `--exclude-sample` to `vg paths`
 * Stable GAF sorting is actually stable.
 * `vg surject -S` no longer loses read names with GAM input
+* Added the total number of recombination in a chain, recombinant anchor are now marked in the chain dump file
 
 ## Updated Submodules
 
