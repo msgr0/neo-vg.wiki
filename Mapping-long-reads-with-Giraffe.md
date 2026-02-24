@@ -81,7 +81,7 @@ If you prefer standard GAF-format output, you can ask for that with the `--outpu
 vg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p -o GAF >hifi.mapped.gaf
 ```
 
-And if you want to go straight to linear-reference BAM, that's available too. With long-read presets (`hifi`, `r10`), low-complexity anchor pruning is enabled automatically during inline surjection to re-compute slippery parts of the alignment against the linear target reference. You also probably want to select a single reference assembly to surject to, by using the `--ref-paths` option. The HPRC graphs contain both CHM13 and GRCh38 assemblies, and by default BAM reads will be aligned to whichever contig **in whichever reference assembly** they match best.
+And if you want to go straight to linear-reference BAM, that's available too. You probably want to select a single reference assembly to surject to, by using the `--ref-paths` option. The HPRC graphs contain both CHM13 and GRCh38 assemblies, and by default BAM reads will be aligned to whichever contig **in whichever reference assembly** they match best.
 
 <!-- !test check Can align long reads to BAM -->
 ```
@@ -160,7 +160,7 @@ Then you may be dealing with a tool that does not understand the run-level metad
 
 ### Surjecting Long Reads to BAM
 
-If you have GAM or GAF alignments and you want linear-reference BAM files, for tools like DeepVariant, you can use `vg surject` to "surject" your alignments and squash them down to a linear reference. With long reads, it is important to use **`--read-length long`** with `vg surject`, because it is common for the reads to span low-complexity regions such as tandem repeats, and most downstream tools (such as variant callers) will expect local alignments to such regions to be optimal against the linear reference. (The `--read-length long` preset activates the `--prune-low-cplx` option, which re-computes alignment anchor positions in low-complexity regions.)
+If you have GAM or GAF alignments and you want linear-reference BAM files, for tools like DeepVariant, you can use `vg surject` to "surject" your alignments and squash them down to a linear reference. With long reads, it is important to use **`--read-length long`** with `vg surject`, or to manually provide `--prune-low-cplx`, to turn on low-complexity pruning. It is common for long reads to span low-complexity regions such as tandem repeats, and most downstream tools (such as variant callers) will expect local alignments to such regions to be optimal against the linear reference. Low-complexity pruning achieves this by removing anchors in low-complexity sequence and re-conputing those regions of the alignment against the target sequence directly.
 
 To specify the particular linear reference to surject to, use the `--ref-paths` option to provide a path list or dict file. (If you forget this, you will get reads surjected to whichever reference they match better.) The file should match the contig naming in the graph. To check this, use:
 
