@@ -81,12 +81,12 @@ If you prefer standard GAF-format output, you can ask for that with the `--outpu
 vg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p -o GAF >hifi.mapped.gaf
 ```
 
-And if you want to go straight to linear-reference BAM, that's available too. But when working with long reads, **remember to add `--prune-low-cplx`/`-P`** to the command when surjecting to BAM, to re-compute slippery parts of the alignment against the linear target reference, since with long reads you won't be able to do indel realignment later. You also probably want to select a single reference assembly to surject to, by using the `--ref-paths` option. The HPRC graphs contain both CHM13 and GRCh38 assemblies, and by default BAM reads will be aligned to whichever contig **in whichever reference assembly** they match best.
+And if you want to go straight to linear-reference BAM, that's available too. With long-read presets (`hifi`, `r10`), low-complexity anchor pruning is enabled automatically during inline surjection to re-compute slippery parts of the alignment against the linear target reference. You also probably want to select a single reference assembly to surject to, by using the `--ref-paths` option. The HPRC graphs contain both CHM13 and GRCh38 assemblies, and by default BAM reads will be aligned to whichever contig **in whichever reference assembly** they match best.
 
 <!-- !test check Can align long reads to BAM -->
 ```
 samtools dict CHM13.pansn.fa >CHM13.pansn.dict
-vg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p -o BAM --ref-paths CHM13.pansn.dict -P >hifi.mapped.bam
+vg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p -o BAM --ref-paths CHM13.pansn.dict >hifi.mapped.bam
 ```
 
 #### Adapting BAM Sequence Names
@@ -160,7 +160,7 @@ Then you may be dealing with a tool that does not understand the run-level metad
 
 ### Surjecting Long Reads to BAM
 
-If you have GAM or GAF alignments and you want linear-reference BAM files, for tools like DeepVariant, you can use `vg surject` to "surject" your alignments and squash them down to a linear reference. With long reads, it is important to use the `--prune-low-cplx`/`-P` option of `vg surject`, because it is common for the reads to span low-complexity regions such as tandem repeats, and most downstream tools (such as variant callers) will expect local alignments to such regions to be optimal against the linear reference.
+If you have GAM or GAF alignments and you want linear-reference BAM files, for tools like DeepVariant, you can use `vg surject` to "surject" your alignments and squash them down to a linear reference. With long reads, it is important to use **`--read-length long`** with `vg surject`, because it is common for the reads to span low-complexity regions such as tandem repeats, and most downstream tools (such as variant callers) will expect local alignments to such regions to be optimal against the linear reference. (The `--read-length long` preset activates the `--prune-low-cplx` option, which re-computes alignment anchor positions in low-complexity regions.)
 
 To specify the particular linear reference to surject to, use the `--ref-paths` option to provide a path list or dict file. (If you forget this, you will get reads surjected to whichever reference they match better.) The file should match the contig naming in the graph. To check this, use:
 
@@ -173,7 +173,7 @@ If your paths are in PanSN name format (like `CHM13#0#chr1`), you need a path li
 
 <!-- !test check Can surject GAM to BAM -->
 ```
-vg surject -b -x hprc-v1.1-mc-chm13.d9.gbz hifi.mapped.gam --prune-low-cplx --ref-paths CHM13.pansn.dict >hifi.mapped.bam
+vg surject -b -x hprc-v1.1-mc-chm13.d9.gbz --read-length long --ref-paths CHM13.pansn.dict hifi.mapped.gam >hifi.mapped.bam
 ```
 
 Note that the surjected BAM will use sequence names that match the path names in the graph (i.e. PanSN names), and may need to be processed with `samtools reheader` for use with a non-PanSN FASTA file. See [[Mapping long reads with Giraffe#Adapting BAM Sequence Names]] above.
@@ -181,7 +181,7 @@ Note that the surjected BAM will use sequence names that match the path names in
 If you want to surject GAF alignments, you also need the `--gaf-input`/`-G` option:
 <!-- !test check Can surject GAF to BAM -->
 ```
-vg surject -b -x hprc-v1.1-mc-chm13.d9.gbz -G hifi.mapped.gaf --prune-low-cplx --ref-paths CHM13.pansn.dict >hifi.mapped.bam
+vg surject -b -x hprc-v1.1-mc-chm13.d9.gbz -G --read-length long --ref-paths CHM13.pansn.dict hifi.mapped.gaf >hifi.mapped.bam
 ```
 
 ## Conclusion
