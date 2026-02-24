@@ -1,3 +1,7 @@
+<!-- How-to -->
+
+<!-- Faith note: I have no clue what most of this is and I haven't run it myself. But it seems other folks are maintaining it, and it's under test, so I'll trust y'all -->
+
 <!-- !test program bash -eo pipefail -->
 
 You can use the graph data structures used by `vg` in your own programs. Different data structures, useful for different purposes, are packaged in different vg-ecosystem libraries.
