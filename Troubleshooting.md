@@ -250,7 +250,27 @@ This gives an image like this:
 
 The red points connected together indicate fragments, and the green line behind some of them shows the best chain. 
 
-If you want to show anchors introducing recombination, add `--show_rec` to the previous command. (This option is only available in branch `recombination-output` at the moment)
+If you want to show anchors introducing recombination, add `--show_rec` to the previous command. (This option is only available in branch `recombination-output` at the moment.)
+
+#### Plotting Interactive Chaining Visualizations
+
+In addition to static plots, you can also make interactive dotplots of chaining problems as SVGs that you can use in a web browser. This lets you examine alternative tracebacks from different seeds, and check to make sure that transitions between seeds that should be there are there.
+
+Once you have your `explanation_<READNAME>` directories as above, you can run:
+
+```
+python3 scripts/build-chain-viz.py ./explanation_<READNAME> <CHAIN> <OUTPUT>.svg
+```
+
+For example:
+```
+python3 scripts/build-chain-viz.py ./explanation_S2_16508/ 0 ./chain0-viz.svg
+```
+
+This lets you plot the visualization for any chain (from the top-scoring chain of 0 up). Note that the SVG won't display anything unless Javascript is available (it downloads d3.js from the Internet), so open it in a browser.
+
+The Y axis will display read position, and the X axis will display position along the most popular linear reference path visited by the chain.
+
 ## Batch Problems
 
 ### I want to write all my logs to standard error
