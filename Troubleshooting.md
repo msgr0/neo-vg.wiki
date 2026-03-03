@@ -10,6 +10,7 @@ Some of the solutions to common vg problems, and techniques for solving uncommon
     - [My code is slow and I want to profile it with `callgrind`!](https://github.com/vgteam/vg/wiki/Troubleshooting#my-code-is-slow-and-i-want-to-profile-it-with-callgrind)
     - [I do not like what `vg giraffe` is doing with my reads!](https://github.com/vgteam/vg/wiki/Troubleshooting#i-do-not-like-what-vg-giraffe-is-doing-with-my-reads)
         - [Plotting Chaining Dotplots](#plotting-chaining-dotplots)
+        - [Plotting Interactive Chaining Visualizations](#plotting-interactive-chaining-visualizations)
 - [**Batch Problems**](https://github.com/vgteam/vg/wiki/Troubleshooting#batch-problems)
     - [I want to write all my logs to standard error](https://github.com/vgteam/vg/wiki/Troubleshooting#i-want-to-write-all-my-logs-to-standard-error)
 
