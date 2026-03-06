@@ -15,6 +15,9 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject -S` no longer loses read names with GAM input
 * Added the total number of recombination in a chain, recombinant anchor are now marked in the chain dump file
 * Very minor `vg giraffe` chaining mode speedup
+* `vg surject` now takes `--read-length short` and `--read-length long`, and sets low-complexity pruning correctly.
+* `vg giraffe`'s built-in surjection now uses low-complexity pruning by default for long reads.
+* `vg giraffe` now has `--no-XXX` and `--XXX` flag options in pairs.
 
 ## Updated Submodules
 
