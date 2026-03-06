@@ -18,6 +18,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg surject` now takes `--read-length short` and `--read-length long`, and sets low-complexity pruning correctly.
 * `vg giraffe`'s built-in surjection now uses low-complexity pruning by default for long reads.
 * `vg giraffe` now has `--no-XXX` and `--XXX` flag options in pairs.
+* R plotting scripts no longer insist on installing all their dependencies
 
 ## Updated Submodules
 
