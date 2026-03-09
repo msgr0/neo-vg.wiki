@@ -19,6 +19,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe`'s built-in surjection now uses low-complexity pruning by default for long reads.
 * `vg giraffe` now has `--no-XXX` and `--XXX` flag options in pairs.
 * R plotting scripts no longer insist on installing all their dependencies
+* Add `#define` compile-time option to print info about sampled haplotypes in `vg haplotypes`
 
 ## Updated Submodules
 
