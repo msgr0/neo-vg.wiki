@@ -24,6 +24,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * GBZ-to-GBZ chunking with `vg chunk --gbz` (can choose all components or components by contig name).
 * `vg convert` options `--gbwtgraph-algorithm` and `--drop-haplotypes` work correctly together in GBZ to GFA conversion.
 * `vg describe` works better with old obsolete files.
+* Add `vg sim --use-average-length` option
 
 ## Updated Submodules
 
