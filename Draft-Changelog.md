@@ -6,6 +6,8 @@ When you do a release, copy the changelog from this page and clear it out.
 
 # Changes For Next Release
 
+ * Added `vg giraffe --haplotype-sampling` to automatically count kmers and haplotype-index and haplotype-sample the graph. Make sure to have [kmc](https://github.com/refresh-bio/KMC?tab=readme-ov-file#kmc) installed. Providing either a `--kff-name` or `--haplotype-name` will now also trigger generation of the other. To do one-reference sampling, continue to use `--set-reference`. To do non-diploid sampling with a certain number of haplotypes, use `--no-diploid-sampling` and `--num-haplotypes`.
+
 ## Updated Submodules
 
 ## New Submodules
