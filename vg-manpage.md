@@ -3,7 +3,7 @@
 
 NAME
 ====
-vg - variation graph tool, vg version v1.72.0 "Littlefoot".
+vg - variation graph tool, vg version v1.73.0 "Ducky".
 
 
 DESCRIPTION
@@ -172,8 +172,7 @@ general options:
                             to construct input graph with -a)
   -a, --genotype-snarls     genotype every snarl, including reference calls
                             (use to compare multiple samples)
-  -A, --all-snarls          genotype all snarls, including nested child snarls
-                            (like deconstruct -a)
+  -A, --all-snarls          call all snarls including nested (each independent)
   -c, --min-length N        genotype only snarls with
                             at least one traversal of length >= N
   -C, --max-length N        genotype only snarls where
@@ -191,8 +190,9 @@ general options:
   -O, --gbz-translation     use the ID translation from the input GBZ to
                             apply snarl names to snarl names/AT fields in output
   -p, --ref-path NAME       reference path to call on (may repeat; default all)
+  -P, --path-prefix NAME    call on all paths with this prefix (may repeat)
   -S, --ref-sample NAME     call on all paths with this sample
-                            (cannot use with -p)
+                            (cannot use with -p or -P)
   -o, --ref-offset N        offset in reference path (may repeat; 1 per path)
   -l, --ref-length N        override reference length for output VCF contig
   -d, --ploidy N            ploidy of sample. {1, 2} [2]
@@ -201,8 +201,15 @@ general options:
                             not visited by the selected samples, or to all
                             contigs simulated from if no samples are used.
                             Unmatched contigs get ploidy 2 (or that from -d).
-  -n, --nested              activate nested calling mode (experimental)
+      --top-down            top-down nested calling with genotype propagation
+                            from parent to child snarls (writes LV/PS tags)
+      --bottom-up           bottom-up nested calling with snarl merging
   -I, --chains              call chains instead of snarls (experimental)
+  -L, --cluster F           cluster similar traversals with Jaccard >= F [1.0]
+      --cluster-post        cluster after genotyping (for output grouping only)
+                            default is to cluster before genotyping
+  -Y, --star-allele         use * alleles for spanning haplotypes
+                            (requires --top-down)
       --progress            show progress
   -t, --threads N           number of threads to use
   -h, --help                print this help message to stderr and exit
@@ -258,6 +265,10 @@ component chunking:
                                 limit to components containing them
   -M, --path-components         create a chunk for each path
                                 in the graph's connected component
+GBZ chunking:
+      --gbz                     input graph (-x) is GBZ, output format is GBZ
+                                implies -C, ignores other options except -b
+      --contig STR              output only components containing this contig
 general:
   -s, --chunk-size N            create chunks spanning N bases
                                 (or nodes with -r/-R) for all input regions.
@@ -430,6 +441,7 @@ options:
                            snarl names to snarl names and AT fields in output
   -a, --all-snarls         process all snarls, including nested snarls
                            (by default only top-level snarls reported).
+                           Uses hierarchical processing and writes LV/PS tags.
   -c, --context-jaccard N  set context mapping size used to disambiguate alleles
                            at sites with multiple reference traversals [10000]
   -u, --untangle-travs     use context mapping for reference-relative positions
@@ -441,10 +453,8 @@ options:
                            for reference if possible (i.e. only one ref sample)
   -L, --cluster F          cluster traversals whose (handle) Jaccard coefficient
                            is >= F together [1.0; experimental]
-  -n, --nested             write a nested VCF, plus special tags [experimental]
-  -f, --nested-fasta F     Write off-reference FASTA to F (and some indexing
-                           information to F.nesting.tsv) [experimental]
-  -R, --star-allele        use *-alleles to denote alleles that span
+  -R, --star-allele        use *-alleles to represent haplotypes that span the
+                           parent but don't traverse nested sites (requires -a)
   -t, --threads N          use N threads
   -v, --verbose            print some status messages
   -h, --help               print this help message to stderr and exit
@@ -1313,43 +1323,54 @@ options:
 
 ```
 usage: vg paths [options]
-  -h, --help               print this help message to stderr and exit
+  -h, --help                print this help message to stderr and exit
 input:
-  -x, --xg FILE            use the paths and haplotypes in this graph FILE
-                           Supports GBZ haplotypes. (also accepts -v, --vg)
-  -g, --gbwt FILE          use the threads in the GBWT index in FILE
-                           (graph also required for most output options;
-                           -g takes priority over -x)
+  -x, --xg FILE             use the paths and haplotypes in this graph FILE
+                            Supports GBZ haplotypes. (also accepts -v, --vg)
+  -g, --gbwt FILE           use the threads in the GBWT index in FILE
+                            (graph also required for most output options;
+                            -g takes priority over -x)
 output graph (.vg format):
-  -V, --extract-vg         output a path-only graph covering the selected paths
-  -d, --drop-paths         output a graph with the selected paths removed
-  -r, --retain-paths       output a graph with only the selected paths retained
-  -n, --normalize-paths    output a graph where equivalent paths in a site are
-                           merged (using selected paths to snap to if possible)
+  -V, --extract-vg          output a path-only graph covering the selected paths
+  -d, --drop-paths          output a graph with the selected paths removed
+  -r, --retain-paths        output a graph with only the selected paths retained
+  -n, --normalize-paths     output a graph where equivalent paths in a site are
+                            merged (using selected paths to snap to if possible)
 output path data:
-  -X, --extract-gam        print (as GAM alignments) stored paths in the graph
-  -A, --extract-gaf        print (as GAF alignments) stored paths in the graph
-  -L, --list               print (one per line) path (or thread) names
-  -E, --lengths            print a list of path names (as with -L)
-                           but paired with their lengths
-  -M, --metadata           print a table of path names and their metadata
-  -C, --cyclicity          print a list of path names (as with -L)
-                           but paired with flag denoting the cyclicity
-  -F, --extract-fasta      print the paths in FASTA format
-  -c, --coverage           print the coverage stats for selected paths
-                           (not including cycles)
+  -X, --extract-gam         print (as GAM alignments) stored paths in the graph
+  -A, --extract-gaf         print (as GAF alignments) stored paths in the graph
+  -L, --list                print (one per line) path (or thread) names
+  -E, --lengths             print a list of path names (as with -L)
+                            but paired with their lengths
+  -M, --metadata            print a table of path names and their metadata
+  -C, --cyclicity           print a list of path names (as with -L)
+                            but paired with flag denoting the cyclicity
+  -F, --extract-fasta       print the paths in FASTA format
+  -c, --coverage            print the coverage stats for selected paths
+                            (not including cycles)
 path selection:
-  -p, --paths-file FILE    select paths named in a file (one per line)
-  -Q, --paths-by STR       select paths with the given name prefix
-  -S, --sample STR         select haplotypes or reference paths for this sample
-  -a, --variant-paths      select variant paths added by 'vg construct -a'
-  -G, --generic-paths      select generic, non-reference, non-haplotype paths
-  -R, --reference-paths    select reference paths
-  -H, --haplotype-paths    select haplotype paths
+  -p, --paths-file FILE     select paths named in a file (one per line)
+  -Q, --paths-by STR        select paths with the given name prefix
+  -S, --sample STR          select haplotypes or reference paths for this sample
+  -a, --variant-paths       select variant paths added by 'vg construct -a'
+  -G, --generic-paths       select generic, non-reference, non-haplotype paths
+  -R, --reference-paths     select reference paths
+  -H, --haplotype-paths     select haplotype paths
+      --exclude-sample STR  exclude paths belonging to this sample
+augmented reference computation:
+  -u, --compute-augref      compute augmented reference path cover
+                            (use -Q to select reference paths)
+  -l, --min-augref-len N    minimum augref fragment length [50]
+  -N, --augref-sample STR   create augref paths under a new sample
+                            (copies base paths to new sample,
+                            then adds augref paths).
+                            if unspecified, paths get added to target sample.
+      --augref-segs FILE    write augref segment table to FILE
+      --verbose             print augref progress and coverage summary
 configuration:
-  -o, --overlay            apply a ReferencePathOverlayHelper to the graph
-  -t, --threads N          number of threads to use [all available]
-                           applies only to snarl finding within -n
+  -o, --overlay             apply a ReferencePathOverlayHelper to the graph
+  -t, --threads N           number of threads to use [all available]
+                            applies to -n (snarl finding) and -u (augref)
 
 ```
 
@@ -1482,6 +1503,8 @@ simulation parameters:
   -v, --frag-std-dev FLOAT    use this standard deviation
                               for fragment length estimation
   -N, --allow-Ns              allow reads to be sampled with Ns in them
+  -L, --use-average-length    with -F, auto-detect read length
+                              as mean instead of mode
       --max-tries N           attempt sampling operations up to N times [100]
   -t, --threads N             number of compute threads (only when using -F) [1]
 simulate from paths:
@@ -1557,12 +1580,13 @@ options:
 
 
 ```
-usage: vg surject [options] <aln.gam> >[proj.gam]
+usage: vg surject -x graph.gbz --read-length [short|long] [options] <aln.gam> >out.gam
 Transforms alignments to be relative to particular paths.
 
 options:
   -x, --xg-name FILE        use this graph or XG index (required)
   -t, --threads N           number of threads to use
+  -D, --read-length TYPE    read length preset: {short, long}
   -p, --into-path NAME      surject into this path or its subpaths (may repeat)
                             default: reference, then non-alt generic
   -F, --into-paths FILE     surject into path names listed in
@@ -1585,6 +1609,8 @@ options:
                             size exceeds read length by a factor of X 
                             (default: 819.2 or 134218 with -S)
   -P, --prune-low-cplx      prune short/low complexity anchors in realignment
+                            (on by default for long reads)
+      --no-prune-low-cplx   disable anchor pruning
   -I, --max-slide N         look for offset duplicates of anchors up to N bp
                             away when pruning (default: 6)
   -a, --max-anchors N       use <= N anchors per target path [unlimited]
