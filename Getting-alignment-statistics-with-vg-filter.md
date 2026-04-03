@@ -58,4 +58,4 @@ Some statistics are pulled directly from the GAM, though not all GAM fields are 
 * `annotation`: all annotations (pulled from GAM)  \- typically **very large**
 * `annotation.X`: value of the `X` annotation (pulled from GAM)
 
-Please request additional fields by opening an [issue](https://github.com/vgteam/vg/issues).
+Please request additional fields by opening an [issue](https://github.com/vgteam/vg/issues). To see what fields present are in your gam, you can run `vg -aGj [reads.gam] | head -n 1` to get a json of the first read in you file.
