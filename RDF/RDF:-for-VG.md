@@ -1,4 +1,4 @@
-# Mini-introduction to RDF
+## Mini-introduction to RDF
 
 [RDF](http://www.w3.org/RDF/) is a collection of standards that are used to represent information in graph forms. There are a multitude of byte wise serializations e.g. [RDF/XML](http://www.w3.org/TR/2014/REC-rdf-syntax-grammar-20140225/), [JSON-LD](http://json-ld.org/), [Turtle](http://www.w3.org/TR/turtle/), [HDT](http://www.rdfhdt.org/), as well as a standardized graph query language called [SPARQL](http://www.w3.org/TR/sparql11-query/).
 
@@ -35,17 +35,13 @@ _:1 dictionary:love <http://en.christinesrecipes.com/2011/06/pandan-chiffon-cake
 ```
 This is a graph that has 3 nodes, my wife, me and a type of cake. And one predicate/relation linking those nodes. In RDF predicate/relations are nodes just like a start (subject) or end (object) of a vertex, that can have their own further information added.
 
-So in a classical graph drawing it looks like this
-
-![Linear digraph showing love relationships ;)](https://chart.googleapis.com/chart?chl=digraph+example+%7B%0D%0A+++++jerven%3A%5Btype%3Dp%5D%0D%0A+++++wife%3A%5Btype%3Dp%5D%0D%0A+++++jerven-%3Ewife%5Blabel%3Dlove%5D%0D%0A++++wife-%3Epandan%5Blabel%3Dlove%5D%0D%0A++++pandan%3A%5Btype%3Dc%5D%0D%0A+%7D%0D%0A++++++++&cht=gv)
-
-# VG as RDF
+## VG as RDF
 
 VG seems to have two major parts, nodes and paths. Nodes make the total Variant Graph, while paths connecting Nodes are required to regenerate linear genomes that we know and love from the 90's ;)
 
 The examples below depend on http://github.com/ekg/vg/issues/109 for resolution.
 
-## Nodes
+### Nodes
 
 The same concepts can also be used for VG nodes.
 ```
@@ -57,7 +53,7 @@ node:2 rdf:type vg:Node ; # a semi-colon means repeat a subject on the next line
 ```
 here all we are saying is that we have a node number 1, that has a nucleotide "g" associated with it and a second node number 2 with a nucleotide "a".
 
-## Paths
+### Paths
 
 a path consists out of number of steps linking nodes together in a fixed observed order (where each node has a rank).
 
@@ -78,11 +74,7 @@ step:44067803 rdf:type vg:Step ;
 
 Each step has a direction e.g. forward to reverse, forward to forward, reverse to forward, reverse to reverse.
 
-etc...
-
-![As an image this looks like ](https://chart.googleapis.com/chart?chl=digraph+example%7B%0D%0A%0D%0A++++path%5Btype%3Dpath%2Cshape%3Dbox%2Clabel%3D%22path%3AGHCR38.p2%2FChr11%22%5D%0D%0A++++node1%5Btype%3D%22node%22%5D%0D%0A++++node2%5Btype%3D%22node%22%5D%0D%0A++++rank1%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067802%22%5D%0D%0A++++rank2%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067803%22%5D%0D%0A++++seq1%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0A++++seq2%5Bshape%3Dplaintext%2Clabel%3D%22%27a%27%22%5D%0D%0A++++order1%5Bshape%3Dplaintext%2Clabel%3D%221%22%2Cconstraint%3Dfalse%5D%0D%0A++++order2%5Bshape%3Dplaintext%2Clabel%3D%222%22%2Cconstraint%3Dfalse%5D%0D%0A++++path-%3Erank1%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0A++++path-%3Erank2%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0A++++rank1-%3Enode1%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++rank2-%3Enode2%5Blabel%3D%22vg%3Anode%22%5D%0D%0A++++rank1-%3Eorder1%5Blabel%3D%22vg%3Arank%22%5D%0D%0A++++rank2-%3Eorder2%5Blabel%3D%22vg%3Arank%22%5D%0D%0A++++node1-%3Eseq1%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node2-%3Eseq2%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0A++++node1-%3Enode2%5Blabel%3D%22vg%3AlinksForwardToForward%22%5D%0D%0A%7B+rank%3Dsame%3B++rank1+rank2+order1+order2+%7D%0D%0A%7B+rank%3Dsame%3B++node1+node2+%7D%0D%0A+%7D&cht=gv)
-
-## Querying variation graphs
+### Querying variation graphs
 
 One of the many questions that will be asked is reconstructing a linear sequence.
 The following sparql example query will rebuild a "sequence string" for each path by grouping the 
@@ -129,7 +121,7 @@ WHERE {
 ```
 There are different ways of asking this query and some of the sparql extensions for graph algorithms can really help here. 
 
-## Dealing with steps on reverse complement of node sequence
+### Dealing with steps on reverse complement of node sequence
 
 Steps have a rank and a node associated with them.
 
@@ -175,7 +167,7 @@ WHERE
 GROUP BY ?path 
 ORDER BY ?rank
 ```
-# Prefixes and identifiers of nodes
+## Prefixes and identifiers of nodes
 
 The examples above use ```rank:1``` and ```vg:rank``` etc... like in the earlier turtle examples these are prefixes. However, they are undefined, which is not allowed (per standard, for convenience many sparql databases allow you to set default well known prefixes). This is because the real resolution of these depends on https://github.com/ekg/vg/issues/112.
 
@@ -183,15 +175,11 @@ As you might have noticed all node identifiers consist out of well formed URLs. 
 
 These URLs ensure that one can get more context about nodes and also avoids most common identifier clashes. Enabling people to merge and link graphs on demand into one data store or file.
 
-# Integrating other datasources/annotating nodes
+## Integrating other datasources/annotating nodes
 
-This shows a small variant graph showing an extract from http://www.ncbi.nlm.nih.gov/SNP/snp_ref.cgi?type=rs&rs=33952257 and http://www.uniprot.org/uniprot/Q96QU6#VAR_048227.
- ![VG showing a variant from dbsnp which affects a gene product as annotated in UniProt](https://chart.googleapis.com/chart?chl=digraph+example%7B%0D%0Asubgraph+vg+%7B%0D%0Apath%5Btype%3Dpath%2Cshape%3Dbox%2Clabel%3D%22path%3AGHCR38.p2%2FChr11%22%5D%0D%0Anode1%5Btype%3D%22node%22%2Clabel%3D%22GHCR38.p2%2FChr11%3A44067802%22%5D%0D%0Anode2%5Btype%3D%22node%22%2Clabel%3D%22GHCR38.p2%2FChr11%3A44067803%22%5D+%0D%0Anode3%5Btype%3D%22node%22%2Clabel%3D%22dbsnp%3Ars33952257%22%5D%0D%0Arank1%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067802%22%5D%0D%0Arank2%5Bshape%3Doctagon%2Clabel%3D%22step%3A44067803%22%5D%0D%0Aseq1%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0Aseq2%5Bshape%3Dplaintext%2Clabel%3D%22%27a%27%22%5D%0D%0Aseq3%5Bshape%3Dplaintext%2Clabel%3D%22%27g%27%22%5D%0D%0Aorder1%5Bshape%3Dplaintext%2Clabel%3D%221%22%2Cconstraint%3Dfalse%5D%0D%0Aorder2%5Bshape%3Dplaintext%2Clabel%3D%222%22%2Cconstraint%3Dfalse%5D%0D%0Apath-%3Erank1%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0Apath-%3Erank2%5Blabel%3D%22vg%3Apath%22%2Cdir%3Dback%5D%0D%0Arank1-%3Enode1%5Blabel%3D%22vg%3Anode%22%5D%0D%0Arank2-%3Enode2%5Blabel%3D%22vg%3Anode%22%5D%0D%0Arank1-%3Eorder1%5Blabel%3D%22vg%3Arank%22%5D%0D%0Arank2-%3Eorder2%5Blabel%3D%22vg%3Arank%22%5D%0D%0Anode1-%3Eseq1%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0Anode2-%3Eseq2%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0Anode3-%3Eseq3%5Blabel%3D%22rdf%3Avalue%22%5D%0D%0Anode1-%3Enode2%5Blabel%3D%22vg%3AlinksForwardToForward%22%5D%0D%0Anode3-%3Enode2%5Blabel%3D%22vg%3AlinksForwardToForward%22%5D%0D%0Anode3-%3Enode1%5Blabel%3D%22variant+of%22%2Cstyle%3D%22dotted%22%2Ccolor%3D%22blue%22%5D%0D%0A%7D%0D%0Asubgraph+uniprot+%7B%0D%0Aannotation%5Blabel%3D%22annotation%3AVAR_048227%22%5D%0D%0Aannotation-%3ENatural_Variant_Annotation%5Blabel%3D%22rdf%3Atype%22%5D%0D%0ANatural_Variant_Annotation%5Blabel%3D%22Natural_Variant_Annotation%22%5D%0D%0Aannotation-%3Enode3%5Blabel%3D%22rdfs%3AseeAlso%22%5D%0D%0Aannotation-%3EN%5Blabel%3D%22up%3Asubstitution%22%5D%0D%0AN%5Bshape%3D%22plaintext%22%5D%0D%0A%7D%0D%0A%7D&cht=gv)
+It is possible in an RDF representation to combine data from very disparate sources, e.g. genomic and proteomic information that has been mapped via dbSNP identifiers from http://www.ncbi.nlm.nih.gov/SNP/snp_ref.cgi?type=rs&rs=33952257 and http://www.uniprot.org/uniprot/Q96QU6#VAR_048227. [image link broke]
 
-
-Showing that in an RDF representation one can combine data from very disparate sources, in this case genomic and proteomic information that has been mapped via dbSNP identifiers.
-
-# Storage in existing RDF/SPARQL/GRAPH databases
+## Storage in existing RDF/SPARQL/GRAPH databases
 
 An advantage of RDF is that it has a number of interesting serialisations but one information domain.
 Databases that might be very interesting for VG graphs are for example:
@@ -204,14 +192,14 @@ There are also concepts like [linked data fragments](http://linkeddatafragments.
 
 There is also the [R2RML standard](http://www.w3.org/TR/r2rml/) that has multiple implementations and allows one pretend a relational database is a SPARQL database.
 
-# Named graphs
+## Named graphs
 
 While we talk a lot about triples, the RDF world also has quads. These are triples with a fourth URL/Resource associated, which group triples into sets. This is useful for provenance, data management, security, query selectively etc...
 
 For example one can put all nodes in the reference assembly in a named graph that reflects that fact, then put the nodes introduced by 1000Genomes UK into another named graph etc... This makes it easy to query your combined VG in different subsets from source.
 
 
-# Custom DNA/Bioinformatics functions
+## Custom DNA/Bioinformatics functions
 SPARQL comes with a small set of functions, mostly from XPATH and XML world. But all production stores allow one to add custom domain specific functions for agregates and in filters.
 
 e.g. in this example we query for the [reverse complement](http://www.genscript.com/sms2/rev_comp.html) of the DNA string that is actually stored in the database
@@ -224,7 +212,7 @@ WHERE
 This means that all these existing databases can be extended for most common bioinformatics query needs.
 
 
-# What about file size??
+## What about file size??
 
 There are extremely verbose RDF formats. For example the n-quads format is just fat. With genomics we are already having issues with file storage so n-quads is not a good format there.
 However there are serialisations such as [RDF/Thrift](http://afs.github.io/rdf-thrift/) and HDT that are more condensed. 
@@ -234,7 +222,7 @@ Which means that the RDF solution does not need to take more space than a custom
 
 In the first experiments the gzipped RDF/Turtle files are 20% larger than the VG files. This can be improved upon by reducing unneeded white-space as well as grouping related concepts closer to each other.
 
-# Experiment loading VG into Virtuoso 7.2.1
+## Experiment loading VG into Virtuoso 7.2.1
 
 Virtuoso is a columnar relational database that also supports RDF and SPARQL. It happens to be the one used for sparql.uniprot.org. 
 
@@ -404,7 +392,7 @@ DefaultQuery                = select distinct ?Concept where {[] a ?Concept} LIM
 DeferInferenceRulesInit     = 0  ; controls inference rules loading
 ```
 
-## Annotation example
+### Annotation example
 
 assume a graph where there are three nodes on the reference genome.
 
