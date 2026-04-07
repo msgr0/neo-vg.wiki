@@ -39,6 +39,9 @@ vg sim -x mhc.gbz -l 10000 -n 5000 -e .002 -i .00001 -m MHC-HG00438 -g mhc.gbwt 
 We note that `vg sim` has not been optimized for simulating long reads and will not produce realistic reads.
 If you want to simulate reads that better mimic real reads, we suggest using a different read simulator such as pbsim.
 
+This command may produce warning messages such as `error: [insert_gbwt_path()] path name already exists: MHC-HG00438#1#MHC#0`.
+These warning can be safely ignored.
+
 ## Map the reads with Giraffe
 
 We are now ready to map the reads to the pangenome.
