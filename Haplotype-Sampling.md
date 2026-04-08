@@ -85,7 +85,7 @@ You can also use the haplotype sampling integration in Giraffe to do make the sa
 ```
 export TMPDIR=/scratch/tmp
 kmc -k29 -m128 -okff -t16 -hp sample.fq.gz ${TMPDIR}/sample $TMPDIR
-vg giraffe -p -t 16 -Z graph.gbz --haplotype-name graph.hapl --kmer-name ${TMPDIR}/sample.kff \
+vg giraffe -p -t 16 -Z graph.gbz --haplotype-name graph.hapl --kff-name ${TMPDIR}/sample.kff \
     -N sample -i -f sample.fq.gz > sample.gam
 ```
 
