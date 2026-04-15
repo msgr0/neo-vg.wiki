@@ -417,6 +417,7 @@ It is also possible to store the GBWTGraph in a separate file, but this practice
 GBWTGraph construction requires one input GBWT and a graph, (`-x` / `--xg-name`), GFA input (`-G` / `--gfa-input`), or GBZ input (`-Z` / `--gbz-input`).
 
 ### Simple GBWTGraph construction
+
 **Example:**
 ```
 # Build a GBWTGraph based on the input GBWT.
@@ -432,6 +433,7 @@ vg gbwt -x graph.xg --gbz-format -g sampled.gbz -l haplotypes.gbwt
 ```
 
 ### GBWTGraph construction from GFA input
+
 **Example:**
 ```
 # Build a GBZ graph from GFA input.
@@ -455,6 +457,16 @@ vg gbwt -x x.vg -E -o x.paths.gbwt
 vg gbwt -m x.gbwt x.paths.gbwt -o x.combined.gbwt
 # Produce a GBZ which contains both haplotypes *and* the original graph's embedded paths.
 vg gbwt -x x.vg x.combined.gbwt --gbz-format -g x.gbz
+```
+
+### GBZ versions
+
+Since version 1.72.0, all GBZ files written by vg are version 2. Version 1 files can still be read. For compatibility with older tools, vg **version 1.74.0** includes option `--gbz-v1` for writing GBZ version 1 instead.
+
+**Example:**
+```
+# Convert a GBZ file to version 1
+vg gbwt -Z graph.gbz -g graph-v1.gbz --gbz-v1
 ```
     
 ## R-index construction (step 6)
