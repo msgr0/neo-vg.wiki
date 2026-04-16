@@ -23,12 +23,12 @@ vg gbwt -g x.gbz -x x.vg x.gbwt
 We can simulate reads from a specific sample with `-m`/`--sample-name`:
 
 ```sh
-vg sim -x x.vg # simulate from variation graph x.vg \
-       -g x.gbwt # haplotype paths stored in GBWT index x.gbwt \
-       -m 1 # simulate reads from sample 1 \
-       -n 1000 # simulate 1000 reads \
-       -l 150 # simulate reads of length 150 \
-       -a # output in GAM format \
+vg sim -x x.vg `# simulate from variation graph x.vg` \
+       -g x.gbwt `# haplotype paths stored in GBWT index x.gbwt` \
+       -m 1 `# simulate reads from sample 1` \
+       -n 1000 `# simulate 1000 reads` \
+       -l 150 `# simulate reads of length 150` \
+       -a `# output in GAM format` \
        > sim_unpaired.gam
 # You can also provide a GBZ, which contains a GBWT
 vg sim -x x.gbz -m 1 -n 1000 -l 150 -a > sim_unpaired.gam
