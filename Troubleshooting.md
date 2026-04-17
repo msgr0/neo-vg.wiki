@@ -13,6 +13,8 @@ Some of the solutions to common vg problems, and techniques for solving uncommon
         - [Plotting Interactive Chaining Visualizations](#plotting-interactive-chaining-visualizations)
 - [**Batch Problems**](https://github.com/vgteam/vg/wiki/Troubleshooting#batch-problems)
     - [I want to write all my logs to standard error](https://github.com/vgteam/vg/wiki/Troubleshooting#i-want-to-write-all-my-logs-to-standard-error)
+- [**Contributing Problems**](https://github.com/vgteam/vg/wiki/Troubleshooting#contributing-problems)
+    - [`toil-vg` tests are failing](https://github.com/vgteam/vg/wiki/Troubleshooting#toil-vg-tests-are-failing)
 
 ## Build Problems
 
@@ -281,3 +283,39 @@ The `vg` command includes built-in stack trace collection code, which can greatl
 ```
 VG_FULL_TRACEBACK=1
 ```
+
+## Contributing Problems
+
+### `toil-vg` tests are failing
+
+The vg project's continuous integration system runs some tests using an old set of workflows called [`toil-vg`](https://github.com/vgteam/toil-vg). That project isn't really recommended anymore (you should use https://github.com/vgteam/vg_wdl instead), but it's structurally important to the vg CI system and nobody has spent the time to replace it.
+
+When its tests fail, they can be challenging to run locally and fix. You can follow this how-to guide to do that.
+
+1. Go to the failing tests on Gitlab
+2. Open the raw logs
+3. Search for a bunch of underscores in a row and get the failing test names, like `VGCITest.test_sim_mhc_snp1kg`
+4. Build the right version of vg and have it on your PATH
+5. Look in `vgci/vgci.sh` and get the toil-vg commit from the line like `TOIL_VG_PACKAGE="git+https://github.com/vgteam/toil-vg.git@6fffa1128cdeaefb92d41db47de9a6565dd478d8"`
+6. Check out that `toil-vg`
+7. Give it a branch name
+8. Run a failing test with your local vg and the vgci commit currently referenced, showing logs and doing scratch and virtualenv installation in locate-able places. The `-l` runs using your current built vg and without Docker, and assumes you have all the workflow dependencies like `bcftools` and `pigz` available.
+```
+rm -Rf .env
+rm -Rf vgci-work
+vgci/vgci.sh -l -r -k -i -s -t "vgci/vgci.py::VGCITest::test_sim_mhc_snp1kg"
+```
+If you don't, you can also run by letting the script build a vg Docker container instead, and use Docker for all the dependencies.
+```
+rm -Rf .env
+rm -Rf vgci-work
+vgci/vgci.sh -r -k -i -s -t "vgci/vgci.py::VGCITest::test_sim_mhc_snp1kg"
+```
+9. Identify problems from the Toil run logs (look at failing jobs' logs, or the jobs that feed into them).
+10. Make adjustments to toil-vg and commit them
+11. Push your toil-vg branch up to https://github.com/vgteam/toil-vg
+12. Adjust `vgci/vgci.sh` to reference your new commit
+11. Run the test again. Repeat until passing.
+12. Commit changes to vg.
+13. Make sure to make a PR to toil-vg to keep its mainline up to date.
+
