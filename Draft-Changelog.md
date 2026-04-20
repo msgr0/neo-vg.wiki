@@ -10,6 +10,7 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg giraffe` will no longer claim to be guessing a GBZ file you definitely told it to use
 * `vg paths -u` fixed to use use reference path to help root the integrated snarl finder.
 * `vg gbwt` option `--gbz-v1` for writing GBZ version 1 for compatibility with older tools
+* Remove broken `vg paths --extract-vg` option which would extract a partial Protobuf graph file in a way so poorly explained as to be unusable.
 
 ## Updated Submodules
 
