@@ -18,7 +18,7 @@ DOI: [10.1038/s41592-024-02407-2](https://doi.org/10.1038/s41592-024-02407-2)
 Preprint: [bioRxiv](https://doi.org/10.1101/2023.12.13.571553)
 
 ## All-In-One Workflow
-As of vg **v1.74.0** (when https://github.com/vgteam/vg/pull/4849 should be merged), you can do all the k-mer counting, indexing, sampling, and mapping with a single `vg giraffe` command. For example, to replicate the long-read Giraffe workflow from [Rapid, accurate long- and short-read mapping to large pangenome graphs with vg Giraffe](https://doi.org/10.1101/2025.09.29.678807), you can use a command like:
+As of vg **v1.74.0**, you can do all the k-mer counting, indexing, sampling, and mapping with a single `vg giraffe` command. For example, to replicate the long-read Giraffe workflow from [Rapid, accurate long- and short-read mapping to large pangenome graphs with vg Giraffe](https://doi.org/10.1101/2025.09.29.678807), you can use a command like:
 
 ```
 vg giraffe --parameter-preset r10 --haplotype-sampling -Z hprc-v2.1-mc-chm13-eval.gbz --no-diploid-sampling --num-haplotypes 16 --set-reference CHM13 -f reads.fq >alignments.gam
