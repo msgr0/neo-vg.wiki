@@ -11,6 +11,11 @@ When you do a release, copy the changelog from this page and clear it out.
 * `vg paths -u` fixed to use use reference path to help root the integrated snarl finder.
 * `vg gbwt` option `--gbz-v1` for writing GBZ version 1 for compatibility with older tools
 * Remove broken `vg paths --extract-vg` option which would extract a partial Protobuf graph file in a way so poorly explained as to be unusable.
+* Giraffe no longer ignores the parts of seeds that extend outside their graph nodes to the left when scoring them. Note that this can **reduce R10 read variant calling accuracy** versus the previous release of vg.
+* Giraffe `hifi` mapping preset has been re-tuned for new seed score distribution.
+* Chain visualizations no longer need to be panned or zoomed to show changes to the traceback.
+* Chain visualizations no longer accumulate more and more transition lines when mousing in and out of a selected node.
+* Giraffe no longer tries to position-index all haplotypes when showing work. If you need all haplotypes position-indexed for debugging chaining against them, use `--haplotype-positions`.
 
 ## Updated Submodules
 
