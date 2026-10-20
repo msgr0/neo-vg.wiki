@@ -2,7 +2,7 @@
 
 NAME
 ====
-nvg - variation graph tool, nvg version v1.78.0 "Sharptooth".
+nvg - variation graph tool, nvg version v1.78.0-2-gc8394bae0 "Sharptooth".
 
 
 DESCRIPTION
@@ -79,11 +79,7 @@ SYNOPSIS
     - [`nvg trace`](#trace): extract (sub-)haplotypes from a graph.
 - **Extremely specific analyses** (i.e. don't use unless you know what you're doing)
     - [`nvg align`](#align): run highly configurable alignment of a single sequence.
-    - [`nvg cluster`](#cluster): run only the seed-clustering step of an alignment.
-    - [`nvg zipcode`](#zipcode): test zipcode functionality on given GAM reads.
 - **Developer tools**
-    - [`nvg benchmark`](#benchmark): run basic graph benchmarks.
-    - [`nvg bench-dist-query`](#bench-dist-query): run distance indexing benchmarks.
     - [`nvg describe`](#describe): determine file format of input. [wiki page](https://github.com/vgteam/vg/wiki/File-Types)
     - [`nvg help`](#help): display all subcommands.
     - [`nvg test`](#test): run unit tests.
@@ -228,39 +224,6 @@ logging and computation:
                          [1/2 of available]
   -t, --threads NUM      number of threads [all available]
   -V, --verbosity NUM    log to stderr {0 = none, 1 = basic, 2 = debug}[1]
-  -h, --help             print this help message to stderr and exit
-
-```
-
-
-<a id="bench-dist-query"/>
-
-## bench-dist-query: benchmark distance query speed across multiple indexes
-
-
-```
-usage: nvg bench-dist-query -g <graph.gbz> -d <index1.dist> [-d <index2.dist> ...] [options] >report.tsv
-options:
-  -g, --graph FILE         path to input GBZ graph file
-  -d, --dist FILE          path to distance index file (repeatable)
-  -q, --numQueries N       number of queries to run (default: 10000)
-  -s, --save-queries FILE  save generated queries to FILE for reproducibility
-  -Q, --load-queries FILE  load queries from FILE instead of generating new ones
-  -p, --progress           show progress
-  -h, --help               print this help message to stderr and exit
-
-```
-
-
-<a id="benchmark"/>
-
-## benchmark: run and report on performance benchmarks
-
-
-```
-usage: nvg benchmark [options] >report.tsv
-options:
-  -p, --progress         show progress
   -h, --help             print this help message to stderr and exit
 
 ```
@@ -521,46 +484,6 @@ general options:
   -t, --threads N            number of threads to use [all available]
   -v, --verbose              print some logging messages
   -h, --help                 print this help message to stderr and exit
-
-```
-
-
-<a id="cluster"/>
-
-## cluster: find and cluster mapping seeds
-
-
-```
-usage: nvg cluster [options] input.gam > output.gam
-Find and cluster mapping seeds.
-
-basic options:
-  -h, --help                    print this help message to stderr and exit
-  -x, --xg-name FILE            use this XG index or graph (required)
-  -f, --gbz-format              input graph is GBZ format (has graph & GBWT)
-  -g, --gcsa-name FILE          use FILE & FILE.lcp GCSA2/LCP index pair
-  -G, --gbwt-name FILE          use this GBWT
-  -B, --gbwtgraph-name FILE     use this GBWTGraph
-  -m, --minimizer-name FILE     use this minimizer index
-  -l, --long-reads              minimizer index is for long reads
-  -d, --dist-name FILE          cluster using this distance index (required)
-  -p, --prefix PREFIX           prefix to find indexes at
-  -c, --hit-cap INT             use all minimizers with at most INT hits [10]
-  -C, --hard-hit-cap INT        ignore minimizers with more than INT hits [500]
-  -a, --hits-above INT          output minimizers with at least INT hits [inf]
-  -S, --sequences-only          only output -s sequences of minimizers,
-                                no clustering/ziptree (overrides -Z)
-  -F, --score-fraction FLOAT    select minimizers between -c/-C until
-                                score is FLOAT of total [0.9]
-  -U, --max-min INT             use at most INT minimizers, 0 for no limit [500]
-  -b, --num-bp-per-min INT      use maximum of number minimizers calculated by
-                                READ_LENGTH / INT and --max-min [1000]
-  -D, --downsample-min INT      downsample minimizers with windows of length
-                                read length/INT, 0 for no downsampling [0]
-  -z, --zip-codes FILE          file containing ip codes not in the minimizers
-  -Z, --zip-tree                create a zipcode tree instead of clustering
-computational parameters:
-  -t, --threads INT             number of compute threads to use
 
 ```
 
@@ -1417,7 +1340,7 @@ Developer options:
 
 
 ```
-nvg: variation graph tool, version v1.78.0 "Sharptooth"
+nvg: variation graph tool, version v1.78.0-2-gc8394bae0 "Sharptooth"
 
 usage: nvg <command> [options]
 
@@ -1473,14 +1396,10 @@ specialized graph tools:
   -- vectorize         transform alignments to simple ML-compatible vectors
 
 developer commands:
-  -- bench-dist-query  benchmark distance query speed across multiple indexes
-  -- benchmark         run and report on performance benchmarks
-  -- cluster           find and cluster mapping seeds
   -- find              use an index to find nodes, edges, kmers, paths, or positions
   -- test              run unit tests
   -- validate          validate the semantics of a graph or GAM
   -- version           version information
-  -- zipcode           find distances between seeds using zipcodes
 
 For technical support, please visit: https://www.biostars.org/tag/vg/
 
@@ -2545,26 +2464,6 @@ options:
       --verbose             explain the file being read with --extract-tag
   -7, --threads N           for parallel operations use this many threads [1]
   -h, --help                print this help message to stderr and exit
-
-```
-
-
-<a id="zipcode"/>
-
-## zipcode: find distances between seeds using zipcodes
-
-
-```
-usage: nvg test zipcodes on minimizers from reads [options] input.gam > output.gam
-
-basic options:
-  -h, --help                    print this help message to stderr and exit
-  -x, --xg-name FILE            use this XG index or graph (required)
-  -m, --minimizer-name FILE     use this minimizer index
-  -d, --dist-name FILE          use this distance index (required)
-  -c, --hit-cap INT             ignore minimizers with >INT locations [10]
-computational parameters:
-  -t, --threads INT             number of compute threads to use
 
 ```
 
