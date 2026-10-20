@@ -4,13 +4,13 @@
 
 [VCF](https://en.wikipedia.org/wiki/Variant_Call_Format) is a standard, text-based format for representing genome variation. Since VCF is so widely used and supported, it's common to convert from vg to VCF to leverage existing linear-reference-based tools to study variation from a graph. 
 
-Graphs are exported to VCF using `vg deconstruct`.  This tools creates a site (VCF line) for every snarl (bubble) in the graph.  The allele information (reference and alts) for these sites is taken from paths in the graph. This is important: if your graph does not have sufficient path information for both reference and alt alleles, and/or these paths are not named correctly, then `vg deconstruct` will probably not work properly.
+Graphs are exported to VCF using `nvg deconstruct`.  This tools creates a site (VCF line) for every snarl (bubble) in the graph.  The allele information (reference and alts) for these sites is taken from paths in the graph. This is important: if your graph does not have sufficient path information for both reference and alt alleles, and/or these paths are not named correctly, then `nvg deconstruct` will probably not work properly.
 
-## vg deconstruct interface
+## nvg deconstruct interface
 
-`vg deconstruct` will work best if all paths in your graph follow the ["PanSN" naming convention](https://github.com/vgteam/vg/wiki/Path-Metadata-Model) since writing a VCF requires parsing out `SAMPLE`, `HAPLOTYPE` and `CONTIG` fields from the path names.
+`nvg deconstruct` will work best if all paths in your graph follow the ["PanSN" naming convention](https://github.com/vgteam/vg/wiki/Path-Metadata-Model) since writing a VCF requires parsing out `SAMPLE`, `HAPLOTYPE` and `CONTIG` fields from the path names.
 
-The reference path forms the basis of all the coordinates in the VCF. A single path can be specified with `-p`/`--path` or a set of paths with a common prefix with `-P`/`--path-prefix`.  By default, all `REFERENCE`-sense paths in the graph are used. This behaviour makes sense when running on a GBZ with a single reference, such as those often produced by Minigraph-Cactus or `vg autoindex`, but it's usually prudent to explicitly set the reference with `-P`. 
+The reference path forms the basis of all the coordinates in the VCF. A single path can be specified with `-p`/`--path` or a set of paths with a common prefix with `-P`/`--path-prefix`.  By default, all `REFERENCE`-sense paths in the graph are used. This behaviour makes sense when running on a GBZ with a single reference, such as those often produced by Minigraph-Cactus or `nvg autoindex`, but it's usually prudent to explicitly set the reference with `-P`. 
 
 The ALT alleles will be formed from all *other* paths in the graph (that were not selected as reference paths as described above).  Unlike for reference paths, these paths can be `HAPLOTYPE`-sense paths from GBZ or GBWTs.  To get meaningful genotypes in the output VCF, these paths must include sample and haplotype information either with the proper naming scheme or by virtue of being encoded in a valid GBZ/GBWT.
 
@@ -27,7 +27,7 @@ By default, all top-level sites (i.e. not nested in other sites) along the chose
 
 ## Clustering similar alleles [experimental]
 
-`vg deconstruct` writes base-level resolved alleles. So two SV insertions that differ by a single base will have separate alleles in the output. This can lead to a proliferation of multi-allelic sites and make SVs difficult to count.
+`nvg deconstruct` writes base-level resolved alleles. So two SV insertions that differ by a single base will have separate alleles in the output. This can lead to a proliferation of multi-allelic sites and make SVs difficult to count.
 
 `-L`/`--cluster` is a new option that clusters together alleles based on how similar they are in the graph. More precisely, two alleles are merged if the Jaccard coefficient of their (basewide) graph positions is greater or equal to the value given.  By default it is `1`, meaning alleles are only merged if they are identical.  
 
@@ -59,7 +59,7 @@ The new `INFO` TAGs are (work in progress):
 ![nested_snp_in_del](https://github.com/vgteam/vg/assets/901102/e6015214-9092-4b3d-8f86-2b86ca307338)
 
 ```
-vg deconstruct test/nesting/nested_snp_in_del.gfa -p x -n | tail -4
+nvg deconstruct test/nesting/nested_snp_in_del.gfa -p x -n | tail -4
 
 ##contig=<ID=x,length=5>
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	a
@@ -71,7 +71,7 @@ x	3	>2>5	T	A,*	60	.	AC=1,1;AF=0.5,0.5;AN=2;AT=>2>3>5,>2>4>5,.;NS=1;PA=0;PL=4;PR=
 ![nested_snp_in_ins2](https://github.com/vgteam/vg/assets/901102/7ee90c77-d71a-4add-857d-990a4ae47e23)
 
 ```
-vg deconstruct test/nesting/nested_snp_in_ins2.gfa -p x -n
+nvg deconstruct test/nesting/nested_snp_in_ins2.gfa -p x -n
 
 ##contig=<ID=a#1#y0,length=5>
 ##contig=<ID=x,length=2>

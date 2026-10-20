@@ -6,7 +6,7 @@ vg has a variety of formats, some unique to the world of graphs and others direc
 **If you are looking for a more comprehensive list of different file types, see [[File Types]].**
 
 ## A note on Protobuf quirks
-Protocol Buffers are used by many of the vg file formats. There are a few things that frustrate first-time viewers that we'll address here. First, protobuf is binary, so you can't just use `less` to view it; use `vg view` and the relevant flags.
+Protocol Buffers are used by many of the vg file formats. There are a few things that frustrate first-time viewers that we'll address here. First, protobuf is binary, so you can't just use `less` to view it; use `nvg view` and the relevant flags.
 
 **In addition, when a protobuf field has a value of 0 or is unset, it won't show up in the output. This can make parsing a bit of a pain if you aren't aware.**
 
@@ -33,9 +33,9 @@ To decode one of these files, you need to:
 
 The .vg file extension can store any of a few different graph formats, all of which vg can read transparently. Nowdays .vg files mostly contain HashGraph or PackedGraph data (see [[File formats]]), but this extension can also contain vg's original Protobuf-based graph format. We call this format the `vg::VG` format, after the class that implements it, or the "Protobuf" format, after the library it uses.
 
-The backing structures of the `vgt::VG` format are [Protobuf](https://developers.google.com/protocol-buffers/) messages. Protobuf is a schema language that allows us to easily develop our data model, create C++ source code for it, and serialize/deserialize it to and from disk. It is binary data (and often compressed), so don't bother trying to look at it with `less` - we suggest using the `vg view` command to check out a graph in GFA or even as a pdf using `graphviz`.
+The backing structures of the `vgt::VG` format are [Protobuf](https://developers.google.com/protocol-buffers/) messages. Protobuf is a schema language that allows us to easily develop our data model, create C++ source code for it, and serialize/deserialize it to and from disk. It is binary data (and often compressed), so don't bother trying to look at it with `less` - we suggest using the `nvg view` command to check out a graph in GFA or even as a pdf using `graphviz`.
 
-This format is the actual graph object, just stored in a file. We use the graph for things like `vg view`, and we can modify it with `vg mod`. We often operate on graph indices though for the sake of efficiency.
+This format is the actual graph object, just stored in a file. We use the graph for things like `nvg view`, and we can modify it with `nvg mod`. We often operate on graph indices though for the sake of efficiency.
 
 ## Special graphs terminology
 1. The 'reference graph' : We use the phrase reference graph to describe a graph containing a reference genome and variation to that reference (i.e. a FASTA and a VCF).
@@ -57,7 +57,7 @@ The GCSA/GCSA2 index is equivalent to the `.sa` file produced by `bwa index`. Th
 
 
 ## .gam (Graph Alignment / Map, `vg`'s BAM)
-GAM is `vg`'s BAM equivalent, providing the relevant information to determine where a sequence (e.g. a read) mapped in the graph. It supports paired end reads by interleaving them in the GAM. It is again usually in binary (and compressed) form, but a quick `vg view` will expose what it looks like. In binary format, the type tag string is `GAM`, but it contains `Alignment` Protobuf objects. A GAM from `vg giraffe` will have an embedded JSON blob of aligner parameters in it, so when reading a GAM manually it is important to look for the `GAM` type tag!
+GAM is `vg`'s BAM equivalent, providing the relevant information to determine where a sequence (e.g. a read) mapped in the graph. It supports paired end reads by interleaving them in the GAM. It is again usually in binary (and compressed) form, but a quick `nvg view` will expose what it looks like. In binary format, the type tag string is `GAM`, but it contains `Alignment` Protobuf objects. A GAM from `nvg giraffe` will have an embedded JSON blob of aligner parameters in it, so when reading a GAM manually it is important to look for the `GAM` type tag!
 
 GAM can also be transformed into JSON records, with the following characteristics:
 - One record (i.e. one read) per line, which is one JSON object.
@@ -96,4 +96,4 @@ Another convention is support for a PanSN-style format for `P` line path names. 
 
 ## `vectorize` output (vectors and vowpal_wabbit formats for input to machine learning algorithms)
 There is a lot of information contained in reads mapped to a graph. We can use mappings to a graph as the basis
-for machine learning algorithms using `vg vectorize`. In essence, a mapping to the graph describes some information about the genotype of a sample. We can associate specific mappings (e.g. a causal SNP) with class labels (e.g. phenotypes) and train learning algorithms to recognize reads supporting specific labels based on their mappings.
+for machine learning algorithms using `nvg vectorize`. In essence, a mapping to the graph describes some information about the genotype of a sample. We can associate specific mappings (e.g. a causal SNP) with class labels (e.g. phenotypes) and train learning algorithms to recognize reads supporting specific labels based on their mappings.

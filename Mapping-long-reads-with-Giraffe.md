@@ -1,7 +1,7 @@
 <!-- Tutorial -->
 
 <!-- !test program bash -eo pipefail -->
-This tutorial covers mapping long reads to a pangenome reference with `vg giraffe`. This tutorial covers **DNA reads** from long-read sequencers like those from Oxford Nanopore or PacBio; for RNA-seq, see [[Long‐read RNA‐seq with pre‐existing pangenome]]. For short reads like Illumina or Element, see [[Mapping short reads with Giraffe]].
+This tutorial covers mapping long reads to a pangenome reference with `nvg giraffe`. This tutorial covers **DNA reads** from long-read sequencers like those from Oxford Nanopore or PacBio; for RNA-seq, see [[Long‐read RNA‐seq with pre‐existing pangenome]]. For short reads like Illumina or Element, see [[Mapping short reads with Giraffe]].
 
 ## Installation
 Long-read support was released in **vg 1.63.0**. Make sure to [install a new enough version of vg](https://github.com/vgteam/vg?tab=readme-ov-file#installation). Long read support is under active development and new versions may contain notable speed/accuracy improvements.
@@ -25,19 +25,19 @@ If you don't want to use the full-size graph, you can use a small test graph inc
 
 <!-- !test check Can build example long read target graph -->
 ```
-vg gbwt --gbz-format -g hprc-v1.1-mc-chm13.d9.gbz -G longread/graph.gfa
-vg paths --extract-fasta --sample CHM13 -x hprc-v1.1-mc-chm13.d9.gbz >CHM13.pansn.fa
+nvg gbwt --gbz-format -g hprc-v1.1-mc-chm13.d9.gbz -G longread/graph.gfa
+nvg paths --extract-fasta --sample CHM13 -x hprc-v1.1-mc-chm13.d9.gbz >CHM13.pansn.fa
 ```
 
 </details>
 
 ## Indexing the Graph
 
-While `vg giraffe` can do its own indexing, you can pre-index the graph to prevent your first `vg giraffe` run from needing to do it (and then distribute the indexes to your cluster nodes, if operating on a cluster). You can do this with:
+While `nvg giraffe` can do its own indexing, you can pre-index the graph to prevent your first `nvg giraffe` run from needing to do it (and then distribute the indexes to your cluster nodes, if operating on a cluster). You can do this with:
 
 <!-- !test check Can build example long read target graph indexes -->
 ```
-vg autoindex --workflow lr-giraffe --prefix hprc-v1.1-mc-chm13.d9 --gbz hprc-v1.1-mc-chm13.d9.gbz
+nvg autoindex --workflow lr-giraffe --prefix hprc-v1.1-mc-chm13.d9 --gbz hprc-v1.1-mc-chm13.d9.gbz
 ```
 
 This will create some index files.
@@ -61,18 +61,18 @@ The new files are:
 
 ## Mapping Long Reads
 
-To invoke `vg giraffe` in long-read mode, use the `--parameter-preset`/`-b` option to specify `hifi` (for PacBio HiFi reads) or `r10` (for Oxford Nanopore R10 chemistry reads), as appropriate for your data. Use the `--gbz-name`/`-Z` option to specify the `.gbz` graph file, and the `--fastq-in`/`-f` option to specify the input reads in FASTQ format. You can also add `--progress`/`-p` for informative progress messages, and remember to redirect the aligned reads to a GAM file.
+To invoke `nvg giraffe` in long-read mode, use the `--parameter-preset`/`-b` option to specify `hifi` (for PacBio HiFi reads) or `r10` (for Oxford Nanopore R10 chemistry reads), as appropriate for your data. Use the `--gbz-name`/`-Z` option to specify the `.gbz` graph file, and the `--fastq-in`/`-f` option to specify the input reads in FASTQ format. You can also add `--progress`/`-p` for informative progress messages, and remember to redirect the aligned reads to a GAM file.
 
 <!-- !test check Can align long reads -->
 ```
-vg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p >hifi.mapped.gam
+nvg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p >hifi.mapped.gam
 ```
 
 Giraffe will automatically find the correct long-read indexes to go with the `.gbz` graph, or generate them if they are missing. If you want to pass them explicitly, you can use the `--minimizer-name`/`-m`, `--zipcode-name`/`-z`, and `--dist-name`/`-d` options.
 
 Giraffe will also guess the number of threads to use, but you can override this with the `--threads`/`-t` option.
 
-For more on the *many* available `vg giraffe` options, see [[vg manpage#giraffe]].
+For more on the *many* available `nvg giraffe` options, see [[vg manpage#giraffe]].
 
 ### Mapping in Other Formats
 
@@ -80,7 +80,7 @@ If you prefer standard GAF-format output, you can ask for that with the `--outpu
 
 <!-- !test check Can align long reads to GAF -->
 ```
-vg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p -o GAF >hifi.mapped.gaf
+nvg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p -o GAF >hifi.mapped.gaf
 ```
 
 And if you want to go straight to linear-reference BAM, that's available too. You probably want to select a single reference assembly to surject to, by using the `--ref-paths` option. The HPRC graphs contain both CHM13 and GRCh38 assemblies, and by default BAM reads will be aligned to whichever contig **in whichever reference assembly** they match best. With **vg 1.73.0** or later, you no longer need to manually provide the `--prune-low-cplx` option for long reads.
@@ -88,7 +88,7 @@ And if you want to go straight to linear-reference BAM, that's available too. Yo
 <!-- !test check Can align long reads to BAM -->
 ```
 samtools dict CHM13.pansn.fa >CHM13.pansn.dict
-vg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p -o BAM --ref-paths CHM13.pansn.dict >hifi.mapped.bam
+nvg giraffe -b hifi -Z hprc-v1.1-mc-chm13.d9.gbz -f longread/hifi.fq -p -o BAM --ref-paths CHM13.pansn.dict >hifi.mapped.bam
 ```
 
 #### Adapting BAM Sequence Names
@@ -110,7 +110,7 @@ If you have a GAM, you can get some quality control statistics with:
 
 <!-- !test check Can get long read GAM stats -->
 ```
-vg stats -a hifi.mapped.gam
+nvg stats -a hifi.mapped.gam
 ```
 
 If you're following along with the single-read example input, you might see something like this:
@@ -133,7 +133,7 @@ Total time: 0.00598654 seconds
 Speed: 167.041 reads/second
 ```
 
-If you have unusually few reads with mapping quality 60, or an unusually large number of softclipped bases, that could be a sign of trouble. To pull more granular statistics (e.g. mapping quality by read name), use [`vg filter --tsv-out`](https://github.com/vgteam/vg/wiki/Getting-alignment-statistics-with-vg-filter).
+If you have unusually few reads with mapping quality 60, or an unusually large number of softclipped bases, that could be a sign of trouble. To pull more granular statistics (e.g. mapping quality by read name), use [`nvg filter --tsv-out`](https://github.com/vgteam/vg/wiki/Getting-alignment-statistics-with-vg-filter).
 
 ### Converting Formats
 
@@ -142,19 +142,19 @@ If you mapped your reads in one format, you might need to convert them to a diff
 You can **convert GAM to GAF**:
 <!-- !test check Can convert GAM to GAF -->
 ```
-vg convert --gam-to-gaf hifi.mapped.gam hprc-v1.1-mc-chm13.d9.gbz >hifi.mapped.gaf
+nvg convert --gam-to-gaf hifi.mapped.gam hprc-v1.1-mc-chm13.d9.gbz >hifi.mapped.gaf
 ```
 
 You can also go the other way and **convert GAF to GAM**:
 <!-- !test check Can convert GAF to GAM -->
 ```
-vg convert --gaf-to-gam hifi.mapped.gaf hprc-v1.1-mc-chm13.d9.gbz >hifi.mapped.gam
+nvg convert --gaf-to-gam hifi.mapped.gaf hprc-v1.1-mc-chm13.d9.gbz >hifi.mapped.gam
 ```
 
 Note that **these conversions require the graph file!**
 
 #### Stripping GAM Metadata
-If you are trying to use a `vg giraffe` GAM file with an older non-vg tool that reads GAM, or an old version of vg, and you get messages like:
+If you are trying to use a `nvg giraffe` GAM file with an older non-vg tool that reads GAM, or an old version of vg, and you get messages like:
 ```
 what(): [vg::io::MessageIterator] obsolete, invalid, or corrupt input at message 12345 group 45678
 ```
@@ -162,20 +162,20 @@ Then you may be dealing with a tool that does not understand the run-level metad
 
 ### Surjecting Long Reads to BAM
 
-If you have GAM or GAF alignments and you want linear-reference BAM files, for tools like DeepVariant, you can use `vg surject` to "surject" your alignments and squash them down to a linear reference. With long reads, it is important to use the **`--read-length long`** option to `vg surject` (available in **vg v1.73.0** or later), or to manually provide `--prune-low-cplx`, to turn on low-complexity pruning. It is common for long reads to span low-complexity regions such as tandem repeats, and most downstream tools (such as variant callers) will expect local alignments to such regions to be optimal against the linear reference. Low-complexity pruning achieves this by removing anchors in low-complexity sequence and re-conputing those regions of the alignment against the target sequence directly.
+If you have GAM or GAF alignments and you want linear-reference BAM files, for tools like DeepVariant, you can use `nvg surject` to "surject" your alignments and squash them down to a linear reference. With long reads, it is important to use the **`--read-length long`** option to `nvg surject` (available in **vg v1.73.0** or later), or to manually provide `--prune-low-cplx`, to turn on low-complexity pruning. It is common for long reads to span low-complexity regions such as tandem repeats, and most downstream tools (such as variant callers) will expect local alignments to such regions to be optimal against the linear reference. Low-complexity pruning achieves this by removing anchors in low-complexity sequence and re-conputing those regions of the alignment against the target sequence directly.
 
 To specify the particular linear reference to surject to, use the `--ref-paths` option to provide a path list or dict file. (If you forget this, you will get reads surjected to whichever reference they match better.) The file should match the contig naming in the graph. To check this, use:
 
 <!-- !test check Can list reference paths -->
 ```
-vg paths --list --reference-paths -x hprc-v1.1-mc-chm13.d9.gbz
+nvg paths --list --reference-paths -x hprc-v1.1-mc-chm13.d9.gbz
 ```
 
 If your paths are in PanSN name format (like `CHM13#0#chr1`), you need a path list or Samtools-style `.dict` file in PanSN format. Once you have it, you can do surjection:
 
 <!-- !test check Can surject GAM to BAM -->
 ```
-vg surject -b -x hprc-v1.1-mc-chm13.d9.gbz --read-length long --ref-paths CHM13.pansn.dict hifi.mapped.gam >hifi.mapped.bam
+nvg surject -b -x hprc-v1.1-mc-chm13.d9.gbz --read-length long --ref-paths CHM13.pansn.dict hifi.mapped.gam >hifi.mapped.bam
 ```
 
 Note that the surjected BAM will use sequence names that match the path names in the graph (i.e. PanSN names), and may need to be processed with `samtools reheader` for use with a non-PanSN FASTA file. See [[Mapping long reads with Giraffe#Adapting BAM Sequence Names]] above.
@@ -183,7 +183,7 @@ Note that the surjected BAM will use sequence names that match the path names in
 If you want to surject GAF alignments, you also need the `--gaf-input`/`-G` option:
 <!-- !test check Can surject GAF to BAM -->
 ```
-vg surject -b -x hprc-v1.1-mc-chm13.d9.gbz -G --read-length long --ref-paths CHM13.pansn.dict hifi.mapped.gaf >hifi.mapped.bam
+nvg surject -b -x hprc-v1.1-mc-chm13.d9.gbz -G --read-length long --ref-paths CHM13.pansn.dict hifi.mapped.gaf >hifi.mapped.bam
 ```
 
 ## Conclusion

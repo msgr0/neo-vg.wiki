@@ -12,7 +12,7 @@ You can see an example of path metadata by running, from the repository's `test`
 
 <!-- test in Dump metadata table -->
 ```
-vg paths --metadata -x test/graphs/rgfa_with_reference.rgfa
+nvg paths --metadata -x test/graphs/rgfa_with_reference.rgfa
 ```
 
 This will produce TSV data:

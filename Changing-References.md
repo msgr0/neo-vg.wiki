@@ -28,15 +28,15 @@ P	chr1	1+,2+,4+	*
 W	sample1	0	chr1	0	14	>1>3>4
 W	sample2	0	chr1	0	14	>1>2>4
 EOF
-vg gbwt -G demo.gfa --gbz-format -g demo.gbz
+nvg gbwt -G demo.gfa --gbz-format -g demo.gbz
 rm demo.gfa
 ```
 
-Then we can inspect the path metadata as a TSV with `vg paths -M`:
+Then we can inspect the path metadata as a TSV with `nvg paths -M`:
 
 <!-- !test in Dump path metadata -->
 ```sh
-vg paths -M -x demo.gbz
+nvg paths -M -x demo.gbz
 ```
 
 The result will be:
@@ -57,18 +57,18 @@ Recommended method to get around this requirement is to produce an edited versio
 
 ### ... at GBZ build time
 
-Tools like `vg surject` won't operate on haplotype paths by default. If we want to change the graph to make a haplotype path into a reference path, we can apply a transformation when converting formats to promote haplotypes for a sample:
+Tools like `nvg surject` won't operate on haplotype paths by default. If we want to change the graph to make a haplotype path into a reference path, we can apply a transformation when converting formats to promote haplotypes for a sample:
 
 <!-- !test check Convert to HashGraph while changing path sense -->
 ```sh
-vg convert -a --ref-sample sample1 demo.gbz > demo-promoted.vg
+nvg convert -a --ref-sample sample1 demo.gbz > demo-promoted.vg
 ```
 
 If we check the path metadata again:
 
 <!-- !test in Dump path metadata a second time -->
 ```sh
-vg paths -M -x demo-promoted.vg
+nvg paths -M -x demo-promoted.vg
 ```
 
 The result will be:
@@ -81,11 +81,11 @@ sample1#0#chr1	REFERENCE	sample1	0	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
 sample2#0#chr1#0	HAPLOTYPE	sample2	0	chr1	0	NO_SUBRANGE
 ```
 
-Note that the sense of the path for sample `sample1` has changed to reference, and that its phase block information has been removed. Converting the resulting graph back to GBZ format, for use with `vg giraffe`, can be done like this:
+Note that the sense of the path for sample `sample1` has changed to reference, and that its phase block information has been removed. Converting the resulting graph back to GBZ format, for use with `nvg giraffe`, can be done like this:
 
 <!-- !test check Rebuild gbwt -->
 ```sh
-vg gbwt -x demo-promoted.vg --index-paths -g demo-reindexed.gbz --gbz-format 
+nvg gbwt -x demo-promoted.vg --index-paths -g demo-reindexed.gbz --gbz-format 
 ```
 
 ### ... in large GBZ and GBWT files with many haplotypes
@@ -98,7 +98,7 @@ If we look at this tag in the GBZ file with a reference that we just prepared:
 
 <!-- !test in Dump tags -->
 ```sh
-vg gbwt -Z --tags demo-reindexed.gbz | grep "^reference_samples"
+nvg gbwt -Z --tags demo-reindexed.gbz | grep "^reference_samples"
 ```
 
 The result will be:
@@ -112,7 +112,7 @@ We can adjust the tag and write a modified GBZ file. (**Before version 1.53.0**,
 
 <!-- !test check Change tags -->
 ```sh
-vg gbwt -Z --set-reference sample2 --gbz-format -g demo-retagged.gbz demo-reindexed.gbz
+nvg gbwt -Z --set-reference sample2 --gbz-format -g demo-retagged.gbz demo-reindexed.gbz
 ```
 
 Note that **the sample name should not contain any `#` characters**; [these are used in PanSN sequence names](https://github.com/pangenome/PanSN-spec) to delimit sample, phase, and contig portions of the name, and additionally in vg to append a phase block number to haplotypes. (See [[Path Metadata Model]].) If your graph has a path `HG002#1#ctg1234#0` which you would like to make into a reference path, add the tag `reference_samples=HG002`. 
@@ -121,7 +121,7 @@ After that, if we inspect the path metadata:
 
 <!-- !test in Dump retagged path metadata -->
 ```sh
-vg paths -M -x demo-retagged.gbz
+nvg paths -M -x demo-retagged.gbz
 ```
 
 The result will be:
@@ -142,7 +142,7 @@ Instead of a single reference sample name, we can use a list of them. (**Before 
 
 <!-- !test check Tag multiple references -->
 ```sh
-vg gbwt -Z --set-reference sample1 --set-reference sample2 --gbz-format -g demo-multi.gbz demo-reindexed.gbz
+nvg gbwt -Z --set-reference sample1 --set-reference sample2 --gbz-format -g demo-multi.gbz demo-reindexed.gbz
 ```
 
 Starting from **version 1.53.0**, you can instead use the `--set-reference` option multiple times: `--set-reference sample1 --set-reference sample2`.
@@ -151,7 +151,7 @@ If we inspect the path metadata once again:
 
 <!-- !test in Dump multi-sample path metadata -->
 ```sh
-vg paths -M -x demo-multi.gbz
+nvg paths -M -x demo-multi.gbz
 ```
 
 The result will be:
@@ -164,7 +164,7 @@ sample1#0#chr1	REFERENCE	sample1	0	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
 sample2#0#chr1	REFERENCE	sample2	0	chr1	NO_PHASE_BLOCK	NO_SUBRANGE
 ```
 
-You can use this to allow you to `vg surject` into paths from different references using the same GBZ, or to `vg annotate -p` a set of GAM reads with their positions along paths from multiple samples. But, be careful when using *very large* numbers of references in a GBZ. There is per-reference startup overhead when loading a GBZ, because each path in each reference sample needs to be traced to build position lookup data.
+You can use this to allow you to `nvg surject` into paths from different references using the same GBZ, or to `nvg annotate -p` a set of GAM reads with their positions along paths from multiple samples. But, be careful when using *very large* numbers of references in a GBZ. There is per-reference startup overhead when loading a GBZ, because each path in each reference sample needs to be traced to build position lookup data.
 
 ## Cleanup
 

@@ -1,4 +1,4 @@
-This demo walks through an example mapping long reads to a pangenome graph using `vg giraffe`, using a small dataset that can be run on a normal laptop computer.
+This demo walks through an example mapping long reads to a pangenome graph using `nvg giraffe`, using a small dataset that can be run on a normal laptop computer.
 It will use data from https://github.com/vgteam/vg_snakemake/tree/master/testdata.
 
 For a larger example and more details about how to run on real data, see the [wiki page](https://github.com/vgteam/vg/wiki/Mapping-long-reads-with-Giraffe) and the [manpage](https://github.com/vgteam/vg/wiki/vg-manpage#giraffe).
@@ -25,7 +25,7 @@ For simulating reads, we are going to need the haplotypes in a separate GBWT fil
 Extract the gbwt file by running:
 
 ```
-vg gbwt -o mhc.gbwt -g mhc.gg -Z mhc.gbz
+nvg gbwt -o mhc.gbwt -g mhc.gg -Z mhc.gbz
 ```
 
 ## Simulate reads
@@ -33,10 +33,10 @@ Now we are going to simulate long reads to map to the pangenome.
 Simulate reads by running:
 
 ```
-vg sim -x mhc.gbz -l 10000 -n 5000 -e .002 -i .00001 -m MHC-HG00438 -g mhc.gbwt -a | vg view -aX - > reads.fastq
+nvg sim -x mhc.gbz -l 10000 -n 5000 -e .002 -i .00001 -m MHC-HG00438 -g mhc.gbwt -a | nvg view -aX - > reads.fastq
 ```
 
-We note that `vg sim` has not been optimized for simulating long reads and will not produce realistic reads.
+We note that `nvg sim` has not been optimized for simulating long reads and will not produce realistic reads.
 If you want to simulate reads that better mimic real reads, we suggest using a different read simulator such as pbsim.
 
 This command may produce warning messages such as `error: [insert_gbwt_path()] path name already exists: MHC-HG00438#1#MHC#0`.
@@ -47,7 +47,7 @@ These warning can be safely ignored.
 We are now ready to map the reads to the pangenome.
 Run giraffe:
 ```
-vg giraffe -Z mhc.gbz -b hifi -f reads.fastq -p -t 1 > mapped.gam
+nvg giraffe -Z mhc.gbz -b hifi -f reads.fastq -p -t 1 > mapped.gam
 ```
 
 When giraffe is done running, you should have a message that looks something like this:
@@ -60,28 +60,28 @@ Memory footprint: 0.418903 GB
 ```
 On a normal laptop computer running Giraffe with one thread, this took about 30 seconds to index the graph and a minute and a half to map the reads.
 
-`vg giraffe` uses several indexes of the graph.
-The first time that `vg giraffe` is run, it will build these indexes and write them to automatically-named files, in this case `mhc.dist`, `mhc.longread.withzip.min`, and `mhc.longread.zipcodes`.
+`nvg giraffe` uses several indexes of the graph.
+The first time that `nvg giraffe` is run, it will build these indexes and write them to automatically-named files, in this case `mhc.dist`, `mhc.longread.withzip.min`, and `mhc.longread.zipcodes`.
 The next time giraffe is run, it will look for these files instead of rebuilding them.
 They can also be specified with command line options.
 
 ## Output
-The output of `vg giraffe` was written to `mapped.gam`, which represents alignments of the reads to the graph.
+The output of `nvg giraffe` was written to `mapped.gam`, which represents alignments of the reads to the graph.
 This is a non-human-readable file, but there are a few options to view it.
 
 To convert the GAM file to a JSON, run:
 ```
-vg view -aj mapped.gam > mapped.json
+nvg view -aj mapped.gam > mapped.json
 ```
 
 To convert the GAM to GAF (a human-readable graph alignment format), run:
 ```
-vg convert --gam-to-gaf mapped.gam mhc.gbz > mapped.gaf
+nvg convert --gam-to-gaf mapped.gam mhc.gbz > mapped.gaf
 ```
 
 To convert the GAM to BAM by projecting onto the reference, run:
 ```
-vg surject -x mhc.gbz -b mapped.gam > mapped.bam
+nvg surject -x mhc.gbz -b mapped.gam > mapped.bam
 ```
 
 The GAF file should contain 5000 lines that look something like this:

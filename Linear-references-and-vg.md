@@ -15,10 +15,10 @@ Graph references often contain linear references within them, which you might wa
 
 <!-- test in Extract FASTA -->
 ```
-vg paths --extract-fasta -x ./graphs/rgfa_with_reference.rgfa --paths-by GRCh38
+nvg paths --extract-fasta -x ./graphs/rgfa_with_reference.rgfa --paths-by GRCh38
 ```
 
-Here, the argument to `-x` should be the graph file, in rGFA, GFA, `.vg`, `.gbz`, or any other graph file format that vg can read (see [[File Formats]]). The argument to `--paths-by` should be the prefix of the set of paths you would like to extract; generally you can use a sample or assembly name here. You can use `vg paths --list -x <the graph>` to get a list of all paths available.
+Here, the argument to `-x` should be the graph file, in rGFA, GFA, `.vg`, `.gbz`, or any other graph file format that vg can read (see [[File Formats]]). The argument to `--paths-by` should be the prefix of the set of paths you would like to extract; generally you can use a sample or assembly name here. You can use `nvg paths --list -x <the graph>` to get a list of all paths available.
 
 This will produce a FASTA file on standard output. To save it to a file, you can redirect the output with `>`.
 
@@ -28,26 +28,26 @@ This will produce a FASTA file on standard output. To save it to a file, you can
 GGGGTACA
 ```
 
-In most cases, the sequence names in the FASTA will be in PanSN format (see [[Path Metadata Model]]); these will match the names used by `vg surject`, and so a FASTA extracted like this is easy to use with a BAM file produced by `vg surject`.
+In most cases, the sequence names in the FASTA will be in PanSN format (see [[Path Metadata Model]]); these will match the names used by `nvg surject`, and so a FASTA extracted like this is easy to use with a BAM file produced by `nvg surject`.
 
-If you are interested in extracting haplotype paths from a `.gbwt` file, you can pass the `.gbwt` file with the `-g` option to `vg paths`, and the corresponding `.gg` file or any matching graph with `-x`.
+If you are interested in extracting haplotype paths from a `.gbwt` file, you can pass the `.gbwt` file with the `-g` option to `nvg paths`, and the corresponding `.gg` file or any matching graph with `-x`.
 
 ## Convert a FASTA file into a single-haplotype "stick" graph
 
-You can go the other direction as well. For some comparisons, it's useful to have `vg`'s mappers align to a "pangenome" graph consisting of a single haplotype with no variants. This means using a simplified version of the [normal graph construction process](https://github.com/vgteam/vg/wiki/Construction-Examples). By default `vg construct` will try to make the entire haplotype into a single node as there are no variants to break it up. Note the `-m 1024`: [chopping long nodes](https://github.com/vgteam/vg/wiki/Giraffe-best-practices#handling-long-nodes) makes it possible to index the graph.
+You can go the other direction as well. For some comparisons, it's useful to have `vg`'s mappers align to a "pangenome" graph consisting of a single haplotype with no variants. This means using a simplified version of the [normal graph construction process](https://github.com/vgteam/vg/wiki/Construction-Examples). By default `nvg construct` will try to make the entire haplotype into a single node as there are no variants to break it up. Note the `-m 1024`: [chopping long nodes](https://github.com/vgteam/vg/wiki/Giraffe-best-practices#handling-long-nodes) makes it possible to index the graph.
 
 <!-- !test check FASTA to graph -->
 ```
 # Run within vg's "test" directory
 # Create VG format graph
-vg construct -r ./small/x.fa -m 1024 > x.vg
+nvg construct -r ./small/x.fa -m 1024 > x.vg
 # Create GBWT index
-vg gbwt -o x.gbwt --index-paths -x x.vg
-# Create GBZ for vg autoindex/giraffe
-vg gbwt -g x.gbz -x x.vg x.gbwt
+nvg gbwt -o x.gbwt --index-paths -x x.vg
+# Create GBZ for nvg autoindex/giraffe
+nvg gbwt -g x.gbz -x x.vg x.gbwt
 ```
 
-This GBZ can then be input into `vg autoindex` and used for any downstream applications within `vg`'s ecosystem.
+This GBZ can then be input into `nvg autoindex` and used for any downstream applications within `vg`'s ecosystem.
 
 ## Extract a single-haplotype "stick" graph from a larger graph
 
@@ -55,7 +55,7 @@ If you _already_ have a bigger graph and just want to cut it down to a single ha
 
 <!-- test in Extract stick graph -->
 ```
-vg paths --retain-paths -x ./graphs/rgfa_with_reference.rgfa --paths-by GRCh38
+nvg paths --retain-paths -x ./graphs/rgfa_with_reference.rgfa --paths-by GRCh38
 ```
 
 Standard output:

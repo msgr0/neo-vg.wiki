@@ -2,22 +2,22 @@
 
 <!-- Reference -->
 
-The various mappers in vg (`giraffe`, `map`) create [GAMs](https://github.com/vgteam/vg/wiki/File-Types#read-and-alignment-formats) which include alignment metadata. In addition to the high-level statistics from `vg stats -a`, `vg filter` has a `--tsv-out` option to write a TSV with information about each individual read in a (possibly filtered subset of a) GAM.
+The various mappers in vg (`giraffe`, `map`) create [GAMs](https://github.com/vgteam/vg/wiki/File-Types#read-and-alignment-formats) which include alignment metadata. In addition to the high-level statistics from `nvg stats -a`, `nvg filter` has a `--tsv-out` option to write a TSV with information about each individual read in a (possibly filtered subset of a) GAM.
 
 ## Syntax
 
 The general syntax for using `--tsv-out` is:
 
 ```
-vg filter --tsv-out FIELD mappings.gam > statistics.tsv
+nvg filter --tsv-out FIELD mappings.gam > statistics.tsv
 # Separate fields with semicolons & wrap in quotation marks
-vg filter --tsv-out "FIELD1;FIELD2" mappings.gam > statistics.tsv
+nvg filter --tsv-out "FIELD1;FIELD2" mappings.gam > statistics.tsv
 ```
 
-Other `vg filter` options are still applied. For example, this command outputs name and score only for mapped reads whose names begin with `hifi`:
+Other `nvg filter` options are still applied. For example, this command outputs name and score only for mapped reads whose names begin with `hifi`:
 
 ```
-vg filter --name-prefix hifi --only-mapped \
+nvg filter --name-prefix hifi --only-mapped \
     --tsv-out "name;score" mappings.gam > statistics.tsv
 ```
 
@@ -25,9 +25,9 @@ vg filter --name-prefix hifi --only-mapped \
 
 The output file is a TSV with a header line of column names. The first column name will have a `#` prefix. Non-header lines have the requested fields for a single read in the GAM. For example, running on the test file in [`test/surject/perpendicular.gam`](https://github.com/vgteam/vg/blob/master/test/surject/perpendicular.gam):
 
-<!-- !test check vg filter -->
+<!-- !test check nvg filter -->
 ```
-vg filter --tsv-out "name;score;cigar" ./surject/perpendicular.gam
+nvg filter --tsv-out "name;score;cigar" ./surject/perpendicular.gam
 ```
 
 Results in:
@@ -39,10 +39,10 @@ A00744:46:HV3C3DSXX:2:1503:9887:31485   121     10M1X19M1X10M15D28M1X17M1X63M
 
 ## Available fields
 
-Some statistics are pulled directly from the GAM, though not all GAM fields are available. Others are calculated on the fly from the information in the GAM. Statistics pulled from the GAM aren’t recalculated if missing. For example, unless `--add-identity` is used during `vg inject`, the resulting GAM won’t have an `identity` field. Asking `vg filter` to output the missing identity field will cause an error.
+Some statistics are pulled directly from the GAM, though not all GAM fields are available. Others are calculated on the fly from the information in the GAM. Statistics pulled from the GAM aren’t recalculated if missing. For example, unless `--add-identity` is used during `nvg inject`, the resulting GAM won’t have an `identity` field. Asking `nvg filter` to output the missing identity field will cause an error.
 
 * `name`: Read name (pulled from GAM)  
-* `score`: Alignment score (pulled from GAM) \- note that several options in `vg filter` can affect score, such as `--rescore`, `--frac-score`, and `--substitutions`  
+* `score`: Alignment score (pulled from GAM) \- note that several options in `nvg filter` can affect score, such as `--rescore`, `--frac-score`, and `--substitutions`  
 * `correctly_mapped`: `True` if a read was correctly mapped, `False` otherwise (pulled from GAM) \- **requires a known-truth mapping location**, e.g. for simulated reads  
 * `correctness`: `correct` if a read was correctly mapped, `off_reference` if it was set to have no truth, `incorrect` otherwise (pulled from GAM) \- **requires a known-truth mapping location**, e.g. for simulated reads  
 * `softclip_start`: number of bases soft-clipped off the beginning of a read (calculated on the fly)  

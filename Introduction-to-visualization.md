@@ -6,12 +6,12 @@
 
 ## Visualization example
 
-Basic visualization in `vg` can be accomplished by processing the graphviz output from `vg view`. For example, starting in the `test/` directory, we can use the following to visualize the graph:
+Basic visualization in `vg` can be accomplished by processing the graphviz output from `nvg view`. For example, starting in the `test/` directory, we can use the following to visualize the graph:
 
 <!-- !test check Run a small visualization -->
 ```shell
-vg construct -v tiny/tiny.vcf.gz -r tiny/tiny.fa \
-    | vg view -d - \
+nvg construct -v tiny/tiny.vcf.gz -r tiny/tiny.fa \
+    | nvg view -d - \
     | dot -Tsvg -o x.svg
 ```
 

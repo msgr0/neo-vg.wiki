@@ -8,7 +8,7 @@ Some of the solutions to common vg problems, and techniques for solving uncommon
 - [**Runtime Problems**](https://github.com/vgteam/vg/wiki/Troubleshooting#runtime-problems)
     - [My `vg` run is slow/stuck!](https://github.com/vgteam/vg/wiki/Troubleshooting#my-vg-run-is-slowstuck)
     - [My code is slow and I want to profile it with `callgrind`!](https://github.com/vgteam/vg/wiki/Troubleshooting#my-code-is-slow-and-i-want-to-profile-it-with-callgrind)
-    - [I do not like what `vg giraffe` is doing with my reads!](https://github.com/vgteam/vg/wiki/Troubleshooting#i-do-not-like-what-vg-giraffe-is-doing-with-my-reads)
+    - [I do not like what `nvg giraffe` is doing with my reads!](https://github.com/vgteam/vg/wiki/Troubleshooting#i-do-not-like-what-vg-giraffe-is-doing-with-my-reads)
         - [Plotting Chaining Dotplots](#plotting-chaining-dotplots)
         - [Plotting Interactive Chaining Visualizations](#plotting-interactive-chaining-visualizations)
 - [**Batch Problems**](https://github.com/vgteam/vg/wiki/Troubleshooting#batch-problems)
@@ -85,9 +85,9 @@ If you are trying to speed up part of vg, you can use [the `callgrind` profiler 
 4. Open the file with KCachegrind or QCachegrind. For Mac on Homebrew, you can `brew install qcachegrind` to get it. Linux distributions will [package it as `kcachegrind`](https://packages.ubuntu.com/noble/kcachegrind). Windows builds are available of [dubious provenance](https://sourceforge.net/projects/qcachegrind-windows-2020-build/) and [advanced age](https://sourceforge.net/projects/qcachegrindwin/).
 5. Explore the profile and figure out where your time is going. You can consult [this useful guide to interpreting KCachegrind's interface](https://stackoverflow.com/a/41070186), or [this overview blog post](https://baptiste-wicht.com/posts/2011/09/profile-c-application-with-callgrind-kcachegrind.html), to learn to use the tool. You can also read the [full KCachegrind Handbook](https://docs.kde.org/stable5/en/kcachegrind/kcachegrind/index.html).
 
-### I do not like what `vg giraffe` is doing with my reads!
+### I do not like what `nvg giraffe` is doing with my reads!
 
-To investigate why `vg giraffe` might be making poor decisions, you can run one or a few offending reads with the `--show-work` option. You should also redirect the standard error log to a file, because it may be quite large: `--show-work 2>log.txt`. Note that this will also write some files in the current directory (for things like debugging seed chaining for long reads).
+To investigate why `nvg giraffe` might be making poor decisions, you can run one or a few offending reads with the `--show-work` option. You should also redirect the standard error log to a file, because it may be quite large: `--show-work 2>log.txt`. Note that this will also write some files in the current directory (for things like debugging seed chaining for long reads).
 
 For long reads, the log will look something like this:
 ```
@@ -202,7 +202,7 @@ T0:     MAPQ is 14
 
 (Almost) every line starts with an indicator of which thread it came from, and the log describes the minimizer finding, seed selection, zip code tree construction, fragment generation (though this will be removed as of vg 1.72), chaining, alignment, and winning-alignment-selection stages of the algorithm in order. Each stage talks about which of the candidates from the previous stage look good enough to continue with, and what various heuristic scores they achieved. During the chaining stage, a log of the chaining dynamic programming process is also dumped, so you can see all the fragments and the transitions that were considered between them, and how those transitions were scored.
 
-If you are mapping simulated reads from a GAM with embedded truth positions (like you would use as a `vg gamcompare` truth set), and you use `--track-correctness`, candidate items that agree with the input read's annotated linear reference truth positions will be marked as `CORRECT` in the log.
+If you are mapping simulated reads from a GAM with embedded truth positions (like you would use as a `nvg gamcompare` truth set), and you use `--track-correctness`, candidate items that agree with the input read's annotated linear reference truth positions will be marked as `CORRECT` in the log.
 
 At several places, a compact notation like `{R:1103=G:161416495+62(+30)-161416495+93(-1)*31}` is used to represent an anchoring match (or an entire fragment) aligning the read and the graph. This breaks down into:
 * `R:1103`: The anchor starts at 0-based position 1103 on the read

@@ -26,7 +26,7 @@ e.g.
 
 
 ```bash
-vg construct \
+nvg construct \
   --reference ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.dna.chromosome.Chromosome.fa \
   -m 1000 \
 > ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg
@@ -35,7 +35,7 @@ We are making a reference graph from the first E.coli genome and limit the node 
 
 Then it's time to index the E.coli VG which we started with as root path in the vg graph.
 ```bash 
-vg index -x ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.xg \
+nvg index -x ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.xg \
   -g ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gcsa \
   -k 11 \
   ecoli/Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.vg
@@ -53,7 +53,7 @@ vg msga \
 
 This gives you a vg file with two paths. Quick sanity check is to validate that we have nodes of varying length. e.g.
 ```bash
-for i in $(vg view -t ecoli/k12_and_o157.vg | grep rdf:value | cut -f 2 -d '"');
+for i in $(nvg view -t ecoli/k12_and_o157.vg | grep rdf:value | cut -f 2 -d '"');
 do 
   echo ${#i};
 done|sort -nu
@@ -65,7 +65,7 @@ Get BED file from [Ensembl Genomes (click export button)](http://bacteria.ensemb
 Then the BED file first column needs to correspond with your VG paths, you can check the paths in your vg file with this command
 
 ```bash
-vg paths -L  -v k12_and_o157.vg 
+nvg paths -L  -v k12_and_o157.vg 
 ```
 
 In the BED file, from Ensembl genomes, the first column will have the value `Chromosome`. This needs to be changed to match the name of the path in the VG graph representing that Chromosome. I use this quick sed/bash one liner.
@@ -80,21 +80,21 @@ sed
 We then use the VG annotate command to make a new file in VG speak a "GAM file".
 
 ```bash
-vg annotate -p \
+nvg annotate -p \
 　　　　　　　　　　　　　　　　　　　　　　　　-x k12_and_o157.xg　\
 　　　　　　　　　　　　　　　　　　　　　　 -b Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.bed.fixed >
 　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gam
 ```
-This is merged back into a new vg file using the command `vg mod`
+This is merged back into a new vg file using the command `nvg mod`
 
 ```
-vg mod -i Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gam k12_and_o157.vg > k12_and_o157_v2.vg
+nvg mod -i Escherichia_coli_str_k_12_substr_dh10b.ASM1942v1.gam k12_and_o157.vg > k12_and_o157_v2.vg
 ```
 
 We then need to make a new XG index to this v2 VG file.
 
 ```
-vg index -x k12_and_o157_v2.xg k12_and_o157_v2.vg 
+nvg index -x k12_and_o157_v2.xg k12_and_o157_v2.vg 
 ```
 
 We then fix the second bed file from Ensembl genomes to make the 1st column match the path name in our VG file
@@ -106,18 +106,18 @@ sed "s/Chromosome/Escherichia_coli_o157_h7_str_sakai.ASM886v1:Chromosome/" Esche
 We then run annotate again.
 
 ```
-vg annotate -p \
+nvg annotate -p \
             -x k12_and_o157_v2.xg \
             -b Escherichia_coli_o157_h7_str_sakai.ASM886v1.bed.fixed >
                Escherichia_coli_o157_h7_str_sakai.ASM886v1.gam
 ```
-And vg mod
+And nvg mod
 ```
-vg mod -i Escherichia_coli_o157_h7_str_sakai.ASM886v1.gam k12_and_o157_v2.vg　> k12_and_o157_v3.vg
+nvg mod -i Escherichia_coli_o157_h7_str_sakai.ASM886v1.gam k12_and_o157_v2.vg　> k12_and_o157_v3.vg
 
 ```
 
-We then can get RDF out of the VG file v3 (step3) with vg view -t k12_and_o157_v3.vg.
+We then can get RDF out of the VG file v3 (step3) with nvg view -t k12_and_o157_v3.vg.
 
 
 
@@ -132,7 +132,7 @@ wget "$ensembl33bac9/escherichia_coli_str_k_12_substr_dh10b/escherichia_coli_str
 wget "$ensembl33bac9/escherichia_coli_o157_h7_str_sakai/escherichia_coli_o157_h7_str_sakai.ttl.gz"
 ```
 
-We turn the merged vg, with Ensembl gene paths, into an RDF with `vg view`
+We turn the merged vg, with Ensembl gene paths, into an RDF with `nvg view`
 
 ```
 ./vg view -t ./ecoli/k12_and_o157_v3.vg > ./ecoli/k12_and_o157_v3.ttl

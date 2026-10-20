@@ -60,7 +60,7 @@ To cut a new release:
     ```
     rm -Rf "vg-${LATEST_TAG}" "vg-${LATEST_TAG}.in"
     ```
-5. [ ] Build and upload a static Linux binary (/bin/vg file) for the release  (Mac OS X can't build static binaries.)
+5. [ ] Build and upload a static Linux binary (/bin/nvg file) for the release  (Mac OS X can't build static binaries.)
     ```
     cd vg
     git remote add upstream https://github.com/vgteam/vg.git || true
@@ -72,8 +72,8 @@ To cut a new release:
     rm -f lib/libsdsl.a
     sed -i s/march=native/march=nehalem/ deps/sdsl-lite/CMakeLists.txt
     CXXFLAGS=" -march=nehalem " make -j$(nproc) static
-    strip -d bin/vg
-    bin/vg test
+    strip -d bin/nvg
+    bin/nvg test
     ```
 6. [ ] In the new release:
     1. [ ] Copy-paste the description of the previous release.
@@ -113,7 +113,7 @@ To cut a new release:
     IMAGE_ID="quay.io/vgteam/vg:${VG_VERSION}"
     docker pull --platform linux/arm64 "${IMAGE_ID}"
     CONTAINER_ID="$(docker create --platform linux/arm64 "${IMAGE_ID}")"
-    docker cp "${CONTAINER_ID}:vg/bin/vg" "./vg-arm64"
+    docker cp "${CONTAINER_ID}:vg/bin/nvg" "./vg-arm64"
     docker rm "${CONTAINER_ID}"
     docker rmi "${IMAGE_ID}"
     ```
@@ -131,8 +131,8 @@ To cut a new release:
     git checkout upstream/master
     git branch -D wiki-manpage
     git checkout -b wiki-manpage
-    (cd ../.. && python3 doc/vgmanmd.py >doc/wiki/vg-manpage.md)
-    git add vg-manpage.md
+    (cd ../.. && python3 doc/nvgmanmd.py >doc/wiki/nvg-manpage.md)
+    git add nvg-manpage.md
     git commit -m "Update manpage for vg ${LATEST_TAG}"
     git push upstream wiki-manpage:master
     cd ../..

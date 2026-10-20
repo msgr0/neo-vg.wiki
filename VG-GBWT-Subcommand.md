@@ -1,6 +1,6 @@
 # Overview
 
-The `vg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBZ graphs. This wiki page assumes VG **version 1.55.0** or later unless otherwise noted.
+The `nvg gbwt` subcommand is a pipeline for building and manipulating GBWT indexes and GBZ graphs. This wiki page assumes VG **version 1.55.0** or later unless otherwise noted.
 
 **Note:** Separate GBWTGraph files are deprecated. Starting from **version 1.71.0**, vg no longer supports them. You should use a GBZ graph instead.
 
@@ -85,16 +85,16 @@ Construction from VCF input requires an input graph (`-x` / `--xg-name`).
 
 **Example:** 1000GP GBWT construction.
 ```
-# Combine multiple input graphs built with `vg construct -a`.
-vg index -x graph-with-alts.xg -L $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
+# Combine multiple input graphs built with `nvg construct -a`.
+nvg index -x graph-with-alts.xg -L $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done)
 
 # Build the GBWT using 14 parallel jobs. This requires ~200 GiB memory. Construction
 # time is bounded by the time required for indexing chr2.
-vg gbwt -x graph-with-alts.xg -o 1000gp.gbwt --preset 1000gp --num-jobs 14 -v \
+nvg gbwt -x graph-with-alts.xg -o 1000gp.gbwt --preset 1000gp --num-jobs 14 -v \
     $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vcf.gz; done)
 ```
 
-Option `-v` / `--vcf-input` enables construction from phased VCF files. Input args are now interpreted as VCF files instead of GBWT files and each contig must be present in at most one VCF file. The VCF files must the ones used for building the graph or a subset of them. The input graph must contain variant information (often called alt paths) created by `vg construct` option `-a`. An XG index will store the alt paths if it is built with `vg index` option `-L`. (Note that this XG index can be several times larger than an index without alt paths.)
+Option `-v` / `--vcf-input` enables construction from phased VCF files. Input args are now interpreted as VCF files instead of GBWT files and each contig must be present in at most one VCF file. The VCF files must the ones used for building the graph or a subset of them. The input graph must contain variant information (often called alt paths) created by `nvg construct` option `-a`. An XG index will store the alt paths if it is built with `nvg index` option `-L`. (Note that this XG index can be several times larger than an index without alt paths.)
 
 If the construction creates multiple jobs (see below), the resulting temporary GBWTs will automatically be merged in step 2 using the fast algorithm.
 
@@ -133,21 +133,21 @@ The construction will automatically create one or more jobs for each VCF file, e
 **Example:** GBWT of W-lines.
 ```
 # Build a GBWT of the walks in the GFA file.
-vg gbwt -o walks.gbwt -G walks.gfa
+nvg gbwt -o walks.gbwt -G walks.gfa
 ```
 
 **Example:** GBWT of P-lines.
 ```
 # Build a GBWT of the paths in the GFA file.
 # Parse metadata from path names of the form <sample>_<contig>_<haplotype>.
-vg gbwt -o paths.gbwt --path-regex "(.*)_(.*)_(.*)" --path-fields _SCH -G paths.gfa
+nvg gbwt -o paths.gbwt --path-regex "(.*)_(.*)_(.*)" --path-fields _SCH -G paths.gfa
 ```
 
 A GFA file can be converted into a GBWT index (and optionally a GBWTGraph; see step 5) with option `-G` / `--gfa-input`. This construction option requires one input arg. The construction will convert W-lines or P-lines into GBWT paths. If both line types are present, the P-lines will be interpreted as generic paths. Generic paths will be stored with sample name `_gbwt_ref` and using the path name as contig name.
 
 If GFA header contains an `RS` tag (e.g. `RS:Z:GRCh38 CHM13`), vg will consider the paths corresponding to the listed samples reference paths. See [[File Formats]] for further information.
 
-When a GBWTGraph is converted into another graph type with `vg convert`, all paths are included by default. Haplotype paths can be excluded with option `--drop-haplotypes`.
+When a GBWTGraph is converted into another graph type with `nvg convert`, all paths are included by default. Haplotype paths can be excluded with option `--drop-haplotypes`.
 
 GFA parsing will automatically select an appropriate buffer size for GBWT construction. This can be overridden by setting `--buffer-size` manually.
 
@@ -183,7 +183,7 @@ GBWT construction from GFA starts by partitioning the graph into weakly connecte
 **Example:**
 ```
 # Extract the GBWT index from a GBZ file.
-vg gbwt -o graph.gbwt -Z graph.gbz
+nvg gbwt -o graph.gbwt -Z graph.gbz
 ```
 
 The GBWT index in a GBZ file can be extracted with option `-Z` / `--gbz-input`. This construction option requires one input arg. See step 5 for extracting the GBWTGraph as well.
@@ -195,7 +195,7 @@ Starting from **version 1.71.0**, newly constructed GBZ graphs will have [stable
 **Example:**
 ```
 # Compute the stable graph name for an existing GBZ graph.
-vg gbwt -g graph.gbz --set-pggname -Z graph.gbz
+nvg gbwt -g graph.gbz --set-pggname -Z graph.gbz
 ```
 
 ## Construction from embedded paths
@@ -206,7 +206,7 @@ Construction from embedded paths requires an input graph (`-x` / `--xg-name`).
 ```
 # Build a GBWT of the embedded (reference) paths with each path as a contig in
 # the GBWT metadata.
-vg gbwt -x graph.xg -o ref-paths.gbwt -E
+nvg gbwt -x graph.xg -o ref-paths.gbwt -E
 ```
 
 The embedded paths in a graph can be indexed as GBWT paths with option `-E` / `--index-paths`. This construction option does not use input args. Path metadata is respected. 
@@ -219,7 +219,7 @@ Construction from GAF/GAM input requires an input graph (`-x` / `--xg-name`).
 
 ```
 # Build a GBWT of the alignments in the GAF files.
-vg gbwt -x graph.xg -o alignments.gbwt -A aln1.gaf aln2.gaf
+nvg gbwt -x graph.xg -o alignments.gbwt -A aln1.gaf aln2.gaf
 ```
 
 The paths corresponding to alignments can be converted to paths and stored in a GBWT index with option `-A`/ `--alignment-input`. Multiple alignment files can be given as input args, but they will be processed sequentially. The default input format is GAF. Alignment files in the GAM format used by older versions of VG can be indexed with option `--gam-format`.
@@ -244,7 +244,7 @@ Merging requires an output GBWT (`-o` / `--output`).
 **Example:**
 ```
 # Merge three batches of haplotypes into a single index.
-vg gbwt -o merged.gbwt -m batch1.gbwt batch2.gbwt batch3.gbwt
+nvg gbwt -o merged.gbwt -m batch1.gbwt batch2.gbwt batch3.gbwt
 ```
 
 Multiple input GBWTs can be merged into a single index with option `-m` / `--merge`. The default (insertion) algorithm uses the first input as the base index. It then loads the subsequent inputs one by one, extracts the paths from them, and inserts them into the base index using the construction algorithm. This is somewhat slower than building the indexes in the first place. Hence the largest index should be used as the base index.
@@ -254,7 +254,7 @@ Multiple input GBWTs can be merged into a single index with option `-m` / `--mer
 **Example:**
 ```
 # Merge GBWTs of individual chromosomes into a single index.
-vg gbwt -o all.gbwt -f $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.gbwt; done)
+nvg gbwt -o all.gbwt -f $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.gbwt; done)
 ```
 
 If each input GBWT uses separate node identifiers, they can be merged quickly with option `-f`/ `--fast`. This is usually the case when the input GBWTs are over separate chromosomes. The fast algorithm is automatically used when the construction from input VCFs creates multiple jobs.
@@ -264,7 +264,7 @@ If each input GBWT uses separate node identifiers, they can be merged quickly wi
 **Example:**
 ```
 # Merge three batches of haplotypes into a single index.
-vg gbwt -o merged.gbwt -b batch1.gbwt batch2.gbwt batch3.gbwt
+nvg gbwt -o merged.gbwt -b batch1.gbwt batch2.gbwt batch3.gbwt
 ```
 
 Parallel merging algorithm can be used with option `-b` / `--parallel`. It is primarily intended for merging large GBWTs that already contain thousands of human haplotypes. The algorithm uses the first input as the base index. Then, for each subsequent input, it first extracts all paths from the index, searches simultaneously for them in the base index, and writes the rank array into a number of temporary files. Then it launches a number of merge jobs that stream the rank array from the files and use the information for interleaving the two GBWTs.
@@ -299,12 +299,12 @@ Path cover generation requires an input graph (`-x` / `--xg-name`), an output GB
 **Example:**
 ```
 # Generate a greedy cover with 16 paths per component.
-vg gbwt -x graph.xg -o greedy-cover.gbwt -P
+nvg gbwt -x graph.xg -o greedy-cover.gbwt -P
 ```
 
 The basic greedy path cover algorithm (option `-P` / `--path-cover`) assumes that each path in the graph is equally likely. High-priority nodes and subpaths are those with the lowest coverage in the generated paths so far.
 
-Reference paths and most generic paths are used in the path cover, but alt allele paths created by `vg construct`, and any haplotypes stored as paths in the graph, are ignored.
+Reference paths and most generic paths are used in the path cover, but alt allele paths created by `nvg construct`, and any haplotypes stored as paths in the graph, are ignored.
 
 Greedy path cover does not use input GBWTs.
 
@@ -313,13 +313,13 @@ Greedy path cover does not use input GBWTs.
 **Example:** Basic usage.
 ```
 # Generate 64 paths per component by sampling the local haplotypes proportionally.
-vg gbwt -x graph.xg -o sampled.gbwt -l haplotypes.gbwt
+nvg gbwt -x graph.xg -o sampled.gbwt -l haplotypes.gbwt
 ```
 
 **Example:** From GBZ to GBZ.
 ```
 # Generate 64 paths per component by sampling the local haplotypes proportionally.
-vg gbwt -g haplotypes.gbz --gbz-format -l -Z graph.gbz
+nvg gbwt -g haplotypes.gbz --gbz-format -l -Z graph.gbz
 ```
 
 The sampling algorithm (option `-l` / `--local-haplotypes`) samples the local haplotypes proportionally. If the input GBWT contains paths for the current component, the highest priority is given to the nodes and subpaths with the highest ratio
@@ -335,16 +335,16 @@ Sampling requires one input GBWT. The default number of generated paths is `N` =
 **Example:** Simple augmentation.
 ```
 # Augment the GBWT with a greedy path cover of missing components.
-vg gbwt -x graph.xg -o augmented.gbwt -a haplotypes.gbwt
+nvg gbwt -x graph.xg -o augmented.gbwt -a haplotypes.gbwt
 ```
 
 **Example:** Build and augment.
 ```
-# Combine multiple input graphs built with `vg construct -a` and a decoy graph.
-vg index -x graph-with-alts.xg -L $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done) decoy.vg
+# Combine multiple input graphs built with `nvg construct -a` and a decoy graph.
+nvg index -x graph-with-alts.xg -L $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vg; done) decoy.vg
 
 # Build the GBWT using 14 parallel jobs. Then augment it with a path cover of the decoy graph.
-vg gbwt -x graph-with-alts.xg -o 1000gp.gbwt --preset 1000gp --num-jobs 14 -v -a \
+nvg gbwt -x graph-with-alts.xg -o 1000gp.gbwt --preset 1000gp --num-jobs 14 -v -a \
     $(for i in $(seq 1 22; echo X; echo Y); do echo chr${i}.vcf.gz; done)
 ```
 
@@ -361,16 +361,16 @@ Augmentation requires one input GBWT.
 **Example:** Remove a sample from a GBWT index.
 ```
 # Remove sample NA12878 from the GBWT.
-vg gbwt -o removed.gbwt -R NA12878 1000gp.gbwt
+nvg gbwt -o removed.gbwt -R NA12878 1000gp.gbwt
 ```
 
 **Example:** Remove a sample from a GBZ graph.
 ```
 # Extract the GBWT index from the graph.
-vg gbwt -o graph.gbwt -Z graph.gbz
+nvg gbwt -o graph.gbwt -Z graph.gbz
 
 # Remove the sample and write the output in GBZ format.
-vg gbwt -R NA12878 -g removed.gbz --gbz-format -x graph.gbz graph.gbwt
+nvg gbwt -R NA12878 -g removed.gbz --gbz-format -x graph.gbz graph.gbwt
 ```
 
 Option `-R X` / `--remove-sample X` removes all paths corresponding to sample name `X` from the input GBWT (may repeat).
@@ -382,10 +382,10 @@ Removing samples requires one input GBWT and an output GBWT (`-o` / `--output`).
 **Example:**
 ```
 # Use CHM13 as the reference in a GBWT index
-vg gbwt --set-tag "reference_samples=CHM13" -o output.gbwt graph.gbwt
+nvg gbwt --set-tag "reference_samples=CHM13" -o output.gbwt graph.gbwt
 
 # Use CHM13 as the reference in a GBZ graph
-vg gbwt -Z --set-tag "reference_samples=CHM13" --gbz-format -g output.gbz graph.gbz
+nvg gbwt -Z --set-tag "reference_samples=CHM13" --gbz-format -g output.gbz graph.gbz
 ```
 
 Option `--set-tags K=V` sets the value of GBWT tag `K` to `V` (may repeat).
@@ -399,7 +399,7 @@ See [[Changing references]] for more information on the `reference_samples` tag 
 **Example:**
 ```
 # Use samples GRCh38 and CHM13 as references in a GBZ graph
-vg gbwt --set-reference GRCh38 --set-reference CHM13 --gbz-format -g output.gbz -Z graph.gbz
+nvg gbwt --set-reference GRCh38 --set-reference CHM13 --gbz-format -g output.gbz -Z graph.gbz
 ```
 
 It is more convenient to set reference samples directly with option `--set-reference sample`. The option clears any existing reference samples, and it can be repeated to set multiple references. Internally, option `--set-reference` uses the same mechanism as option `--set-tag`.
@@ -421,7 +421,7 @@ GBWTGraph construction requires one input GBWT and a graph, (`-x` / `--xg-name`)
 **Example:**
 ```
 # Build a GBWTGraph based on the input GBWT.
-vg gbwt -x graph.xg --gbz-format -g graph.gbz haplotypes.gbwt
+nvg gbwt -x graph.xg --gbz-format -g graph.gbz haplotypes.gbwt
 ```
 
 ### Proportional sampling and GBWTGraph construction
@@ -429,7 +429,7 @@ vg gbwt -x graph.xg --gbz-format -g graph.gbz haplotypes.gbwt
 **Example:**
 ```
 # Sample the local haplotypes proportionally and build a GBWTGraph based on the sampled GBWT.
-vg gbwt -x graph.xg --gbz-format -g sampled.gbz -l haplotypes.gbwt
+nvg gbwt -x graph.xg --gbz-format -g sampled.gbz -l haplotypes.gbwt
 ```
 
 ### GBWTGraph construction from GFA input
@@ -437,7 +437,7 @@ vg gbwt -x graph.xg --gbz-format -g sampled.gbz -l haplotypes.gbwt
 **Example:**
 ```
 # Build a GBZ graph from GFA input.
-vg gbwt --gbz-format -g graph.gbz -G graph.gfa
+nvg gbwt --gbz-format -g graph.gbz -G graph.gfa
 ```
 
 ### Building a Useful GBZ
@@ -447,16 +447,16 @@ Many times, you will want a single do-everything GBZ file, which contains haplot
 **Example:**
 ```
 # Prepare a graph
-vg construct -m 1000 -r test/small/x.fa -v test/small/x.vcf.gz -a >x.vg
+nvg construct -m 1000 -r test/small/x.fa -v test/small/x.vcf.gz -a >x.vg
 # Prepare the GBWT of haplotypes
-vg gbwt -x x.vg -v test/small/x.vcf.gz -o x.gbwt
+nvg gbwt -x x.vg -v test/small/x.vcf.gz -o x.gbwt
 
 # Prepare an additional GBWT of the graph's embedded paths
-vg gbwt -x x.vg -E -o x.paths.gbwt
+nvg gbwt -x x.vg -E -o x.paths.gbwt
 # Combine into one GBWT
-vg gbwt -m x.gbwt x.paths.gbwt -o x.combined.gbwt
+nvg gbwt -m x.gbwt x.paths.gbwt -o x.combined.gbwt
 # Produce a GBZ which contains both haplotypes *and* the original graph's embedded paths.
-vg gbwt -x x.vg x.combined.gbwt --gbz-format -g x.gbz
+nvg gbwt -x x.vg x.combined.gbwt --gbz-format -g x.gbz
 ```
 
 ### GBZ versions
@@ -466,7 +466,7 @@ Since version 1.72.0, all GBZ files written by vg are version 2. Version 1 files
 **Example:**
 ```
 # Convert a GBZ file to version 1
-vg gbwt -Z graph.gbz -g graph-v1.gbz --gbz-v1
+nvg gbwt -Z graph.gbz -g graph-v1.gbz --gbz-v1
 ```
     
 ## R-index construction (step 6)
@@ -474,7 +474,7 @@ vg gbwt -Z graph.gbz -g graph-v1.gbz --gbz-v1
 **Example:**
 ```
 # Build an r-index for the input GBWT.
-vg gbwt -r haplotypes.ri haplotypes.gbwt
+nvg gbwt -r haplotypes.ri haplotypes.gbwt
 ```
 
 We can build an r-index corresponding to the final GBWT with option `-r X` / `--r-index X` and write it to file `X`. The final GBWT is either the output GBWT if other options require it or the only input GBWT otherwise. The r-index requires the final GBWT. It does not work without it or with other GBWT indexes.

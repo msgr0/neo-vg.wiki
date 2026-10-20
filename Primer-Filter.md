@@ -1,11 +1,11 @@
 <!-- Reference -->
 
-`vg primers` can be used to filter PRC primers based on properties of the pangenome such as whether there are variations in the primers and the possible lengths of the PRC product.
-`vg primers` takes pangenome indexes and the output of `primer3` as input and outputs a `.tsv` file of the input primers and properties from the pangenome.
+`nvg primers` can be used to filter PRC primers based on properties of the pangenome such as whether there are variations in the primers and the possible lengths of the PRC product.
+`nvg primers` takes pangenome indexes and the output of `primer3` as input and outputs a `.tsv` file of the input primers and properties from the pangenome.
 
 ## Get primers with `primer3`
 
-The input to `vg primers` is the output of the command line version of [`primer3`](https://github.com/primer3-org/primer3).
+The input to `nvg primers` is the output of the command line version of [`primer3`](https://github.com/primer3-org/primer3).
 
 `primer3` requires a config file formatted like:
 ```
@@ -24,31 +24,31 @@ PRIMER_EXPLAIN_FLAG=1
 =
 ```
 
-The `SEQUENCE_ID` field must be formatted correctly for `vg primers` to find the correct location of the primers in the pangenome.
+The `SEQUENCE_ID` field must be formatted correctly for `nvg primers` to find the correct location of the primers in the pangenome.
 There are four fields in `SEQUENCE_ID` separated by `|`. 
 They are the reference path name in the graph, the name of the gene, the exon or intron, and the offset of the sequence in the path.
-The names of the reference paths in the graph can be found with `vg paths -L -R`.
+The names of the reference paths in the graph can be found with `nvg paths -L -R`.
 The `SEQUENCE_TEMPLATE` is the nucleotide sequence the primers are found from.
 
-## Filtering primers with `vg primers`
+## Filtering primers with `nvg primers`
 
-`vg primers` requires the following indexes of the pangenome:
+`nvg primers` requires the following indexes of the pangenome:
 
-- the *xg* index created with `vg index -x`
-- the *distance* index created with `vg index -j`
-- the [*r-index*](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand) created with `vg gbwt -r`
-- the [*gbz*](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand) created with `vg gbwt`
+- the *xg* index created with `nvg index -x`
+- the *distance* index created with `nvg index -j`
+- the [*r-index*](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand) created with `nvg gbwt -r`
+- the [*gbz*](https://github.com/vgteam/vg/wiki/VG-GBWT-Subcommand) created with `nvg gbwt`
 
-If the `SEQUENCE_ID` field is not formatted correctly and the reference coordinates cannot be found, then `vg primers` will try to find the reference coordinates by mapping the template sequence with `vg giraffe` then projecting onto the reference with `vg surject`.
+If the `SEQUENCE_ID` field is not formatted correctly and the reference coordinates cannot be found, then `nvg primers` will try to find the reference coordinates by mapping the template sequence with `nvg giraffe` then projecting onto the reference with `nvg surject`.
 This process is not recommended because it is not guaranteed that a good alignment will be found.
-If the sequence needs to be mapped, then `vg primers` additionally requires the following files:
+If the sequence needs to be mapped, then `nvg primers` additionally requires the following files:
 
-- the *minimizer* index created with `vg minimizer`. We recommend that this is run with `-k 31 -w 50 -W` and `-z` to create the zipcode file
-- the *zipcode* file, also created with vg minimizer
+- the *minimizer* index created with `nvg minimizer`. We recommend that this is run with `-k 31 -w 50 -W` and `-z` to create the zipcode file
+- the *zipcode* file, also created with nvg minimizer
 
-## Interpreting output of `vg primers`
+## Interpreting output of `nvg primers`
 
-`vg primers` outputs a tsv file with the following fields for each primer:
+`nvg primers` outputs a tsv file with the following fields for each primer:
 
 | field      | definition | description |
 | ---------- | ---------- | ----------- |

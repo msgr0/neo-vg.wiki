@@ -112,7 +112,7 @@ SELECT
 WHERE {
       ?step vg:path path:GHCR38.p2/Chr11; 
              vg:node ?node ;
-             vg:position ?position ; #The offset from the start of the path. Not serialized yet in vg view 
+             vg:position ?position ; #The offset from the start of the path. Not serialized yet in nvg view 
              vg:rank ?rank.
        ?node rdf:value ?sequence .
        FILTER(?position > 44067802 && ?position < 44067820)
@@ -233,7 +233,7 @@ The first challenge is to generate a turtle file per Chromosome. For the VG part
 ```bash
 for i in $(seq 22;echo X;echo Y)
 do
-  vg view -r "http://example.org/vg/chr/$i" -VCt $i.vg | pigz > $i.ttl.gz
+  nvg view -r "http://example.org/vg/chr/$i" -VCt $i.vg | pigz > $i.ttl.gz
 done
 ```
 The -r sets the rdf base uri. This namespaces all identifiers so that they do not clash once loaded into a triplestore. This is set to example.org in the examples but should be set to something like http://purl.sanger.ac.uk/durbin/variant_graphs/2015/12/experiment1 or equivalent in practice.
@@ -481,7 +481,7 @@ In the VG root directory, generate a VG graph and export it to a turtle file:
 # Make a graph from a multi-sequence FASTA
 vg msga -f test/GRCh38_alts/FASTA/HLA/B-3106.fa -D > b3106.vg
 # Convert it to a Turtle file:
-vg view -p -r http://github.com/vgteam/vg -t b3106.vg > b3106.ttl
+nvg view -p -r http://github.com/vgteam/vg -t b3106.vg > b3106.ttl
 ```
 
 I'm on MacOS X, using the homebrew package manager:

@@ -24,17 +24,17 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
 * [[Index types|Index Types]]
 * [[Automatic index construction|Automatic indexing for read mapping and downstream inference]]
 * [[Manual index construction|Index Construction]]
-* [[Building and manipulating GBWTs with vg gbwt|VG GBWT Subcommand]]
+* [[Building and manipulating GBWTs with nvg gbwt|VG GBWT Subcommand]]
 * [[Dealing with huge datasets|Indexing Huge Datasets]]
 
 ## Read alignment
 
-* `vg giraffe`: [[Mapping short reads with Giraffe]]
-* `vg giraffe`: [[Mapping long reads with Giraffe]]
-* `vg giraffe`: [[Giraffe best practices]]
-* `vg giraffe`: [[Mapping to a personalized reference with Haplotype Sampling|Haplotype Sampling]]
-* `vg mpmap`: [[Multipath alignments and vg mpmap]]
-* `vg map`: [[Working with a whole genome variation graph]]
+* `nvg giraffe`: [[Mapping short reads with Giraffe]]
+* `nvg giraffe`: [[Mapping long reads with Giraffe]]
+* `nvg giraffe`: [[Giraffe best practices]]
+* `nvg giraffe`: [[Mapping to a personalized reference with Haplotype Sampling|Haplotype Sampling]]
+* `nvg mpmap`: [[Multipath alignments and nvg mpmap]]
+* `nvg map`: [[Working with a whole genome variation graph]]
 * Comparisons: [[Evaluating alignment performance using simulation]]
 
 ## Other VG tools
@@ -43,13 +43,13 @@ Please feel free to edit and extend this wiki! For any questions or concerns ple
     * [[Introduction to visualization]]
     * [[Complex graph visualization]]
 * [[SV genotyping and variant calling]]
-* [[Simulating reads with vg sim]]
+* [[Simulating reads with nvg sim]]
 * [[Transcriptomic analyses]] and RNASeq
 * [[Long‐read RNA‐seq with pre‐existing pangenome]]
 * [[Changing references]] (How to modify which paths in a GBWT or GBZ are considered a "reference")
 * [[Linear references and vg]]
-* [[VCF export with vg deconstruct]]
-* [[Getting alignment statistics with vg filter]]
+* [[VCF export with nvg deconstruct]]
+* [[Getting alignment statistics with nvg filter]]
 
 ## VG Project Management
 

@@ -14,16 +14,16 @@ We can use any variation graph as a basis for comparison, but our comparison wil
 # https://github.com/pangenome/PanSN-spec
 sed "s/P\t13/P\tref#0#13/" graphs/cactus-BRCA2.gfa > graph.gfa
 # Index GFA to magically produce a GBZ
-vg autoindex --prefix graph --workflow sr-giraffe --gfa graph.gfa
+nvg autoindex --prefix graph --workflow sr-giraffe --gfa graph.gfa
 # Convert path "13" to a reference
-vg gbwt -Z --set-tag "reference_samples=ref" --gbz-format -g graph.ref.gbz graph.giraffe.gbz
+nvg gbwt -Z --set-tag "reference_samples=ref" --gbz-format -g graph.ref.gbz graph.giraffe.gbz
 ```
 
 We'll also need a comparable [linear reference](https://github.com/vgteam/vg/wiki/Linear-references-and-vg). We extract the reference path:
 
 <!-- !test check Prepare linear reference -->
 ```bash
-vg paths --extract-fasta -x graph.ref.gbz --paths-by ref > linear.fa
+nvg paths --extract-fasta -x graph.ref.gbz --paths-by ref > linear.fa
 # Index for bwa-mem (note: Minimap2 is a better comparison for long reads)
 bwa index linear.fa
 ```
@@ -32,17 +32,17 @@ For a real test, you should use a genome-wide graph, such as those [released by 
 
 ## Generating reads with known-truth positions
 
-Next we generate reads with `vg sim`. Make sure to annotate them with `--multi-position` for better correctness checking. 
+Next we generate reads with `nvg sim`. Make sure to annotate them with `--multi-position` for better correctness checking. 
 
 <!-- !test check Generate simulated reads -->
 ```bash
 # Simulate single-end reads
-vg sim -x graph.ref.gbz -n 1000 -F small/x.fa_1.fastq -a --multi-position --random-seed 47 > sim_errors.gam
+nvg sim -x graph.ref.gbz -n 1000 -F small/x.fa_1.fastq -a --multi-position --random-seed 47 > sim_errors.gam
 # Convert to FASTQ for linear tools
-vg view --fastq-out --align-in sim_errors.gam > sim_errors.fq
+nvg view --fastq-out --align-in sim_errors.gam > sim_errors.fq
 ```
 
-Note that `vg sim` can also handle long reads. Simply provide a different FASTQ training file and/or use a larger `-l` argument. Paired-end reads are also possible. See the [vg sim wiki](https://github.com/vgteam/vg/wiki/Simulating-reads-with-vg-sim) for more details.
+Note that `nvg sim` can also handle long reads. Simply provide a different FASTQ training file and/or use a larger `-l` argument. Paired-end reads are also possible. See the [nvg sim wiki](https://github.com/vgteam/vg/wiki/Simulating-reads-with-vg-sim) for more details.
 
 ## Getting read alignments
 
@@ -50,7 +50,7 @@ Time for the main event!
 
 <!-- !test check Align reads -->
 ```bash
-vg giraffe -b default -Z graph.ref.gbz -f sim_errors.fq > giraffe.gam
+nvg giraffe -b default -Z graph.ref.gbz -f sim_errors.fq > giraffe.gam
 bwa mem linear.fa sim_errors.fq > bwa.sam
 ```
 
@@ -61,7 +61,7 @@ It's possible to export the GAM file into SAM format, but since this is a vg wik
 # Get rid of secondary and supplementary alignments (which confuse vg's comparison tools)
 samtools view -b -F 256 -F 2048 bwa.sam > bwa.bam
 # Inject into graph-space
-vg inject -x graph.ref.gbz --add-identity bwa.bam > bwa.gam
+nvg inject -x graph.ref.gbz --add-identity bwa.bam > bwa.gam
 ```
 
 And we probably want to be "fair", and the linear alignments will necessarily look worse because they can't align against the variation present in the graph. So, let's force all the alignments to be on the reference:
@@ -70,20 +70,20 @@ And we probably want to be "fair", and the linear alignments will necessarily lo
 <!-- !test check Surject graph alignments -->
 ```bash
 # Onto the reference
-vg surject -x graph.ref.gbz giraffe.gam > giraffe.surject.gam
+nvg surject -x graph.ref.gbz giraffe.gam > giraffe.surject.gam
 ```
 
 ## Comparing the alignments
 
-There are a few ways to compare these read alignments. High-level statistics come from `vg stats -a <file.gam>`. Read-by-read information comes from [`vg filter`](https://github.com/vgteam/vg/wiki/Getting-alignment-statistics-with-vg-filter). We can also check the correctness of the alignments using `vg gamcompare`. The `--range 0` here means that we're not allowing any wiggle room as to alignment locations. **Long reads** may benefit from being more flexible by using `vg annotate --multi-position` and `vg gamcompare --range 200` to allow for a little ambiguity, e.g. in repetitive regions.
+There are a few ways to compare these read alignments. High-level statistics come from `nvg stats -a <file.gam>`. Read-by-read information comes from [`nvg filter`](https://github.com/vgteam/vg/wiki/Getting-alignment-statistics-with-vg-filter). We can also check the correctness of the alignments using `nvg gamcompare`. The `--range 0` here means that we're not allowing any wiggle room as to alignment locations. **Long reads** may benefit from being more flexible by using `nvg annotate --multi-position` and `nvg gamcompare --range 200` to allow for a little ambiguity, e.g. in repetitive regions.
 
 <!-- !test check Compare alignments -->
 ```bash
 # Annotate first, so that gamcompare knows what it's looking at
-vg annotate -x graph.ref.gbz --gam giraffe.surject.gam > giraffe.annot.gam
-vg annotate -x graph.ref.gbz --gam bwa.gam > bwa.annot.gam
+nvg annotate -x graph.ref.gbz --gam giraffe.surject.gam > giraffe.annot.gam
+nvg annotate -x graph.ref.gbz --gam bwa.gam > bwa.annot.gam
 
 # Compare for correctness using the original simulations as truth
-vg gamcompare --range 0 giraffe.annot.gam sim_errors.gam > giraffe.compare.gam
-vg gamcompare --range 0 bwa.annot.gam sim_errors.gam > bwa.compare.gam
+nvg gamcompare --range 0 giraffe.annot.gam sim_errors.gam > giraffe.compare.gam
+nvg gamcompare --range 0 bwa.annot.gam sim_errors.gam > bwa.compare.gam
 ```

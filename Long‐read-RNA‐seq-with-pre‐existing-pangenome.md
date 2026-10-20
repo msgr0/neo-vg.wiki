@@ -35,7 +35,7 @@ A spliced pangenome simply adds splice junction edges between exons and thus is 
 
 Some considerations for the annotation file:
 
-* Chromosome names in the annotations must match the pangenome’s reference haplotype’s contigs. Check the graph’s chromosome names with `vg paths --list --reference-paths -x graph.gbz`. Some paths in the graph might have modified [PanSN](https://github.com/pangenome/PanSN-spec) (`sample#haplotype#contig#offset`) names; it’s OK if the graph has names with offsets and the annotations don’t..  
+* Chromosome names in the annotations must match the pangenome’s reference haplotype’s contigs. Check the graph’s chromosome names with `nvg paths --list --reference-paths -x graph.gbz`. Some paths in the graph might have modified [PanSN](https://github.com/pangenome/PanSN-spec) (`sample#haplotype#contig#offset`) names; it’s OK if the graph has names with offsets and the annotations don’t..  
 * Choose `--transcript-tag` to be the tag that connects exons to their parent transcript. Make sure it distinguishes between chrX/Y annotations for **pseudoautosomal** genes.
 * Annotations must correspond to the correct reference genome. For example, [CHM13’s first version](https://doi.org/10.1126/science.abj6987) lacked a Y chromosome, and graphs built from it often use GRCh38’s Y, so the chrY genes in a [CHM13 v2 annotation file](https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_RefSeq_Liftoff_v5.2.gff3.gz) may need to be swapped out for [GRCh38’s chrY annotations](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.40_GRCh38.p14/).
 
@@ -50,7 +50,7 @@ If you don't want to use the full-size graph, you can use a small test graph inc
 
 <!-- !test check Can build example pantranscriptome target graph and copy files -->
 ```
-vg gbwt --gbz-format -g graph.gbz -G longread/graph.gfa
+nvg gbwt --gbz-format -g graph.gbz -G longread/graph.gfa
 cp longread/annotations.gff3 ./annotations.ref.gff3
 cp longread/annotations.gff3 ./annotations.sample1.gff3
 cp longread/annotations.gff3 ./annotations.sample2.gff3
@@ -65,7 +65,7 @@ If annotations are only available for the reference haplotype, they can be proje
 
 <!-- !test check Can build pantranscriptome by projection -->
 ```
-vg rna --progress --proj-embed-paths --gbz-format graph.gbz \
+nvg rna --progress --proj-embed-paths --gbz-format graph.gbz \
     --transcripts annotations.ref.gff3 --transcript-tag Parent \
     --write-info info.tsv --gbwt-bidirectional --write-gbwt transcripts.gbwt > pantran.pg
 ```
@@ -74,7 +74,7 @@ Make sure the contig names in the first column of your GFF3 match the contig nam
 
 <!-- !test check Can list reference and generic paths -->
 ```
-vg paths --list --reference-paths --generic-paths -x graph.gbz
+nvg paths --list --reference-paths --generic-paths -x graph.gbz
 ```
 
 In particular, if your target paths are in the graph in PanSN format, as something like `CHM13#0#chr1`, but your GFF3 just calls for `chr1`, it won't work.
@@ -85,7 +85,7 @@ If annotations are available for all haplotypes, such as for [HPRC v1.1](https:/
 
 <!-- !test check Can build pantranscriptome without projection -->
 ```
-vg rna --progress --use-hap-ref --gbz-format graph.gbz \
+nvg rna --progress --use-hap-ref --gbz-format graph.gbz \
     --transcripts annotations.ref.gff3 --transcript-tag Parent \
     -n annotations.sample1.gff3 -n annotations.sample2.gff3 \
     `# ...more sample annotations...` \
@@ -95,46 +95,46 @@ vg rna --progress --use-hap-ref --gbz-format graph.gbz \
 Again, the paths in the GFF3 files need to match the names of the paths in the graph. If your annotations for, say, sample `NA12878` are not working, check what the graph calls that sample's paths with:
 <!-- !test check Can list sample paths -->
 ```
-vg paths --list --sample NA12878 -x graph.gbz
+nvg paths --list --sample NA12878 -x graph.gbz
 ```
 Then make sure the corresponding GFF3 file matches those path names.
 
 ## Read alignment
 
-`vg giraffe` requires a lot of indexes, which it can make for itself. Creating indexes in a step separate from read alignment has the major advantage of breaking up the job into self-contained pieces. To do this, use the `vg autoindex` command, which pre-creates indexes. This example uses a read file shipped with `vg` to create the indexes.
+`nvg giraffe` requires a lot of indexes, which it can make for itself. Creating indexes in a step separate from read alignment has the major advantage of breaking up the job into self-contained pieces. To do this, use the `nvg autoindex` command, which pre-creates indexes. This example uses a read file shipped with `vg` to create the indexes.
 
 <!-- !test check Can make GBZ, index, and map -->
 ```
 # Build .gbz from .gbwt and .pg
-vg gbwt -x pantran.pg --gbz-format -g pantran.gbz transcripts.gbwt
+nvg gbwt -x pantran.pg --gbz-format -g pantran.gbz transcripts.gbwt
 # Build indexes
-vg autoindex --workflow lr-giraffe --prefix pantran --gbz pantran.gbz
+nvg autoindex --workflow lr-giraffe --prefix pantran --gbz pantran.gbz
 # Use preset "-b hifi" for Kinnex
-vg giraffe --progress -b hifi --gbz-name pantran.gbz \
+nvg giraffe --progress -b hifi --gbz-name pantran.gbz \
     --fastq-in reads.fastq --mapq-score-scale 0.01 > giraffe.gam
 ```
 
-The resulting alignments may be QC’ed by `vg stats -a giraffe.gam`. Note the `--mapq-score-scale 0.01` option. Long reads’ scores are penalized by `vg giraffe`’s mapping quality logic using this scaling factor, which must be set to bring the alignment scores down to an appropriate range for the mapping quality heuristics. The value used here empirically moves the median MAPQ of Kinnex reads from \~10 to 60\.
+The resulting alignments may be QC’ed by `nvg stats -a giraffe.gam`. Note the `--mapq-score-scale 0.01` option. Long reads’ scores are penalized by `nvg giraffe`’s mapping quality logic using this scaling factor, which must be set to bring the alignment scores down to an appropriate range for the mapping quality heuristics. The value used here empirically moves the median MAPQ of Kinnex reads from \~10 to 60\.
 
 ## Transcript quantification
 
-The GAMs produced by `vg giraffe` have [metadata incompatible with rpvg](https://github.com/jonassibbesen/rpvg/pull/66). **Either use the linked PR, or remove metadata** with `vg convert --gam-to-gaf` and `--gaf-to-gam`.
+The GAMs produced by `nvg giraffe` have [metadata incompatible with rpvg](https://github.com/jonassibbesen/rpvg/pull/66). **Either use the linked PR, or remove metadata** with `nvg convert --gam-to-gaf` and `--gaf-to-gam`.
 
 <!-- !test check Can sanitize GAM -->
 ```
 # Sanitize the GAM
-vg convert --gam-to-gaf giraffe.gam pantran.pg > giraffe.gaf
-vg convert --gaf-to-gam giraffe.gaf pantran.pg > giraffe.gaf.gam
+nvg convert --gam-to-gaf giraffe.gam pantran.pg > giraffe.gaf
+nvg convert --gaf-to-gam giraffe.gaf pantran.pg > giraffe.gaf.gam
 ```
 
 The `rpvg` run requires a `.xg` version of the graph, so make one form the `.pg` file:
 <!-- !test check Can make XG -->
 ```
 # rpvg requires .xg, not the .pg or .gbz from previous steps
-vg convert --xg-out pantran.pg > pantran.xg
+nvg convert --xg-out pantran.pg > pantran.xg
 ```
 
-This step requires a GBWT with transcripts; use the one from `vg rna`. Additionally, as the `vg giraffe -b hifi` command did not use quality-adjusted scores, use `--score-not-qual`.
+This step requires a GBWT with transcripts; use the one from `nvg rna`. Additionally, as the `nvg giraffe -b hifi` command did not use quality-adjusted scores, use `--score-not-qual`.
 
 <!-- !test check Can run rpvg if available -->
 ```

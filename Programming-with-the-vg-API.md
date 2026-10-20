@@ -90,7 +90,7 @@ First, we need to get a graph in the correct format. Since libbdsg can't yet rea
 ```
 cd myproject
 curl -O https://raw.githubusercontent.com/vgteam/vg/ffd491375f7e6d97c63598e35fefc653c9aea286/test/graphs/cactus-BRCA2.gfa
-vg convert --hash-out cactus-BRCA2.gfa >cactus-BRCA2.vg
+nvg convert --hash-out cactus-BRCA2.gfa >cactus-BRCA2.vg
 ```
 
 Then we can check to make sure we have the right format:
@@ -98,7 +98,7 @@ Then we can check to make sure we have the right format:
 <!-- !test in Check graph format -->
 ```
 cd myproject
-vg stats --format cactus-BRCA2.vg
+nvg stats --format cactus-BRCA2.vg
 ```
 
 Since we want to load the graph with a `bdsg::HashGraph`, make sure this says:
@@ -172,7 +172,7 @@ First, we need to get a GBZ file. The `vg` binary knows how to make one.
 <!-- !test check make a GBZ -->
 ```
 cd myproject
-vg gbwt -G cactus-BRCA2.gfa --gbz-format -g cactus-BRCA2.gbz
+nvg gbwt -G cactus-BRCA2.gfa --gbz-format -g cactus-BRCA2.gbz
 ```
 
 The GBZ file format is implemented in [the GBWTGraph library](https://github.com/jltsiren/gbwtgraph). So, the first step is to add that library and its dependencies to our project.

@@ -10,7 +10,7 @@ These formats store genome references that define spaces in which genomics can b
 
 Name | Description | Extension | Status | Notes
 --- | --- | --- | --- | ---
-VG Protobuf | The original vg graph format | `.vg` | Conditionally useful | Can also be used to store paths without the nodes and edges they belong to. Default output format of `vg construct` in vg v1.40.0, since it can be generated incrementally. Can be concatenated with `cat`. Usually block-GZIP compressed, but some old files aren't. Consists of count-prefixed groups of length-prefixed Protobuf messages, where a string type tag takes the place of the first message in each group.
+VG Protobuf | The original vg graph format | `.vg` | Conditionally useful | Can also be used to store paths without the nodes and edges they belong to. Default output format of `nvg construct` in vg v1.40.0, since it can be generated incrementally. Can be concatenated with `cat`. Usually block-GZIP compressed, but some old files aren't. Consists of count-prefixed groups of length-prefixed Protobuf messages, where a string type tag takes the place of the first message in each group.
 GBZ | "GBZ" graph, a compressed format storing a graph as traversed by sample haplotypes | `.gbz` | Recommended | Stores not only the graph but also large numbers of haplotypes, so you don't need an additional GBWT file. Internally, stores a GBWT and a GBWTGraph. Can't store edges that are not followed.
 [[GFA\|File-Formats#gfa-graph-fragment--assembly-format]] | [Graphical Fragment Assembly](https://gfa-spec.github.io/GFA-spec/GFA1.html): a text-based format for storing graphs and their embedded paths. | `.gfa` | Recommended for interchange | vg uses GFA 1.x and doesn't really support GFA 2.
 HashGraph | Graph format based on a hashtable, from [libbdsg](https://github.com/vgteam/libbdsg). | `.hg`, `.vg` | Recommended | Default output format of many vg subcommands as of v1.40.0.
@@ -21,7 +21,7 @@ ODGI (vg flavor) | "Optimized Dynamic Genome/Graph Implementation" format. | `.o
 GBWTGraph | Supplemental information to turn a GBWT into a graph. | `.gg` | Removed | Stores node sequences only; defines a graph when used together with a GBWT file of haplotypes.
 VG JSON | This is the VG Protobuf format, with the Protobuf `Graph` objects represented as JSON. | `.json` | Conditionally useful | Useful for exporting small graphs for analysis with `jq`, or importing graphs from tools that can't use `libbdsg` or `libvgio`. Generally GFA should be used instead.
 Indexed VG Protobuf | This is the VG Protobuf format, stored in a sorted order with an auxilliary index file for random access. | `.sorted.vg` | Deprecated | Was never very popular, and Memory-Mapped PackedGraph is intended as a replacement.
-FASTA | "FASTA" format for storing DNA sequences | `.fa`, `.fasta`, `.fna` | Recommended for linear references | This is a linear genome reference format that `vg construct` can consume.
+FASTA | "FASTA" format for storing DNA sequences | `.fa`, `.fasta`, `.fna` | Recommended for linear references | This is a linear genome reference format that `nvg construct` can consume.
 
 ## Read and Alignment Formats
 
@@ -60,21 +60,21 @@ These formats store other kinds of information, or are precomputed indexes to sp
 
 Name | Description | Extension | Status | Notes
 --- | --- | --- | --- | ---
-Distance Index (v1-3) | Index for computing distances between points in a graph | `.dist` | Deprecated | Used in `vg giraffe`
+Distance Index (v1-3) | Index for computing distances between points in a graph | `.dist` | Deprecated | Used in `nvg giraffe`
 Distance Index (v4) | Index for computing distances between points in a graph | `.dist` | Recommended |
-[[GCSA\|File-Formats#gcsa-gcsa-generalized-compressed-suffix-array-index]] | [Generalized Compressed Suffix Array](https://github.com/jltsiren/gcsa2), version 2, for finding substrings in a graph | `.gcsa` | Recommended | Used in `vg map` and `vg mpmap`
-Zipcodes | Stores supplemental distance information for substrings in a graph | `.zipcodes`, `.shortread.zipcodes`, `.longread.zipcodes` | Recommended | Used in `vg giraffe`.
-Minimizer Index with Zipcodes | Used to find "minimizer" substrings in a graph, when also using a `.zipcodes` file | `.withzip.min`, `.shortread.withzip.min`, `.longread.withzip.min` | Recommended | Used in `vg giraffe`
+[[GCSA\|File-Formats#gcsa-gcsa-generalized-compressed-suffix-array-index]] | [Generalized Compressed Suffix Array](https://github.com/jltsiren/gcsa2), version 2, for finding substrings in a graph | `.gcsa` | Recommended | Used in `nvg map` and `nvg mpmap`
+Zipcodes | Stores supplemental distance information for substrings in a graph | `.zipcodes`, `.shortread.zipcodes`, `.longread.zipcodes` | Recommended | Used in `nvg giraffe`.
+Minimizer Index with Zipcodes | Used to find "minimizer" substrings in a graph, when also using a `.zipcodes` file | `.withzip.min`, `.shortread.withzip.min`, `.longread.withzip.min` | Recommended | Used in `nvg giraffe`
 Minimizer Index | Used to find "minimizer" substrings in a graph | `.min` | Deprecated | Use a pair of `.zipcodes` and `.withzip.min` files instead.
 BED | [Browser Extensible Data](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) format, used for defining regions | `.bed` | Recommended | 
-[[Dot\|File-Formats#dot-dot-format-for-graphtools-viz]] | GraphViz input format | `.dot` | Conditionally useful | `vg view -d` can export graphs in Dot format for visualization with GraphViz's `dot` tool.
+[[Dot\|File-Formats#dot-dot-format-for-graphtools-viz]] | GraphViz input format | `.dot` | Conditionally useful | `nvg view -d` can export graphs in Dot format for visualization with GraphViz's `dot` tool.
 Snarl Protobuf | Hierarchical decomposition of a graph into variable sites, called "snarls" | `.snarls` | Recommended |
 Snarl JSON | JSON representation of Protobuf snarl data | `.json` | Conditionally useful |
 SnarlTraversal Protobuf | Binary representation of possible paths through snarls | `.trav`? | Conditionally useful |
 SnarlTraversal JSON | Text representation of possible paths through snarls | `.json` | Conditionally useful |
 Node ID Translation | Recorded information about changes made to nodes while modifying a graph | `.trans` | Conditionally useful |
 VG Protobuf Index | Index over a sorted VG Protobuf file | `.vgi` | Experimental | 
-[[GAM Index\|File-Formats#gamindex-an-on-disk-index-for-gam]] | Index over a sorted GAM Protobuf file | `.gai`, `.gam.index` | Recommended | Useful for `vg chunk` to fetch out reads for a particular region
+[[GAM Index\|File-Formats#gamindex-an-on-disk-index-for-gam]] | Index over a sorted GAM Protobuf file | `.gai`, `.gam.index` | Recommended | Useful for `nvg chunk` to fetch out reads for a particular region
 FASTA Index | Index over a FASTA file for random access | `.fai` | Recommended | 
 BAM Index | Index over a sorted BAM file for random access | `.bai` | Recommended |
 Tabix VCF Index | Index over a sorted, compressed VCF file for random access | `.tbi` | Recommended |

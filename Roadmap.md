@@ -31,11 +31,11 @@ These are things we would like to do eventually.
     * [ ] Better developer documentation (model: pysam docs) for vg library
     * [ ] Links from libvgio Doxygen section to Protobuf-derived doc pages
 * [ ] Example tutorial under test for idiomatic Giraffe on long-node rGFA on long reads with auto-chopping (autoindex already does the work probably) and close [#3126](https://github.com/vgteam/vg/issues/3126)
-    * [ ] Queries (`vg find`) in rGFA space
+    * [ ] Queries (`nvg find`) in rGFA space
 
 ### Usability
-* [ ] No cruft in `vg index` [#3144](https://github.com/vgteam/vg/issues/3144)
-* [ ] Front-end the autoindex system with a sensible CLI for single indexes in `vg index`.
+* [ ] No cruft in `nvg index` [#3144](https://github.com/vgteam/vg/issues/3144)
+* [ ] Front-end the autoindex system with a sensible CLI for single indexes in `nvg index`.
     * [ ] Clear input vs. output distinction.
     * [ ] 3 levels of command?
     * [ ] Deprecation path for old commands
@@ -79,8 +79,8 @@ These are things we would like to do eventually.
 * [ ] Replace Protobuf internal formats with faster ones (`path_t`, etc.)
 * [ ] Revise ID assignment logic to allow deterministic node breaking
 * [ ] Eliminate old systems and their associated submodules, or factor them out into their own projects
-    * [ ] `vg vectorize` could be its own project
-        * [ ] Update `vg vectorize` to modern, system Vowpal Wabbit
+    * [ ] `nvg vectorize` could be its own project
+        * [ ] Update `nvg vectorize` to modern, system Vowpal Wabbit
         * [ ] Or pull it out into its own submodule and remove Vowpal Wabbit dependency from vg
     * [ ] `vg genotype`
     * [ ] `vg srpe`
@@ -98,7 +98,7 @@ These are things we would like to do eventually.
     * [ ] Think about PanGenie fitting in here
     * [ ] Will need to involve non-independent read mapping
     * [ ] Solve CNVs with EM
-* [ ] vg deconstruct and Beagle to impute genotypes into partially-mapped and called data, as a PanGenie alternative (Erik, Andrea)
+* [ ] nvg deconstruct and Beagle to impute genotypes into partially-mapped and called data, as a PanGenie alternative (Erik, Andrea)
 * [ ] Implementation of an HHGA-like machine learning based variant caller
 * [ ] Integration of variant calling and assembly polishing processes
 * [ ] Use of MCMC techniques in the genotyper with multipath alignments

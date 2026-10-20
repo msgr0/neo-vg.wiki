@@ -30,7 +30,7 @@ These are the steps that were used in the manuscript.  They refer to configurati
 progressiveCactus/bin/runProgressiveCactus.sh ./cerevisiae.txt  ./work2 ./work2/yeast.hal --configFile ./similar_yeast_config.xml --maxCpus 20
 
 hal2vg work2/yeast.hal --noAncestors --rootGenome Anc01 --refGenome S288c --inMemory > work2/yeast_h2v.vg
-vg mod -X 32 work2/yeast_h2v.vg | vg ids -s - > work2/cactus_yeast.vg
+nvg mod -X 32 work2/yeast_h2v.vg | nvg ids -s - > work2/cactus_yeast.vg
 ```
 
 ### chromosome at a time alignment
@@ -44,7 +44,7 @@ done
 for i in I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI
 do
 hal2vg work3_chrom${i}/yeast_chrom${i}.hal  --noAncestors --rootGenome Anc01 --refGenome S288c --inMemory > work3_chrom${i}/yeast_chrom${i}_c2v.vg
-vg mod -X 32 work3_chrom${i}/yeast_chrom${i}_c2v.vg | vg ids -s - > work3_chrom${i}/cactus_yeast_chrom${i}.vg
+nvg mod -X 32 work3_chrom${i}/yeast_chrom${i}_c2v.vg | nvg ids -s - > work3_chrom${i}/cactus_yeast_chrom${i}.vg
 done
-vg ids -j $(for i in I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI; do echo work3_chrom${i}/cactus_yeast_chrom${i}.vg; done)
+nvg ids -j $(for i in I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI; do echo work3_chrom${i}/cactus_yeast_chrom${i}.vg; done)
 ```

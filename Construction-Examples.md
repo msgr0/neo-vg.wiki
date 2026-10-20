@@ -11,7 +11,7 @@ If actually working with whole-genome data set `${LARGE_DISK_TMP}` to a temporar
 
 ## Graph construction
 
-In `vg construct`, we take a VCF file and the reference sequence it was based on and generate a variation graph suitable for use by other tools in vg. In the construction process we interpret the VCF+ref combination as a [directed acyclic sequence graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph). Variants in the input are decomposed using pairwise alignment between the reference and alternate, so that the input is interpreted as if it had been passed through [vcfallelicprimitives](https://github.com/vcflib/vcflib/blob/master/doc/vcfallelicprimitives.md).
+In `nvg construct`, we take a VCF file and the reference sequence it was based on and generate a variation graph suitable for use by other tools in vg. In the construction process we interpret the VCF+ref combination as a [directed acyclic sequence graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph). Variants in the input are decomposed using pairwise alignment between the reference and alternate, so that the input is interpreted as if it had been passed through [vcfallelicprimitives](https://github.com/vcflib/vcflib/blob/master/doc/vcfallelicprimitives.md).
 
 These filepaths assume that `test` is the current working directory:
 
@@ -40,7 +40,7 @@ echo "Start time: $START" >> $LOGFILE
 
 # Build the VG graphs (see below)
 (seq 1 22; echo X; echo Y) | parallel -j 24 \
-    "vg construct -r $REFERENCE -v ${DATA}/chr{}.vcf.gz -R {} -C -a > ${GRAPHS}/chr{}.vg"
+    "nvg construct -r $REFERENCE -v ${DATA}/chr{}.vcf.gz -R {} -C -a > ${GRAPHS}/chr{}.vg"
 
 STOP=$(date +%s)
 echo >> $LOGFILE
@@ -48,7 +48,7 @@ echo "Checkpoint: $STOP" >> $LOGFILE
 echo "Construction: $(($STOP-$START)) seconds" >> $LOGFILE
 
 # Harmonize node IDs (see below)
-vg ids -j -m $MAPPING $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
+nvg ids -j -m $MAPPING $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
 
 STOP=$(date +%s)
 echo >> $LOGFILE
@@ -58,17 +58,17 @@ echo "Total time: $(($STOP-$START)) seconds" >> $LOGFILE
 
 ### Build the VG graphs
 
-The construction process can be distributed, as we'll construct the whole genome graph one chromosome at a time. We specify which chromosome we want to work on by giving `vg construct` the `-R`/`--region` parameter, which limits the constructed graph to a particular reference range. Any samtools-format region specifier will work, but here we'll use whole chromosomes. Presently, it's advisable to break the construction apart due to memory requirements of vg--- it is optimized for high performance mutable graphs, and stores them in memory in a very non-succinct way.
+The construction process can be distributed, as we'll construct the whole genome graph one chromosome at a time. We specify which chromosome we want to work on by giving `nvg construct` the `-R`/`--region` parameter, which limits the constructed graph to a particular reference range. Any samtools-format region specifier will work, but here we'll use whole chromosomes. Presently, it's advisable to break the construction apart due to memory requirements of vg--- it is optimized for high performance mutable graphs, and stores them in memory in a very non-succinct way.
 
 Now we make a file `$i.vg` for each chromosome `$i`. The result will be around 4.5G of `.vg` files, which are compressed [protobufv3](https://github.com/google/protobuf) defined by the vg [format specification](https://github.com/vgteam/libvgio/blob/master/deps/vg.proto) with a chunked on-disk format implemented by [stream.hpp](https://github.com/ekg/stream).
 
 ### Harmonize node IDs
 
-However, if we wish to use these chromosome graphs in concert, it is useful to avoid node ID overlap. Currently each graph will have auto-generated node IDs which are only guaranteed to not conflict within that graph. The solution is `vg ids -j`. This command modifies all graph files provided by incrementing IDs as necessary to avoid cross-file conflicts.
+However, if we wish to use these chromosome graphs in concert, it is useful to avoid node ID overlap. Currently each graph will have auto-generated node IDs which are only guaranteed to not conflict within that graph. The solution is `nvg ids -j`. This command modifies all graph files provided by incrementing IDs as necessary to avoid cross-file conflicts.
 
 ## XG construction
 
-You may want to index those VG graphs, creating a compact [XG-format](https://github.com/vgteam/vg/wiki/File-Formats#xg-xg-lightweight-graph--path-index) representation for quick access by other algorithms. This is a job for `vg index -x`. We can pass all the VG graphs as input and get back a single XG index.
+You may want to index those VG graphs, creating a compact [XG-format](https://github.com/vgteam/vg/wiki/File-Formats#xg-xg-lightweight-graph--path-index) representation for quick access by other algorithms. This is a job for `nvg index -x`. We can pass all the VG graphs as input and get back a single XG index.
 
 <!-- !test check build XG index -->
 ```
@@ -89,7 +89,7 @@ echo "Start time: $START" >> $LOGFILE
 echo >> $LOGFILE
 
 # Perform XG indexing
-vg index -x $XG $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
+nvg index -x $XG $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done)
 
 STOP=$(date +%s)
 echo "Finish time: $STOP" >> $LOGFILE
@@ -123,7 +123,7 @@ echo >> $LOGFILE
 XG_ALTS=${TMPDIR}/graph-with-alts.xg
 
 # Build a temporary XG index with alt paths.
-vg index -x $XG_ALTS -L -p \
+nvg index -x $XG_ALTS -L -p \
     $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}.vg; done) 2>> $LOGFILE
 
 MID=$(date +%s)
@@ -133,7 +133,7 @@ echo "Temporary XG construction: $(($MID-$START)) seconds" >> $LOGFILE
 echo >> $LOGFILE
 
 # Build the GBWT.
-vg gbwt -x $XG_ALTS -o $GBWT --preset 1000gp --num-jobs $JOBS -p -v \
+nvg gbwt -x $XG_ALTS -o $GBWT --preset 1000gp --num-jobs $JOBS -p -v \
     $(for i in $(seq 1 22; echo X; echo Y); do echo ${DATA}/chr${i}.vcf.gz; done) 2>> $LOGFILE
 
 rm -f $XG_ALTS
@@ -203,7 +203,7 @@ START=$(date +%s)
 echo "Start time: $START" >> $LOGFILE
 echo >> $LOGFILE
 
-vg index -g ${INDEXES}/${OUTPUT}.gcsa -f $MAPPING -p \
+nvg index -g ${INDEXES}/${OUTPUT}.gcsa -f $MAPPING -p \
     $(for i in $(seq 1 22; echo X; echo Y); do echo ${GRAPHS}/chr${i}_unfolded.vg; done) 2>> $LOGFILE
 rm -f ${TMPDIR}/vg-kmers-tmp-*
 rm -f ${TMPDIR}/gcsa_*
